@@ -5,3 +5,7 @@ runs/
 /target
 /gym
 *.gguf.json
+/experiments/tasks/*/environment/
+/experiments/tasks/*/tests/
+/experiments/tasks/*/solution/
+/experiments/tasks/*/task.toml

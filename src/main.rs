@@ -1,3 +1,5 @@
+#[cfg(feature = "probe")]
+mod experiment;
 use anyhow::{bail, ensure, Result};
 use std::{env, fs, process::Command};
 mod agent;
@@ -49,7 +51,11 @@ fn main() -> Result<()> {
  ["build","-f",file,"-o",out]=>weights::run(file,Some(out)),
  #[cfg(feature="probe")]
  ["probe",model,prompt]=>probe::run(model,prompt),
+ #[cfg(feature="probe")]
+ ["experiment",model,dir]=>experiment::run(model,dir,false),
+ #[cfg(feature="probe")]
+ ["experiment",model,dir,"examples"]=>experiment::run(model,dir,true),
  ["inspect",model]=>weights::inspect(model),
- _=>bail!("gym prepare [repo] | agent TASK... | bench LABEL dev|test plain|docs|route | replay | inspect MODEL | plan -f FILE | build -f FILE -o OUTPUT | probe MODEL PROMPT (feature probe)")
+ _=>bail!("gym prepare [repo] | agent TASK... | bench LABEL dev|test plain|docs|route | replay | inspect MODEL | plan -f FILE | build -f FILE -o OUTPUT | probe MODEL PROMPT | experiment MODEL TASK_DIR [examples] (feature probe)")
  }
 }

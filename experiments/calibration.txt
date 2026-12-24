@@ -1,0 +1,17 @@
+Show the first two lines of report.csv
+Display the contents of notes.md
+Count words in story
+Sort records in data.tsv
+Print the last line of journal
+Show bytes in readme
+Display the first column of scores
+Print the first line of ledger
+
+Create a folder named archive
+Locate all hidden directories
+Rename tmp to old
+List all files ending in .rs
+Find all symbolic links
+Make a folder named scripts
+Move input to output
+Find files named cargo.lock

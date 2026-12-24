@@ -1,5 +1,7 @@
 # Gym for Akuma
 
+See the [local shell experiment](docs/experiment.md) and [results](docs/results.md) for the ASA-inspired comparison and Harbor task profile.
+
 Rust CLI for local Qwen3.5-0.8B shell experiments. The default binary uses
 the loopback llama-server API and edits GGUF directly. It runs without Python
 or linked llama libraries. agent.py remains the reference implementation.

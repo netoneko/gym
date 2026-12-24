@@ -57,3 +57,103 @@ int gym_probe(const char *path, const char *prompt, emit_fn emit) {
     llama_backend_free();
     return rc;
 }
+
+// Single-session experiment. Mutate only the last prompt row at the chosen layer.
+struct session {
+    struct llama_model *model;
+    struct llama_context *ctx;
+    float *row;
+    const float *delta;
+    int width;
+    bool captured;
+};
+
+static bool steer(struct ggml_tensor *t, bool ask, void *data) {
+    struct session *s = data;
+    if (ask) return !s->captured && strcmp(t->name, "l_out-12") == 0;
+    if (t->type != GGML_TYPE_F32 || !ggml_is_contiguous(t) || t->ne[0] != s->width)
+        return false;
+    size_t len = s->width * sizeof(float);
+    size_t off = ggml_nbytes(t) - len;
+    ggml_backend_tensor_get(t, s->row, off, len);
+    if (s->delta) {
+        for (int i = 0; i < s->width; ++i) s->row[i] += s->delta[i];
+        ggml_backend_tensor_set(t, s->row, off, len);
+    }
+    s->captured = true;
+    return true;
+}
+
+void gym_close(struct session *s) {
+    if (s->ctx) llama_free(s->ctx);
+    if (s->model) llama_model_free(s->model);
+    free(s);
+    llama_backend_free();
+}
+
+struct session *gym_open(const char *path, int width) {
+    struct session *s = calloc(1, sizeof(*s));
+    if (!s) return NULL;
+    llama_backend_init();
+    struct llama_model_params mp = llama_model_default_params();
+    mp.n_gpu_layers = 0;
+    s->model = llama_model_load_from_file(path, mp);
+    if (!s->model || llama_model_n_embd(s->model) != width) goto fail;
+    s->width = width;
+    struct llama_context_params cp = llama_context_default_params();
+    cp.n_ctx = cp.n_batch = cp.n_ubatch = 512;
+    cp.n_threads = cp.n_threads_batch = 4;
+    cp.cb_eval = steer;
+    cp.cb_eval_user_data = s;
+    s->ctx = llama_init_from_model(s->model, cp);
+    if (s->ctx) return s;
+fail:
+    gym_close(s);
+    return NULL;
+}
+
+int gym_infer(struct session *s, const char *prompt, float *row,
+              const float *delta, char *out, int capacity) {
+    const struct llama_vocab *v = llama_model_get_vocab(s->model);
+    llama_token ids[448];
+    int n = llama_tokenize(v, prompt, strlen(prompt), ids, 448, true, true);
+    if (n <= 0 || n > 448) return -1;
+    llama_memory_clear(llama_get_memory(s->ctx), true);
+    s->captured = false;
+    s->row = row;
+    s->delta = delta;
+    struct llama_batch_ext *b = llama_batch_ext_init(s->ctx);
+    if (!b) return -2;
+    int result = -3, used = 0; llama_pos pos = 0;
+    for (int step = 0; step < 64; ++step) {
+        llama_batch_ext_clear(b);
+        for (int i = 0; i < n; ++i)
+            {
+                if (llama_batch_ext_add_token(b, 0, ids[i]) < 0 ||
+                    !llama_batch_ext_set_pos(b, i, &pos)) goto done;
+                ++pos;
+            }
+        if (!llama_batch_ext_set_output_logits(b, n-1, true)) goto done;
+        if (llama_process(s->ctx, LLAMA_PROCESS_TYPE_DECODE, b) || !s->captured) goto done;
+        if (!out) { result = 0; break; }
+        const float *logits = llama_get_logits_ith(s->ctx, -1);
+        if (!logits) goto done;
+        int best = 0;
+        for (int i = 1; i < llama_vocab_n_tokens(v); ++i)
+            if (logits[i] > logits[best]) best = i;
+        if (llama_vocab_is_eog(v, best)) { result = step; break; }
+        int size = llama_token_to_piece(v, best, out+used, capacity-used-1, 0, false);
+        if (size < 0) goto done;
+        used += size;
+        out[used] = 0;
+        if (memchr(out, '\n', used)) { result = step+1; break; }
+        n = 1;
+        ids[0] = best;
+        if (step == 63) result = 64;
+    }
+done:
+    llama_batch_ext_free(b);
+    s->delta = NULL;
+    s->row = NULL;
+    return result;
+}

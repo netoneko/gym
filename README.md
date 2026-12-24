@@ -1,5 +1,7 @@
 # Gym for Akuma
 
+See [native Akuma deployment and measurements](docs/akuma.md) for Bash boxes, model throughput and run logging.
+
 See [one-retry experiment](docs/recovery.md) for the feedback comparison and reproduction steps.
 
 See the [local shell experiment](docs/experiment.md) and [results](docs/results.md) for the ASA-inspired comparison and Harbor task profile.

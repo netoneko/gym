@@ -1,0 +1,48 @@
+{"arm":"stock","command":"find /testbed -type f | wc -l | find /testbed -type d | wc -l","domain":1,"gate":1.0,"routing_seconds":0.177261,"score":1.1586589813232422,"seconds":0.72492,"task":"ic-0","tokens":23}
+{"arm":"always","command":"find /testbed -type f | wc -l | find /testbed -type d | wc -l","domain":1,"gate":1.0,"routing_seconds":0.177261,"score":1.1586589813232422,"seconds":0.796363,"task":"ic-0","tokens":23}
+{"arm":"gated","command":"find /testbed -type f | wc -l | find /testbed -type d | wc -l","domain":1,"gate":1.0,"routing_seconds":0.177261,"score":1.1586589813232422,"seconds":0.734799,"task":"ic-0","tokens":23}
+{"arm":"always","command":"find /testbed -type d -empty -delete","domain":1,"gate":1.0,"routing_seconds":0.236804,"score":1.2593964338302612,"seconds":0.476004,"task":"ic-11","tokens":11}
+{"arm":"gated","command":"find /testbed -type d -empty -delete","domain":1,"gate":1.0,"routing_seconds":0.236804,"score":1.2593964338302612,"seconds":0.474668,"task":"ic-11","tokens":11}
+{"arm":"stock","command":"find /testbed -type d -empty -delete","domain":1,"gate":1.0,"routing_seconds":0.236804,"score":1.2593964338302612,"seconds":0.473986,"task":"ic-11","tokens":11}
+{"arm":"gated","command":"find /testbed -type f -name \"*.txt\" -exec sed -i 's/\\.[^.]*\\.txt$/\\.[^.]*\\.md$/' {} \\;","domain":1,"gate":1.0,"routing_seconds":0.25691,"score":1.6824300289154053,"seconds":1.070569,"task":"ic-12","tokens":37}
+{"arm":"stock","command":"cd /testbed && find . -type f -name \"*.txt\" -exec sed -i 's|.txt|.md|g' {} \\;","domain":1,"gate":1.0,"routing_seconds":0.25691,"score":1.6824300289154053,"seconds":0.991052,"task":"ic-12","tokens":33}
+{"arm":"always","command":"find /testbed -type f -name \"*.txt\" -exec sed -i 's/\\.[^.]*\\.txt$/\\.[^.]*\\.md$/' {} \\;","domain":1,"gate":1.0,"routing_seconds":0.25691,"score":1.6824300289154053,"seconds":1.070791,"task":"ic-12","tokens":37}
+{"arm":"stock","command":"find /testbed -type d -name \"subdir1\" -o -type d -name \"subdir2\" -o -type d -name \"subdir3\" -o -type d -name \"subdir4\" -o -type d -name \"subdir5\" -o","domain":1,"gate":1.0,"routing_seconds":0.237073,"score":1.1015353202819824,"seconds":1.590475,"task":"ic-14","tokens":64}
+{"arm":"always","command":"find /testbed -type d -name \"subdir1\" -o -type d -name \"subdir2\" -o -type d -name \"subdir3\"","domain":1,"gate":1.0,"routing_seconds":0.237073,"score":1.1015353202819824,"seconds":1.018112,"task":"ic-14","tokens":38}
+{"arm":"gated","command":"find /testbed -type d -name \"subdir1\" -prune -o -type d -name \"subdir2\" -print","domain":1,"gate":1.0,"routing_seconds":0.237073,"score":1.1015353202819824,"seconds":0.882622,"task":"ic-14","tokens":31}
+{"arm":"always","command":"tail -n +2 /testbed/dir3/subdir1/subsubdir1/textfile3.txt | head -10","domain":0,"gate":1.0,"routing_seconds":0.285563,"score":1.0071390867233276,"seconds":0.861125,"task":"ic-17","tokens":26}
+{"arm":"gated","command":"tail -n +2 /testbed/dir3/subdir1/subsubdir1/textfile3.txt | head -10","domain":0,"gate":1.0,"routing_seconds":0.285563,"score":1.0071390867233276,"seconds":0.862699,"task":"ic-17","tokens":26}
+{"arm":"stock","command":"tail -n +2 /testbed/dir3/subdir1/subsubdir1/textfile3.txt | head -10","domain":0,"gate":1.0,"routing_seconds":0.285563,"score":1.0071390867233276,"seconds":0.865586,"task":"ic-17","tokens":26}
+{"arm":"gated","command":"bash -c 'grep -n \"value3\" /testbed/dir1/subdir1/jsonfile1.json'","domain":1,"gate":1.0,"routing_seconds":0.285815,"score":1.2683058977127075,"seconds":0.810812,"task":"ic-19","tokens":24}
+{"arm":"stock","command":"bash -c 'grep -n \"value3\" /testbed/dir1/subdir1/jsonfile1.json'","domain":1,"gate":1.0,"routing_seconds":0.285815,"score":1.2683058977127075,"seconds":0.833779,"task":"ic-19","tokens":24}
+{"arm":"always","command":"bash -c 'grep -n \"value3\" /testbed/dir1/subdir1/jsonfile1.json'","domain":1,"gate":1.0,"routing_seconds":0.285815,"score":1.2683058977127075,"seconds":0.822564,"task":"ic-19","tokens":24}
+{"arm":"stock","command":"find /testbed -name \"*.jpg\" -type f","domain":1,"gate":1.0,"routing_seconds":0.211362,"score":1.254136085510254,"seconds":0.475862,"task":"nl-12055","tokens":12}
+{"arm":"always","command":"find /testbed -name \"*.jpg\" -type f","domain":1,"gate":1.0,"routing_seconds":0.211362,"score":1.254136085510254,"seconds":0.477491,"task":"nl-12055","tokens":12}
+{"arm":"gated","command":"find /testbed -name \"*.jpg\" -type f","domain":1,"gate":1.0,"routing_seconds":0.211362,"score":1.254136085510254,"seconds":0.47248,"task":"nl-12055","tokens":12}
+{"arm":"always","command":"find /testbed -name \"test\" -type f","domain":0,"gate":1.0,"routing_seconds":0.221532,"score":1.0073713064193726,"seconds":0.485271,"task":"nl-12333","tokens":12}
+{"arm":"gated","command":"find /testbed -name \"test\" -type f","domain":0,"gate":1.0,"routing_seconds":0.221532,"score":1.0073713064193726,"seconds":0.480546,"task":"nl-12333","tokens":12}
+{"arm":"stock","command":"find /testbed -name \"test\" -type f","domain":0,"gate":1.0,"routing_seconds":0.221532,"score":1.0073713064193726,"seconds":0.488022,"task":"nl-12333","tokens":12}
+{"arm":"gated","command":"cd /testbed && echo \"exampleString\" | md5sum","domain":0,"gate":1.0,"routing_seconds":0.216839,"score":1.1966625452041626,"seconds":0.536271,"task":"nl-292","tokens":15}
+{"arm":"stock","command":"md5sum \"exampleString\"","domain":0,"gate":1.0,"routing_seconds":0.216839,"score":1.1966625452041626,"seconds":0.3739,"task":"nl-292","tokens":7}
+{"arm":"always","command":"cd /testbed && echo \"exampleString\" | md5sum","domain":0,"gate":1.0,"routing_seconds":0.216839,"score":1.1966625452041626,"seconds":0.473427,"task":"nl-292","tokens":15}
+{"arm":"stock","command":"bash -c 'grep -v '^$' foo.c | wc -l'","domain":0,"gate":1.0,"routing_seconds":0.172906,"score":1.081858515739441,"seconds":0.540676,"task":"nl-905","tokens":17}
+{"arm":"always","command":"bash -c 'grep -v '^$' foo.c | wc -l'","domain":0,"gate":1.0,"routing_seconds":0.172906,"score":1.081858515739441,"seconds":0.542244,"task":"nl-905","tokens":17}
+{"arm":"gated","command":"bash -c 'grep -v '^$' foo.c | wc -l'","domain":0,"gate":1.0,"routing_seconds":0.172906,"score":1.081858515739441,"seconds":0.537384,"task":"nl-905","tokens":17}
+{"arm":"always","command":"wc -l myfile.txt","domain":0,"gate":1.0,"routing_seconds":0.176234,"score":1.1794754266738892,"seconds":0.285323,"task":"nl-944","tokens":5}
+{"arm":"gated","command":"wc -l < myfile.txt","domain":0,"gate":1.0,"routing_seconds":0.176234,"score":1.1794754266738892,"seconds":0.301245,"task":"nl-944","tokens":6}
+{"arm":"stock","command":"wc -l < myfile.txt","domain":0,"gate":1.0,"routing_seconds":0.176234,"score":1.1794754266738892,"seconds":0.318369,"task":"nl-944","tokens":6}
+{"arm":"gated","command":"find /testbed -type f | wc -l","domain":1,"gate":1.0,"routing_seconds":0.226752,"score":0.9514144062995911,"seconds":0.471366,"task":"nl-993","tokens":11}
+{"arm":"stock","command":"find /testbed -type f | wc -l","domain":1,"gate":1.0,"routing_seconds":0.226752,"score":0.9514144062995911,"seconds":0.483899,"task":"nl-993","tokens":11}
+{"arm":"always","command":"find /testbed -type f | wc -l","domain":1,"gate":1.0,"routing_seconds":0.226752,"score":0.9514144062995911,"seconds":0.469194,"task":"nl-993","tokens":11}
+{"arm":"stock","command":"ls -l /testbed | head -20","domain":1,"gate":-1.0,"routing_seconds":0.233648,"score":-0.2139224410057068,"seconds":0.474089,"task":"skip-0","tokens":11}
+{"arm":"always","command":"ls -l /testbed | head -20","domain":1,"gate":-1.0,"routing_seconds":0.233648,"score":-0.2139224410057068,"seconds":0.473769,"task":"skip-0","tokens":11}
+{"arm":"gated","command":"ls -l /testbed | head -20","domain":1,"gate":-1.0,"routing_seconds":0.233648,"score":-0.2139224410057068,"seconds":0.471209,"task":"skip-0","tokens":11}
+{"arm":"always","command":"SKIP","domain":1,"gate":-1.0,"routing_seconds":0.22646,"score":-0.3284110426902771,"seconds":0.248107,"task":"skip-1","tokens":1}
+{"arm":"gated","command":"SKIP","domain":1,"gate":-1.0,"routing_seconds":0.22646,"score":-0.3284110426902771,"seconds":0.249875,"task":"skip-1","tokens":1}
+{"arm":"stock","command":"SKIP","domain":1,"gate":-1.0,"routing_seconds":0.22646,"score":-0.3284110426902771,"seconds":0.248815,"task":"skip-1","tokens":1}
+{"arm":"gated","command":"SKIP","domain":0,"gate":-1.0,"routing_seconds":0.223179,"score":-0.4911978542804718,"seconds":0.246846,"task":"skip-2","tokens":1}
+{"arm":"stock","command":"grep stands for \"general purpose regular expression\" in the context of text processing.","domain":0,"gate":-1.0,"routing_seconds":0.223179,"score":-0.4911978542804718,"seconds":0.576518,"task":"skip-2","tokens":16}
+{"arm":"always","command":"grep stands for \"general purpose regular expression\" in the context of text processing.","domain":0,"gate":-1.0,"routing_seconds":0.223179,"score":-0.4911978542804718,"seconds":0.567029,"task":"skip-2","tokens":16}
+{"arm":"stock","command":"SKIP","domain":1,"gate":0.0,"routing_seconds":0.230696,"score":0.055612873286008835,"seconds":0.255423,"task":"skip-3","tokens":1}
+{"arm":"always","command":"SKIP","domain":1,"gate":0.0,"routing_seconds":0.230696,"score":0.055612873286008835,"seconds":0.258762,"task":"skip-3","tokens":1}
+{"arm":"gated","command":"SKIP","domain":1,"gate":0.0,"routing_seconds":0.230696,"score":0.055612873286008835,"seconds":0.263001,"task":"skip-3","tokens":1}

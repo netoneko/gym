@@ -205,9 +205,13 @@ is now zen4. Raw rows are in [evidence](../evidence/akuma/) as
 `zen4-speed-*` and `cmp-<plugin>-<threads>-<pass>`, with run notes in
 [runs](runs/).
 
-Stock llama-server 1.1.1 did not finish loading this model in 60 to 120
-seconds with the full plugin set, with no mmap, or with only the Haswell
-plugin. Its log stops at load_model with one running thread. The failure does
-not depend on AVX-512 and is not investigated yet. The earlier working server
-check used SmolLM2-135M, which is not on the device.
+Stock llama-server 1.1.1 with every plugin present picks zen4 on its own,
+reaches listening about 3 seconds after start and answers completions (45
+prompt and 33 generated tokens/s at 4 threads). An apparent load stall seen
+first came from the test harness. Its waits used Perl's
+select(undef,undef,undef,0.5), and zero-descriptor select returned at once on
+Akuma, so each "60 second" wait lasted about 2 seconds and killed the server
+mid-load. Use sleep, or poll the server log, until Akuma's
+SELECT_NFDS0_NO_SLEEP.md fix (branch select-nfds0-sleep) is in the running
+kernel.
 

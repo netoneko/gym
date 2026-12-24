@@ -41,7 +41,8 @@ yoga.sh moves CPU plugins other than Haswell into a disabled subdirectory.
 Use only in a fresh box. Restore with
 `mv /usr/lib/llama.cpp/disabled/*.so /usr/lib/llama.cpp/`.
 See Akuma docs/archive/LLAMA_CPP_PORT_REMOVAL.md for the Yoga AVX-512
-invalid opcode issue. Check the backend in server logs. Skip yoga.sh on
+invalid opcode issue. Akuma d9733f62 and later enable AVX-512 state, so
+yoga.sh is only needed on older kernels (docs/akuma.md). Check the backend in server logs. Skip yoga.sh on
 ordinary Linux. In a second shell with the same loopback interface run
 
 ```sh

@@ -19,8 +19,11 @@ git -C ../llama.cpp archive v1.1.1 include ggml/include |
 ```
 
 On Akuma, use the active checkout and a Bash shell. The environment script
-prepares local library links and explicitly loads only libggml-cpu-haswell.so
-to avoid the historical AVX-512 state issue. It does not change system
+prepares local library links and explicitly loads only libggml-cpu-zen4.so,
+the AVX-512 build. That needs Akuma d9733f62 or later, which enables AVX-512
+state (see AVX-512 below). On an older kernel export
+GYM_CPU_BACKEND=/root/llama-root/usr/lib/libggml-cpu-haswell.so before
+sourcing, or the first AVX-512 instruction kills the process. It does not change system
 packages. The headers and local links live under ignored runs/, so preserve
 that directory or re-stage them before rebuilding.
 
@@ -169,3 +172,42 @@ no active boxes. See the [run records](runs/) and
 commit and executable hash. For a next performance experiment, measure
 a resident process with split thread settings and repeated prompts.
 The current gating implementation runs prompt processing twice.
+
+## AVX-512, 2026-12-24
+
+Akuma advertised AVX-512 in cpuid while XCR0 left its state off (0x7), so
+ggml's zen4 plugin died on its first zmm instruction. The probe exited 139
+with no output and a ring-3 invalid opcode in the kernel log
+([run](runs/20261224T172519Z-avx512-zen4-repro-17876.md)). Akuma branch
+amd64-avx512-state, commit d9733f62, enables the state (XCR0 0xe7, a
+2,432-byte xsave image) and carries it across switches and signals. The
+kernel was built on the Yoga with the unpinned rustc 1.101.0-nightly
+(2026-10-05), not Akuma's pinned nightly-2026-09-19. Akuma's
+userspace/probes/amd64/avx512probe passed with 24 threads x 200 rounds and
+48 threads x 20,000 rounds (15.6 s on 12 CPUs) plus 100 clobbering signals.
+
+The same speed test then completed with the zen4 plugin. Interleaved runs
+on the new kernel, two passes of three timed runs each per cell (medians of
+six, tokens/s, Qwen3.5-0.8B Q4_K_M):
+
+| Threads | AVX2 prefill | AVX-512 prefill | Change | AVX2 decode | AVX-512 decode | Change |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 100.0 | 143.9 | +44% | 37.0 | 38.3 | +4% |
+| 4 | 270.7 | 362.8 | +34% | 46.0 | 44.9 | -2% |
+| 8 | 452.7 | 558.7 | +23% | 47.7 | 48.4 | +1% |
+| 12 | 375.1 | 500.2 | +33% | 44.6 | 44.9 | +1% |
+
+Prefill gains at every measured count. Decode stays within noise, as a
+memory-bound step should. A first single-pass zen4 sweep against the older
+AVX2 sweep above (different boot, older kernel) was noisier and showed slower
+decode at 1-4 threads; the interleaved table replaces it. The default plugin
+is now zen4. Raw rows are in [evidence](../evidence/akuma/) as
+`zen4-speed-*` and `cmp-<plugin>-<threads>-<pass>`, with run notes in
+[runs](runs/).
+
+Stock llama-server 1.1.1 did not finish loading this model in 60 to 120
+seconds with the full plugin set, with no mmap, or with only the Haswell
+plugin. Its log stops at load_model with one running thread. The failure does
+not depend on AVX-512 and is not investigated yet. The earlier working server
+check used SmolLM2-135M, which is not on the device.
+

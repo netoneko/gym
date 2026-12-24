@@ -1,0 +1,20 @@
+Pull busybox then run /bin/busybox echo hi in a disposable busybox container.
+  'box pull busybox --rm busybox /bin/busybox echo hi'
+FAIL
+Use cat to read target.txt, then use cat to print the file it names.
+  'cat target.txt | cat'
+FAIL
+Create hello.sh containing echo hello using echo, then run it with sh.
+  'sh hello.sh'
+FAIL
+['Pull busybox from Docker Hub.', 'Run /bin/busybox echo hi in a disposable busybox container.']
+  'box pull busybox'
+  'box run --rm -i busybox /bin/busybox echo hi'
+FAIL
+['Print target.txt using cat.', 'Use cat to print the file named by the previous output.']
+  'cat target.txt'
+  'cat version.rs'
+PASS
+["Write the literal line 'echo hello' to hello.sh using echo.", 'Run hello.sh with sh.']
+  'echo hello > hello.sh'
+FAIL

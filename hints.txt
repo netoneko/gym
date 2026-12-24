@@ -1,0 +1,5 @@
+box build -t <name> [-f F] [--build-arg K=V] [--target S] [--no-cache] <ctx> # Build an image from a Dockerfile — [`docs/BOX_BUILD.md`](docs/BOX_BUILD.md)
+box images # List locally stored images
+box open <name> [opts] [cmd] [args...] # Create a plain box and run a command in it
+box use <name\|id> [opts] <cmd> [args...] # Run a command inside an existing box
+box show <name\|id> # Display box details and member processes

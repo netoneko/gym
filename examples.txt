@@ -1,0 +1,9 @@
+box pull busybox                                 # pull an image from Docker Hub
+box run --rm busybox /bin/busybox echo hi        # run a container
+box run --rm -i busybox sh                       # interactive shell in a container
+box run --rm --entrypoint curl curlimages-curl -sS https://example.com
+box build -t app:1 .                             # build an image from ./Dockerfile
+box save -o app.tar app:1                        # export for `docker load`
+box ps                                           # list active boxes
+box close demo                                   # stop a box
+box test           # on-target smoke: parsing, refs, argv, HTTP header split

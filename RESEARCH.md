@@ -18,17 +18,17 @@ and full attention blocks, so layer choices from GPT experiments need validation
 
 ### Direct edit tested
 
-With Python 3.11+ and gguf==0.19.0 installed in a local venv, stop the
+With the Rust CLI built as in README.md, stop the
 server and run
 
 ```sh
-python3 edit.py q.gguf gain97.gguf 0.97
+./gym build -f Weightsfile -o gain97.gguf
 MODEL=gain97.gguf sh serve.sh
 # second shell
-python3 bench.py gain97 dev route
+./gym bench gain97 dev route
 ```
 
-The script scales 4 F32 post-attention normalization gain tensors in
+The example recipe scales 4 F32 post-attention normalization gain tensors in
 blocks 20–23 on a fresh copy. This perturbs late feed-forward inputs,
 including nonlinear gates. It tests sensitivity without requantizing or
 touching packed weights. The choice of layers and gain was exploratory.

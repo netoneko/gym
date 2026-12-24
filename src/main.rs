@@ -1,0 +1,55 @@
+use anyhow::{bail, ensure, Result};
+use std::{env, fs, process::Command};
+mod agent;
+#[cfg(feature = "probe")]
+mod probe;
+mod weights;
+
+fn prepare(repo: &str) -> Result<()> {
+    let git = |args: &[&str]| -> Result<String> {
+        let o = Command::new("git").args(["-C", repo]).args(args).output()?;
+        ensure!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+        Ok(String::from_utf8(o.stdout)?)
+    };
+    let rev = git(&["rev-parse", "HEAD"])?;
+    let rows = git(&["show", &format!("{}:userspace/box/README.md", rev.trim())])?;
+    let examples = rows
+        .lines()
+        .filter(|s| s.starts_with("box "))
+        .take(9)
+        .collect::<Vec<_>>();
+    let mut hints = String::new();
+    for row in rows.lines().filter(|s| s.starts_with("| `box ")) {
+        let cmd = row.split('`').nth(1).unwrap();
+        if matches!(
+            cmd.split_whitespace().nth(1),
+            Some("images" | "show" | "use" | "build" | "open")
+        ) {
+            hints += &format!("{} # {}\n", cmd, row.rsplit('|').nth(1).unwrap().trim());
+        }
+    }
+    ensure!(
+        examples.len() == 9 && hints.lines().count() == 5,
+        "unexpected Akuma README"
+    );
+    fs::write("examples.txt", examples.join("\n") + "\n")?;
+    fs::write("hints.txt", hints)?;
+    print!("{rev}");
+    Ok(())
+}
+fn main() -> Result<()> {
+    let args = env::args().skip(1).collect::<Vec<_>>();
+    let a = args.iter().map(String::as_str).collect::<Vec<_>>();
+    match a.as_slice(){
+ ["prepare"]=>prepare("../akuma"),["prepare",path]=>prepare(path),
+ ["agent",tasks @ ..] if !tasks.is_empty()=>agent::interactive(tasks),
+ ["bench",label,split,mode]=>agent::bench(label,split,mode),
+ ["replay"]=>agent::replay(),
+ ["plan","-f",file]=>weights::run(file,None),
+ ["build","-f",file,"-o",out]=>weights::run(file,Some(out)),
+ #[cfg(feature="probe")]
+ ["probe",model,prompt]=>probe::run(model,prompt),
+ ["inspect",model]=>weights::inspect(model),
+ _=>bail!("gym prepare [repo] | agent TASK... | bench LABEL dev|test plain|docs|route | replay | inspect MODEL | plan -f FILE | build -f FILE -o OUTPUT | probe MODEL PROMPT (feature probe)")
+ }
+}

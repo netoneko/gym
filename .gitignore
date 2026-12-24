@@ -2,3 +2,6 @@
 *.part
 __pycache__/
 runs/
+/target
+/gym
+*.gguf.json

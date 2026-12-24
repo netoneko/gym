@@ -2,16 +2,17 @@
 
 A Weightsfile records a deterministic transformation from one local GGUF to
 another. The [example](Weightsfile) reproduces the intent of
-[edit.py](edit.py). It is an exploratory ablation with zero observed gain
+the original Python editor. It is an exploratory ablation with zero observed gain
 on our eight dev cases. Keep stock as the deployment default.
 
-This is a proposed interface. Today only the equivalent hardcoded operation
-exists, via `python3 edit.py q.gguf gain97.gguf 0.97`.
+The Rust CLI implements the instructions below. Its output for the pinned
+example matched the historical Python editor byte for byte. The builder
+loads the model in RAM and processes RANK1 elementwise. Use trusted GGUF
+files. Bounds checks cover F32 spans, not packed tensor byte sizes.
 
 ## Build contract
 
 ```sh
-# Proposed CLI
 gym plan -f Weightsfile
 gym build -f Weightsfile -o gain97.gguf
 ```
@@ -59,12 +60,12 @@ RANK1 <tensor> F32 ALL LEFT <path> sha256:<digest> RIGHT <path> sha256:<digest> 
   float32 vectors of exactly m and n elements respectively. For each i,j
   compute W[i,j] + scale * (left[i] * right[j]). Round each operation
   separately in binary32, preserve subnormals and disable fused operations.
-  Reject nonfinite operands or results. Process in row chunks.
+  Reject nonfinite operands or results. Process in row order.
 - Reject unknown syntax. No implicit conversion of Q4 blocks to floats.
   A future quantized matrix workflow needs an explicit reference checkpoint,
   quantizer version and comparison against a no-edit requantization.
 
-Write <output>.json with schema version, builder and dependency versions,
+Write <output>.json with schema version, builder version and Cargo.lock digest,
 recipe SHA256, ordered input hashes, resolved instructions, per-step selected
 and changed counts, per-tensor before/after hashes and final GGUF SHA256.
 Identical inputs and semantics must yield byte-identical GGUF. Roll back by
@@ -125,7 +126,7 @@ printf solution should pass. Our current replay grades exact strings only.
    and regressions. Reject a tie. Add fresh holdouts after inspecting failures.
 
 The existing server benchmark supports first-command comparisons. Margin
-logging, activation hooks, automated search and semantic sandbox tests are
+logging, activation replacement, automated search and semantic sandbox tests are
 future discovery tooling. Keep search separate from deterministic builds.
 GLM can propose reference commands subject to verification. Compute every
 activation and weight direction in the target Qwen model.

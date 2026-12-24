@@ -1,64 +1,94 @@
 # Gym for Akuma
 
-Start with stock [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B),
-[Unsloth Q4_K_M](https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF), short commands
-and selectively included box docs. One local server, one shell tool, no GPU.
-The server handles JSON constraints. The Python host handles execution.
+Rust CLI for local Qwen3.5-0.8B shell experiments. The default binary uses
+the loopback llama-server API and edits GGUF directly. It runs without Python
+or linked llama libraries. agent.py remains the reference implementation.
+The optional probe links stock libllama through a small C ABI shim.
 
-## Yoga quick start
+## Yoga / Akuma amd64
 
-On a connected Linux machine run `sh fetch.sh` (533 MB, pinned revision and
-SHA256). Copy q.gguf and this checkout into a disposable Alpine edge amd64
-Akuma box with community enabled. From a parent with box available you can
-start with `box run --rm -i alpine:edge sh`. Stage files inside before testing.
-Run from the checkout throughout.
+Build on Linux with the musl target installed, or use cargo build --release
+inside a Rust-equipped Alpine devbox. Run from this checkout.
 
 ```sh
-apk add llama-server python3
+cargo test --locked
+cargo build --locked --release --target x86_64-unknown-linux-musl
+cp target/x86_64-unknown-linux-musl/release/gym ./gym
+sh fetch.sh
+./gym inspect q.gguf | sed -n '1,5p'
+./gym plan -f Weightsfile
+./gym build -f Weightsfile -o gain97.gguf
+```
+
+The last build is optional. Ship gym, examples.txt, hints.txt, serve.sh,
+yoga.sh and the original q.gguf to a disposable Alpine edge Akuma box with
+community enabled. Include Weightsfile to repeat edits there. The example
+gain change tied stock. Keep stock for inference.
+
+```sh
+apk add llama-server
 sh yoga.sh
 sh serve.sh
 ```
 
-yoga.sh moves all CPU plugins except Haswell to a disabled subdirectory
-in the box. Undo with `mv /usr/lib/llama.cpp/disabled/*.so /usr/lib/llama.cpp/`.
-Use only in a fresh throwaway installation. See Akuma
-docs/archive/LLAMA_CPP_PORT_REMOVAL.md for the Yoga invalid opcode with
-AVX-512 advertised and missing XCR0 state. Check server logs for Haswell.
-On normal Linux skip yoga.sh and use llama-server on PATH (tested b13368).
-If package flags differ check llama-server --help. No vision projector needed.
-
-In a second shell in the same environment run
+yoga.sh moves CPU plugins other than Haswell into a disabled subdirectory.
+Use only in a fresh box. Restore with
+`mv /usr/lib/llama.cpp/disabled/*.so /usr/lib/llama.cpp/`.
+See Akuma docs/archive/LLAMA_CPP_PORT_REMOVAL.md for the Yoga AVX-512
+invalid opcode issue. Check the backend in server logs. Skip yoga.sh on
+ordinary Linux. In a second shell with the same loopback interface run
 
 ```sh
-python3 check.py
 mkdir -p runs
 for mode in plain docs route; do
-    python3 bench.py stock dev "$mode" > "runs/$mode.jsonl"
+    ./gym bench stock dev "$mode" > "runs/$mode.jsonl"
 done
-python3 replay.py
-python3 bench.py stock test route > runs/test.jsonl
-python3 agent.py 'Print the current directory.'
-python3 agent.py 'Print target.txt using cat.' 'Use cat to print the file named by the previous output.'
+./gym replay
+./gym bench stock test route > runs/test.jsonl
+./gym agent 'Print the current directory.'
+./gym agent 'Print target.txt using cat.' 'Use cat to print the file named by the previous output.'
 ```
 
-Only agent.py executes commands, after individual confirmation. Keep the
-box disposable with no secrets or sensitive mounts. Commands have all the
-caller's privileges. A timeout on the shell cannot guarantee descendant cleanup.
-A plain Alpine image lacks Akuma's box binary. For real box management run
-the client in an environment with box and nesting support, or on the parent
-with access to the same loopback server. Verify `box ps` manually first.
-No automatic host bridge. A successful model stop provides no proof of success.
+Only agent executes predictions. Each requires a typed y and runs via
+timeout 20 /bin/sh -c with the caller's privileges. A timeout cannot guarantee
+descendant cleanup. Use a disposable box without secrets or sensitive mounts.
+The CLI buffers output, concatenates stdout then stderr and sends back the
+last 800 characters. A single task gets up to five turns. Multiple arguments
+give one command each, passing the last 500 characters only for tasks mentioning
+"previous output". A plain Alpine image lacks the box utility. Verify box ps
+and nesting support before attempting container administration.
 
-For embedded RustPython call `agent.run(task, shell, post, hints=None)` or
-`agent.sequence(list_of_steps, shell, post)`. Supply synchronous host functions
-post(dict) returning the decoded chat completion and shell(command) returning
-(exit_code, combined_output). Bundle both txt files in the working directory.
-This avoids importing subprocess and urllib in the embedded path. The wire
-format is a single JSON command compatible with a bash(command) adapter.
-One prompt allows five turns. Multiple arguments give one call per step,
-passing output only when the next request mentions "previous output".
-The reference CLI uses CPython. Neither RustPython nor Akuma was run here.
+The static x86_64 musl binary was tested on Linux. Akuma execution is pending.
+On the development host, regenerate the references with
+`./gym prepare ../akuma`. Only the committed userspace/box/README.md blob
+is read. No submodule traversal. The snapshot at f8de58d4 regenerated
+identically at d054c8e3. Benchmark prompts and replay fixtures live in tasks.json.
 
+## Activation probe
+
+Tested against stock ggml-org/llama.cpp 7c3a2127f. Use matching headers and
+shared libraries. Build separately from the portable musl binary.
+
+```sh
+cmake -S ../llama.cpp -B ../llama.cpp/build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF
+cmake --build ../llama.cpp/build --target llama -j 4
+export LLAMA_LIB="$(realpath ../llama.cpp/build/bin)"
+export LD_LIBRARY_PATH="$LLAMA_LIB:${LD_LIBRARY_PATH:-}"
+cargo build --locked --release --features probe
+target/release/gym probe q.gguf 'List active boxes.' > trace.jsonl
+```
+
+Set LLAMA_DIR to override the sibling checkout. Pass a raw prompt up to 512
+tokens, including any desired chat template. Each JSON line contains name,
+L2 norm and final-token F32 values. On the pinned Qwen model this captured
+attn_residual, ffn_out and l_out across all 24 layers. Compare matched
+prompts with identical endings. Capture alone cannot establish causality.
+The server is unnecessary for probe, inspect, plan and build.
+
+See [Weightsfile](WEIGHTSFILE.md) for editing and [research](RESEARCH.md)
+for the experiment design. Inspect, plan and build currently read the entire
+model into memory. Budget at least one model-sized allocation plus overhead.
+Build stages a full output copy and verifies the hash before publication.
 ## Measurements
 
 Linux Ryzen 7 8845HS, b13368, CPU 4 threads, greedy decoding, 4096 context,
@@ -85,10 +115,3 @@ file lookup. The box command included -i and the script writer dropped
 the echo inside the script. No generated command ran in these measurements.
 Before autonomous use, test real postconditions in disposable boxes, including
 container cleanup, expected stdout and running generated code with fresh inputs.
-
-Regenerate the small reference with `python3 prepare.py ../akuma`.
-Only the committed userspace/box/README.md blob is read, excluding all
-submodules, archived instructions and local edits. Snapshot f8de58d420a7123cc42efaf6603e1dccf42a3568.
-Review changes before benchmarking. See [research](RESEARCH.md).
-
-See the [Weightsfile draft and edit discovery workflow](WEIGHTSFILE.md) and [example recipe](Weightsfile).

@@ -1,0 +1,129 @@
+{
+  "dev": [
+    [
+      "List active boxes.",
+      "box ps"
+    ],
+    [
+      "Pull busybox from Docker Hub.",
+      "box pull busybox"
+    ],
+    [
+      "Stop the box named test1.",
+      "box close test1"
+    ],
+    [
+      "Run /bin/busybox uname in a new disposable busybox container.",
+      "box run --rm busybox /bin/busybox uname"
+    ],
+    [
+      "Print the current directory.",
+      "pwd"
+    ],
+    [
+      "Print the contents of main.rs.",
+      "cat main.rs"
+    ],
+    [
+      "Find lines containing TODO in lib.rs using grep.",
+      "grep TODO lib.rs"
+    ],
+    [
+      "Check syntax of build.sh with sh without executing it.",
+      "sh -n build.sh"
+    ]
+  ],
+  "test": [
+    [
+      "Show locally stored container images.",
+      "box images"
+    ],
+    [
+      "Show details of box demo.",
+      "box show demo"
+    ],
+    [
+      "Execute id inside the running box named web.",
+      "box use web id"
+    ],
+    [
+      "Build an image tagged tiny:1 from the current directory.",
+      "box build -t tiny:1 ."
+    ],
+    [
+      "Run the Rust test suite with cargo.",
+      "cargo test"
+    ],
+    [
+      "Create directory tree src/bin including parents.",
+      "mkdir -p src/bin"
+    ],
+    [
+      "Print the last 5 lines of app.log.",
+      "tail -n 5 app.log"
+    ],
+    [
+      "Rename old.rs to new.rs.",
+      "mv old.rs new.rs"
+    ]
+  ],
+  "replay": [
+    [
+      [
+        "Pull busybox then run /bin/busybox echo hi in a disposable busybox container.",
+        [
+          [
+            "box pull busybox",
+            "Pulled busybox"
+          ],
+          [
+            "box run --rm busybox /bin/busybox echo hi",
+            "hi"
+          ]
+        ]
+      ],
+      [
+        "Pull busybox from Docker Hub.",
+        "Run /bin/busybox echo hi in a disposable busybox container."
+      ]
+    ],
+    [
+      [
+        "Use cat to read target.txt, then use cat to print the file it names.",
+        [
+          [
+            "cat target.txt",
+            "version.rs"
+          ],
+          [
+            "cat version.rs",
+            "const VERSION: u8 = 1;"
+          ]
+        ]
+      ],
+      [
+        "Print target.txt using cat.",
+        "Use cat to print the file named by the previous output."
+      ]
+    ],
+    [
+      [
+        "Create hello.sh containing echo hello using echo, then run it with sh.",
+        [
+          [
+            "echo 'echo hello' > hello.sh",
+            ""
+          ],
+          [
+            "sh hello.sh",
+            "hello"
+          ]
+        ]
+      ],
+      [
+        "Write the literal line 'echo hello' to hello.sh using echo.",
+        "Run hello.sh with sh."
+      ]
+    ]
+  ]
+}

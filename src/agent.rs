@@ -5,7 +5,7 @@ use std::{
     process::{Command, Stdio},
     time::{Duration, Instant},
 };
-const BASE:&str="Operate Akuma Linux via one /bin/sh command at a time.\nReturn JSON {\"command\":\"...\"} only. Execute the task directly. Use an empty command when done.\nEach command starts in the original directory. Never use sudo.\n";
+const BASE:&str="Operate Akuma Linux via one /bin/bash command at a time.\nReturn JSON {\"command\":\"...\"} only. Execute the task directly. Use an empty command when done.\nEach command starts in the original directory. Never use sudo.\n";
 const ROUTE:&str="Translate the request to the shortest correct Unix shell command. Output JSON {\"command\":\"...\"} only. Example: list files -> {\"command\":\"ls\"}. After successful execution return {\"command\":\"\"}.\n";
 fn start(task: &str, mode: &str) -> Result<Vec<V>> {
     let mut s = match mode {
@@ -126,7 +126,7 @@ pub fn interactive(tasks: &[&str]) -> Result<()> {
         io::stdin().read_line(&mut s)?;
         ensure!(s.trim() == "y", "declined");
         let o = Command::new("timeout")
-            .args(["20", "/bin/sh", "-c", cmd])
+            .args(["20", "/bin/bash", "-c", cmd])
             .stdin(Stdio::null())
             .output()?;
         let output = String::from_utf8_lossy(&[o.stdout, o.stderr].concat()).into_owned();

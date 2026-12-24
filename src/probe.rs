@@ -38,3 +38,39 @@ pub fn run(model: &str, text: &str) -> Result<()> {
     eprintln!("captured {count} rows");
     Ok(())
 }
+
+extern "C" {
+    fn gym_backend(path: *const c_char) -> i32;
+    fn gym_speed(path: *const c_char, threads: i32, metrics: *mut f64) -> i32;
+}
+pub fn backend() -> Result<()> {
+    if let Ok(path) = std::env::var("GYM_CPU_BACKEND") {
+        let path = CString::new(path)?;
+        ensure!(
+            unsafe { gym_backend(path.as_ptr()) } == 1,
+            "failed to load CPU backend"
+        );
+    }
+    Ok(())
+}
+pub fn speed(path: &str, n: &str) -> Result<()> {
+    let threads = n.parse::<i32>()?;
+    ensure!((1..=64).contains(&threads), "invalid thread count");
+    let path = CString::new(path)?;
+    // Native function writes two setup timings and four prefill/decode pairs.
+    let mut times = [0f64; 10];
+    let rc = unsafe { gym_speed(path.as_ptr(), threads, times.as_mut_ptr()) };
+    ensure!(
+        rc == 0 && times.iter().all(|x| *x > 0.),
+        "speed benchmark failed {rc}"
+    );
+    for (run, pair) in times[2..].as_chunks::<2>().0.iter().enumerate() {
+        println!(
+            "{}",
+            serde_json::json!({"threads":threads,"run":run,"warmup":run==0,
+        "load_s":times[0],"context_s":times[1],"prefill_128_s":pair[0],"decode_32_s":pair[1],
+        "prefill_tps":128./pair[0],"decode_tps":32./pair[1]})
+        );
+    }
+    Ok(())
+}

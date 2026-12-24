@@ -1,5 +1,7 @@
 # One retry after a shell error
 
+For historical reproduction set `export GYM_LEGACY_SH=1` before running. New runs default to Bash. The Linux Bash backend also needs ldd and /bin/bash.
+
 This follow-up reuses the [pilot](experiment.md) and asks whether shell
 feedback adds anything beyond asking the same model to try again.
 Use the 12 action tasks per condition as the denominator. The four SKIP

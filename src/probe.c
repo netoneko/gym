@@ -157,3 +157,69 @@ done:
     s->row = NULL;
     return result;
 }
+
+// Stock inference microbenchmark. No evaluation callback or steering.
+#include <time.h>
+static double seconds(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return ts.tv_sec + ts.tv_nsec * 1e-9;
+}
+
+int gym_backend(const char *path) {
+    return ggml_backend_load(path) != NULL;
+}
+
+int gym_speed(const char *path, int threads, double *metrics) {
+    double start = seconds();
+    llama_backend_init();
+    struct llama_model_params mp = llama_model_default_params();
+    mp.n_gpu_layers = 0;
+    struct llama_model *m = llama_model_load_from_file(path, mp);
+    if (!m) { llama_backend_free(); return -1; }
+    metrics[0] = seconds() - start;
+    struct llama_context_params cp = llama_context_default_params();
+    cp.n_ctx = cp.n_batch = cp.n_ubatch = 512;
+    cp.n_threads = cp.n_threads_batch = threads;
+    struct llama_context *ctx = llama_init_from_model(m, cp);
+    int rc = -2;
+    if (!ctx) goto done;
+    metrics[1] = seconds() - start - metrics[0];
+    struct llama_batch_ext *batch = llama_batch_ext_init(ctx);
+    if (!batch) goto done;
+    const struct llama_vocab *vocab = llama_model_get_vocab(m);
+    for (int run = 0; run < 4; run++) {
+        llama_memory_clear(llama_get_memory(ctx), true);
+        llama_pos pos = 0;
+        int token = 42;
+        start = seconds();
+        for (int step = 0; step <= 32; step++) {
+            llama_batch_ext_clear(batch);
+            int count = step == 0 ? 128 : 1;
+            for (int i = 0; i < count; i++, pos++) {
+                if (llama_batch_ext_add_token(batch, 0, step ? token : 42 + i) < 0 ||
+                    !llama_batch_ext_set_pos(batch, i, &pos)) goto cleanup;
+            }
+            if (!llama_batch_ext_set_output_logits(batch, count - 1, true) ||
+                llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch)) goto cleanup;
+            const float *logits = llama_get_logits_ith(ctx, -1);
+            if (!logits) goto cleanup;
+            token = 0;
+            for (int j = 1; j < llama_vocab_n_tokens(vocab); j++)
+                if (logits[j] > logits[token]) token = j;
+            if (step == 0) {
+                metrics[2 + 2*run] = seconds() - start;
+                start = seconds();
+            }
+        }
+        metrics[3 + 2*run] = seconds() - start;
+    }
+    rc = 0;
+cleanup:
+    llama_batch_ext_free(batch);
+done:
+    if (ctx) llama_free(ctx);
+    llama_model_free(m);
+    llama_backend_free();
+    return rc;
+}

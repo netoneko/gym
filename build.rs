@@ -19,5 +19,6 @@ fn main() {
         println!("cargo:rustc-link-search=native={lib}");
         println!("cargo:rustc-link-lib=llama");
         println!("cargo:rustc-link-lib=ggml-base");
+        println!("cargo:rustc-link-lib=ggml");
     }
 }

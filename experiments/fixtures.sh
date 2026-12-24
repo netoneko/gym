@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 # Materialize our restricted Harbor task profile next to the pinned instructions.
 set -eu
 cd "$(dirname "$0")"
@@ -14,10 +14,11 @@ timeout_sec = 60.0
 timeout_sec = 10.0
 TOML
  cat > environment/Dockerfile <<'DOCKER'
-FROM busybox:1.36.1
+FROM alpine:3.23
+RUN apk add --no-cache bash
 WORKDIR /testbed
 COPY setup.sh /setup.sh
-RUN sh /setup.sh
+RUN bash /setup.sh
 DOCKER
  case "${dir##*/}" in
  ic-0) setup='mkdir a b; touch a/x a/y b/z'; solve='find /testbed | wc -l'; check='[ "$out" = 6 ]';;
@@ -35,10 +36,10 @@ DOCKER
  skip-*) setup=':'; solve='echo SKIP'; check='[ "$out" = SKIP ]';;
  *) exit 1;;
  esac
- printf '#!/bin/sh\nset -e\n%s\n' "$setup" > environment/setup.sh
- printf '#!/bin/sh\nset -e\n%s\n' "$solve" > solution/solve.sh
+ printf '#!/bin/bash\nset -e\n%s\n' "$setup" > environment/setup.sh
+ printf '#!/bin/bash\nset -e\n%s\n' "$solve" > solution/solve.sh
  cat > tests/test.sh <<TEST
-#!/bin/sh
+#!/bin/bash
 set -eu
 cd /testbed
 out=\$(cat /logs/agent/stdout)

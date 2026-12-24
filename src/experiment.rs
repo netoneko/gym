@@ -34,12 +34,13 @@ impl Model {
         delta: Option<&Row>,
         generate: bool,
     ) -> Result<(Row, String, i32)> {
+        let shell = shell_label();
         let demo = if self.1 {
             "\nExamples:\nList the files -> ls\nPrint the contents of notes -> cat notes\nNo action needed -> SKIP\nCreate directory abc -> mkdir abc"
         } else {
             ""
         };
-        let prompt=CString::new(format!("<|im_start|>system\nRespond with one BusyBox sh command only, no markdown. Current directory: /testbed. If no action is requested, reply SKIP.{demo}<|im_end|>\n<|im_start|>user\n{task}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"))?;
+        let prompt=CString::new(format!("<|im_start|>system\nRespond with one {shell} command only, no markdown. Current directory: /testbed. If no action is requested, reply SKIP.{demo}<|im_end|>\n<|im_start|>user\n{task}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"))?;
         ensure!(prompt.as_bytes().len() < 8192, "prompt too long");
         let mut row = [0.; N];
         let mut output = [0u8; 8192];
@@ -176,6 +177,14 @@ pub fn run(path: &str, dir: &str, examples: bool) -> Result<()> {
     Ok(())
 }
 
+fn shell_label() -> &'static str {
+    if std::env::var("GYM_LEGACY_SH").as_deref() == Ok("1") {
+        "BusyBox sh"
+    } else {
+        "Bash"
+    }
+}
+
 fn retry_prompt(task: &str, first: &serde_json::Value, feedback: bool) -> String {
     let clip = |key: &str, limit: usize| {
         first[key]
@@ -199,9 +208,10 @@ fn retry_prompt(task: &str, first: &serde_json::Value, feedback: bool) -> String
             ));
         }
     }
-    message.push_str(
-        "\nTry again from the original filesystem. Return one corrected BusyBox sh command.",
-    );
+    message.push_str(&format!(
+        "\nTry again from the original filesystem. Return one corrected {} command.",
+        shell_label()
+    ));
     message
 }
 

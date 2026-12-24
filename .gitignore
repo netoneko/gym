@@ -1,7 +1,7 @@
 *.gguf
 *.part
 __pycache__/
-runs/
+/runs/
 /target
 /gym
 *.gguf.json

@@ -30,7 +30,7 @@ community enabled. Include Weightsfile to repeat edits there. The example
 gain change tied stock. Keep stock for inference.
 
 ```sh
-apk add llama-server
+apk add llama-server bash
 sh yoga.sh
 sh serve.sh
 ```
@@ -54,7 +54,7 @@ done
 ```
 
 Only agent executes predictions. Each requires a typed y and runs via
-timeout 20 /bin/sh -c with the caller's privileges. A timeout cannot guarantee
+timeout 20 /bin/bash -c with the caller's privileges. A timeout cannot guarantee
 descendant cleanup. Use a disposable box without secrets or sensitive mounts.
 The CLI buffers output, concatenates stdout then stderr and sends back the
 last 800 characters. A single task gets up to five turns. Multiple arguments

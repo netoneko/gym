@@ -1,5 +1,7 @@
 # From shell requests to a scored steering experiment
 
+For historical reproduction set `export GYM_LEGACY_SH=1` before running. New runs default to Bash. The Linux Bash backend also needs ldd and /bin/bash.
+
 The pilot asks whether changing one intermediate activation improves the
 first command a small local Qwen produces. It also tests whether the model
 can refrain from acting. [Results](results.md) include failures. This is a
@@ -18,7 +20,7 @@ revisions and SHA256, and never executes downloaded code. Checked-in
 instructions suffice offline. To refresh from those revisions run
 `sh experiments/import.sh` and review the diff.
 
-Run `sh experiments/fixtures.sh` to materialize the [Harbor layout](https://docs.harborframework.com/tasks/overview)
+Run `bash experiments/fixtures.sh` to materialize the [Harbor layout](https://docs.harborframework.com/tasks/overview)
 in experiments/tasks. Edit the generator, since generated files are ignored.
 Each folder has instruction.md, task.toml, environment/Dockerfile and setup.sh,
 solution/solve.sh and tests/test.sh. The verifier writes a binary reward
@@ -51,7 +53,7 @@ run=$(mktemp -d)
 echo "$run"
 "$gym" probe "$model" 'List active boxes.' > "$run/probe.jsonl"
 test "$(wc -l < "$run/probe.jsonl")" -eq 72
-sh experiments/fixtures.sh
+bash experiments/fixtures.sh
 "$gym" experiment "$model" experiments/tasks > "$run/plain.jsonl" 2> "$run/plain.log"
 "$gym" experiment "$model" experiments/tasks examples > "$run/examples.jsonl" 2> "$run/examples.log"
 ```

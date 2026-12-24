@@ -20,3 +20,8 @@
 - Preserve raw runs and record model hash, llama revision, runtime settings,
   prompt, controls and grading changes. Never commit GGUFs or build artifacts.
   Report abstentions separately from actual task completions.
+- Record every benchmark invocation in docs/. Use bash experiments/record.sh
+  with a descriptive label for native runs. Include failures, baseline
+  differences, command, model hash, environment, costs and conclusions in
+  the linked run summary. Transfer remote notes and evidence back to Git.
+  Use Bash for new test runs. Keep legacy sh reproduction explicitly labeled.

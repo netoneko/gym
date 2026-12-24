@@ -171,7 +171,8 @@ no active boxes. See the [run records](runs/) and
 [scored outputs](../evidence/akuma/). The notes identify the generating
 commit and executable hash. For a next performance experiment, measure
 a resident process with split thread settings and repeated prompts.
-The current gating implementation runs prompt processing twice.
+The gating implementation then ran prompt processing twice. It no longer
+does (Inference optimizations below).
 
 ## AVX-512, 2026-12-24
 
@@ -272,3 +273,70 @@ Raw rows are in [evidence](../evidence/akuma/) as llama-bench-*.jsonl
 (the contaminated 12-thread cells stay in llama-bench-<config>-p1/p2), and
 every invocation has a note in [runs](runs/) under its label.
 
+
+## Inference optimizations, 2026-12-24
+
+Kernel 8bdce2d6, zen4 plugin, the model above, all runs in the foreground.
+
+**One prompt pass for routing.** The experiment used to run a prefill-only
+routing pass per task, then prefill the same prompt again in each arm.
+Every arm captures the same unsteered l_out-12 row on a fresh context, so
+routing now happens inside each arm's own pass: a route callback in
+src/probe.c sees the row before any delta and returns the delta (none,
+the global mean, or the gated mix). The captured row stays unsteered
+(the steered copy goes to a scratch buffer). Each arm recomputes the
+routing and the run fails unless all three agree bit for bit.
+routing_seconds is now the callback's own time, so summary.jq's gated
+mean stays comparable. Plain condition, 4/4 threads, same binary inputs:
+
+| Binary | Stock ms | Always ms | Gated ms | Run wall s | Rows that differ |
+|---|---:|---:|---:|---:|---:|
+| before (10945211) | 573 | 550 | 730 | 36.9 | |
+| single pass | 549 | 523 | 550 | 31.7 | 0 of 48 |
+| single pass, 8 decode / 12 prompt threads | 504 | 466 | 505 | | 0 of 48 |
+
+Commands, token counts, domains, scores and gates are identical in all
+three runs, so neither the change nor these thread counts moved a greedy
+decision on this machine. GYM_THREADS (default 4) and GYM_BATCH_THREADS
+(default GYM_THREADS) now set decode and prompt threads for experiment
+and retry; rows record both. gym speed takes an optional prompt thread
+count: `gym speed MODEL THREADS [PROMPT_THREADS]`. Requests here are short,
+so thread counts matter less than the llama-bench sweep suggests.
+
+**Fabric clock.** Decode is memory bound under Akuma's powersaved, whose
+fabric ladder tops out at fclk_max=1200 (it reads about 29 GB/s of DRAM
+traffic during 8-thread decode). With powersaved stopped and the ceiling
+written by hand, stock llama-bench at 8 threads, pp512/tg128, three
+repetitions, interleaved:
+
+| fclk_max | Pass | pp512 tokens/s | tg128 tokens/s |
+|---:|---:|---:|---:|
+| 1200 | 1 | 536.4 | 44.4 |
+| 2000 | 1 | 524.9 | 64.8 |
+| 1200 | 2 | 522.7 | 45.1 |
+| 2000 | 2 | 531.5 | 64.5 |
+
+Decode gains 45% and prefill does not move. The display underflow flag
+stayed 0. powersaved was restarted afterwards and restored its own ceiling.
+The fabric samples taken during these runs are not valid: the firmware
+metrics feed is enabled by powersaved, so with it stopped they read a
+stale 1000. Akuma's power experiment measured about 11 W socket power at
+the 1000 MHz level against 19 to 21 W with the ceiling open, so this is a
+power trade, and the ladder lives in Akuma's powersaved, not here. Record
+fclk_max with every decode measurement. A first sampling run at the
+powersaved default (tg256, 8 threads, 47.0 tokens/s, fabric 1200 under
+load) and the earlier 4-thread smoke run (pp128 178.8, tg32 44.3, BLAS
+loaded) were run directly without record.sh.
+
+**Core clock.** experiments/clock.c times a dependent add chain, about one
+add per cycle, as an OS-independent clock estimate. Akuma, single runs:
+1 thread 3.41 then 4.23 GHz; 6 threads 3.02 mean (1.36 to 4.50); 12
+threads 2.63 mean (2.46 to 2.94). The 1.36 GHz thread is half the all-core
+rate, as if two threads shared one CPU while others idled. Unconfirmed.
+Compare on Linux before reading anything into it.
+
+During this work a bare `herd` (which runs a second supervisor, not usage)
+briefly started duplicate services. They were killed before these
+measurements; three stayed as unreaped zombies with parent 0.
+
+[Pop!_OS comparison plan](pop-comparison.md).

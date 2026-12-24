@@ -59,11 +59,17 @@ int gym_probe(const char *path, const char *prompt, emit_fn emit) {
 }
 
 // Single-session experiment. Mutate only the last prompt row at the chosen layer.
+// A route callback sees the unmodified row and returns the delta to add (or NULL),
+// so routing and steering share one prompt pass.
+typedef const float *(*route_fn)(void *, const float *);
 struct session {
     struct llama_model *model;
     struct llama_context *ctx;
     float *row;
+    float *scratch;
     const float *delta;
+    route_fn route;
+    void *user;
     int width;
     bool captured;
 };
@@ -76,9 +82,10 @@ static bool steer(struct ggml_tensor *t, bool ask, void *data) {
     size_t len = s->width * sizeof(float);
     size_t off = ggml_nbytes(t) - len;
     ggml_backend_tensor_get(t, s->row, off, len);
-    if (s->delta) {
-        for (int i = 0; i < s->width; ++i) s->row[i] += s->delta[i];
-        ggml_backend_tensor_set(t, s->row, off, len);
+    const float *delta = s->route ? s->route(s->user, s->row) : s->delta;
+    if (delta) {
+        for (int i = 0; i < s->width; ++i) s->scratch[i] = s->row[i] + delta[i];
+        ggml_backend_tensor_set(t, s->scratch, off, len);
     }
     s->captured = true;
     return true;
@@ -87,11 +94,12 @@ static bool steer(struct ggml_tensor *t, bool ask, void *data) {
 void gym_close(struct session *s) {
     if (s->ctx) llama_free(s->ctx);
     if (s->model) llama_model_free(s->model);
+    free(s->scratch);
     free(s);
     llama_backend_free();
 }
 
-struct session *gym_open(const char *path, int width) {
+struct session *gym_open(const char *path, int width, int threads, int batch_threads) {
     struct session *s = calloc(1, sizeof(*s));
     if (!s) return NULL;
     llama_backend_init();
@@ -100,9 +108,12 @@ struct session *gym_open(const char *path, int width) {
     s->model = llama_model_load_from_file(path, mp);
     if (!s->model || llama_model_n_embd(s->model) != width) goto fail;
     s->width = width;
+    s->scratch = malloc(width * sizeof(float));
+    if (!s->scratch) goto fail;
     struct llama_context_params cp = llama_context_default_params();
     cp.n_ctx = cp.n_batch = cp.n_ubatch = 512;
-    cp.n_threads = cp.n_threads_batch = 4;
+    cp.n_threads = threads;
+    cp.n_threads_batch = batch_threads;
     cp.cb_eval = steer;
     cp.cb_eval_user_data = s;
     s->ctx = llama_init_from_model(s->model, cp);
@@ -113,7 +124,7 @@ fail:
 }
 
 int gym_infer(struct session *s, const char *prompt, float *row,
-              const float *delta, char *out, int capacity) {
+              const float *delta, route_fn route, void *user, char *out, int capacity) {
     const struct llama_vocab *v = llama_model_get_vocab(s->model);
     llama_token ids[448];
     int n = llama_tokenize(v, prompt, strlen(prompt), ids, 448, true, true);
@@ -122,6 +133,8 @@ int gym_infer(struct session *s, const char *prompt, float *row,
     s->captured = false;
     s->row = row;
     s->delta = delta;
+    s->route = route;
+    s->user = user;
     struct llama_batch_ext *b = llama_batch_ext_init(s->ctx);
     if (!b) return -2;
     int result = -3, used = 0; llama_pos pos = 0;
@@ -154,6 +167,8 @@ int gym_infer(struct session *s, const char *prompt, float *row,
 done:
     llama_batch_ext_free(b);
     s->delta = NULL;
+    s->route = NULL;
+    s->user = NULL;
     s->row = NULL;
     return result;
 }
@@ -170,7 +185,7 @@ int gym_backend(const char *path) {
     return ggml_backend_load(path) != NULL;
 }
 
-int gym_speed(const char *path, int threads, double *metrics) {
+int gym_speed(const char *path, int threads, int batch_threads, double *metrics) {
     double start = seconds();
     llama_backend_init();
     struct llama_model_params mp = llama_model_default_params();
@@ -180,7 +195,8 @@ int gym_speed(const char *path, int threads, double *metrics) {
     metrics[0] = seconds() - start;
     struct llama_context_params cp = llama_context_default_params();
     cp.n_ctx = cp.n_batch = cp.n_ubatch = 512;
-    cp.n_threads = cp.n_threads_batch = threads;
+    cp.n_threads = threads;
+    cp.n_threads_batch = batch_threads;
     struct llama_context *ctx = llama_init_from_model(m, cp);
     int rc = -2;
     if (!ctx) goto done;

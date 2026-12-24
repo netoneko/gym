@@ -97,7 +97,9 @@ The paper's MTU-Bench F1 cannot be compared to our pass counts.
 4. Stock leaves the row untouched. Always adds the mean of both directions.
    Gated adds the signed sum of 75% routed direction and 25% global mean.
    The C callback changes the row once before later layers run. No weights
-   change. The study makes a separate routing pass and rotates arm order.
+   change. Each arm routes from its own unsteered row in the same prompt pass
+   and rotates arm order. Until 2026-12-24 a separate routing pass came first,
+   with identical outputs (akuma.md, Inference optimizations).
 5. Greedy decode stops on newline, end token or 64 tokens. Reject capped
    action commands. Set token positions explicitly on every batch. An early
    debug run without advancing positions failed and was discarded.

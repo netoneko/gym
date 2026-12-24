@@ -1,0 +1,7 @@
+# Reproduce the gain97 experiment. No observed dev improvement.
+VERSION 1
+FROM q.gguf sha256:bd258782e35f7f458f8aced1adc053e6e92e89bc735ba3be89d38a06121dc517
+SCALE blk.20.post_attention_norm.weight F32 ALL BY 0.97
+SCALE blk.21.post_attention_norm.weight F32 ALL BY 0.97
+SCALE blk.22.post_attention_norm.weight F32 ALL BY 0.97
+SCALE blk.23.post_attention_norm.weight F32 ALL BY 0.97

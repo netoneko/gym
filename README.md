@@ -90,3 +90,5 @@ Regenerate the small reference with `python3 prepare.py ../akuma`.
 Only the committed userspace/box/README.md blob is read, excluding all
 submodules, archived instructions and local edits. Snapshot f8de58d420a7123cc42efaf6603e1dccf42a3568.
 Review changes before benchmarking. See [research](RESEARCH.md).
+
+See the [Weightsfile draft and edit discovery workflow](WEIGHTSFILE.md) and [example recipe](Weightsfile).

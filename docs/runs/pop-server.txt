@@ -1,0 +1,4 @@
+threads=4 listen_s=.652604020
+{"threads":4,"timings":{"cache_n":0,"prompt_n":5,"prompt_ms":38.313,"prompt_per_token_ms":7.6626,"prompt_per_second":130.50400647299873,"predicted_n":99,"predicted_ms":1461.674,"predicted_per_token_ms":14.915040816326531,"predicted_per_second":67.04641390624722}}
+threads=8 listen_s=.654562747
+{"threads":8,"timings":{"cache_n":0,"prompt_n":5,"prompt_ms":39.914,"prompt_per_token_ms":7.9828,"prompt_per_second":125.26932905747357,"predicted_n":99,"predicted_ms":1510.633,"predicted_per_token_ms":15.414622448979593,"predicted_per_second":64.87346695060944}}

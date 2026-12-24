@@ -1,0 +1,20 @@
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+0.00.002.990 I srv  llama_server: initializing ...
+0.00.002.997 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.004.624 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.006.026 I srv    load_model: loading model 'q.gguf'
+0.00.564.749 I cmn          init: llama threadpool init, n_threads = 4
+0.00.602.586 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+0.00.604.960 I srv  server_run_i: model loaded
+0.00.605.018 I srv  server_on_li: listening on http://127.0.0.1:18080
+0.00.651.858 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.00.651.892 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.02.151.906 I slot print_timing: id  0 | task 0 | prompt eval time =      38.31 ms /     5 tokens (    7.66 ms per token,   130.50 tokens per second)
+0.02.151.911 I slot print_timing: id  0 | task 0 |        eval time =    1461.67 ms /    99 tokens (   14.92 ms per token,    67.05 tokens per second)
+0.02.151.913 I slot print_timing: id  0 | task 0 |       total time =    1499.99 ms /   104 tokens
+0.02.151.914 I slot print_timing: id  0 | task 0 |    graphs reused =         98
+0.02.151.915 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+0.02.151.932 I slot      release: id  0 | task 0 | stop processing: n_tokens = 103, truncated = 0
+0.02.160.258 I srv    operator(): operator(): cleaning up before exit...

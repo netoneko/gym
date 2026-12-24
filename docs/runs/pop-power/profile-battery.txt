@@ -1,0 +1,4 @@
+Power Profile: Battery
+Backlight amdgpu_bl1: 10388/400000 = 2%
+Keyboard Backlight platform::kbd_backlight: 0/2 = 0%
+     12 balance_power

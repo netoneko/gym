@@ -14,8 +14,13 @@ doc. This one holds only what was measured. Every invocation has a note in
   target/ and q.gguf).
   - Model: SHA256 bd258782..., as on Akuma.
   - gym binary 2e0dd0c2... and llama-bench wrapper ccf8e742...: the same
-    hashes as Akuma's run notes. The wrapper was not rebuilt; the one in
-    runs/llama-bench was reused.
+    hashes as Akuma's later run notes (the fclk runs). The wrapper was
+    not rebuilt; the one in runs/llama-bench was reused.
+  - Correction: Akuma's first llama-bench matrix (llama-bench-*-p1/p2)
+    used a scratchpad wrapper with hash 46b95414..., and its zen4-speed
+    runs used gym 10945211.... So B and C are not byte-identical to the
+    Akuma rows; llama.cpp 1.1.1 is the same. The fclk rows in
+    [akuma.md](akuma.md) are the byte-identical comparison.
   - ggml, the CPU plugins, OpenBLAS and libllama 1.1.1 are the files on p5.
 - **Library path.** The benchmarked binaries ran with `LD_LIBRARY_PATH`
   pinned to /root/llama-root, as experiments/akuma-llama-bench.sh does.
@@ -75,7 +80,10 @@ threads=12 mean_ghz=3.281  min=3.035  max=4.526
   kind of spread Akuma does.
 - turbostat ran alongside and is in
   [runs/pop-power/pop-clock.tsv](runs/pop-power/).
-- There is no Akuma clock record yet to compare against.
+- Akuma's record ([akuma.md](akuma.md), Core clock): 1 thread 3.41 then
+  4.23 GHz; 6 threads 3.02 mean (1.36 to 4.50); 12 threads 2.63 mean (2.46
+  to 2.94). Linux is higher at 6 and 12 threads and has no thread near
+  1.36 GHz, so the half-rate thread on Akuma is not seen here.
 
 ### B. Stock llama-bench, tokens/s: median of 10 samples (min–max)
 

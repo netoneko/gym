@@ -1,5 +1,7 @@
 # Gym for Akuma
 
+See [one-retry experiment](docs/recovery.md) for the feedback comparison and reproduction steps.
+
 See the [local shell experiment](docs/experiment.md) and [results](docs/results.md) for the ASA-inspired comparison and Harbor task profile.
 
 Rust CLI for local Qwen3.5-0.8B shell experiments. The default binary uses

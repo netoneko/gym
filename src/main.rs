@@ -55,7 +55,9 @@ fn main() -> Result<()> {
  ["experiment",model,dir]=>experiment::run(model,dir,false),
  #[cfg(feature="probe")]
  ["experiment",model,dir,"examples"]=>experiment::run(model,dir,true),
+ #[cfg(feature="probe")]
+ ["retry",model,dir,input,mode,variant]=>experiment::retry(model,dir,input,mode,variant),
  ["inspect",model]=>weights::inspect(model),
- _=>bail!("gym prepare [repo] | agent TASK... | bench LABEL dev|test plain|docs|route | replay | inspect MODEL | plan -f FILE | build -f FILE -o OUTPUT | probe MODEL PROMPT | experiment MODEL TASK_DIR [examples] (feature probe)")
+ _=>bail!("gym prepare [repo] | agent TASK... | bench LABEL dev|test plain|docs|route | replay | inspect MODEL | plan -f FILE | build -f FILE -o OUTPUT | probe MODEL PROMPT | experiment MODEL TASK_DIR [examples] | retry MODEL TASK_DIR SCORES feedback|blind examples|plain (feature probe)")
  }
 }

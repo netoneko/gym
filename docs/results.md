@@ -53,5 +53,5 @@ jq -scf experiments/summary.jq evidence/pilot/examples-scores.jsonl
 Before transfer, freeze the prompt and test new paths, file contents,
 and no-action paraphrases. Separate failures caused by missing BusyBox
 flags from incorrect intent. For example, the pilot's find lacks the
--delete action used by Qwen. Add feedback and a second attempt as a
-separate experiment so that recovery gets its own score.
+-delete action used by Qwen. See the [recovery study](recovery.md) for the
+second-attempt results.

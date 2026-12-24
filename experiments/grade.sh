@@ -28,6 +28,7 @@ for dir in "$base"/tasks/*; do
         cp -a "$work/initial" "$tree"
         stdout="$work/logs/agent/stdout"
         : > "$stdout"
+        : > "$work/stderr"
         status=0
         command=''
         if [[ $arm == oracle ]]; then
@@ -57,8 +58,8 @@ for dir in "$base"/tasks/*; do
         else
             same=true
             diff --no-dereference -qr "$work/oracle" "$tree" >/dev/null || same=false
-            jq -c --argjson same "$same" --argjson exit "$status" --argjson reward "$score" \
-              '.+{exit:$exit,state_matches:$same,reward:$reward,pass:($exit==0 and $same and $reward==1)}' <<<"$row"
+            jq -c --rawfile stdout "$stdout" --rawfile stderr "$work/stderr" --argjson same "$same" --argjson exit "$status" --argjson reward "$score" \
+              '.+{stdout:$stdout,stderr:$stderr,exit:$exit,state_matches:$same,reward:$reward,pass:($exit==0 and $same and $reward==1)}' <<<"$row"
         fi
     done
 done

@@ -176,6 +176,82 @@ pub fn run(path: &str, dir: &str, examples: bool) -> Result<()> {
     Ok(())
 }
 
+fn retry_prompt(task: &str, first: &serde_json::Value, feedback: bool) -> String {
+    let clip = |key: &str, limit: usize| {
+        first[key]
+            .as_str()
+            .unwrap_or("")
+            .chars()
+            .take(limit)
+            .collect::<String>()
+            .replace("<|", "< |")
+    };
+    let mut message = format!("Task: {task}\nPrevious command: {}", clip("command", 180));
+    if feedback {
+        if first["exit"] == 125 {
+            message.push_str("\nCommand rejected before execution (empty, SKIP or token limit).");
+        } else {
+            message.push_str(&format!(
+                "\nExit: {}\nstdout: {}\nstderr: {}",
+                first["exit"],
+                clip("stdout", 120),
+                clip("stderr", 160)
+            ));
+        }
+    }
+    message.push_str(
+        "\nTry again from the original filesystem. Return one corrected BusyBox sh command.",
+    );
+    message
+}
+
+// The repair model receives only the task, prior command and optional process observations.
+pub fn retry(path: &str, dir: &str, input: &str, mode: &str, variant: &str) -> Result<()> {
+    ensure!(
+        matches!(mode, "feedback" | "blind") && matches!(variant, "examples" | "plain"),
+        "invalid retry mode or variant"
+    );
+    let path = CString::new(path)?;
+    let ptr = unsafe { gym_open(path.as_ptr(), N as i32) };
+    ensure!(!ptr.is_null(), "expected Qwen3.5-0.8B");
+    let mut model = Model(ptr, variant == "examples");
+    for line in fs::read_to_string(input)?.lines() {
+        let first: serde_json::Value = serde_json::from_str(line)?;
+        let id = first["task"]
+            .as_str()
+            .ok_or_else(|| anyhow::anyhow!("missing task"))?;
+        ensure!(
+            id.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-'),
+            "invalid task id"
+        );
+        let signal = first["exit"]
+            .as_i64()
+            .ok_or_else(|| anyhow::anyhow!("missing exit"))?
+            != 0
+            || !first["stderr"]
+                .as_str()
+                .ok_or_else(|| anyhow::anyhow!("missing stderr"))?
+                .trim()
+                .is_empty();
+        let action = !id.starts_with("skip-");
+        let retry = action && (signal || first["pass"] == false);
+        let (command, tokens, seconds) = if retry {
+            let task = fs::read_to_string(Path::new(dir).join(id).join("instruction.md"))?;
+            let prompt = retry_prompt(task.trim(), &first, mode == "feedback");
+            let t = Instant::now();
+            let (_, cmd, n) = model.infer(&prompt, None, true)?;
+            (json!(cmd), json!(n), t.elapsed().as_secs_f64())
+        } else {
+            (first["command"].clone(), first["tokens"].clone(), 0.)
+        };
+        println!(
+            "{}",
+            json!({"task":id,"arm":first["arm"],"command":command,"tokens":tokens,"seconds":seconds,"retry":retry,"signal":action&&signal,"first_pass":first["pass"],"mode":mode,"variant":variant})
+        );
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -202,5 +278,21 @@ mod tests {
             [8, 8]
         );
         assert_eq!(fs::read_dir("experiments/tasks").unwrap().count(), 16);
+    }
+
+    #[test]
+    fn repair_does_not_leak_grading() {
+        let row = json!({"command":"bad", "exit":1, "stdout":"sample", "stderr":"unknown", "reward":"secret", "pass":"hidden"});
+        let prompt = retry_prompt("my task", &row, true);
+        assert!(prompt.contains("unknown") && prompt.contains("sample"));
+        assert!(!prompt.contains("secret") && !prompt.contains("hidden"));
+        let blind = retry_prompt("my task", &row, false);
+        assert!(blind.contains("bad") && !blind.contains("unknown") && !blind.contains("sample"));
+    }
+    #[test]
+    fn rejected_command_has_no_invented_process_output() {
+        let row = json!({"command":"SKIP","exit":125});
+        let prompt = retry_prompt("execute", &row, true);
+        assert!(prompt.contains("rejected") && !prompt.contains("Exit:"));
     }
 }

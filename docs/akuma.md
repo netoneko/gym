@@ -211,7 +211,64 @@ prompt and 33 generated tokens/s at 4 threads). An apparent load stall seen
 first came from the test harness. Its waits used Perl's
 select(undef,undef,undef,0.5), and zero-descriptor select returned at once on
 Akuma, so each "60 second" wait lasted about 2 seconds and killed the server
-mid-load. Use sleep, or poll the server log, until Akuma's
-SELECT_NFDS0_NO_SLEEP.md fix (branch select-nfds0-sleep) is in the running
-kernel.
+mid-load. Akuma's SELECT_NFDS0_NO_SLEEP.md fix (branch select-nfds0-sleep)
+makes such waits sleep. It runs on the Yoga since kernel 8bdce2d6, where a
+zero-descriptor 300 ms select now takes 0.300 s. On older kernels use sleep,
+or poll the server log.
+
+## Stock llama-bench, 2026-12-24
+
+Alpine's llama.cpp 1.1.1 (commit 731c0117) ships llama-bench only as
+libllama-bench-impl.so. Source experiments/akuma-llama-bench.sh to link a
+main against it and stage one plugin directory per configuration: the stock
+set (zen4 CPU plugin plus the BLAS and RPC backends), zen4 alone and haswell
+alone. Each directory loads only its own CPU plugin. Kernel 8bdce2d6 (AVX-512
+state plus the select fix), the model above (SHA256 bd258782...), llama-bench
+defaults: pp512, tg128, five repetitions, batch 2048, ubatch 512, poll 50,
+flash attention auto, OPENBLAS_NUM_THREADS unset. The wrapper was staged by
+hand in the session scratchpad with the same commands as the script, and the
+shell's LD_LIBRARY_PATH put the host's /usr/lib first, so libstdc++ and
+libcrypto came from the host Alpine rather than /root/llama-root. ggml,
+llama.cpp and OpenBLAS came from /root/llama-root (the host has none). The
+script now pins LD_LIBRARY_PATH to the package.
+
+Medians of ten samples (two interleaved passes of five), tokens/s:
+
+| Threads | stock (zen4 + BLAS) pp512 | zen4 pp512 | haswell pp512 | stock tg128 | zen4 tg128 | haswell tg128 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 86.6 | 117.7 | 116.5 | 40.0 | 34.5 | 34.2 |
+| 4 | 261.5 | 339.7 | 258.0 | 46.7 | 46.0 | 46.4 |
+| 8 | 116.3 | 552.4 | 432.7 | 50.3 | 50.0 | 50.3 |
+| 12 | 66.1 | 557.5 | 454.0 | 48.3 | 48.6 | 48.8 |
+
+- AVX-512 speeds up prefill by 32% at 4 threads, 28% at 8 and 23% at 12, as
+  in gym's own speed test. At one thread both plugins land near 117 with a
+  wide spread (zen4 98 to 152), so that cell shows no difference. Decode is
+  the same for both plugins at every thread count.
+- The stock configuration is the slowest at prefill. With the BLAS backend
+  loaded, ggml hands prefill matrix multiplies to OpenBLAS, which falls from
+  262 tokens/s at 4 threads to 116 at 8 and 66 at 12, while ggml's own zen4
+  kernels reach 552 to 558. Likely OpenBLAS's thread pool competing with
+  ggml's busy-polling workers. Not tested with OPENBLAS_NUM_THREADS=1, which
+  gym's akuma-env.sh sets. Decode does not use BLAS and is unchanged.
+- Decode peaks near 50 tokens/s at 8 to 11 threads (11 threads 52.9, 12
+  threads 46.8 to 48.4, tg64, poll 50 and poll 0 alike), against 33 from
+  llama-server earlier at 4 threads.
+
+The 12-thread row comes from a foreground rerun. In the first sweep every
+12-thread cell collapsed in all three configurations and both passes:
+decode 8.1 to 8.3 tokens/s and zen4 prefill 287. No 1, 4 or 8 thread cell
+did. The sweep ran as a background job while the Claude Code session sat
+idle redrawing its terminal UI on Akuma's framebuffer console, and that
+process had used about 20 CPU minutes in the first 30 minutes of uptime. A
+foreground session used about 8% of a core. Twelve workers on twelve CPUs
+stall at every barrier when one core is busy, and fewer workers do not, so
+it most likely took a core. The collapse did not reproduce in the
+foreground in the same process order (1, 4, 8, 12 threads), after
+prefill, alone, or with poll 0. The idle-session cause is inferred, not
+measured: no per-process CPU was sampled during the sweep. Run
+all-cores benchmarks in the foreground, or check for competing load first.
+Raw rows are in [evidence](../evidence/akuma/) as llama-bench-*.jsonl
+(the contaminated 12-thread cells stay in llama-bench-<config>-p1/p2), and
+every invocation has a note in [runs](runs/) under its label.
 

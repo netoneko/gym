@@ -18,7 +18,8 @@ start=$(date +%s)
     echo "Started $(date -u +%FT%TZ) on $(uname -srm)."
     echo
     echo '~~~'
-    printf '%q ' "$gym" "$@"
+    printf '%q' "$gym"
+    printf ' %q' "$@"
     echo
     git rev-parse HEAD
     sha256sum "$gym"

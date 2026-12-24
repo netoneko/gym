@@ -79,6 +79,8 @@ fn setup(dir: &Path, root: &Path) -> Result<()> {
     for cmd in "sh cat find wc head tail grep sort seq ls mv mkdir touch rmdir md5sum awk sed basename xargs printf".split_whitespace(){
         std::os::unix::fs::symlink("busybox",root.join("bin").join(cmd))?;
     }
+    // Akuma can attach the console again on box open. Feed a real EOF inside the root.
+    fs::write(root.join("stdin"), b"")?;
     fs::copy(dir.join("environment/setup.sh"), root.join("setup"))?;
     Ok(())
 }
@@ -133,7 +135,7 @@ pub fn grade(input: &str) -> Result<()> {
             }
             let status = launch(
                 root,
-                r#"cd /testbed && /bin/bash /setup && /bin/bash --noprofile --norc -c "$1" >/stdout 2>/stderr
+                r#"cd /testbed && /bin/bash /setup && /bin/bash --noprofile --norc -c "$1" </stdin >/stdout 2>/stderr
 rc=$?
 echo "$rc" >/status
 exit "$rc""#,

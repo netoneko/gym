@@ -23,6 +23,6 @@ KV cache type, `-fa 1 -ctk T -ctv T -d 8192,16384`:
 | Q3_K_M | f16 | 32.9 | 19.5 |
 | Q3_K_M | q8_0 | 35.4 | 28.3 |
 | Q2_K | f16 | 38.3 | 20.3 |
-| Q2_K | q8_0 | 0.0 | 0.0 |
+| Q2_K | q8_0 | 40.0 | 30.5 |
 
 Quality of the lower-bit files is not measured here.

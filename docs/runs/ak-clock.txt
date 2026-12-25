@@ -1,0 +1,5 @@
+threads=1 mean_ghz=4.478 min=4.478 max=4.478
+threads=1 mean_ghz=4.494 min=4.494 max=4.494
+threads=1 mean_ghz=4.465 min=4.465 max=4.465
+threads=6 mean_ghz=2.639 min=0.781 max=4.615
+threads=12 mean_ghz=2.081 min=1.813 max=2.363

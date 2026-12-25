@@ -1,0 +1,53 @@
+== rep 1 c3 Fri Dec 25 13:38:23 UTC 2026
+pin: mask c3, 4 cpus
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-linux-max-pin-c3.glOLBp
+runs/20261225T133826Z-lfm3-yoga-linux-max-pin-c3-llama-4-6952
+runs/20261225T133837Z-lfm3-yoga-linux-max-pin-c3-cera-4-6975
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== rep 1 3c Fri Dec 25 13:38:51 UTC 2026
+pin: mask 3c, 4 cpus
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-linux-max-pin-3c.HaLFJb
+runs/20261225T133856Z-lfm3-yoga-linux-max-pin-3c-llama-4-7022
+runs/20261225T133907Z-lfm3-yoga-linux-max-pin-3c-cera-4-7045
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== rep 1 none Fri Dec 25 13:39:20 UTC 2026
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-linux-max-pin-none.KCJmhP
+runs/20261225T133924Z-lfm3-yoga-linux-max-pin-none-llama-4-7092
+runs/20261225T133934Z-lfm3-yoga-linux-max-pin-none-cera-4-7115
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== rep 2 c3 Fri Dec 25 13:39:46 UTC 2026
+pin: mask c3, 4 cpus
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-linux-max-pin-c3.GealNe
+runs/20261225T133949Z-lfm3-yoga-linux-max-pin-c3-llama-4-7164
+runs/20261225T134000Z-lfm3-yoga-linux-max-pin-c3-cera-4-7187
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== rep 2 3c Fri Dec 25 13:40:14 UTC 2026
+pin: mask 3c, 4 cpus
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-linux-max-pin-3c.aNKkdI
+runs/20261225T134019Z-lfm3-yoga-linux-max-pin-3c-llama-4-7234
+runs/20261225T134029Z-lfm3-yoga-linux-max-pin-3c-cera-4-7257
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== rep 2 none Fri Dec 25 13:40:43 UTC 2026
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-linux-max-pin-none.mOofeF
+runs/20261225T134047Z-lfm3-yoga-linux-max-pin-none-llama-4-7305
+runs/20261225T134056Z-lfm3-yoga-linux-max-pin-none-cera-4-7328
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+DONE

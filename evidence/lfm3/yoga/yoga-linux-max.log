@@ -1,0 +1,33 @@
+== rep 1 Fri Dec 25 13:34:06 UTC 2026
+0.31 1.01 0.97 1/490 6237
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-linux-max.hdAbmk
+runs/20261225T133409Z-lfm3-yoga-linux-max-llama-1-6261
+runs/20261225T133425Z-lfm3-yoga-linux-max-cera-1-6282
+runs/20261225T133448Z-lfm3-yoga-linux-max-llama-4-6318
+runs/20261225T133458Z-lfm3-yoga-linux-max-cera-4-6341
+runs/20261225T133510Z-lfm3-yoga-linux-max-llama-8-6375
+runs/20261225T133519Z-lfm3-yoga-linux-max-cera-8-6413
+runs/20261225T133530Z-lfm3-yoga-linux-max-llama-12-6457
+runs/20261225T133539Z-lfm3-yoga-linux-max-cera-12-6488
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+3.57 1.70 1.22 1/490 6561
+== rep 2 Fri Dec 25 13:35:49 UTC 2026
+3.57 1.70 1.22 1/490 6563
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-linux-max.PHAhja
+runs/20261225T133553Z-lfm3-yoga-linux-max-llama-1-6574
+runs/20261225T133609Z-lfm3-yoga-linux-max-cera-1-6594
+runs/20261225T133632Z-lfm3-yoga-linux-max-llama-4-6630
+runs/20261225T133642Z-lfm3-yoga-linux-max-cera-4-6668
+runs/20261225T133654Z-lfm3-yoga-linux-max-llama-8-6713
+runs/20261225T133702Z-lfm3-yoga-linux-max-cera-8-6740
+runs/20261225T133713Z-lfm3-yoga-linux-max-llama-12-6797
+runs/20261225T133722Z-lfm3-yoga-linux-max-cera-12-6828
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+4.93 2.37 1.49 1/490 6888
+DONE

@@ -1,0 +1,75 @@
+== rep 1 Fri Dec 25 12:55:10 UTC 2026
+PID   USER     TIME  COMMAND
+    1 root      0:01 /bin/herd
+    5 root      0:10 {bt} auto
+    6 root      0:08 /bin/herdr
+    8 root      0:01 {klogd} flush_ms=60000
+   12 root      0:16 {powersaved} policy=auto stage=60000:60 stage=180000:30 stage=600000:10
+   15 root      0:05 /bin/sshd
+   17 root      0:00 {wifi} auto
+   23 root      0:28 /bin/herdr server
+   37 root      0:00 {busybox} /bin/sh
+   39 root      0:01 {busybox} /bin/sh
+   46 root      0:01 {busybox} /bin/sh
+   55 root      0:01 {busybox} /bin/sh
+ 5710 root      0:04 ssh late.sh
+10608 root      0:00 /bin/sshd
+10611 root      0:00 {busybox} /bin/sh -c cd /src/github.com/netoneko/gym-lfm3 && chown -R root:root . && git add -A . && git -c user.name=bench -c user.email=bench@localhost commit -qm 'lfm3-cera working tree (tarball 9dce51a5)' && git rev-parse HEAD && git status --short | head -3 && (nohup bash runs/yoga-bench.sh > runs/yoga-bench.log 2>&1 &) ; sleep 90; tail -8 runs/yoga-bench.log; ls runs/lfm3-yoga-akuma.*/
+10616 root      0:00 /usr/libexec/git-core/git maintenance run --auto --quiet --detach
+10618 root      0:00 /usr/libexec/git-core/git repack -d -l --cruft --cruft-expiration=2.weeks.ago --quiet --write-midx
+10621 root      0:00 /usr/libexec/git-core/git pack-objects --local --quiet --delta-base-offset --honor-pack-keep .git/objects/pack/.tmp-10618-pack --keep-true-parents --non-empty --all --reflog --indexed-objects
+10623 root      0:00 bash runs/yoga-bench.sh
+10624 root      0:00 sleep 90
+10630 root      0:00 ps
+0.00 0.00 0.00 48/48 10631
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma.oMHLhd
+runs/20261225T125515Z-lfm3-yoga-akuma-llama-1-10658
+runs/20261225T125535Z-lfm3-yoga-akuma-cera-1-10723
+runs/20261225T125602Z-lfm3-yoga-akuma-llama-4-10813
+runs/20261225T125614Z-lfm3-yoga-akuma-cera-4-10860
+runs/20261225T125628Z-lfm3-yoga-akuma-llama-8-10934
+runs/20261225T125639Z-lfm3-yoga-akuma-cera-8-10984
+runs/20261225T125652Z-lfm3-yoga-akuma-llama-12-11054
+runs/20261225T125703Z-lfm3-yoga-akuma-cera-12-11109
+runs/20261225T125716Z-lfm3-yoga-akuma-llama-16-11194
+runs/20261225T125729Z-lfm3-yoga-akuma-cera-16-11271
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+0.00 0.00 0.00 42/42 11466
+== rep 2 Fri Dec 25 12:58:18 UTC 2026
+PID   USER     TIME  COMMAND
+    1 root      0:02 /bin/herd
+    5 root      0:11 {bt} auto
+    6 root      0:08 /bin/herdr
+    8 root      0:01 {klogd} flush_ms=60000
+   12 root      0:17 {powersaved} policy=auto stage=60000:60 stage=180000:30 stage=600000:10
+   15 root      0:05 /bin/sshd
+   17 root      0:00 {wifi} auto
+   23 root      0:30 /bin/herdr server
+   37 root      0:00 {busybox} /bin/sh
+   39 root      0:01 {busybox} /bin/sh
+   46 root      0:01 {busybox} /bin/sh
+   55 root      0:01 {busybox} /bin/sh
+ 5710 root      0:04 ssh late.sh
+10623 root      0:00 bash runs/yoga-bench.sh
+11468 root      0:00 ps
+0.00 0.00 0.00 42/42 11469
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma.oIaHnP
+runs/20261225T125823Z-lfm3-yoga-akuma-llama-1-11483
+runs/20261225T125842Z-lfm3-yoga-akuma-cera-1-11549
+runs/20261225T125910Z-lfm3-yoga-akuma-llama-4-11645
+runs/20261225T125922Z-lfm3-yoga-akuma-cera-4-11694
+runs/20261225T125936Z-lfm3-yoga-akuma-llama-8-11753
+runs/20261225T125947Z-lfm3-yoga-akuma-cera-8-11824
+runs/20261225T130000Z-lfm3-yoga-akuma-llama-12-11894
+runs/20261225T130011Z-lfm3-yoga-akuma-cera-12-11950
+runs/20261225T130024Z-lfm3-yoga-akuma-llama-16-12034
+runs/20261225T130037Z-lfm3-yoga-akuma-cera-16-12112
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+0.00 0.00 0.00 41/41 12307
+DONE

@@ -1,0 +1,45 @@
+== rep 1 Fri Dec 25 13:19:23 UTC 2026
+1.15 0.39 0.14 1/555 4058
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-linux.efcjOD
+runs/20261225T131927Z-lfm3-yoga-linux-llama-1-4069
+runs/20261225T131943Z-lfm3-yoga-linux-cera-1-4089
+runs/20261225T132006Z-lfm3-yoga-linux-llama-4-4433
+runs/20261225T132016Z-lfm3-yoga-linux-cera-4-4456
+runs/20261225T132027Z-lfm3-yoga-linux-llama-8-4488
+runs/20261225T132036Z-lfm3-yoga-linux-cera-8-4530
+runs/20261225T132048Z-lfm3-yoga-linux-llama-12-4855
+runs/20261225T132057Z-lfm3-yoga-linux-cera-12-4886
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+4.91 1.59 0.58 1/537 4959
+== rep 2 Fri Dec 25 13:21:08 UTC 2026
+4.91 1.59 0.58 1/537 4961
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-linux.JGEMld
+runs/20261225T132111Z-lfm3-yoga-linux-llama-1-4972
+runs/20261225T132127Z-lfm3-yoga-linux-cera-1-4992
+runs/20261225T132151Z-lfm3-yoga-linux-llama-4-5028
+runs/20261225T132201Z-lfm3-yoga-linux-cera-4-5051
+runs/20261225T132213Z-lfm3-yoga-linux-llama-8-5098
+runs/20261225T132222Z-lfm3-yoga-linux-cera-8-5148
+runs/20261225T132233Z-lfm3-yoga-linux-llama-12-5463
+runs/20261225T132243Z-lfm3-yoga-linux-cera-12-5503
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+5.08 2.30 0.93 1/538 5563
+== nopin Fri Dec 25 13:22:54 UTC 2026
+5.08 2.30 0.93 1/538 5565
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-linux-nopin.JgkdfE
+runs/20261225T132258Z-lfm3-yoga-linux-nopin-cera-1-5576
+runs/20261225T132321Z-lfm3-yoga-linux-nopin-cera-4-5618
+runs/20261225T132334Z-lfm3-yoga-linux-nopin-cera-8-5652
+runs/20261225T132346Z-lfm3-yoga-linux-nopin-cera-12-5707
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+3.88 2.41 1.06 1/501 5769
+DONE

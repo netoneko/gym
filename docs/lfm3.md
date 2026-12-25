@@ -392,6 +392,10 @@ Lacks or unverified here:
    (block hashing, no slots) should do much of the two-slot flow by itself. First check that vLLM supports LFM3
    and that prefix caching works for its hybrid conv/attention layers; it loads safetensors, not GGUF, so the
    quantization will differ.
+9. Wandering on open-ended tasks: on the NetBSD download task LFM3 either reads the homepage's download table and
+   answers in 70-111 s, or browses the mirror tree until the 40-request cap; it never verifies a link (GLM-5.3-Flash
+   checked each with a HEAD request, 129 s). Candidates once the compaction comparison is done: a prompt that says
+   where to start and to verify before answering. The prompt is held fixed until then.
 
 ## Bench-script validation
 

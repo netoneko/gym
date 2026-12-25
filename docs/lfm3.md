@@ -374,8 +374,8 @@ Lacks or unverified here:
 
 1. Cross-engine agreement for greedy Q4_K_M decode is not established; near-tie flips start at step 8-21. Try
    f16/f32 weights or a shared reference logit dump to separate kernel error from quantization noise.
-2. Gym's command-task pilot cannot run LFM3 yet (fixed Qwen geometry); extending `experiment` to LFM3 is the
-   next Gym step, and the only way to judge the model on terminal tasks.
+2. Gym's own command-task pilot still cannot run LFM3 (fixed Qwen geometry). The meow agent loop over the same
+   tasks (above) judges the model on them in the meantime; the tasks are too short to exercise long contexts.
 3. Akuma: Cera's prefill is 10-17 % behind Linux on the same binary, worst at one thread, and model load takes
    about twice as long for both engines. Both are kernel-side leads.
 4. The yoga7's CPU decode (~50 GB/s of weights) is below what its GPU reaches on the same memory (~70 GB/s).
@@ -385,6 +385,13 @@ Lacks or unverified here:
    Linux on the yoga7 is.
 6. Cera's single-thread decode is 2.5-2.7x slower than llama.cpp's on every system; it is Cera's own path and
    the first target if Cera becomes the engine to build on.
+7. Compaction for long agent sessions ([context-budget.md](context-budget.md)): foreground strip/summary in meow
+   against the two-slot background flow (summary on the idle slot while the tool runs, compacted base prefilled
+   on the spare slot, the next turn appends the last tool call and result). Measured on the NetBSD research task.
+8. Compare with vLLM on Linux: the same driver against its OpenAI endpoint, where automatic prefix caching
+   (block hashing, no slots) should do much of the two-slot flow by itself. First check that vLLM supports LFM3
+   and that prefix caching works for its hybrid conv/attention layers; it loads safetensors, not GGUF, so the
+   quantization will differ.
 
 ## Bench-script validation
 

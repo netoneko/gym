@@ -78,7 +78,8 @@ def one(cond, rep, task):
     env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/home/meow", "SHELL": "/bin/bash",
            "LANG": "C.UTF-8", "OPENAI_API_KEY": "none", "OPENAI_HOST": server, "OPENAI_MODEL": "lfm3",
            "OPENAI_BASE_PATH": "v1/chat/completions", "MEOW_LOG": "/logs/agent/requests.jsonl",
-           "MEOW_MAX_REQUESTS": os.getenv("TBENCH_MAX_REQUESTS", "20")}
+           "MEOW_MAX_REQUESTS": os.getenv("TBENCH_MAX_REQUESTS", "20"),
+           "MEOW_TOOL_MAX_CHARS": os.getenv("TBENCH_TOOL_MAX_CHARS", "0")}
     # cond: none | system, optionally -sum<N> / -bg<N> (compaction mode and trigger in tokens)
     base, _, comp = cond.partition("-")
     if base == "system":

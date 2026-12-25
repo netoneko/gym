@@ -79,14 +79,14 @@ def one(cond, rep, task):
            "LANG": "C.UTF-8", "OPENAI_API_KEY": "none", "OPENAI_HOST": server, "OPENAI_MODEL": "lfm3",
            "OPENAI_BASE_PATH": "v1/chat/completions", "MEOW_LOG": "/logs/agent/requests.jsonl",
            "MEOW_MAX_REQUESTS": os.getenv("TBENCH_MAX_REQUESTS", "20")}
-    # cond: none | system, optionally -strip<N> / -sum<N> (compaction mode and trigger in tokens)
+    # cond: none | system, optionally -sum<N> / -bg<N> (compaction mode and trigger in tokens)
     base, _, comp = cond.partition("-")
     if base == "system":
         env["MEOW_SYSTEM"] = "/meow/system.txt"
     if comp:
-        mode = "strip" if comp.startswith("strip") else "bg" if comp.startswith("bg") else "summary"
+        mode = "bg" if comp.startswith("bg") else "summary"
         env["MEOW_COMPACT_MODE"] = mode
-        env["MEOW_COMPACT_AT"] = comp.lstrip("stripsumbg")
+        env["MEOW_COMPACT_AT"] = comp.lstrip("sumbg")
     t0 = time.time()
     try:
         p = box(testbed, logs, task, ["--ro-bind", os.path.abspath(meowdir), "/meow"], ["python3", "/meow/meow.py"], net=True,

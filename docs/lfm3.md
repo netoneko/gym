@@ -385,7 +385,7 @@ Lacks or unverified here:
    Linux on the yoga7 is.
 6. Cera's single-thread decode is 2.5-2.7x slower than llama.cpp's on every system; it is Cera's own path and
    the first target if Cera becomes the engine to build on.
-7. Compaction for long agent sessions ([context-budget.md](context-budget.md)): foreground strip/summary in meow
+7. Compaction for long agent sessions ([context-budget.md](context-budget.md)): foreground summary in meow
    against the two-slot background flow (summary on the idle slot while the tool runs, compacted base prefilled
    on the spare slot, the next turn appends the last tool call and result). Measured on the NetBSD research task.
 8. Compare with vLLM on Linux: the same driver against its OpenAI endpoint, where automatic prefix caching

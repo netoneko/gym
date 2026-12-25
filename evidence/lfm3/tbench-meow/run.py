@@ -30,6 +30,7 @@ def box(testbed, logs, task, extra, cmd, net=False, **kw):
     b = ["bwrap", "--tmpfs", "/", "--ro-bind", "/usr", "/usr", "--ro-bind", "/etc", "/etc",
          "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
          "--symlink", "usr/sbin", "/sbin", "--dir", "/home", "--dir", "/tmp", "--proc", "/proc",
+         "--ro-bind-try", "/run/systemd/resolve", "/run/systemd/resolve",
          "--dev", "/dev", "--bind", testbed, "/testbed", "--bind", logs, "/logs",
          "--ro-bind", os.path.join(os.path.abspath(taskdir), task), "/task", "--unshare-all", "--die-with-parent",
          "--new-session", "--chdir", "/testbed"] + (["--share-net"] if net else []) + extra

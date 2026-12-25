@@ -3,3 +3,14 @@ system-strip3000 r0 netbsd    reward=0 any=1 req=36 bash=35 wall=679.5s cache=78
 system-sum3000 r0 netbsd    reward=1 any=1 req=8 bash=7 wall=70.2s cache=10477/13624 out=1895 ctx=3293 compact=1
 NB-DONE
 system-bg3000 r0 netbsd    reward=1 any=1 req=8 bash=7 wall=104.2s cache=6897/11884 out=2619 ctx=5008 compact=1 wait=11.3s
+
+Correction (2026-12-25, later the same day): the strip@3k answer is RIGHT, not a wrong path. Every link the runs
+gave was checked with `curl -sIL` afterwards and returns 200 with a real size; the CDN serves the same files under
+both layouts:
+  /pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64.iso            692914176 bytes
+  /pub/NetBSD/images/11.1/NetBSD-11.1-amd64.iso                    692914176 bytes
+  /pub/NetBSD/{NetBSD-11.1/images,images/11.1}/NetBSD-11.1-amd64-install.img.gz   1140159261 bytes
+  /pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-dvd.iso         1403273216 bytes
+Commit 49ce8eb's message ("strip@3k 680 s (wrong path)") is wrong on that point. Strip was still the slowest
+(680 s) with 55 % prefix-cache reuse, the reasons it was dropped. The automatic check (reward) only looks at the last
+command's output, so reward=0 with a right final answer is common: judge the answers, not the reward column.

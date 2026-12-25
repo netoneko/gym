@@ -1,0 +1,18 @@
+5s soc=73C ppt=43W fans=4400/4050 clk=3689MHz
+10s soc=77C ppt=42W fans=4300/4000 clk=3700MHz
+15s soc=78C ppt=37W fans=4300/4000 clk=3795MHz
+20s soc=82C ppt=38W fans=4300/4000 clk=3645MHz
+25s soc=82C ppt=37W fans=4300/4000 clk=3702MHz
+30s soc=84C ppt=37W fans=4250/4000 clk=3782MHz
+35s soc=86C ppt=37W fans=4400/4150 clk=3636MHz
+40s soc=87C ppt=37W fans=4700/4400 clk=3632MHz
+45s soc=87C ppt=38W fans=4700/4400 clk=3628MHz
+50s soc=88C ppt=38W fans=4650/4450 clk=3692MHz
+55s soc=89C ppt=37W fans=4700/4450 clk=3638MHz
+60s soc=88C ppt=36W fans=4700/4450 clk=3556MHz
+65s soc=89C ppt=36W fans=4700/4450 clk=3535MHz
+70s soc=88C ppt=35W fans=4700/4450 clk=3490MHz
+75s soc=68C ppt=3W fans=4700/4400 clk=1519MHz
+| lfm3 1.7B Q4_K - Medium        |   1.02 GiB |     1.73 B | CPU        |      12 |   0 |           pp512 |       456.30 ± 66.32 |
+
+[exited with code 0]

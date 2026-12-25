@@ -37,9 +37,15 @@ def box(testbed, logs, task, extra, cmd, net=False, **kw):
 
 
 def outputs(log):
-    """Every bash result in the final request's history, in order, without meow's trailer."""
-    recs = [json.loads(l) for l in open(log)] if os.path.exists(log) else []
-    msgs = recs[-1]["request"]["messages"] if recs else []
+    """Every bash result the agent saw, in order, without meow's trailer: collected over all turn requests (a
+    compaction rewrites older ones out of later histories), each at its first, uncut appearance."""
+    allrecs = [json.loads(l) for l in open(log)] if os.path.exists(log) else []
+    recs = [r for r in allrecs if r.get("kind", "turn") == "turn"]
+    seen, msgs = set(), []
+    for r in recs:
+        for m in r["request"].get("messages", []):
+            if m.get("role") == "tool" and m.get("tool_call_id") and m["tool_call_id"] not in seen:
+                seen.add(m["tool_call_id"]); msgs.append(m)
     res = []
     for m in msgs:
         if m.get("role") == "tool" and m.get("tool_call_id"):
@@ -49,7 +55,7 @@ def outputs(log):
                 if i >= 0:
                     c = c[:i]
             res.append(c.strip())
-    return recs, res
+    return recs, res, [r for r in allrecs if r.get("kind") == "compact"]
 
 
 def score(testbed, logs, task, stdout):
@@ -72,8 +78,14 @@ def one(cond, rep, task):
            "LANG": "C.UTF-8", "OPENAI_API_KEY": "none", "OPENAI_HOST": server, "OPENAI_MODEL": "lfm3",
            "OPENAI_BASE_PATH": "v1/chat/completions", "MEOW_LOG": "/logs/agent/requests.jsonl",
            "MEOW_MAX_REQUESTS": os.getenv("TBENCH_MAX_REQUESTS", "20")}
-    if cond == "system":
+    # cond: none | system, optionally -strip<N> / -sum<N> (compaction mode and trigger in tokens)
+    base, _, comp = cond.partition("-")
+    if base == "system":
         env["MEOW_SYSTEM"] = "/meow/system.txt"
+    if comp:
+        mode = "strip" if comp.startswith("strip") else "summary"
+        env["MEOW_COMPACT_MODE"] = mode
+        env["MEOW_COMPACT_AT"] = comp.lstrip("stripsum")
     t0 = time.time()
     try:
         p = box(testbed, logs, task, ["--ro-bind", os.path.abspath(meowdir), "/meow"], ["python3", "/meow/meow.py"], net=True,
@@ -82,7 +94,7 @@ def one(cond, rep, task):
     except subprocess.TimeoutExpired as e:
         rc, transcript = "timeout", (e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
     wall = time.time() - t0
-    recs, outs = outputs(os.path.join(logs, "agent", "requests.jsonl"))
+    recs, outs, compacts = outputs(os.path.join(logs, "agent", "requests.jsonl"))
     last = outs[-1] if outs else "SKIP"
     reward = score(testbed, logs, task, last)
     any_reward = reward or max([score(testbed, logs, task, o) for o in outs[:-1]] or [0])
@@ -99,6 +111,11 @@ def one(cond, rep, task):
            "predicted_n": sum(t.get("predicted_n", 0) for t in timings),
            "predicted_ms": sum(t.get("predicted_ms", 0) for t in timings),
            "model_s": sum(r["latency_s"] for r in recs),
+           "compactions": len(compacts),
+           "compact_s": sum(r["latency_s"] for r in compacts),
+           "compact_out_tokens": sum((r["response"].get("usage") or {}).get("completion_tokens", 0) for r in compacts),
+           "max_context": max([(r["response"].get("usage") or {}).get("prompt_tokens", 0)
+                               + (r["response"].get("usage") or {}).get("completion_tokens", 0) for r in recs] or [0]),
            "per_request": [{"latency_s": r["latency_s"], **{k: t.get(k) for k in
                             ("cache_n", "prompt_n", "prompt_ms", "predicted_n", "predicted_ms", "steps")}}
                            for r, t in zip(recs, timings)]}
@@ -119,5 +136,6 @@ with open(os.path.join(out, "rows.jsonl"), "a") as f:
                 f.write(json.dumps(row) + "\n"); f.flush()
                 print(f"{cond:6} r{rep} {task:9} reward={row['reward']} any={row['reward_any']} "
                       f"req={row['requests']} bash={row['bash_calls']} wall={row['wall_s']:.1f}s "
-                      f"cache={row['cache_n']}/{row['prompt_tokens']} out={row['completion_tokens']}",
+                      f"cache={row['cache_n']}/{row['prompt_tokens']} out={row['completion_tokens']} "
+                      f"ctx={row['max_context']} compact={row['compactions']}",
                       flush=True)

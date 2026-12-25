@@ -24,8 +24,16 @@ start=$(date +%s)
     git rev-parse HEAD
     sha256sum "$gym"
     echo "CPU plugin ${GYM_CPU_BACKEND:-default}"
+    if [[ -n ${GYM_RUN_MODEL:-} ]]; then
+        sha256sum "$GYM_RUN_MODEL"
+        echo "llama.cpp ${GYM_LLAMA_REV:-unspecified}; Cera ${GYM_CERA_REV:-unspecified}"
+        if [[ -n ${GYM_CERA_BIN:-} ]]; then sha256sum "$GYM_CERA_BIN"; fi
+    fi
     echo '~~~'
     echo
+    if [[ -n ${GYM_RUN_SUMMARY:-} ]]; then
+        printf '[Protocol and results](%s).\n' "$GYM_RUN_SUMMARY"
+    fi
 } > "$note"
 finish() {
     rc=$?
@@ -40,4 +48,9 @@ finish() {
 }
 trap finish EXIT
 "$gym" "$@" > "$out/data.jsonl" 2> "$out/stderr.log"
+if [[ ${GYM_CHECK_DECODE:-0} == 1 ]] &&
+    grep -Ein 'failed to decode|failed to process|decode (failed|error)|error (in|during) decode|llama_decode:.*(error|failed)' "$out/stderr.log" >&2; then
+    echo "Decode error in $out/stderr.log" >&2
+    exit 1
+fi
 cat "$out/data.jsonl"

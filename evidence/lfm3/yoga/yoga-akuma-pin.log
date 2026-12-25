@@ -1,0 +1,53 @@
+== rep 1 c3 Fri Dec 25 13:57:18 UTC 2026
+pin: mask c3, 4 cpus
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma-pin-c3.HmcklI
+runs/20261225T135723Z-lfm3-yoga-akuma-pin-c3-llama-4-271
+runs/20261225T135737Z-lfm3-yoga-akuma-pin-c3-cera-4-322
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== rep 1 3c Fri Dec 25 13:57:54 UTC 2026
+pin: mask 3c, 4 cpus
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma-pin-3c.NFckpl
+runs/20261225T135801Z-lfm3-yoga-akuma-pin-3c-llama-4-431
+runs/20261225T135814Z-lfm3-yoga-akuma-pin-3c-cera-4-479
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== rep 1 none Fri Dec 25 13:58:31 UTC 2026
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma-pin-none.HiHApD
+runs/20261225T135836Z-lfm3-yoga-akuma-pin-none-llama-4-574
+runs/20261225T135848Z-lfm3-yoga-akuma-pin-none-cera-4-620
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== rep 2 c3 Fri Dec 25 13:59:02 UTC 2026
+pin: mask c3, 4 cpus
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma-pin-c3.pFHIEJ
+runs/20261225T135907Z-lfm3-yoga-akuma-pin-c3-llama-4-711
+runs/20261225T135920Z-lfm3-yoga-akuma-pin-c3-cera-4-775
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== rep 2 3c Fri Dec 25 13:59:37 UTC 2026
+pin: mask 3c, 4 cpus
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma-pin-3c.mBadPj
+runs/20261225T135944Z-lfm3-yoga-akuma-pin-3c-llama-4-871
+runs/20261225T135957Z-lfm3-yoga-akuma-pin-3c-cera-4-919
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== rep 2 none Fri Dec 25 14:00:14 UTC 2026
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma-pin-none.AfgLFH
+runs/20261225T140019Z-lfm3-yoga-akuma-pin-none-llama-4-1016
+runs/20261225T140031Z-lfm3-yoga-akuma-pin-none-cera-4-1079
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+DONE

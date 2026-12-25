@@ -4,6 +4,9 @@ mod experiment;
 use anyhow::{bail, ensure, Result};
 use std::{env, fs, process::Command};
 mod agent;
+mod inference;
+#[cfg(feature = "probe")]
+mod inference_workload;
 #[cfg(feature = "probe")]
 mod probe;
 mod weights;
@@ -41,10 +44,13 @@ fn prepare(repo: &str) -> Result<()> {
     Ok(())
 }
 fn main() -> Result<()> {
-    #[cfg(feature = "probe")]
-    probe::backend()?;
     let args = env::args().skip(1).collect::<Vec<_>>();
     let a = args.iter().map(String::as_str).collect::<Vec<_>>();
+    #[cfg(feature = "probe")]
+    if matches!(a.as_slice(), ["probe" | "experiment" | "retry", ..] | ["speed", _, ..] if a[0] != "speed" || a[1] != "--backend")
+    {
+        probe::backend()?;
+    }
     match a.as_slice(){
  ["prepare"]=>prepare("../akuma"),["prepare",path]=>prepare(path),
  ["agent",tasks @ ..] if !tasks.is_empty()=>agent::interactive(tasks),
@@ -65,7 +71,9 @@ fn main() -> Result<()> {
  ["experiment",model,dir,"examples"]=>experiment::run(model,dir,true),
  #[cfg(feature="probe")]
  ["retry",model,dir,input,mode,variant]=>experiment::retry(model,dir,input,mode,variant),
+ ["speed","--backend",engine,model,n]=>inference::run(engine,model,n,None),
+ ["infer","--backend",engine,model,n,prompts]=>inference::run(engine,model,n,Some(prompts)),
  ["inspect",model]=>weights::inspect(model),
- _=>bail!("gym prepare [repo] | agent TASK... | bench LABEL dev|test plain|docs|route | replay | akuma-grade PREDICTIONS | speed MODEL THREADS [PROMPT_THREADS] | inspect MODEL | plan -f FILE | build -f FILE -o OUTPUT | probe MODEL PROMPT | experiment MODEL TASK_DIR [examples] | retry MODEL TASK_DIR SCORES feedback|blind examples|plain (feature probe)")
+ _=>bail!("gym prepare [repo] | agent TASK... | bench LABEL dev|test plain|docs|route | replay | akuma-grade PREDICTIONS | speed MODEL THREADS [PROMPT_THREADS] | speed --backend llama|cera MODEL THREADS | infer --backend llama|cera MODEL THREADS PROMPTS | inspect MODEL | plan -f FILE | build -f FILE -o OUTPUT | probe MODEL PROMPT | experiment MODEL TASK_DIR [examples] | retry MODEL TASK_DIR SCORES feedback|blind examples|plain (feature probe)")
  }
 }

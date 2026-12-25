@@ -1,0 +1,3 @@
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+cera	1	2277.7	17.2	2182.39	58.65	9.19
+cera	4	1862.15	14.99	689.66	185.6	25.16

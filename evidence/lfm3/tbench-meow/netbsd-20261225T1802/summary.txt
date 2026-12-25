@@ -1,0 +1,4 @@
+system r0 netbsd    reward=0 any=1 req=28 bash=27 wall=506.5s cache=280831/292240 out=8428 ctx=20016 compact=0
+system-strip3000 r0 netbsd    reward=0 any=1 req=36 bash=35 wall=679.5s cache=78061/142610 out=11021 ctx=8741 compact=25
+system-sum3000 r0 netbsd    reward=1 any=1 req=8 bash=7 wall=70.2s cache=10477/13624 out=1895 ctx=3293 compact=1
+NB-DONE

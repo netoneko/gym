@@ -239,3 +239,71 @@ done:
     llama_backend_free();
     return rc;
 }
+
+struct gym_inference {
+    struct llama_model *model;
+    struct llama_context *ctx;
+    struct llama_batch_ext *batch;
+    llama_pos pos;
+};
+
+void gym_inference_close(struct gym_inference *s) {
+    if (s->batch) llama_batch_ext_free(s->batch);
+    if (s->ctx) llama_free(s->ctx);
+    if (s->model) llama_model_free(s->model);
+    free(s);
+    llama_backend_free();
+}
+
+struct gym_inference *gym_inference_open(const char *path) {
+    struct gym_inference *s = calloc(1, sizeof(*s));
+    if (!s) return NULL;
+    llama_backend_init();
+    struct llama_model_params mp = llama_model_default_params();
+    mp.n_gpu_layers = 0;
+    s->model = llama_model_load_from_file(path, mp);
+    if (!s->model) {
+        gym_inference_close(s);
+        return NULL;
+    }
+    return s;
+}
+
+bool gym_inference_init(struct gym_inference *s, int threads, int context) {
+    struct llama_context_params cp = llama_context_default_params();
+    cp.n_ctx = cp.n_batch = cp.n_ubatch = context;
+    cp.n_threads = cp.n_threads_batch = threads;
+    cp.type_k = cp.type_v = GGML_TYPE_F16;
+    s->ctx = llama_init_from_model(s->model, cp);
+    if (!s->ctx) return false;
+    s->batch = llama_batch_ext_init(s->ctx);
+    return s->batch != NULL;
+}
+
+void gym_inference_reset(struct gym_inference *s) {
+    llama_memory_clear(llama_get_memory(s->ctx), true);
+    s->pos = 0;
+}
+
+int gym_inference_vocab(const struct gym_inference *s) {
+    return llama_vocab_n_tokens(llama_model_get_vocab(s->model));
+}
+
+int gym_inference_tokenize(const struct gym_inference *s, const char *text, int len, int32_t *ids, int cap) {
+    return llama_tokenize(llama_model_get_vocab(s->model), text, len, ids, cap, true, false);
+}
+
+int gym_inference_piece(const struct gym_inference *s, int32_t token, char *buf, int len) {
+    return llama_token_to_piece(llama_model_get_vocab(s->model), token, buf, len, 0, false);
+}
+
+const float *gym_inference_forward(struct gym_inference *s, const int32_t *tokens, int n) {
+    llama_batch_ext_clear(s->batch);
+    for (int i = 0; i < n; ++i, ++s->pos) {
+        if (llama_batch_ext_add_token(s->batch, 0, tokens[i]) < 0 ||
+            !llama_batch_ext_set_pos(s->batch, i, &s->pos)) return NULL;
+    }
+    if (!llama_batch_ext_set_output_logits(s->batch, n - 1, true) ||
+        llama_process(s->ctx, LLAMA_PROCESS_TYPE_DECODE, s->batch)) return NULL;
+    return llama_get_logits_ith(s->ctx, -1);
+}

@@ -56,7 +56,7 @@ def outputs(log):
                 if i >= 0:
                     c = c[:i]
             res.append(c.strip())
-    return recs, res, [r for r in allrecs if r.get("kind") == "compact"]
+    return recs, res, [r for r in allrecs if r.get("kind", "turn") != "turn"]
 
 
 def score(testbed, logs, task, stdout):
@@ -84,9 +84,9 @@ def one(cond, rep, task):
     if base == "system":
         env["MEOW_SYSTEM"] = "/meow/system.txt"
     if comp:
-        mode = "strip" if comp.startswith("strip") else "summary"
+        mode = "strip" if comp.startswith("strip") else "bg" if comp.startswith("bg") else "summary"
         env["MEOW_COMPACT_MODE"] = mode
-        env["MEOW_COMPACT_AT"] = comp.lstrip("stripsum")
+        env["MEOW_COMPACT_AT"] = comp.lstrip("stripsumbg")
     t0 = time.time()
     try:
         p = box(testbed, logs, task, ["--ro-bind", os.path.abspath(meowdir), "/meow"], ["python3", "/meow/meow.py"], net=True,
@@ -112,8 +112,13 @@ def one(cond, rep, task):
            "predicted_n": sum(t.get("predicted_n", 0) for t in timings),
            "predicted_ms": sum(t.get("predicted_ms", 0) for t in timings),
            "model_s": sum(r["latency_s"] for r in recs),
-           "compactions": len(compacts),
-           "compact_s": sum(r["latency_s"] for r in compacts),
+           "compactions": sum(1 for r in compacts if r["kind"] in ("compact", "compact-switch")),
+           "compact_s": sum(r["latency_s"] for r in compacts if r["kind"] != "compact-switch"),
+           "compact_wait_s": sum(r["request"].get("wait_s", 0) for r in compacts if r["kind"] == "compact-switch"),
+           "compact_records": [{"kind": r["kind"], "latency_s": r["latency_s"],
+                                **{k: v for k, v in r["request"].items() if k in ("wait_s", "summary_s", "prefill_s", "error")},
+                                **{k: (r["response"].get("timings") or {}).get(k) for k in ("cache_n", "prompt_n", "predicted_n")}}
+                               for r in compacts],
            "compact_out_tokens": sum((r["response"].get("usage") or {}).get("completion_tokens", 0) for r in compacts),
            "max_context": max([(r["response"].get("usage") or {}).get("prompt_tokens", 0)
                                + (r["response"].get("usage") or {}).get("completion_tokens", 0) for r in recs] or [0]),
@@ -138,5 +143,5 @@ with open(os.path.join(out, "rows.jsonl"), "a") as f:
                 print(f"{cond:6} r{rep} {task:9} reward={row['reward']} any={row['reward_any']} "
                       f"req={row['requests']} bash={row['bash_calls']} wall={row['wall_s']:.1f}s "
                       f"cache={row['cache_n']}/{row['prompt_tokens']} out={row['completion_tokens']} "
-                      f"ctx={row['max_context']} compact={row['compactions']}",
+                      f"ctx={row['max_context']} compact={row['compactions']} wait={row['compact_wait_s']:.1f}s",
                       flush=True)

@@ -110,6 +110,19 @@ What limits a long task is whether the summaries keep what it needs, not the tim
    compute/barrier stats (`GGML_CPU_THREAD_STATS=1`, [llama-request-path.md](llama-request-path.md)) are for
    finding what of that, and of the gap to the ~70 GB/s the iGPU reaches on the same memory, is recoverable.
 
+## Decisions (2026-12-25)
+
+- **Compaction is a model summary**, run on the idle slot in the background (the two-slot flow). Stripping old
+  reasoning and tool outputs was measured and dropped: rewriting the prompt each turn kept missing the prefix cache
+  (55 % reuse against 96 % without compaction), and it keeps no record of what was learned.
+- **The summary is not shortened to save time.** It is the only memory the model keeps across a compaction. The
+  compaction turn's wait is cut instead by starting the summary early (on the spare slot while the conversation
+  continues) and by faster prefill: the base and the tail after the switch are about a third of that wait, the
+  summary's decode the rest.
+- **A 16k window needs a q8_0 KV cache**: at 16k, decode is 17.9 tok/s with f16 KV and 25.7 with q8_0 (Q4_K_M, pop;
+  [quant-kv.md](../evidence/lfm3/opstats-pop/quant-kv.md)). Lower-bit weights add a few seconds a turn at that
+  depth and are taken only if the tbench pass rate holds.
+
 ## Sources
 
 - `llama-bench` depth curve: `evidence/lfm3/tbench-meow/llama-bench-depth-akuma.md` (Akuma 42cefd9e, llama.cpp

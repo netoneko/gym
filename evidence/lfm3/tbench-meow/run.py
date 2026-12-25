@@ -23,7 +23,7 @@ os.makedirs(out, exist_ok=True)
 tasks = sorted(os.listdir(taskdir))
 SCRATCH = os.path.abspath(os.path.join(out, "work"))
 os.makedirs(SCRATCH, exist_ok=True)
-TASK_TIMEOUT = int(os.getenv("TBENCH_TIMEOUT", "900"))
+TASK_TIMEOUT = int(os.getenv("TBENCH_TIMEOUT", "600"))
 
 
 def box(testbed, logs, task, extra, cmd, net=False, **kw):

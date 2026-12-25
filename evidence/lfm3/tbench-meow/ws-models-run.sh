@@ -11,7 +11,7 @@ for m in "$@"; do
   SP=$!; echo $SP > ws-server.pid
   for i in $(seq 120); do curl -s -m 2 localhost:$P/health | grep -q '"ok"' && break; sleep 1; done
   echo "== $m server $SP up"
-  TBENCH_MAX_REQUESTS=20 TBENCH_TOOL_MAX_CHARS=5000 python3 run.py ws780-$m-$(date +%H%M) ../wt-gym-lfm3/experiments/tasks . http://127.0.0.1:$P system-bg12000 2
+  TBENCH_MAX_REQUESTS=20 TBENCH_TOOL_MAX_CHARS=5000 python3 run.py ws780-$m-$(date +%H%M) ../wt-gym-lfm3/experiments/tasks . http://127.0.0.1:$P system-bg12000 ${REPS:-2}
   kill $SP; sleep 2; kill -9 $SP 2>/dev/null
 done
 echo WS-DONE

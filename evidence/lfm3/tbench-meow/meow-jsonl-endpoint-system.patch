@@ -1,5 +1,5 @@
 diff --git a/meow.py b/meow.py
-index 6bc1ee0..dfbb795 100644
+index 6bc1ee0..7e810d2 100644
 --- a/meow.py
 +++ b/meow.py
 @@ -61,32 +61,184 @@ class API:
@@ -189,7 +189,7 @@ index 6bc1ee0..dfbb795 100644
 +        self._messages.append(data)
 +        self._requests += 1
 +        if self._requests > self._max_requests:
-+            raise Exception(f"request cap {self._max_requests} reached")
++            raise RequestCap(f"request cap {self._max_requests} reached")
 +        body = {
 +            "model": self._model,
 +            "messages": self._messages,
@@ -207,7 +207,7 @@ index 6bc1ee0..dfbb795 100644
  
  
  class Meow:
-@@ -186,13 +338,18 @@ class BashTool(Tool):
+@@ -186,19 +338,28 @@ class BashTool(Tool):
  
          output = ""
          try:
@@ -227,7 +227,17 @@ index 6bc1ee0..dfbb795 100644
          result = f"{output}\nExit status: {exit_code}"
          if not signal_num:
              return result
-@@ -245,7 +402,17 @@ if __name__ == "__main__":
+         return f"{result}\nKilled by signal {signal_num}"
+ 
+ 
++class RequestCap(Exception):
++    """MEOW_MAX_REQUESTS reached: the session ends (the worker loop would otherwise retry forever)."""
++
++
+ class ThreadingEvent():
+     def __init__(self):
+         self._is_set = False
+@@ -245,7 +406,17 @@ if __name__ == "__main__":
                                     path_env=os.getenv("PATH", "/usr/local/bin:/usr/bin:/bin"),
                                     shell_options=["bash", "zsh", "sh"])
      tools = [BashTool(name=shell_name, shell=shell)]
@@ -246,3 +256,13 @@ index 6bc1ee0..dfbb795 100644
      incoming = Queue()
      out = Queue()
      meow = Meow(api=api, _in=incoming, out=out, tools=tools)
+@@ -259,6 +430,9 @@ if __name__ == "__main__":
+                 try:
+                     meow.tick()
+                     stop.wait_ms(ms)
++                except RequestCap as e:
++                    print(e)
++                    stop.set()
+                 except Exception as e:
+                     print(e)
+         finally:

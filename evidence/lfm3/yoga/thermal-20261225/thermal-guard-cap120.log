@@ -1,0 +1,22 @@
+00:13:44 smu_thermal=soc_c:43.12 gfx_c:42.75 skin_c:0.00 core_max_c:42.50 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:5324.0
+00:13:49 smu_thermal=soc_c:45.00 gfx_c:44.12 skin_c:0.00 core_max_c:48.75 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:13535.0
+00:13:55 smu_thermal=soc_c:50.62 gfx_c:47.25 skin_c:0.00 core_max_c:53.62 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:20661.0
+00:14:01 smu_thermal=soc_c:54.38 gfx_c:49.00 skin_c:0.00 core_max_c:57.25 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:21132.0
+00:14:07 smu_thermal=soc_c:56.25 gfx_c:50.75 skin_c:0.00 core_max_c:59.50 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:21139.0
+00:14:12 smu_thermal=soc_c:57.12 gfx_c:52.12 skin_c:0.00 core_max_c:59.00 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:21023.0
+00:14:18 smu_thermal=soc_c:58.50 gfx_c:53.00 skin_c:0.00 core_max_c:62.25 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:21313.0
+00:14:24 smu_thermal=soc_c:59.00 gfx_c:53.50 skin_c:0.00 core_max_c:62.25 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:21161.0
+00:14:30 smu_thermal=soc_c:59.88 gfx_c:54.38 skin_c:0.00 core_max_c:63.12 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:21347.0
+00:14:35 smu_thermal=soc_c:60.38 gfx_c:54.38 skin_c:0.00 core_max_c:63.62 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:21259.0
+00:14:42 smu_thermal=soc_c:60.88 gfx_c:55.25 skin_c:0.00 core_max_c:63.62 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:21341.0
+00:14:47 smu_thermal=soc_c:51.75 gfx_c:51.50 skin_c:0.00 core_max_c:50.62 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:6078.0
+00:14:52 smu_thermal=soc_c:49.62 gfx_c:49.62 skin_c:0.00 core_max_c:48.25 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:5340.0
+00:14:58 smu_thermal=soc_c:47.88 gfx_c:46.88 skin_c:0.00 core_max_c:45.75 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:5305.0
+00:15:03 smu_thermal=soc_c:46.62 gfx_c:46.00 skin_c:0.00 core_max_c:44.62 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:5360.0
+00:15:09 smu_thermal=soc_c:45.12 gfx_c:44.62 skin_c:0.00 core_max_c:43.62 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:5222.0
+00:15:14 smu_thermal=soc_c:44.38 gfx_c:43.75 skin_c:0.00 core_max_c:43.00 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:5288.0
+00:15:19 smu_thermal=soc_c:43.62 gfx_c:43.25 skin_c:0.00 core_max_c:41.75 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:5181.0
+00:15:24 smu_thermal=soc_c:43.12 gfx_c:42.25 skin_c:0.00 core_max_c:41.62 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:5271.0
+00:15:30 smu_thermal=soc_c:42.62 gfx_c:41.88 skin_c:0.00 core_max_c:40.75 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:5176.0
+00:15:35  | socket_mw:None
+00:15:40 guard exit

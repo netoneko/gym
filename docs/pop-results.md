@@ -6,6 +6,11 @@ doc. This one holds only what was measured. Every invocation has a note in
 [runs](runs/) under its `pop-` label. Raw output is in
 [evidence/pop](../evidence/pop/), one file per label.
 
+**Update 2026-12-25:** Akuma is now measured the same way, under a max-performance
+profile: [akuma-max-results.md](akuma-max-results.md). With the governor out of the way,
+Akuma matches Pop's Performance profile at 4 or more threads. What remains slower is one
+and two threads, and start-up.
+
 ## Setup
 
 - **Same bytes.** Akuma's root partition (p5) was mounted read-only at

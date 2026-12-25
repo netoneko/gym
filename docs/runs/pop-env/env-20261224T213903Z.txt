@@ -1,0 +1,51 @@
+## uname
+Linux akuma0 7.2.15-76070215-generic #202611011338~1794956660~24.04~3bf1542 SMP PREEMPT_DYNAMIC Tue N x86_64 x86_64 x86_64 GNU/Linux
+## cmdline
+initrd=\EFI\Pop_OS-5078968a-7f34-4969-8f40-b71f62254fd9\initrd.img root=UUID=5078968a-7f34-4969-8f40-b71f62254fd9 ro quiet loglevel=0 systemd.show_status=false splash
+## bios
+TFCN21WW
+## microcode
+microcode	: 0xb608038
+model name	: AMD Ryzen AI 7 445 w/ Radeon 840M
+## power
+1
+97
+Not charging
+## nproc
+12
+## lscpu -e
+CPU CORE SOCKET    MAXMHZ   MINMHZ
+  0    0      0 4666.6670 619.0480
+  1    1      0 4666.6670 619.0480
+  2    2      0 3428.5720 619.0480
+  3    3      0 3428.5720 619.0480
+  4    4      0 3428.5720 619.0480
+  5    5      0 3428.5720 619.0480
+  6    0      0 4666.6670 619.0480
+  7    1      0 4666.6670 619.0480
+  8    2      0 3428.5720 619.0480
+  9    3      0 3428.5720 619.0480
+ 10    4      0 3428.5720 619.0480
+ 11    5      0 3428.5720 619.0480
+## profile
+bash: line 1: powerprofilesctl: command not found
+Power Profile: Balanced
+Backlight amdgpu_bl1: 162165/400000 = 40%
+Keyboard Backlight platform::kbd_backlight: 0/2 = 0%
+## governor
+     12 powersave
+## amd_pstate
+active
+## epp
+     12 balance_performance
+## boost
+1
+1
+## thp
+always [madvise] never
+## brightness
+200000
+400000
+## lid
+state:      open
+## who

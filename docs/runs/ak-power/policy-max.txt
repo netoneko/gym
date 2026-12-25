@@ -1,0 +1,8 @@
+args = policy=max stage=60000:60 stage=180000:30 stage=600000:10
+idlesleep=0
+deadline_bsp=0
+cppc=1
+cppc_req=epp:0 des:0 min:26 max:196
+cppc_cores=12
+epp=0
+fclk_max=2000

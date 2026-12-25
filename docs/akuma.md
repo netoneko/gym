@@ -19,8 +19,11 @@ git -C ../llama.cpp archive v1.1.1 include ggml/include |
 ```
 
 On Akuma, use the active checkout and a Bash shell. The environment script
-prepares local library links and explicitly loads only libggml-cpu-haswell.so
-to avoid the historical AVX-512 state issue. It does not change system
+prepares local library links and explicitly loads only libggml-cpu-zen4.so,
+the AVX-512 build. That needs Akuma d9733f62 or later, which enables AVX-512
+state (see AVX-512 below). On an older kernel export
+GYM_CPU_BACKEND=/root/llama-root/usr/lib/libggml-cpu-haswell.so before
+sourcing, or the first AVX-512 instruction kills the process. It does not change system
 packages. The headers and local links live under ignored runs/, so preserve
 that directory or re-stage them before rebuilding.
 
@@ -168,4 +171,172 @@ no active boxes. See the [run records](runs/) and
 [scored outputs](../evidence/akuma/). The notes identify the generating
 commit and executable hash. For a next performance experiment, measure
 a resident process with split thread settings and repeated prompts.
-The current gating implementation runs prompt processing twice.
+The gating implementation then ran prompt processing twice. It no longer
+does (Inference optimizations below).
+
+## AVX-512, 2026-12-24
+
+Akuma advertised AVX-512 in cpuid while XCR0 left its state off (0x7), so
+ggml's zen4 plugin died on its first zmm instruction. The probe exited 139
+with no output and a ring-3 invalid opcode in the kernel log
+([run](runs/20261224T172519Z-avx512-zen4-repro-17876.md)). Akuma branch
+amd64-avx512-state, commit d9733f62, enables the state (XCR0 0xe7, a
+2,432-byte xsave image) and carries it across switches and signals. The
+kernel was built on the Yoga with the unpinned rustc 1.101.0-nightly
+(2026-10-05), not Akuma's pinned nightly-2026-09-19. Akuma's
+userspace/probes/amd64/avx512probe passed with 24 threads x 200 rounds and
+48 threads x 20,000 rounds (15.6 s on 12 CPUs) plus 100 clobbering signals.
+
+The same speed test then completed with the zen4 plugin. Interleaved runs
+on the new kernel, two passes of three timed runs each per cell (medians of
+six, tokens/s, Qwen3.5-0.8B Q4_K_M):
+
+| Threads | AVX2 prefill | AVX-512 prefill | Change | AVX2 decode | AVX-512 decode | Change |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 100.0 | 143.9 | +44% | 37.0 | 38.3 | +4% |
+| 4 | 270.7 | 362.8 | +34% | 46.0 | 44.9 | -2% |
+| 8 | 452.7 | 558.7 | +23% | 47.7 | 48.4 | +1% |
+| 12 | 375.1 | 500.2 | +33% | 44.6 | 44.9 | +1% |
+
+Prefill gains at every measured count. Decode stays within noise, as a
+memory-bound step should. A first single-pass zen4 sweep against the older
+AVX2 sweep above (different boot, older kernel) was noisier and showed slower
+decode at 1-4 threads; the interleaved table replaces it. The default plugin
+is now zen4. Raw rows are in [evidence](../evidence/akuma/) as
+`zen4-speed-*` and `cmp-<plugin>-<threads>-<pass>`, with run notes in
+[runs](runs/).
+
+Stock llama-server 1.1.1 with every plugin present picks zen4 on its own,
+reaches listening about 3 seconds after start and answers completions (45
+prompt and 33 generated tokens/s at 4 threads). An apparent load stall seen
+first came from the test harness. Its waits used Perl's
+select(undef,undef,undef,0.5), and zero-descriptor select returned at once on
+Akuma, so each "60 second" wait lasted about 2 seconds and killed the server
+mid-load. Akuma's SELECT_NFDS0_NO_SLEEP.md fix (branch select-nfds0-sleep)
+makes such waits sleep. It runs on the Yoga since kernel 8bdce2d6, where a
+zero-descriptor 300 ms select now takes 0.300 s. On older kernels use sleep,
+or poll the server log.
+
+## Stock llama-bench, 2026-12-24
+
+Alpine's llama.cpp 1.1.1 (commit 731c0117) ships llama-bench only as
+libllama-bench-impl.so. Source experiments/akuma-llama-bench.sh to link a
+main against it and stage one plugin directory per configuration: the stock
+set (zen4 CPU plugin plus the BLAS and RPC backends), zen4 alone and haswell
+alone. Each directory loads only its own CPU plugin. Kernel 8bdce2d6 (AVX-512
+state plus the select fix), the model above (SHA256 bd258782...), llama-bench
+defaults: pp512, tg128, five repetitions, batch 2048, ubatch 512, poll 50,
+flash attention auto, OPENBLAS_NUM_THREADS unset. The wrapper was staged by
+hand in the session scratchpad with the same commands as the script, and the
+shell's LD_LIBRARY_PATH put the host's /usr/lib first, so libstdc++ and
+libcrypto came from the host Alpine rather than /root/llama-root. ggml,
+llama.cpp and OpenBLAS came from /root/llama-root (the host has none). The
+script now pins LD_LIBRARY_PATH to the package.
+
+Medians of ten samples (two interleaved passes of five), tokens/s:
+
+| Threads | stock (zen4 + BLAS) pp512 | zen4 pp512 | haswell pp512 | stock tg128 | zen4 tg128 | haswell tg128 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 86.6 | 117.7 | 116.5 | 40.0 | 34.5 | 34.2 |
+| 4 | 261.5 | 339.7 | 258.0 | 46.7 | 46.0 | 46.4 |
+| 8 | 116.3 | 552.4 | 432.7 | 50.3 | 50.0 | 50.3 |
+| 12 | 66.1 | 557.5 | 454.0 | 48.3 | 48.6 | 48.8 |
+
+- AVX-512 speeds up prefill by 32% at 4 threads, 28% at 8 and 23% at 12, as
+  in gym's own speed test. At one thread both plugins land near 117 with a
+  wide spread (zen4 98 to 152), so that cell shows no difference. Decode is
+  the same for both plugins at every thread count.
+- The stock configuration is the slowest at prefill. With the BLAS backend
+  loaded, ggml hands prefill matrix multiplies to OpenBLAS, which falls from
+  262 tokens/s at 4 threads to 116 at 8 and 66 at 12, while ggml's own zen4
+  kernels reach 552 to 558. Likely OpenBLAS's thread pool competing with
+  ggml's busy-polling workers. Not tested with OPENBLAS_NUM_THREADS=1, which
+  gym's akuma-env.sh sets. Decode does not use BLAS and is unchanged.
+- Decode peaks near 50 tokens/s at 8 to 11 threads (11 threads 52.9, 12
+  threads 46.8 to 48.4, tg64, poll 50 and poll 0 alike), against 33 from
+  llama-server earlier at 4 threads.
+
+The 12-thread row comes from a foreground rerun. In the first sweep every
+12-thread cell collapsed in all three configurations and both passes:
+decode 8.1 to 8.3 tokens/s and zen4 prefill 287. No 1, 4 or 8 thread cell
+did. The sweep ran as a background job while the Claude Code session sat
+idle redrawing its terminal UI on Akuma's framebuffer console, and that
+process had used about 20 CPU minutes in the first 30 minutes of uptime. A
+foreground session used about 8% of a core. Twelve workers on twelve CPUs
+stall at every barrier when one core is busy, and fewer workers do not, so
+it most likely took a core. The collapse did not reproduce in the
+foreground in the same process order (1, 4, 8, 12 threads), after
+prefill, alone, or with poll 0. The idle-session cause is inferred, not
+measured: no per-process CPU was sampled during the sweep. Run
+all-cores benchmarks in the foreground, or check for competing load first.
+Raw rows are in [evidence](../evidence/akuma/) as llama-bench-*.jsonl
+(the contaminated 12-thread cells stay in llama-bench-<config>-p1/p2), and
+every invocation has a note in [runs](runs/) under its label.
+
+
+## Inference optimizations, 2026-12-24
+
+Kernel 8bdce2d6, zen4 plugin, the model above, all runs in the foreground.
+
+**One prompt pass for routing.** The experiment used to run a prefill-only
+routing pass per task, then prefill the same prompt again in each arm.
+Every arm captures the same unsteered l_out-12 row on a fresh context, so
+routing now happens inside each arm's own pass: a route callback in
+src/probe.c sees the row before any delta and returns the delta (none,
+the global mean, or the gated mix). The captured row stays unsteered
+(the steered copy goes to a scratch buffer). Each arm recomputes the
+routing and the run fails unless all three agree bit for bit.
+routing_seconds is now the callback's own time, so summary.jq's gated
+mean stays comparable. Plain condition, 4/4 threads, same binary inputs:
+
+| Binary | Stock ms | Always ms | Gated ms | Run wall s | Rows that differ |
+|---|---:|---:|---:|---:|---:|
+| before (10945211) | 573 | 550 | 730 | 36.9 | |
+| single pass | 549 | 523 | 550 | 31.7 | 0 of 48 |
+| single pass, 8 decode / 12 prompt threads | 504 | 466 | 505 | | 0 of 48 |
+
+Commands, token counts, domains, scores and gates are identical in all
+three runs, so neither the change nor these thread counts moved a greedy
+decision on this machine. GYM_THREADS (default 4) and GYM_BATCH_THREADS
+(default GYM_THREADS) now set decode and prompt threads for experiment
+and retry; rows record both. gym speed takes an optional prompt thread
+count: `gym speed MODEL THREADS [PROMPT_THREADS]`. Requests here are short,
+so thread counts matter less than the llama-bench sweep suggests.
+
+**Fabric clock.** Decode is memory bound under Akuma's powersaved, whose
+fabric ladder tops out at fclk_max=1200 (it reads about 29 GB/s of DRAM
+traffic during 8-thread decode). With powersaved stopped and the ceiling
+written by hand, stock llama-bench at 8 threads, pp512/tg128, three
+repetitions, interleaved:
+
+| fclk_max | Pass | pp512 tokens/s | tg128 tokens/s |
+|---:|---:|---:|---:|
+| 1200 | 1 | 536.4 | 44.4 |
+| 2000 | 1 | 524.9 | 64.8 |
+| 1200 | 2 | 522.7 | 45.1 |
+| 2000 | 2 | 531.5 | 64.5 |
+
+Decode gains 45% and prefill does not move. The display underflow flag
+stayed 0. powersaved was restarted afterwards and restored its own ceiling.
+The fabric samples taken during these runs are not valid: the firmware
+metrics feed is enabled by powersaved, so with it stopped they read a
+stale 1000. Akuma's power experiment measured about 11 W socket power at
+the 1000 MHz level against 19 to 21 W with the ceiling open, so this is a
+power trade, and the ladder lives in Akuma's powersaved, not here. Record
+fclk_max with every decode measurement. A first sampling run at the
+powersaved default (tg256, 8 threads, 47.0 tokens/s, fabric 1200 under
+load) and the earlier 4-thread smoke run (pp128 178.8, tg32 44.3, BLAS
+loaded) were run directly without record.sh.
+
+**Core clock.** experiments/clock.c times a dependent add chain, about one
+add per cycle, as an OS-independent clock estimate. Akuma, single runs:
+1 thread 3.41 then 4.23 GHz; 6 threads 3.02 mean (1.36 to 4.50); 12
+threads 2.63 mean (2.46 to 2.94). The 1.36 GHz thread is half the all-core
+rate, as if two threads shared one CPU while others idled. Unconfirmed.
+Compare on Linux before reading anything into it.
+
+During this work a bare `herd` (which runs a second supervisor, not usage)
+briefly started duplicate services. They were killed before these
+measurements; three stayed as unreaped zombies with parent 0.
+
+[Pop!_OS comparison plan](pop-comparison.md).

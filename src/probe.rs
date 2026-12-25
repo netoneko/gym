@@ -41,7 +41,7 @@ pub fn run(model: &str, text: &str) -> Result<()> {
 
 extern "C" {
     fn gym_backend(path: *const c_char) -> i32;
-    fn gym_speed(path: *const c_char, threads: i32, metrics: *mut f64) -> i32;
+    fn gym_speed(path: *const c_char, threads: i32, batch_threads: i32, metrics: *mut f64) -> i32;
 }
 pub fn backend() -> Result<()> {
     if let Ok(path) = std::env::var("GYM_CPU_BACKEND") {
@@ -53,13 +53,18 @@ pub fn backend() -> Result<()> {
     }
     Ok(())
 }
-pub fn speed(path: &str, n: &str) -> Result<()> {
+/// Decode with `n` threads and prompt processing with `batch` (default `n`).
+pub fn speed(path: &str, n: &str, batch: Option<&str>) -> Result<()> {
     let threads = n.parse::<i32>()?;
-    ensure!((1..=64).contains(&threads), "invalid thread count");
+    let batch_threads = batch.map_or(Ok(threads), str::parse::<i32>)?;
+    ensure!(
+        (1..=64).contains(&threads) && (1..=64).contains(&batch_threads),
+        "invalid thread count"
+    );
     let path = CString::new(path)?;
     // Native function writes two setup timings and four prefill/decode pairs.
     let mut times = [0f64; 10];
-    let rc = unsafe { gym_speed(path.as_ptr(), threads, times.as_mut_ptr()) };
+    let rc = unsafe { gym_speed(path.as_ptr(), threads, batch_threads, times.as_mut_ptr()) };
     ensure!(
         rc == 0 && times.iter().all(|x| *x > 0.),
         "speed benchmark failed {rc}"
@@ -67,7 +72,7 @@ pub fn speed(path: &str, n: &str) -> Result<()> {
     for (run, pair) in times[2..].as_chunks::<2>().0.iter().enumerate() {
         println!(
             "{}",
-            serde_json::json!({"threads":threads,"run":run,"warmup":run==0,
+            serde_json::json!({"threads":threads,"batch_threads":batch_threads,"run":run,"warmup":run==0,
         "load_s":times[0],"context_s":times[1],"prefill_128_s":pair[0],"decode_32_s":pair[1],
         "prefill_tps":128./pair[0],"decode_tps":32./pair[1]})
         );

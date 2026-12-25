@@ -56,7 +56,9 @@ fn main() -> Result<()> {
  #[cfg(feature="probe")]
  ["probe",model,prompt]=>probe::run(model,prompt),
  #[cfg(feature="probe")]
- ["speed",model,n]=>probe::speed(model,n),
+ ["speed",model,n]=>probe::speed(model,n,None),
+ #[cfg(feature="probe")]
+ ["speed",model,n,batch]=>probe::speed(model,n,Some(batch)),
  #[cfg(feature="probe")]
  ["experiment",model,dir]=>experiment::run(model,dir,false),
  #[cfg(feature="probe")]
@@ -64,6 +66,6 @@ fn main() -> Result<()> {
  #[cfg(feature="probe")]
  ["retry",model,dir,input,mode,variant]=>experiment::retry(model,dir,input,mode,variant),
  ["inspect",model]=>weights::inspect(model),
- _=>bail!("gym prepare [repo] | agent TASK... | bench LABEL dev|test plain|docs|route | replay | akuma-grade PREDICTIONS | speed MODEL THREADS | inspect MODEL | plan -f FILE | build -f FILE -o OUTPUT | probe MODEL PROMPT | experiment MODEL TASK_DIR [examples] | retry MODEL TASK_DIR SCORES feedback|blind examples|plain (feature probe)")
+ _=>bail!("gym prepare [repo] | agent TASK... | bench LABEL dev|test plain|docs|route | replay | akuma-grade PREDICTIONS | speed MODEL THREADS [PROMPT_THREADS] | inspect MODEL | plan -f FILE | build -f FILE -o OUTPUT | probe MODEL PROMPT | experiment MODEL TASK_DIR [examples] | retry MODEL TASK_DIR SCORES feedback|blind examples|plain (feature probe)")
  }
 }

@@ -1,0 +1,16 @@
+system-bg12000 r0 ic-0      reward=0 any=0 req=4 bash=3 wall=19.1s cache=2366/2556 out=724 ctx=1135 compact=0 wait=0.0s
+system-bg12000 r0 ic-11     reward=1 any=1 req=3 bash=2 wall=18.1s cache=1904/1965 out=731 ctx=996 compact=0 wait=0.0s
+system-bg12000 r0 ic-12     reward=1 any=1 req=3 bash=2 wall=27.1s cache=2296/2376 out=1102 ctx=1386 compact=0 wait=0.0s
+system-bg12000 r0 ic-14     reward=1 any=1 req=6 bash=5 wall=53.2s cache=7010/7359 out=2081 ctx=2631 compact=0 wait=0.0s
+system-bg12000 r0 ic-17     reward=1 any=1 req=2 bash=1 wall=6.1s cache=573/617 out=217 ctx=499 compact=0 wait=0.0s
+system-bg12000 r0 ic-19     reward=0 any=1 req=5 bash=4 wall=23.2s cache=3174/3329 out=879 ctx=1236 compact=0 wait=0.0s
+system-bg12000 r0 nl-12055  reward=1 any=1 req=2 bash=1 wall=7.1s cache=425/614 out=257 ctx=506 compact=0 wait=0.0s
+system-bg12000 r0 nl-12333  reward=1 any=1 req=2 bash=1 wall=12.1s cache=692/733 out=325 ctx=571 compact=0 wait=0.0s
+system-bg12000 r0 nl-292    reward=1 any=1 req=2 bash=1 wall=5.1s cache=557/600 out=175 ctx=438 compact=0 wait=0.0s
+system-bg12000 r0 nl-905    reward=1 any=1 req=2 bash=1 wall=11.1s cache=812/855 out=415 ctx=663 compact=0 wait=0.0s
+system-bg12000 r0 nl-944    reward=1 any=1 req=2 bash=1 wall=4.1s cache=521/566 out=128 ctx=378 compact=0 wait=0.0s
+system-bg12000 r0 nl-993    reward=1 any=1 req=2 bash=1 wall=8.1s cache=621/665 out=289 ctx=538 compact=0 wait=0.0s
+system-bg12000 r0 skip-0    reward=1 any=1 req=1 bash=0 wall=3.1s cache=206/227 out=107 ctx=334 compact=0 wait=0.0s
+system-bg12000 r0 skip-1    reward=1 any=1 req=1 bash=0 wall=3.1s cache=206/227 out=87 ctx=314 compact=0 wait=0.0s
+system-bg12000 r0 skip-2    reward=1 any=1 req=1 bash=0 wall=5.1s cache=206/225 out=165 ctx=390 compact=0 wait=0.0s
+system-bg12000 r0 skip-3    reward=1 any=1 req=1 bash=0 wall=3.1s cache=206/228 out=81 ctx=309 compact=0 wait=0.0s

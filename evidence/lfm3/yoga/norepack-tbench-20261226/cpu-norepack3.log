@@ -1,0 +1,40 @@
+Q4_K_M server up
+ 3054 root      0:05 build/bin/llama-server -m /src/github.com/netoneko/gym-lfm3/runs/models/LFM3-1.7B-Q4_K_M.gguf -t 8 -tb 12 -c 32768 -np 2 -fa on -ctk q8_0 --jinja --host 0.0.0.0 --port 8080 --alias lfm3 --no-webui --no-repack
+
+system-bg12000 r0 ic-0      reward=0 any=0 req=7 bash=6 wall=83.2s cache=8767/9177 out=3245 ctx=3649 compact=0 wait=0.0s
+system-bg12000 r0 ic-11     reward=1 any=1 req=3 bash=2 wall=41.2s cache=2121/3506 out=1545 ctx=1811 compact=0 wait=0.0s
+system-bg12000 r0 ic-12     reward=0 any=0 req=20 bash=19 wall=197.2s cache=68734/70084 out=6779 ctx=8316 compact=0 wait=0.0s
+system-bg12000 r0 ic-14     reward=1 any=1 req=6 bash=5 wall=61.2s cache=6510/7337 out=2341 ctx=2889 compact=0 wait=0.0s
+system-bg12000 r0 ic-17     reward=1 any=1 req=2 bash=1 wall=6.2s cache=543/620 out=208 ctx=490 compact=0 wait=0.0s
+system-bg12000 r0 ic-19     reward=1 any=1 req=6 bash=5 wall=48.2s cache=5601/6269 out=1864 ctx=2228 compact=0 wait=0.0s
+system-bg12000 r0 nl-12055  reward=1 any=1 req=2 bash=1 wall=4.1s cache=503/548 out=127 ctx=377 compact=0 wait=0.0s
+system-bg12000 r0 nl-12333  reward=1 any=1 req=2 bash=1 wall=8.2s cache=640/681 out=284 ctx=530 compact=0 wait=0.0s
+system-bg12000 r0 nl-292    reward=1 any=1 req=2 bash=1 wall=5.1s cache=544/602 out=177 ctx=440 compact=0 wait=0.0s
+system-bg12000 r0 nl-905    reward=1 any=1 req=2 bash=1 wall=27.2s cache=1465/1508 out=1094 ctx=1342 compact=0 wait=0.0s
+system-bg12000 r0 nl-944    reward=1 any=1 req=2 bash=1 wall=5.1s cache=491/536 out=99 ctx=349 compact=0 wait=0.0s
+system-bg12000 r0 nl-993    reward=1 any=1 req=2 bash=1 wall=10.1s cache=622/666 out=285 ctx=534 compact=0 wait=0.0s
+system-bg12000 r0 skip-0    reward=1 any=1 req=1 bash=0 wall=4.1s cache=206/227 out=86 ctx=313 compact=0 wait=0.0s
+system-bg12000 r0 skip-1    reward=1 any=1 req=1 bash=0 wall=4.1s cache=206/227 out=107 ctx=334 compact=0 wait=0.0s
+system-bg12000 r0 skip-2    reward=1 any=1 req=1 bash=0 wall=6.1s cache=206/225 out=186 ctx=411 compact=0 wait=0.0s
+system-bg12000 r0 skip-3    reward=1 any=1 req=1 bash=0 wall=4.1s cache=206/228 out=78 ctx=306 compact=0 wait=0.0s
+Traceback (most recent call last):
+  File "/tmp/claude-1001/s/557341086524/scratchpad/tbench/run.py", line 142, in <module>
+    row = one(cond, rep, task)
+          ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1001/s/557341086524/scratchpad/tbench/run.py", line 99, in one
+    recs, outs, compacts = outputs(os.path.join(logs, "agent", "requests.jsonl"))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/claude-1001/s/557341086524/scratchpad/tbench/run.py", line 43, in outputs
+    allrecs = [json.loads(l) for l in open(log)] if os.path.exists(log) else []
+               ^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 1109 (char 1108)
+NR-DONE

@@ -1,0 +1,106 @@
+processing request...
+Rename all files with extension .txt under the directory /testbed to have a .md extension instead
+executing bash with arguments {'command': 'ls -la /testbed'}
+total 12
+drwx------  3 netoneko netoneko 4096 Dec 26 00:44 .
+drwxr-xr-x 13 netoneko netoneko  340 Dec 26 00:44 ..
+-rw-rw-r--  1 netoneko netoneko    2 Dec 26 00:44 a.txt
+-rw-rw-r--  1 netoneko netoneko    0 Dec 26 00:44 keep
+drwxrwxr-x  2 netoneko netoneko 4096 Dec 26 00:44 sub
+Exit status: 0
+executing bash with arguments {'command': 'ls -la /testbed/sub'}
+total 12
+drwxrwxr-x 2 netoneko netoneko 4096 Dec 26 00:44 .
+drwx------ 3 netoneko netoneko 4096 Dec 26 00:44 ..
+-rw-rw-r-- 1 netoneko netoneko    2 Dec 26 00:44 b.txt
+Exit status: 0
+executing bash with arguments {'command': 'find /testbed -type f -name \'*.txt\' -exec mv {} "${file%.txt}.md" \\; -print'}
+/testbed/a.txt
+/testbed/sub/b.txt
+Exit status: 0
+executing bash with arguments {'command': 'ls -la /testbed && ls -la /testbed/sub'}
+total 12
+drwx------  3 netoneko netoneko 4096 Dec 26 00:44 .
+drwxr-xr-x 13 netoneko netoneko  340 Dec 26 00:44 ..
+-rw-rw-r--  1 netoneko netoneko    2 Dec 26 00:44 .md
+-rw-rw-r--  1 netoneko netoneko    0 Dec 26 00:44 keep
+drwxrwxr-x  2 netoneko netoneko 4096 Dec 26 00:44 sub
+total 8
+drwxrwxr-x 2 netoneko netoneko 4096 Dec 26 00:44 .
+drwx------ 3 netoneko netoneko 4096 Dec 26 00:44 ..
+Exit status: 0
+executing bash with arguments {'command': 'find /testbed -type f | sort'}
+/testbed/.md
+/testbed/keep
+Exit status: 0
+executing bash with arguments {'command': 'ls -la /testbed'}
+total 12
+drwx------  3 netoneko netoneko 4096 Dec 26 00:44 .
+drwxr-xr-x 13 netoneko netoneko  340 Dec 26 00:44 ..
+-rw-rw-r--  1 netoneko netoneko    2 Dec 26 00:44 .md
+-rw-rw-r--  1 netoneko netoneko    0 Dec 26 00:44 keep
+drwxrwxr-x  2 netoneko netoneko 4096 Dec 26 00:44 sub
+Exit status: 0
+executing bash with arguments {'command': 'cat /testbed/.md'}
+B
+Exit status: 0
+executing bash with arguments {'command': "find /testbed -type f -name '*.txt'"}
+
+Exit status: 0
+executing bash with arguments {'command': 'mv /testbed/a.txt /testbed/a.md && mv /testbed/sub/b.txt /testbed/sub/b.md'}
+mv: cannot stat '/testbed/a.txt': No such file or directory
+Exit status: 1
+executing bash with arguments {'command': 'ls -la /testbed'}
+total 12
+drwx------  3 netoneko netoneko 4096 Dec 26 00:44 .
+drwxr-xr-x 13 netoneko netoneko  340 Dec 26 00:44 ..
+-rw-rw-r--  1 netoneko netoneko    2 Dec 26 00:44 .md
+-rw-rw-r--  1 netoneko netoneko    0 Dec 26 00:44 keep
+drwxrwxr-x  2 netoneko netoneko 4096 Dec 26 00:44 sub
+Exit status: 0
+executing bash with arguments {'command': 'ls -la /testbed/sub'}
+total 8
+drwxrwxr-x 2 netoneko netoneko 4096 Dec 26 00:44 .
+drwx------ 3 netoneko netoneko 4096 Dec 26 00:44 ..
+Exit status: 0
+executing bash with arguments {'command': 'find /testbed -type f -print'}
+/testbed/.md
+/testbed/keep
+Exit status: 0
+executing bash with arguments {'command': 'od -c /testbed/.md'}
+0000000   B  \n
+0000002
+Exit status: 0
+executing bash with arguments {'command': "find /testbed -name '*.md' -type f"}
+/testbed/.md
+Exit status: 0
+executing bash with arguments {'command': "find / -type f -name 'a.txt' 2>/dev/null | head"}
+
+Exit status: 0
+executing bash with arguments {'command': "find / -type f -name '*.md' 2>/dev/null | head"}
+/meow/netbsd-task/netbsd/instruction.md
+/meow/smoke2-tasks/ic-0/instruction.md
+/meow/smoke2-tasks/ic-14/instruction.md
+/meow/smoke-tasks/skip-0/instruction.md
+/meow/smoke-tasks/ic-0/instruction.md
+/meow/cpu-norepack-Q4_K_M-0042/work/tb-ua5az5m6/.md
+/meow/smoke3-tasks/ic-0/instruction.md
+/meow/smoke3-tasks/ic-14/instruction.md
+/task/instruction.md
+/testbed/.md
+Exit status: 0
+executing bash with arguments {'command': "find /testbed -type f \\( -name 'a.md' -o -name 'b.md' \\)"}
+
+Exit status: 0
+executing bash with arguments {'command': 'find /testbed -mindepth 1 | sort'}
+/testbed/.md
+/testbed/keep
+/testbed/sub
+Exit status: 0
+executing bash with arguments {'command': 'for f in $(find /testbed -type f -name \'*.txt\'); do echo "Renaming $f -> ${f%.txt}.md"; mv "$f" "${f%.txt}.md"; done'}
+
+Exit status: 0
+request cap 20 reached
+shutting down...
+/usr/lib/python3/dist-packages/requests/__init__.py:87: RequestsDependencyWarning: urllib3 (1.26.5) or chardet (5.2.0) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({}) doesn't match a supported "

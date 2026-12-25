@@ -119,6 +119,13 @@ What limits a long task is whether the summaries keep what it needs, not the tim
   compaction turn's wait is cut instead by starting the summary early (on the spare slot while the conversation
   continues) and by faster prefill: the base and the tail after the switch are about a third of that wait, the
   summary's decode the rest.
+- **Target window: 16-24k per conversation**, compacting at ~12-20k, on two slots (conversation + spare for the
+  background flow). Estimated at the deep end: decode ~22-28 tok/s, a typical final turn ~15-20 s, a heavy one
+  ~40-50 s, a lost cache ~1.5-2.5 min of re-prefill (to be measured at 20k and 24k on the yoga7). 32k is not the
+  goal: a lost cache there costs ~3.5-4 min and the model's quality that deep is untested.
+- **The q8_0 cache is for K only**: on Akuma (yoga7, Q4_K_M, 14k deep) decode is 17.5 tok/s with f16 K and V, 28.2
+  with q8_0 K and f16 V, 24.4 with both q8_0 ([prefill-akuma](../evidence/lfm3/prefill-akuma/llama-bench-20261225T1945.md)).
+  Prefill runs on 12 threads (`-tb 12`, +2-6 %), decode on 8.
 - **A 16k window needs a q8_0 KV cache**: at 16k, decode is 17.9 tok/s with f16 KV and 25.7 with q8_0 (Q4_K_M, pop;
   [quant-kv.md](../evidence/lfm3/opstats-pop/quant-kv.md)). Lower-bit weights add a few seconds a turn at that
   depth and are taken only if the tbench pass rate holds.

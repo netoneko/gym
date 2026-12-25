@@ -1,0 +1,13 @@
+processing request...
+search all jpg files in current folder
+executing bash with arguments {'command': 'find . -type f -name "*.jpg"'}
+./a.jpg
+./b.jpg
+Exit status: 0
+Found 2 JPG files in the current folder:
+
+- `./a.jpg`
+- `./b.jpg`
+shutting down...
+/usr/lib/python3/dist-packages/requests/__init__.py:87: RequestsDependencyWarning: urllib3 (1.26.5) or chardet (5.2.0) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({}) doesn't match a supported "

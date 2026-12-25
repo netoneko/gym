@@ -197,6 +197,59 @@ model's best yoga7 rates (an upper bound: a 1.7B model would not do this task as
 For agent loops, prefix caching matters more than raw prefill speed, and decode (62 % reasoning here)
 dominates once caching works.
 
+## The gym tasks through meow on Akuma's own llama.cpp
+
+llama.cpp built natively on Akuma on the yoga7 (our fork's `akuma` branch: upstream `7c3a2127f` plus a CMake
+toolchain file, because Akuma reports `uname -s` "Akuma" and CMake took none of its Linux branches). Build:
+configure 3 s, build 394 s at `-j 12`, with a stopgap for a kernel bug found on the way (make slept in `pselect6`
+beside zombie children; SIGCHLD sent by hand every 2 s let it finish).
+
+`llama-bench`, 8 / 12 threads, against the Linux CPU rows of the GPU section (b13710 on Pop):
+
+| | pp512 | pp2048 | tg128 |
+|---|---|---|---|
+| Akuma native, 8 threads | 301 | 295 | 45.7 |
+| Linux, 8 threads | 311 | 303 | 43.2 |
+| Akuma native, 12 threads | 291 | 280 | 45.1 |
+| Linux, 12 threads | 320 | 310 | 41.3 |
+
+Akuma's `[PSTATS]` for the run show nothing abnormal: 15-27k `futex` per worker in 65 s (~100 ms in the kernel each,
+the threadpool's sleep between graphs) and 243k page faults on the main thread (the 1 GiB model, one per 4 KiB page,
+~4.5 us each with BKL wait), which is the likely cause of Akuma's slower model load (0.75 s vs 0.40 s).
+
+Then the 16 gym tasks (`experiments/tasks`, `fixtures.sh`) as an agent loop: meow.py, in a bwrap sandbox per task
+with the task's `/testbed`, against that `llama-server` (`-t 8 -c 32768 -np 1 --jinja`, LFM3 1.7B Q4_K_M), from the
+workstation over the yoga's wifi. Scored by the task's own `tests/test.sh` on the output of the agent's **last**
+bash command (no command = `SKIP`); "any" re-scores every command's output. Two conditions: meow as it is (no
+system message; the tool definition reaches the model through the template's `tools`), and a 125-word system
+prompt (`evidence/lfm3/tbench-meow/system.txt`: work in /testbed, make the last command print exactly the answer,
+stop when done, answer in text when asked not to run anything). 2 passes, condition order alternated, 64 runs.
+
+| | no system prompt | system prompt |
+|---|---|---|
+| pass (last command) | 27/32 | 28/32 |
+| pass (any command) | 30/32 | 30/32 |
+| wall, all 32 runs | 13.3 min | **8.6 min** |
+| median wall per task | 12 s | 7 s |
+| requests / bash calls | 93 / 61 | 92 / 60 |
+| output tokens | 31,389 | **19,632** |
+| prompt tokens from cache | 92.5% | 93.4% |
+| decode / prefill time | 728 s / 30 s | 454 s / 22 s |
+
+- The system prompt does not change what gets solved; it cuts output tokens 37% and wall time 35%. Nearly all of
+  that is reasoning the model no longer spends.
+- **Decode is 95% of model time.** With 92-93% of prompt tokens served from the cache (the system prompt too,
+  across tasks), prefill is 4%. On this workload decode speed and reasoning length set the wall time, not prefill.
+- The failures are interpretation, not ability: ic-0 (the check counts `/testbed` itself: 6, the model says 5)
+  failed 3 of 4; ic-19 failed when the model printed the match without `grep -n`'s line number. "Any" is 30/32 in
+  both conditions.
+- In the server the same build decodes at 40-41 tok/s at ~2k context, against 45.7 in `llama-bench tg128`; the
+  request path and where to time it are in [llama-request-path.md](llama-request-path.md).
+
+Evidence: `evidence/lfm3/tbench-meow/` (driver `run.py`, `system.txt`, the meow patch, every run's
+`requests.jsonl` and transcript, `rows.jsonl`, the smoke test, the build and llama-bench record). Run note:
+[runs/20261225T163700Z-lfm3-tbench-meow-akuma.md](runs/20261225T163700Z-lfm3-tbench-meow-akuma.md).
+
 ## Reproduce
 
 On a Linux build host (pop):

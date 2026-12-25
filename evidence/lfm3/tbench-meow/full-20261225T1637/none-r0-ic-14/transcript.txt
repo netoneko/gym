@@ -1,0 +1,31 @@
+processing request...
+List all subdirectories of /testbed that are not named subdir1
+executing bash with arguments {'command': "find /testbed -type d ! -name 'subdir1'"}
+/testbed
+/testbed/subdir2
+/testbed/subdir3
+Exit status: 0
+executing bash with arguments {'command': 'find /testbed -type d'}
+/testbed
+/testbed/subdir2
+/testbed/subdir3
+/testbed/subdir1
+Exit status: 0
+executing bash with arguments {'command': "find /testbed -type d ! -name 'subdir1' | sed 's|^\\\\///||'"}
+/testbed
+/testbed/subdir2
+/testbed/subdir3
+Exit status: 0
+executing bash with arguments {'command': "find /testbed -type d ! -name 'subdir1' | grep -v '/testbed$'"}
+/testbed/subdir2
+/testbed/subdir3
+Exit status: 0
+The subdirectories of `/testbed` that are **not** named `subdir1` are:
+
+- `/testbed/subdir2`
+- `/testbed/subdir3`
+
+(Note: The root directory `/testbed` itself is not considered a subdirectory, and any other directories named `subdir1` would be excluded as well.)
+shutting down...
+/usr/lib/python3/dist-packages/requests/__init__.py:87: RequestsDependencyWarning: urllib3 (1.26.5) or chardet (5.2.0) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({}) doesn't match a supported "

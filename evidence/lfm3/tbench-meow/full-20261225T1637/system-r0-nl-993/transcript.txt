@@ -1,0 +1,9 @@
+processing request...
+Counts all files in a current folder and subfolders.
+executing bash with arguments {'command': 'find . -type f | wc -l'}
+3
+Exit status: 0
+There are **3** files in the current folder and its subfolders.
+shutting down...
+/usr/lib/python3/dist-packages/requests/__init__.py:87: RequestsDependencyWarning: urllib3 (1.26.5) or chardet (5.2.0) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({}) doesn't match a supported "

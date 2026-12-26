@@ -67,3 +67,12 @@ A/B on one boot: 802 670 silent wakes; idle busy 12.0 vs 11.8 %; barprobe futex 
 13.9/13.4 us; servers 31.2/39.7/45.6 vs 31.2/40.0/45.8 tok/s (OpenMP passive / OpenMP / no OpenMP).
 The IPI is not the cost. (A first build with the HALTED flags packed in one cache line kept idle
 cores 91 % busy and lost 2-3 tok/s; fixed by padding.)
+
+## Production server switched (04:30)
+
+No-OpenMP llama-bench sweep on Akuma: decode t4 on 2-5 46.9, **t6 one per core 49.9**, t6 free 48.7,
+t8 free 48.0, t12 free 14.4 (spinners on SMT siblings); t6 `-C 3f --cpu-strict 1` 49.3. Prefill
+pp512: OpenMP t12 264.6; no OpenMP t6 strict 285.6, t8 281 ± 18, t12 265.2, **t11 299.9**.
+`experiments/llama-serve/serve-q.sh` now runs `-t 6 -C 3f --cpu-strict 1 -tb 11 -Cb fff
+--cpu-strict-batch 0` from the no-OpenMP build. Same 1424-token request: old 199 / 41.3, new
+262 / 44.4 tok/s (prefill / decode).

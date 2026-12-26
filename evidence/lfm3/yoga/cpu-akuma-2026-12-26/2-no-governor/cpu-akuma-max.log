@@ -1,0 +1,3 @@
+stopped powersave (pid 13): killed by signal 15
+sh: can't kill pid 373: No such process
+started powersave (pid 567)

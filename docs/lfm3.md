@@ -162,6 +162,23 @@ row entirely on the CPU. Output: [gpu/llama-bench-b13710.md](../evidence/lfm3/gp
 Power was not measured. Akuma has no GPU driver, so this is a Linux-only number: the size of the gain a
 compute path on Akuma could reach.
 
+### The same files on Akuma's CPU (2026-12-26)
+
+Run on Akuma, with llama.cpp `build-noomp` and `serve-q.sh`'s settings: prefill on 11 threads, decode on 6 pinned
+threads, memory fabric at its top clock. Output:
+[yoga/cpu-akuma-2026-12-26/](../evidence/lfm3/yoga/cpu-akuma-2026-12-26). It also has the same runs under the
+trial governor (decode 32-34) and with no governor (decode 11).
+
+| pp512 / tg128 | Q4_K_M | Q4_0 (requant) | QAD-Q4_0 |
+|---|---:|---:|---:|
+| Akuma CPU | 317 / 50.4 | 286 / 54.7 | 284 / 54.4 |
+| Linux, Vulkan on the 840M | 695 / 65.9 | 902 / 69.5 | - |
+
+Against Akuma's CPU, the GPU gives:
+
+- On Q4_K_M: 2.2x the prefill and 1.3x the decode.
+- On Q4_0: 3.2x the prefill and 1.27x the decode.
+
 ### HRX (2026-12-26)
 
 llama.cpp's HRX backend (AMD's HRX runtime v0.2.0 and the Loom JIT: no Vulkan, Mesa or ROCm, only `/dev/kfd`

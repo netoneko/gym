@@ -92,3 +92,30 @@ Vulkan (RADV) never opens `/dev/kfd`. Everything goes through the render node (`
 Both runtimes synchronise thousands of times per 80 tokens. RADV polls (a zero-timeout wait costs ~46 us)
 and blocks rarely; HRX blocks in `WAIT_EVENTS` (6633 calls, 1578 ms). RADV also loads `libdrm_amdgpu` and
 `libLLVM.so.20.1`.
+
+## Why HRX was slow: every matmul ran on the CPU (splits/)
+
+`GGML_SCHED_DEBUG=2 llama-completion -v` on Q4_K_M ([splits/q4_k_m-sched.err](splits/q4_k_m-sched.err)): a decode
+graph has **247 splits, 118 of them CPU**, and all 176 `MUL_MAT` run on the CPU. ggml-hrx's matmul accepts only
+Q4_0 weights (`ops/mul-mat.cpp`, `ggml_hrx_mul_mat_weight_type`); the model is 136 Q4_K + 18 Q6_K + 133 F32
+tensors. `SSM_CONV` (13 per token) has no HRX kernel. So the Q4_K_M row above is CPU matmuls with GPU glue.
+JIT compile is not the cause: a whole llama-bench process (load, JIT, tg16) is 1.2 s, and two runs agree
+(32.40 / 32.41 tok/s).
+
+## The same with a Q4_0 requant (q4_0/)
+
+`llama-quantize --allow-requantize Q4_K_M -> Q4_0` on the yoga (993 MiB, 4.82 BPW, SHA256 60373844...;
+not kept in git). A/B/A in one boot, [q4_0.sh](q4_0/q40.sh):
+
+| llama-bench Q4_0, 840M | pp512 | pp2048 | tg128 |
+|---|---:|---:|---:|
+| Vulkan b13710 | 901.62 ± 0.84 | 884.47 ± 2.54 | 69.45 ± 0.73 |
+| HRX | 485.30 ± 0.85 | 422.83 ± 0.92 | **9.48 ± 0.02** |
+| Vulkan b13710 again | 902.53 ± 1.43 | 881.23 ± 0.47 | 68.88 ± 0.35 |
+
+Splits drop to 85 (37 CPU: 13 `SSM_CONV`, 23 `MUL_MAT` on the non-Q4_0 tensors, 2 `GET_ROWS`), 153 matmuls run on
+HRX. Prefill rises 3.6x, but **decode falls from 31 to 9.5 tok/s**: HRX's mat-vec is slower than the CPU's on this
+chip (~105 ms per token for ~1 GB of weights, where 70 GB/s would be ~15 ms). Its tune table is for gfx1151
+(40 CUs); the 840M has 4. Greedy output is identical to the CPU's on the same file
+([completion-hrx.txt](q4_0/completion-hrx.txt), [completion-cpu.txt](q4_0/completion-cpu.txt)), so the kernels
+are correct, only slow.

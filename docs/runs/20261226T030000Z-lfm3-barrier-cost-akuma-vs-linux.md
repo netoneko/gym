@@ -49,3 +49,21 @@ on Akuma ~65 %.
 Same with the process first masked to CPU 1 then each thread pinning itself: no change, no thread
 ever observed off its CPU. So no migration race; the futex round trip itself is 3-5x Linux's.
 Akuma `/proc/power` after the run: 293 582 wake-site kicks for ~150 k sleeps.
+
+## No OpenMP, and an IPI-free idle (03:30-04:00)
+
+`/root/build-noomp`: same checkout, same toolchain file, `-DGGML_OPENMP=OFF` (ggml's own threadpool).
+
+| Akuma | OpenMP | no OpenMP |
+|---|---|---|
+| llama-bench `3c` t4 | 41.8 | 45.7 |
+| llama-server unpinned, compute strict 2-5 | 39.7 | 44.7-45.6 |
+| same, process on CPU 1 | 14.5 | 39.8-40.2 |
+| same, whole process on 2-5 | 27.2 | 30.8-31.0 |
+| barrier per thread (unpinned) | 0.93 s | 0.16-0.37 s |
+
+Kernel `idlemwait=1` (akuma 72b32b53: idle `mwait` on the core's own HALTED line, wakes with no IPI),
+A/B on one boot: 802 670 silent wakes; idle busy 12.0 vs 11.8 %; barprobe futex 12.5/13.4 vs
+13.9/13.4 us; servers 31.2/39.7/45.6 vs 31.2/40.0/45.8 tok/s (OpenMP passive / OpenMP / no OpenMP).
+The IPI is not the cost. (A first build with the HALTED flags packed in one cache line kept idle
+cores 91 % busy and lost 2-3 tok/s; fixed by padding.)

@@ -363,7 +363,8 @@ The inference telemetry itself could drive a musical visualization:
 - Decode: rhythmic progression.
 - Context accumulation: progressively decreasing tempo.
 - Compaction: breakdown and transition.
-- Rollover: acceleration and synth drop.
+- Rollover: acceleration and synth drop. The context is reset and the agent is *Back on the Rocks*, as the
+  Eurobeat classic has it: the sawtooth's rising edge.
 
 If these sustained numbers are achieved, commission an original track from Tokyo Rider, whose album *Omegashima* is
 already the official Akuma OS soundtrack.

@@ -1,0 +1,9 @@
+processing request...
+search for the file test in the current folder
+executing bash with arguments {'command': "find . -type f -name 'test'"}
+./test
+Exit status: 0
+Found it: `./test` (a file named `test` in the current folder).
+shutting down...
+/usr/lib/python3/dist-packages/requests/__init__.py:87: RequestsDependencyWarning: urllib3 (1.26.5) or chardet (5.2.0) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({}) doesn't match a supported "

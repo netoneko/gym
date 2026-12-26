@@ -1,0 +1,38 @@
+processing request...
+List all subdirectories of /testbed that are not named subdir1
+executing bash with arguments {'command': "find /testbed -maxdepth 1 -type d ! -name 'subdir1'"}
+/testbed
+/testbed/subdir2
+/testbed/subdir3
+Exit status: 0
+executing bash with arguments {'command': 'bash -c \'find /testbed -mindepth 1 -maxdepth 1 -type d ! -name "subdir1"\''}
+/testbed/subdir2
+/testbed/subdir3
+Exit status: 0
+executing bash with arguments {'command': "bash -c 'ls -A /testbed'"}
+other
+subdir1
+subdir2
+subdir3
+Exit status: 0
+executing bash with arguments {'command': "bash -c 'find /testbed -maxdepth 1 -type d'"}
+/testbed
+/testbed/subdir2
+/testbed/subdir3
+/testbed/subdir1
+Exit status: 0
+executing bash with arguments {'command': "bash -c 'ls -ld /testbed/other'"}
+-rw-rw-r-- 1 netoneko netoneko 0 Dec 25 16:55 /testbed/other
+Exit status: 0
+executing bash with arguments {'command': "bash -c 'find /testbed -mindepth 2 -type d'"}
+
+Exit status: 0
+The subdirectories of `/testbed` that are **not** named `subdir1` are:
+
+- `/testbed/subdir2`
+- `/testbed/subdir3`
+
+(Note: There is also a file named `other`, but it is not a directory.)
+shutting down...
+/usr/lib/python3/dist-packages/requests/__init__.py:87: RequestsDependencyWarning: urllib3 (1.26.5) or chardet (5.2.0) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({}) doesn't match a supported "

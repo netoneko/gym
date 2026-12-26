@@ -1,0 +1,24 @@
+processing request...
+Count non-blank lines in a file 'foo.c'
+executing bash with arguments {'command': "grep -c '.' 'foo.c'"}
+3
+Exit status: 0
+executing bash with arguments {'command': "grep -c '[^[:space:]]' 'foo.c'"}
+2
+Exit status: 0
+executing bash with arguments {'command': "wc -l 'foo.c'"}
+4 foo.c
+Exit status: 0
+executing bash with arguments {'command': "grep -v '^[[:space:]]*$' 'foo.c' | wc -l"}
+2
+Exit status: 0
+executing bash with arguments {'command': "cat -n 'foo.c'"}
+1	abc
+     2	
+     3	 
+     4	x
+Exit status: 0
+There are 2 non‑blank lines in foo.c.
+shutting down...
+/usr/lib/python3/dist-packages/requests/__init__.py:87: RequestsDependencyWarning: urllib3 (1.26.5) or chardet (5.2.0) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({}) doesn't match a supported "

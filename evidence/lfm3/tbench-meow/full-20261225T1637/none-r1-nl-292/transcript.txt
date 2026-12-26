@@ -1,0 +1,11 @@
+processing request...
+Calculate the md5 sum of "exampleString"
+executing bash with arguments {'command': "echo -n 'exampleString' | md5sum"}
+c5304ac058cf87ad47d87c54b553044e  -
+Exit status: 0
+The MD5 hash (sum) of the string `"exampleString"` is:
+
+**c5304ac058cf87ad47d87c54b553044e**
+shutting down...
+/usr/lib/python3/dist-packages/requests/__init__.py:87: RequestsDependencyWarning: urllib3 (1.26.5) or chardet (5.2.0) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({}) doesn't match a supported "

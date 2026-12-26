@@ -1,0 +1,1256 @@
+
+Akuma/amd64 — long mode reached
+  uart: present  kbd: no i8042
+  hvm_start_info @ 0x00000000000021e0
+  smap: on  smep: on
+  version=1 modules=0 rsdp=0x00000000000f4360 cmdline=0x00000000000011c0
+  memmap: 8 entries
+    0x0000000000000000 + 0x000000000009fc00  RAM
+    0x000000000009fc00 + 0x0000000000000400  reserved
+    0x00000000000f0000 + 0x0000000000010000  reserved
+    0x0000000000100000 + 0x00000000bfefd000  RAM
+    0x00000000bfffd000 + 0x0000000000003000  reserved
+    0x00000000feffc000 + 0x0000000000004000  reserved
+    0x00000000fffc0000 + 0x0000000000040000  reserved
+    0x0000000100000000 + 0x00000000c0000000  RAM
+  usable RAM: 6143 MiB
+  virtio-mmio: 0x00000000feb00000 + 0x0000000000000200 irq 5
+  acpi: RSDP at 0x00000000000f4360 rev=2 oem=BOCHS  xsdt=0x00000000bffffd42
+  acpi: tables: FACP@0x00000000bffffbac+268 APIC@0x00000000bffffcb8+138
+  acpi: cpus=8 lapic=0x00000000fee00000 ioapic=0x00000000fec00000 gsi_base=0 ioapic=0x00000000fec10000 gsi_base=24
+  facts: pvh, 6143 MiB in 3 region(s), cpus 8, virtio 1, irq ioapic  [ok]
+  mem:  RAM the machine reported, and what became of each:
+    0x0000000000000000 + 0 MiB  unused (below the 1 MiB floor)
+    0x0000000000100000 + 3070 MiB  heap + pmm
+    0x0000000100000000 + 3072 MiB  pmm
+  mem:  6143 MiB usable, 6142 MiB managed, physmap reaches 64 GiB
+  kernel ends 0x00000000009e7210
+  heap: 0x00000000009e8000 + 512 MiB ... ok
+  pmm:  arena 0x0000000000100000 + 7167 MiB spanning 2 RAM region(s)
+  pmm:  6142 MiB RAM, 1439253 free frames (5622 MiB)
+  [power] source=none (no ERAM or EMMT region in the DSDT/SSDTs)
+  [reboot] FADT reset register is not 0xCF9 (space 0 address 0x00000000fea00202 value 0x42); full reset only
+  clock: no CMOS RTC; waiting for SNTP
+[fpcache] shared file-page cache enabled, base cap=196575 pages (+20% elastic)
+  fs:   block cache cap 128 MB
+  blk:  1 virtio slot(s) at pa 0x00000000feb00000 stride 0x0000000000000200 irq 5
+[Block] Initializing block device driver...
+[Block] Found virtio-blk at slot 0
+[Block] Registered vda: 4096 MB (8388608 sectors)
+[Block] Block devices initialized: 1
+  fs:   block cache cap 128 MB
+  fs:   ext2 mounted on /dev/vda
+[SmolNet] Initializing network stack...
+  net:  no stack: No virtio-net device found
+  klog: the log crate's sink is installed   [OK]
+  heap: vec[4096] checksum   [OK]
+  pmm: frames allocated   [OK]
+  pmm: free count drops   [OK]
+  pmm: free count restored   [OK]
+  physmap: reaches PHYSMAP_LIMIT   [OK]
+  physmap: 4 GiB does not alias physical 0   [OK]
+  paging: test VA starts unmapped   [OK]
+  paging: map_page   [OK]
+  paging: translate matches   [OK]
+  paging: readback through mapping   [OK]
+  paging: visible via physical alias   [OK]
+  paging: unmap returns the frame   [OK]
+  paging: unmapped after unmap   [OK]
+  W^X: kernel data is non-executable   [OK]
+  W^X: kernel code is exec and not writable   [OK]
+  W^X: read-only is neither   [OK]
+  W^X: read-only and executable differ   [OK]
+  W^X: user mappings carry US   [OK]
+  W^X: user data non-exec, user code non-writable   [OK]
+  W^X: kernel mappings are not user-reachable   [OK]
+  attr: device is uncacheable, normal is not   [OK]
+  pf: bit 0 clear is not-present   [OK]
+  pf: bit 0 set is a protection fault   [OK]
+  pf: bit 1 is write   [OK]
+  pf: bit 2 is ring 3   [OK]
+  pf: bit 3 is a reserved-bit violation   [OK]
+  pf: bit 4 is an instruction fetch   [OK]
+  pf: read is not write   [OK]
+  pf: ring 0 is not ring 3   [OK]
+  pf: a data access is not a fetch   [OK]
+  pf: a ring-3 write to a present page is the CoW shape   [OK]
+  pf: a ring-0 write to a present page is the CoW shape too   [OK]
+  pf: a near miss is not the CoW shape   [OK]
+  pf: a near miss is not the CoW shape   [OK]
+  prot: KERNEL_RO   [OK]
+  prot: KERNEL_RW   [OK]
+  prot: KERNEL_RX   [OK]
+  prot: USER_RW   [OK]
+  prot: USER_RX   [OK]
+  prot: USER_RO   [OK]
+  prot: USER_RW demoted to CoW   [OK]
+  prot: the CoW marker is bit 9 and nothing else   [OK]
+  prot: Device adds PCD|PWT   [OK]
+  prot: region NONE is kernel-only   [OK]
+  prot: region RO   [OK]
+  prot: region RW   [OK]
+  prot: region RW_NO_EXEC   [OK]
+  prot: region RX   [OK]
+  prot: region RO_NO_EXEC   [OK]
+  prot: RO and RX collapse on x86 (no PXN)   [OK]
+  prot: region RW is executable (RWX granted, as on AArch64 and Linux)   [OK]
+  prot: six region variants, all pinned above   [OK]
+  uas: new   [OK]
+  uas: ttbr0 is the root   [OK]
+  uas: asid is 0 (no ASID on x86)   [OK]
+  uas: a fresh space is not shared   [OK]
+  uas: test VA starts unmapped   [OK]
+  uas: translate is None before mapping   [OK]
+  uas: is_range_mapped is false before mapping   [OK]
+  uas: empty range is trivially mapped   [OK]
+  uas: alloc_and_map   [OK]
+  uas: translate matches the frame   [OK]
+  uas: is_mapped after mapping   [OK]
+  uas: is_range_mapped after mapping   [OK]
+  uas: the ledger tracks the data frame   [OK]
+  uas: one user frame   [OK]
+  uas: three page-table frames tracked   [OK]
+  uas: write_page_bytes   [OK]
+  uas: the write is visible at the physical alias   [OK]
+  uas: phys_addr_for_page_va matches   [OK]
+  uas: RW_NO_EXEC is present   [OK]
+  uas: RW_NO_EXEC is user-accessible   [OK]
+  uas: RW_NO_EXEC is writable   [OK]
+  uas: RW_NO_EXEC is no-execute   [OK]
+  uas: RX dropped write   [OK]
+  uas: RX is executable   [OK]
+  uas: update_page_flags kept the frame   [OK]
+  uas: demote_range_to_ro demoted one page   [OK]
+  uas: demoted page is read-only   [OK]
+  uas: demoted page carries the CoW marker   [OK]
+  uas: demote kept the frame   [OK]
+  uas: demoting again finds nothing   [OK]
+  uas: map_user_page_tracked refuses an uninstalled space   [OK]
+  uas: try_evict_ro_page returned the frame   [OK]
+  uas: the evicted VA is unmapped   [OK]
+  uas: the ledger dropped it   [OK]
+  uas: remap after eviction   [OK]
+  uas: remap allocated no new tables   [OK]
+  uas: write before zeroing   [OK]
+  uas: zero_mapped_page   [OK]
+  uas: the page really is zero   [OK]
+  uas: PROT_NONE stays present   [OK]
+  uas: PROT_NONE is not user-accessible   [OK]
+  uas: unmap_and_free_page returned the frame   [OK]
+  uas: unmapped after free   [OK]
+  uas: range walk setup mapped three pages   [OK]
+  uas: for_each_leaf_in_range visits every present leaf   [OK]
+  uas: leaves arrive in ascending VA order   [OK]
+  uas: leaves report the VAs that were mapped   [OK]
+  uas: leaves report the frames that were mapped   [OK]
+  uas: leaves decode RW_NO_EXEC and no CoW marker   [OK]
+  uas: the range end is exclusive   [OK]
+  uas: a range ending at a leaf excludes it   [OK]
+  uas: an empty range reports nothing   [OK]
+  uas: an unmapped gigabyte reports nothing   [OK]
+  uas: for_each_user_leaf finds every mapping   [OK]
+  uas: for_each_user_leaf stays in the user half   [OK]
+  uas: rewrite_leaves_in_range visited three   [OK]
+  uas: Reprotect demoted every leaf   [OK]
+  uas: Reprotect kept each frame   [OK]
+  uas: Reprotect is visible to read_l3_page_entry   [OK]
+  uas: Unmap visited the two leaves in range   [OK]
+  uas: Unmap reported each frame to the caller   [OK]
+  uas: the unmapped VAs are gone   [OK]
+  uas: the out-of-range leaf survived   [OK]
+  uas: Unmap left the ledger alone   [OK]
+  uas: new_shared   [OK]
+  uas: a shared view says so   [OK]
+  uas: a shared view has the same root   [OK]
+  uas: a shared view owns no frames   [OK]
+  uas: a shared view sees the owner's unmapped VA   [OK]
+  uas: map_and_track_pte maps and tracks   [OK]
+  uas: pte_prot reports the triple back   [OK]
+  uas: pte_prot reports the CoW marker   [OK]
+  uas: the marker is PTE bit 9, read raw   [OK]
+  uas: map_page_pte re-permissions in place   [OK]
+  uas: ...and the marker is gone   [OK]
+  uas: Remap visited the leaf   [OK]
+  uas: Remap points the VA at the new frame   [OK]
+  uas: Remap left the ledger alone   [OK]
+  uas: alloc_and_map refuses the kernel's half   [OK]
+  uas: a refused alloc_and_map still holds its frame (known asymmetry)   [OK]
+  uas: map_page_pte refuses the kernel's half   [OK]
+  uas: map_and_track_pte refuses an absent kernel slot   [OK]
+  uas: a refused walk allocated no page table   [OK]
+  uas: map_and_track_pte untracked the frame it did not map   [OK]
+  uas: drop test mapped its pages   [OK]
+  uas: drop test held page tables and data   [OK]
+  uas: drop returns every frame the address space held   [OK]
+  uas: an owner dropped under a live view frees nothing   [OK]
+  uas: the view still walks the owner's tables   [OK]
+  uas: the last view frees what the owner parked   [OK]
+  isolation: setup   [OK]
+  isolation: A maps the pages it was given   [OK]
+  isolation: B maps the pages it was given   [OK]
+  isolation: unrelated spaces share no frame   [OK]
+  isolation: A's frames hold A's bytes   [OK]
+  isolation: B's frames hold B's bytes   [OK]
+  isolation: a page only A mapped is unreachable from B   [OK]
+  isolation: private pages are writable and not CoW   [OK]
+  isolation: the fork walk mapped every page   [OK]
+  isolation: the child maps exactly the parent's shared frames   [OK]
+  isolation: the child did not get the page the parent did not share   [OK]
+  isolation: every frame in two spaces is read-only, CoW-marked and counted   [OK]
+  isolation: B shares nothing with A or C   [OK]
+  isolation: B's memory is unchanged   [OK]
+  isolation: A's bytes survive the fork   [OK]
+  demand paging: faults serviced   [OK]
+  demand paging: mappings survive the fault   [OK]
+  demand paging: pages unmapped   [OK]
+  demand paging: only the two intermediate tables retained   [OK]
+  user copy: kernel-to-kernel copy returns Ok   [OK]
+  user copy: kernel-to-kernel copy is byte-exact   [OK]
+  user copy: unmapped source returns EFAULT   [OK]
+  user copy: unmapped source wrote nothing   [OK]
+  user copy: unmapped destination returns EFAULT   [OK]
+  user copy: copy after a recovered fault still works   [OK]
+  user copy: fault off the end of a mapped page copies the prefix, then EFAULT   [OK]
+  user copy: non-canonical source returns EFAULT via #GP   [OK]
+  uaccess: range check refuses non-canonical, null-page and wrapping ranges   [OK]
+  user copy: a lazy-region fault inside the loop is demand-paged, not fixed up   [OK]
+  trap entry: a fault taken with DF set was demand-paged   [OK]
+  trap entry: the page it zeroed is zero end to end (the zeroing ran forwards)   [OK]
+  trap entry: no dispatcher ran with the direction flag set   [OK]
+  user copy: exactly four faults were fixed up   [OK]
+  debug: no ring-0 #DB was taken   [OK]
+  debug: no kernel stack canary was overwritten   [OK]
+  debug: every context switch held the kernel lock   [OK]
+  debug: no switch installed a freed page-table root   [OK]
+  sched: yields that took the BKL for their switch: 0
+  user copy: differential sweep ran   [OK]
+  user copy: rep movsb agrees with the byte loop   [OK]
+  user copy: only the intermediate tables retained   [OK]
+  smap: CR4.SMAP follows CPUID   [OK]
+  smap: CR4.SMEP follows CPUID   [OK]
+  smap: the shared copy loop reads a user page (it brackets itself)   [OK]
+  smap: AC is clear after the shared copy   [OK]
+  smap: with the brackets off, the same read is refused (EFAULT)   [OK]
+  smap: AC is clear after the refused read   [OK]
+  smap: a bracketed read of a user page succeeds and is byte-exact   [OK]
+  smap: AC is clear after the read   [OK]
+  smap: a bracketed write to a user page lands   [OK]
+  smap: AC is clear after the write   [OK]
+  smap: a bracketed copy that faults returns false and leaves AC clear   [OK]
+  smap: only the two intermediate tables retained   [OK]
+  wp: CR0.WP is set   [OK]
+[MM] fault REFUSED #1 va=0x1400000000 why=cow-fault (ro, unmarked)
+  wp: a kernel write to a read-only user page is refused   [OK]
+  wp: and the page is unchanged   [OK]
+  wp: AC is clear after the refused write   [OK]
+  wp: a kernel write to a CoW page succeeds   [OK]
+  wp: and is visible through that mapping   [OK]
+  wp: and NOT through the peer mapping (the sharing broke)   [OK]
+  wp: the pair no longer shares a frame   [OK]
+  lapic: base=0x00000000fee00000 id=0 timer vector=32 periodic
+  lapic: calibrated vs PIT: 625203 counts per 10000us (1000 MHz); tsc 3793 MHz
+  lapic: initialised   [OK]
+  lapic: timer interrupts arrive   [OK]
+  lapic: the timer is calibrated against the PIT   [OK]
+  lapic: counts per 10ms tick 625203
+  lapic: apic input MHz 1000
+  lapic: spins waiting for 5 ticks 6278537
+  sched: tasks spawned   [OK]
+  sched: every worker ran every round   [OK]
+  sched: locals survive the switch   [OK]
+  sched: locals survive the switch   [OK]
+  sched: locals survive the switch   [OK]
+  sched: switches 5
+  sched: ticks 5
+  sched: the tick requested a reschedule at least once   [OK]
+  sched: tick-driven yields 1
+  sched: preemptions 0
+  sched: placement migrations 0
+  block: the worker reached its park   [OK]
+  block: the worker is parked   [OK]
+  block: a parked task is still live to the drive loop   [OK]
+  block: a parked task is never picked   [OK]
+  block: wake reports it released a parked task   [OK]
+  block: waking a task that is not parked reports false   [OK]
+  block: the woken task ran again   [OK]
+  block: exactly one park was released   [OK]
+  block: the timeout worker reached its park   [OK]
+  block: a deadline releases a park   [OK]
+  block: and no wake was fired for it   [OK]
+  block: microseconds the 50 ms park actually took 61098
+  block: halts during it 7
+  block: allow_tick spins during it 0
+  block: the park actually waited its deadline   [OK]
+  block: and it slept rather than spinning (allow_tick/idle halt)   [OK]
+  block: parks 4
+  block: wakes 1
+  block: backstop releases 0
+  uctx: the register snapshot is the parent's   [OK]
+  uctx: fs_base (the TLS musl fixes up)   [OK]
+  uctx: gs_base   [OK]
+  uctx: the forked flag says to use them   [OK]
+  uctx: pc/sp stay with the process image, not the slot   [OK]
+  reaper: the sweep moved at least the abandoned slot   [OK]
+  reaper: the counter advanced by what the sweep reported   [OK]
+  reaper: a reaped slot is FREE   [OK]
+  reaper: a claimed slot is left alone   [OK]
+  reaper: the dead slot's BKL dropped-window depth was cleared   [OK]
+  reaper: ... and the claimed slot's was not   [OK]
+  reaper: a second sweep leaves a reaped slot alone   [OK]
+  pipe: glue sees the pipe this kernel just created   [OK]
+  pipe: and agrees it has one reader and one writer   [OK]
+  pipe: a write takes every byte   [OK]
+  pipe: and the read gets them back   [OK]
+  pipe: the bytes are the ones written   [OK]
+  pipe: a drained pipe with a live writer is not EOF   [OK]
+  pipe: losing the last writer is EOF   [OK]
+  pipe: the last close destroys it, in the shared table   [OK]
+  pipe: a gone pipe reads ready (it returns EOF)   [OK]
+  pipe: a gone pipe writes ready (it returns EPIPE)   [OK]
+  signal: sigcontext is 256 bytes   [OK]
+  signal: ucontext is 304 bytes   [OK]
+  signal: rt_sigframe is 440 bytes   [OK]
+  signal: uc_mcontext at +40 in ucontext   [OK]
+  signal: siginfo at +312 in the frame   [OK]
+  signal: sigcontext names the right registers   [OK]
+  signal: sigcontext round-trips the register file   [OK]
+  signal: the frame footprint fits a 4 KiB alternate stack   [OK]
+  signal: the FPU image is the size the save writes   [OK]
+  signal: sigcontext cs is the sysret user selector   [OK]
+  signal: sanitize_rflags forces IF   [OK]
+  signal: sanitize_rflags strips IOPL and NT   [OK]
+  signal: sanitize_rflags keeps DF and TF   [OK]
+  signal: sanitize_rflags keeps the carry/zero flags   [OK]
+  signal: user_rip_ok refuses the null page   [OK]
+  signal: user_rip_ok refuses the kernel half   [OK]
+  signal: user_rip_ok refuses non-canonical   [OK]
+  signal: user_rip_ok admits a user address   [OK]
+[signal] sig 10 declined: no SA_RESTORER (flags=0x0)
+  signal: delivery declines without SA_RESTORER   [OK]
+[signal] sig 10 declined: handler 0x0 is not a user address
+  signal: delivery declines a non-user handler   [OK]
+  signal: SIGINT is fatal by default   [OK]
+  signal: SIGCHLD is not   [OK]
+  signal: the trap register file maps by name   [OK]
+  signal: the trap frame carries rip/rsp/rflags/rax   [OK]
+  signal: rcx and r11 are carried off the trap frame   [OK]
+  signal: the trap register block is 120 bytes   [OK]
+  signal: the two `declined` lines above are this test's 2
+  signal: delivered to a handler 0
+  signal: fatal default actions 0
+  signal: deliveries declined 0
+  reboot: musl magic + CMD_RESTART -> Restart   [OK]
+  reboot: an alternate magic2 is accepted   [OK]
+  reboot: bad magic1 is rejected   [OK]
+  reboot: CMD_HALT is a no-op action   [OK]
+  reboot: an unknown cmd with good magic is None   [OK]
+  reboot: sys_reboot rejects bad magic with EINVAL   [OK]
+  reboot: sys_reboot(CMD_CAD_ON) returns 0   [OK]
+  blk: transport magic is "virt"   [OK]
+  blk: transport version is 2 (modern)   [OK]
+  blk: device id is 2 (block)   [OK]
+  blk: vendor id 1431127377
+  blk: driver registered a device   [OK]
+  blk: capacity is non-zero   [OK]
+  blk: capacity in sectors 8388608
+  blk: read the ext2 superblock   [OK]
+  blk: superblock magic is 0xEF53   [OK]
+  blk: the superblock describes a filesystem that fits the device   [OK]
+  blk: filesystem size in KiB 4194304
+  blk: read the boot block at offset 0   [OK]
+  blk: offset 0 and offset 1024 differ   [OK]
+  blk: the boot block is zeroed   [OK]
+  fs: ext2 mounted   [OK]
+  fs: the root mount is enrolled for orphaned-lock recovery   [OK]
+  fs: entries in / 18
+  fs: / contains bin/   [OK]
+  fs: / contains probe.txt   [OK]
+  fs: read /probe.txt   [OK]
+  fs: probe.txt starts with its signature   [OK]
+  fs: probe.txt length   [OK]
+  fs: probe.txt ends with its last line   [OK]
+  fs: read_at returns the requested length   [OK]
+  fs: read_at lands at the right offset   [OK]
+  fs: read /bin/hello   [OK]
+  fs: /bin/hello is an ELF   [OK]
+  fs: /bin/hello size 13192
+  fs: a missing path is an error   [OK]
+  path: .. collapses   [OK]
+  path: . collapses   [OK]
+  path: a repeated separator collapses   [OK]
+  path: a directory takes a trailing slash   [OK]
+  path: .. at the root stays at the root   [OK]
+  path: resolve_symlinks is the identity on a plain path   [OK]
+  path: readlink reports the target   [OK]
+  path: resolve_symlinks follows a real link   [OK]
+  path: a link reads the target's bytes   [OK]
+  path: the test link is removed again   [OK]
+  path: an interior link keeps the suffix   [OK]
+  path: an interior link reads the target's bytes   [OK]
+  path: the interior link is removed again   [OK]
+  dev: /dev lists null   [OK]
+  dev: /dev lists zero   [OK]
+  dev: /dev lists urandom   [OK]
+  dev: /dev lists tty   [OK]
+  dev: stat /dev/null is not a directory   [OK]
+  dev: stat /dev/null mode   [OK]
+  dev: /dev itself stats as a directory   [OK]
+  dev: reading a device node's bytes is still unwired   [OK]
+  mount: exactly three mounts after boot   [OK]
+  mount: /proc is mounted as proc   [OK]
+  mount: /dev/shm is a memory filesystem   [OK]
+  mount: /proc/mounts bytes 74
+  mount: /proc/mounts has a line   [OK]
+  mount: /proc/mounts row has 6 columns   [OK]
+  mount: /proc/mounts names / as ext2   [OK]
+  mount: /proc/mounts names a source   [OK]
+  mount: /etc/mtab renders the same rows   [OK]
+  mount: statfs names the filesystem ext2   [OK]
+  mount: statfs reports a non-empty filesystem   [OK]
+  mount: statfs block size is a power of two   [OK]
+  mount: statfs free <= total   [OK]
+  mount: statfs reports a writable mount   [OK]
+  mount: total MiB 4096
+  mount: free MiB 1285
+  mount: every absolute path resolves under a / mount   [OK]
+  fd: the boot row has a process identity (every glue fd arm needs one)   [OK]
+  fd: append probe opens for create   [OK]
+  fd: both appends landed   [OK]
+  fd: the second appender did not clobber the first   [OK]
+  fd: a Stdout descriptor is the console's write end   [OK]
+  fd: a Stdin descriptor is the console's read end   [OK]
+  fd: fstat on a console descriptor succeeds   [OK]
+  fd: and reports a character device   [OK]
+  fd: lseek on a console descriptor is ESPIPE   [OK]
+  fd: lseek on an unbound descriptor is EBADF   [OK]
+[read-ebadf] fd-type-not-readable pid=1 tid=0 fd=3 buf=0xffff8000002861a0
+  fd: read of the console's write end is EBADF   [OK]
+  fd: closing the console descriptors   [OK]
+  fd: dup of the row's fd 2   [OK]
+  fd: fstat on a closed fd 2 is EBADF   [OK]
+  fd: fd 2 put back   [OK]
+  fd: open /probe.txt   [OK]
+  fd: read returns the requested length   [OK]
+  fd: read returns the file's first bytes   [OK]
+  fd: lseek to 0   [OK]
+  fd: re-read after seek   [OK]
+  fd: the same bytes come back   [OK]
+  fd: SEEK_END reports the file size   [OK]
+  fd: reading at EOF returns 0   [OK]
+  fd: fstat succeeds   [OK]
+  fd: fstat reports the size   [OK]
+  fd: fstat mode type bit is S_IFREG at the x86_64 offset   [OK]
+  fd: statx /probe.txt succeeds   [OK]
+  fd: statx reports the size   [OK]
+  fd: statx reports a regular file   [OK]
+  fd: open /dev/null for writing   [OK]
+  fd: writing to /dev/null accepts every byte   [OK]
+  fd: reading /dev/null is immediate EOF   [OK]
+  fd: fstat on /dev/null succeeds   [OK]
+  fd: and reports a character device   [OK]
+  fd: close /dev/null   [OK]
+  fd: open /dev/zero   [OK]
+  fd: /dev/zero reads the length asked for   [OK]
+  fd: and every byte of it is zero   [OK]
+  fd: /dev/vda opens read-only   [OK]
+  fd: and seeks to the superblock   [OK]
+  fd: which reads   [OK]
+  fd: and carries the ext2 magic   [OK]
+  fd: close /dev/vda   [OK]
+  fd: a write-open of the mounted /dev/vda is EBUSY   [OK]
+  fd: newfstatat /probe.txt succeeds   [OK]
+  fd: newfstatat reports the size   [OK]
+  fd: newfstatat reports S_IFREG   [OK]
+  fd: newfstatat reports st_nlink   [OK]
+  fd: newfstatat /bin succeeds   [OK]
+  fd: newfstatat reports S_IFDIR for /bin   [OK]
+  fd: newfstatat on a missing path is ENOENT   [OK]
+  fd: newfstatat AT_EMPTY_PATH stats the fd   [OK]
+  fd: newfstatat AT_EMPTY_PATH reports the fd's size   [OK]
+  fd: access(/probe.txt) is 0   [OK]
+  fd: access on a missing path is ENOENT   [OK]
+  fd: ioctl(0, TCGETS) succeeds   [OK]
+  fd: TCGETS reports a cooked-mode c_lflag (ICANON|ECHO)   [OK]
+  fd: ioctl(0, TIOCGWINSZ) succeeds   [OK]
+  fd: TIOCGWINSZ reports 80 columns   [OK]
+  fd: ioctl(TCGETS) on a file is ENOTTY   [OK]
+  fd: /proc/net/dev opens   [OK]
+  fd: /proc/net/dev lists lo and eth0   [OK]
+  proc: open/stat/access agree on /proc/self/stat   [OK]
+  proc: open/stat/access agree on /proc/self/status   [OK]
+  proc: open/stat/access agree on /proc/self/cmdline   [OK]
+  proc: open/stat/access agree on /proc/self/maps   [OK]
+  proc: open/stat/access agree on /proc/self/statm   [OK]
+  proc: all three refuse a file /proc does not serve   [OK]
+  proc: all three refuse a pid that is not running   [OK]
+  proc: /proc/self/statm opens   [OK]
+  proc: /proc/self/statm has seven fields   [OK]
+  proc: the maps skip lookup agrees with a linear scan   [OK]
+  proc: an empty skip list covers nothing   [OK]
+  fd: /proc/mounts opens   [OK]
+  fd: /proc/mounts describes the root mount   [OK]
+  fd: statfs(/) succeeds   [OK]
+  fd: statfs(/) reports ext2 magic   [OK]
+  fd: statfs(/) block size is sane   [OK]
+  fd: statfs(/) reports a non-empty filesystem   [OK]
+  fd: fstatfs(stdin) falls back to the root mount   [OK]
+[MM] fault REFUSED #2 va=0x0 why=no-region
+  fd: statfs into a bad pointer is EFAULT   [OK]
+  fd: poll reports a regular file ready   [OK]
+  fd: poll(revents) has POLLIN set   [OK]
+  fd: poll(NULL, 0, 0) returns 0   [OK]
+  fd: poll with too many fds is EINVAL   [OK]
+  fd: poll(stdin, POLLIN, 0) on an idle console returns 0   [OK]
+  fd: and reports no POLLHUP/POLLERR (the hook, not FdState::Missing)   [OK]
+  fd: poll(stdout, POLLOUT) is ready   [OK]
+  fd: pipe2 for the poll checks   [OK]
+  fd: poll on an empty pipe reports only the write end   [OK]
+  fd: and it is the write end that is ready   [OK]
+  fd: write one byte into the pipe   [OK]
+  fd: poll now reports both ends   [OK]
+  fd: select reports both ends of a pipe with a byte in it   [OK]
+  fd: select cleared exceptfds   [OK]
+  fd: close the poll pipe read end   [OK]
+  fd: close the poll pipe write end   [OK]
+  fd: close   [OK]
+  fd: closing twice is EBADF   [OK]
+[read-ebadf] fd-not-in-table pid=1 tid=0 fd=3 buf=0xffff8000002861a0
+  fd: reading a closed fd is EBADF   [OK]
+  fd: O_DIRECTORY on a directory opens   [OK]
+  fd: ... and closes   [OK]
+  fd: O_DIRECTORY on a regular file is ENOTDIR   [OK]
+  fd: O_DIRECTORY on a missing path is ENOENT   [OK]
+  fd: O_TMPFILE is EOPNOTSUPP, not EISDIR   [OK]
+  fd: read-only O_TMPFILE is EINVAL   [OK]
+  fd: a directory opens   [OK]
+  fd: fstat(dirfd) succeeds   [OK]
+  fd: fstat(dirfd) reports S_IFDIR   [OK]
+  fd: read(dirfd) is EISDIR   [OK]
+  fd: closing the dirfd   [OK]
+  fd: a regular file opens   [OK]
+  fd: getdents64 on a regular file is ENOTDIR   [OK]
+  fd: closing it   [OK]
+  fd: /dev opens as a directory   [OK]
+  fd: getdents64 reports /dev/null as DT_CHR   [OK]
+  fd: closing /dev   [OK]
+  fd: / opens as a directory   [OK]
+  fd: the rewind probe is not there yet   [OK]
+  fd: creating a file in the walked directory   [OK]
+  fd: rewinddir seeks to 0   [OK]
+  fd: and the second walk sees the new entry   [OK]
+  fd: closing /   [OK]
+  fd: opening a missing file is ENOENT   [OK]
+  fd: a null path is EFAULT   [OK]
+  fd: an empty path is ENOENT   [OK]
+  fd: O_CREAT open succeeds   [OK]
+  fd: write returns the byte count   [OK]
+  fd: close after write persists it   [OK]
+  fd: reopen the written file   [OK]
+  fd: read back the written length   [OK]
+  fd: read back the written bytes   [OK]
+  fd: pread reads from its own offset, not the cursor   [OK]
+  fd: pread returns the bytes at that offset   [OK]
+  fd: pread leaves the cursor where it was   [OK]
+[E2-EOF] inode=89 off=0xf4240 size_now=0x19 — caller believed the file extended past off
+  fd: pread past the end returns 0   [OK]
+  fd: pread at a negative offset is EINVAL   [OK]
+  fd: pread on the console is ESPIPE, not EBADF   [OK]
+  fd: pread on a closed fd is EBADF   [OK]
+  fd: writing a read-only fd is EBADF   [OK]
+  fd: dup returns a new descriptor   [OK]
+  fd: reading through a dup advances that descriptor's cursor   [OK]
+  fd: a dup shares the file offset   [OK]
+  fd: closing one dup leaves the other open   [OK]
+[read-ebadf] fd-not-in-table pid=1 tid=0 fd=4 buf=0xffff800000285ef8
+  fd: closing the last dup releases it   [OK]
+  fd: F_SETFL nonblock succeeds   [OK]
+  fd: F_GETFL reads the flag back   [OK]
+  fd: a dup keeps nonblock   [OK]
+  fd: the original keeps it   [OK]
+  fd: a full table is EMFILE   [OK]
+  fd: the row held exactly its capacity   [OK]
+  fd: closing every descriptor frees the whole row   [OK]
+  fd: a request past MAX_IO is clamped to what the file has   [OK]
+  fd: the boot row's identity was reclaimed, not parked   [OK]
+  mmap: zero length is EINVAL   [OK]
+  mmap: a length past the user half is ENOMEM   [OK]
+  mmap: a writable MAP_SHARED file mapping with no process is ESRCH   [OK]
+  mmap: msync is served, not ENOSYS   [OK]
+  mmap: a file mapping at an unaligned offset is EINVAL   [OK]
+  mmap: a file mapping with no process is ESRCH (the fd is asked after)   [OK]
+  mmap: writable+executable is accepted (ESRCH here: no process, not EINVAL)   [OK]
+  mmap: an unaligned MAP_FIXED address is EINVAL   [OK]
+  mmap: MAP_FIXED over the kernel half is EINVAL   [OK]
+  munmap: an unaligned address is EINVAL   [OK]
+  munmap: a range into the kernel half is EINVAL   [OK]
+  munmap: no process is ESRCH   [OK]
+  mprotect: writable+executable is accepted (ESRCH here: no process, not EINVAL)   [OK]
+  mprotect: a range into the kernel half is EINVAL, not a walk of it   [OK]
+  mmap: a valid anonymous request with no process is ESRCH, not a mapping   [OK]
+  madvise: MADV_FREE is EINVAL, not ENOSYS   [OK]
+  madvise: an unrecognised advice reports success   [OK]
+  madvise: MADV_NORMAL reports success   [OK]
+  madvise: MADV_WILLNEED reports success   [OK]
+  madvise: a length past the user VA window is EINVAL   [OK]
+  madvise: the range guard runs before the advice decode   [OK]
+  madvise: MADV_DONTNEED with no process is ESRCH   [OK]
+  madvise: MADV_DONTNEED of zero length is a no-op   [OK]
+  mremap: a zero new size is EINVAL   [OK]
+  mremap: an unaligned old address is EINVAL   [OK]
+  mremap: an old address in the kernel half is EFAULT   [OK]
+  mremap: a shrink returns the old address unchanged   [OK]
+  mremap: growth inside the last page is in place   [OK]
+  mremap: MREMAP_FIXED is refused rather than ignored   [OK]
+  mremap: growing an unmapped address without MAYMOVE is EFAULT   [OK]
+  mremap: a growing move with no process is ESRCH   [OK]
+  net: the RNG fills a buffer   [OK]
+  net: two draws differ   [OK]
+  net: RDRAND present (hardware entropy) 1
+  net: the uptime clock is readable   [OK]
+  net: ip= takes an address alone   [OK]
+  net: ip= takes address/prefix,gateway,dns   [OK]
+  net: ip= rejects a prefix over 32   [OK]
+  net: ip= rejects an octet over 255   [OK]
+  net: ip= rejects a three-part address   [OK]
+  net: ip= rejects trailing junk   [OK]
+  net: the built-in bare-metal address is 192.168.1.220   [OK]
+  net: the bare-metal resolver is not the VMM DNS proxy   [OK]
+  net: no virtio-net device; stack skipped 0
+  sock: no network stack; skipped 0
+[BKLPROF] enabled (amd64 diagnostic)
+  fd: fcntl(stdin, F_SETFL, O_NONBLOCK)   [OK]
+  fd: fcntl(stdin, F_GETFL) reports it back   [OK]
+  fd: and is_nonblocking agrees — one flag store   [OK]
+  fd: a non-blocking read of an idle console is EAGAIN, not a park   [OK]
+  fd: fcntl(stdin, F_SETFL, 0) clears it   [OK]
+  fd: is_nonblocking cleared   [OK]
+  fd: the flag is what changed, not the arm   [OK]
+  dispatch: no number is in both tables   [OK]
+  dispatch: write arrives as x86_64 1   [OK]
+  dispatch: write reaches glue as 64   [OK]
+  dispatch: 63 decodes as uname, not read   [OK]
+  dispatch: uname reaches glue as 160   [OK]
+  dispatch: 170/171 decode as sethostname/setdomainname   [OK]
+  dispatch: sethostname reaches glue as 161   [OK]
+  dispatch: x86_64 161 decodes as chroot (asm-generic 161 is sethostname)   [OK]
+  dispatch: chroot reaches glue as 51   [OK]
+  dispatch: getuid 102 -> 174   [OK]
+  dispatch: getgid 104 -> 176   [OK]
+  dispatch: geteuid 107 -> 175   [OK]
+  dispatch: getegid 108 -> 177   [OK]
+  dispatch: setuid 105 -> 146   [OK]
+  dispatch: setgid 106 -> 144   [OK]
+  dispatch: capget 125 -> 90   [OK]
+  dispatch: capset 126 -> 91   [OK]
+  dispatch: fallocate 285 -> 47   [OK]
+  dispatch: faccessat2 439 -> 439   [OK]
+  dispatch: close_range 436 -> 436   [OK]
+  dispatch: sendfile 40 -> 71   [OK]
+  dispatch: sendmmsg 307 -> 269   [OK]
+  dispatch: glue answers getuid 0   [OK]
+  dispatch: glue answers getgid 0   [OK]
+  dispatch: glue answers geteuid 0   [OK]
+  dispatch: glue answers getegid 0   [OK]
+  dispatch: glue accepts setuid   [OK]
+  dispatch: accept4 (288) reaches the socket layer   [OK]
+  dispatch: glue accepts setgid   [OK]
+  dispatch: glue accepts capset   [OK]
+  dispatch: capget with a NULL header is EFAULT   [OK]
+  dispatch: fallocate (285) reaches glue   [OK]
+  dispatch: getgroups 115 -> 158   [OK]
+  dispatch: glue reports 0 supplementary groups   [OK]
+  dispatch: getgroups(-1) is EINVAL   [OK]
+  dispatch: prlimit64 302 -> 261   [OK]
+  dispatch: getrandom 318 -> 278   [OK]
+  dispatch: clock_getres 229 -> 114   [OK]
+  dispatch: clock_nanosleep 230 -> 115   [OK]
+  dispatch: clock_adjtime 305 -> 266, not to nr::TIME   [OK]
+  dispatch: setitimer 38 -> 103   [OK]
+  dispatch: times 100 -> 153   [OK]
+  dispatch: getrusage 98 -> 165   [OK]
+  dispatch: glue answers clock_gettime   [OK]
+  dispatch: the monotonic clock is not stuck at zero   [OK]
+  dispatch: and it is this kernel's clock, not another one   [OK]
+  dispatch: glue accepts prlimit64   [OK]
+  dispatch: and writes a real RLIMIT_STACK (the old arm wrote nothing)   [OK]
+  dispatch: RLIMIT_STACK is the user stack, not the kernel one   [OK]
+  dispatch: an entropy source is registered   [OK]
+  dispatch: glue getrandom returns the full length   [OK]
+  dispatch: and again   [OK]
+  dispatch: two draws differ   [OK]
+  dispatch: and neither is all-zero   [OK]
+  dispatch: getrandom(300) is not truncated to one 256-byte chunk   [OK]
+  dispatch: and the tail past 256 was written   [OK]
+  dispatch: epoll_create1 291 -> 20   [OK]
+  dispatch: epoll_ctl 233 -> 21   [OK]
+  dispatch: epoll_pwait 281 -> 22   [OK]
+  dispatch: eventfd2 290 -> 19   [OK]
+  dispatch: 213 is not also a neutral-table number   [OK]
+  dispatch: 232 is not also a neutral-table number   [OK]
+  dispatch: timerfd_create 283 -> 85   [OK]
+  dispatch: timerfd_settime 286 -> 86   [OK]
+  dispatch: timerfd_gettime 287 -> 87   [OK]
+  dispatch: 434 is not a neutral-table number (shared-number dispatch owns it)   [OK]
+  dispatch: pidfd_open on an unknown pid is ESRCH   [OK]
+  dispatch: 424 is not a neutral-table number (shared-number dispatch owns it)   [OK]
+  dispatch: pidfd_send_signal on an unopened fd is EBADF   [OK]
+  dispatch: pidfd_open(O_CLOEXEC) is EINVAL   [OK]
+  dispatch: rt_sigsuspend 130 -> 133   [OK]
+  dispatch: rt_sigpending 127 -> 136   [OK]
+  dispatch: rt_sigsuspend with sigsetsize 4 is EINVAL   [OK]
+  dispatch: rt_sigpending with sigsetsize 16 is EINVAL   [OK]
+  dispatch: io_setup 206 -> 0   [OK]
+  dispatch: io_destroy 207 -> 1   [OK]
+  dispatch: io_getevents 208 -> 4   [OK]
+  dispatch: io_submit 209 -> 2   [OK]
+  dispatch: io_cancel 210 -> 3   [OK]
+  dispatch: msgget 68 -> 186   [OK]
+  dispatch: msgsnd 69 -> 189   [OK]
+  dispatch: msgrcv 70 -> 188   [OK]
+  dispatch: msgctl 71 -> 187   [OK]
+  dispatch: glue accepts msgget(IPC_PRIVATE)   [OK]
+  dispatch: glue accepts msgsnd   [OK]
+  dispatch: msgrcv returns the byte count   [OK]
+  dispatch: and the right mtype   [OK]
+  dispatch: and the right bytes   [OK]
+  dispatch: glue accepts msgctl(IPC_RMID)   [OK]
+  dispatch: mount 165 -> 40   [OK]
+  dispatch: umount2 166 -> 39   [OK]
+  dispatch: umount2("/") is EBUSY   [OK]
+  mount: probe directory created   [OK]
+  dispatch: glue accepts mount(tmpfs)   [OK]
+  mount: a file written after mounting lands on the new tmpfs   [OK]
+  mount: and reads back the exact bytes   [OK]
+  dispatch: glue accepts umount2   [OK]
+  mount: the file is gone once the tmpfs is unmounted   [OK]
+  mount: cleanup removes the probe directory   [OK]
+  dispatch: x86_64 88 is symlink(2) and succeeds   [OK]
+  dispatch: the link reads back its target length   [OK]
+  dispatch: and the target itself   [OK]
+  dispatch: stat (4) answers as newfstatat (262)   [OK]
+  dispatch: and fills the same struct stat   [OK]
+  dispatch: unlink removes the link   [OK]
+  dispatch: readlink on a missing path is ENOENT   [OK]
+  dispatch: readlink on a non-symlink is EINVAL, not ENOENT   [OK]
+  identity: the running task resolves to its process   [OK]
+  identity: per-call TSC ticks, per-CPU slot read (the old lookup) 1
+  identity: per-call TSC ticks, registered-process lookup 34
+  identity: added ticks per fault-path lookup 33
+  identity: every lookup was a cache hit, not a table scan   [OK]
+  identity: probe teardown leaks nothing   [OK]
+  ring3: processes spawned   [OK]
+  -- userspace output follows --
+    [ring3 A] round
+    [ring3 B] round
+    [ring3 A] round
+    [ring3 B] round
+    [ring3 A] round
+    [ring3 B] round
+  ring3: both spaces map the test VA   [OK]
+  ring3: same VA, different frames   [OK]
+  ring3: kernel space does not map it   [OK]
+  ring3: writes served   [OK]
+  ring3: processes interleaved   [OK]
+  ring3: address-space teardown leaks nothing   [OK]
+  preempt: processes spawned   [OK]
+  -- userspace output follows (no yields) --
+    [ring3 C] spinning, never yields
+    [ring3 C] spinning, never yields
+    [ring3 C] spinning, never yields
+    [ring3 D] spinning, never yields
+    [ring3 D] spinning, never yields
+    [ring3 D] spinning, never yields
+  preempt: writes served   [OK]
+  preempt: timer interleaved two non-yielding processes   [OK]
+  preempt: task switches observed between writes 1
+  preempt: teardown leaks nothing   [OK]
+  l0reg: the running root is published once processes have switched   [OK]
+  l0reg: a root no core runs is not live   [OK]
+  l0reg: four cores occupy four slots   [OK]
+  l0reg: the running root survives the probe   [OK]
+  smp:  cpu 1 tsc offset 481 cycles
+  smp:  cpu 1 online (lapic id 1)
+  smp:  cpu 2 tsc offset -3761 cycles
+  smp:  cpu 2 online (lapic id 2)
+  smp:  cpu 3 tsc offset 4925 cycles
+  smp:  cpu 3 online (lapic id 3)
+[bkls>] core=2 ticket=3583 serving=3582 owner=1 spins=1048576
+  smp:  cpu 4 tsc offset 1311 cycles
+  smp:  cpu 4 online (lapic id 4)
+  smp:  cpu 5 tsc offset 400 cycles
+  smp:  cpu 5 online (lapic id 5)
+  smp:  cpu 6 tsc offset -3835 cycles
+  smp:  cpu 6 online (lapic id 6)
+[bkls>] core=2 ticket=3583 serving=3582 owner=1 spins=2097152
+  smp:  cpu 7 tsc offset -3021 cycles
+  smp:  cpu 7 online (lapic id   smp:  8 cpus online
+7  )
+smp: secondaries online   [OK]
+  smp: online count agrees   [OK]
+  smp: spins until every secondary had ticked 687188
+  smp: every secondary takes timer interrupts   [OK]
+  smp: workers spawned   [OK]
+  smp: every worker finished   [OK]
+  smp: cpu mask the workers ran on 15
+  smp: workers ran on more than one core   [OK]
+  smp: most workers in flight at once 4
+  smp: two workers executed simultaneously   [OK]
+  smp: ticks on a cpu 23
+  smp: ticks on a cpu 4
+  smp: ticks on a cpu 4
+  smp: ticks on a cpu 4
+  smp: ticks on a cpu 4
+  smp: ticks on a cpu 4
+  smp: ticks on a cpu 4
+  smp: ticks on a cpu 3
+  shootdown: serviced on a cpu 1
+  shootdown: serviced on a cpu 1
+  shootdown: serviced on a cpu 1
+  shootdown: serviced on a cpu 1
+  shootdown: serviced on a cpu 1
+  shootdown: serviced on a cpu 1
+  shootdown: serviced on a cpu 1
+  shootdown: cpus that serviced the IPI 254
+  shootdown: every core acknowledged the IPI   [OK]
+  smp ring3: processes spawned   [OK]
+  -- userspace output follows (two cores) --
+    [ring3 E] spinning on some core
+    [ring3 F] spinning on some core
+    [ring3 E] spinning on some core
+    [ring3 F] spinning on some core
+    [ring3 E] spinning on some core
+    [ring3 F] spinning on some core
+  smp ring3: writes served   [OK]
+  smp ring3: cpu mask the writes came from 3
+  smp ring3: two processes ran on two cores   [OK]
+  smp ring3: teardown leaks nothing   [OK]
+  elf: rejects a non-ELF image   [OK]
+  elf: rejects ET_DYN   [OK]
+  elf: rejects a non-x86-64 machine   [OK]
+  elf: rejects ELF32   [OK]
+  elf: rejects a truncated image   [OK]
+  elf: rejected loads leak nothing   [OK]
+  elf: on-disk image size 13192
+  elf:  loading /bin/hello from ext2
+  elf: image came from the filesystem   [OK]
+  elf: a full-size argv builds a stack   [OK]
+  elf:   argc is the whole argv   [OK]
+  elf:   argv[0] reads back   [OK]
+  elf:   argv[MAX_ARGV-1] holds its own string   [OK]
+  elf:   argv is NULL-terminated   [OK]
+  elf:   the full-argv stack frees cleanly   [OK]
+  elf: image loaded   [OK]
+  elf: every PT_LOAD is mapped   [OK]
+  elf: image ends above its entry point   [OK]
+  elf: frames owned covers image and stack   [OK]
+  elf: entry point is e_entry   [OK]
+  elf: entry page is user-executable and not writable   [OK]
+  elf: stack page is user-writable and not executable   [OK]
+  elf: stack is above the image and mapped   [OK]
+  elf: process spawned   [OK]
+  -- userspace output follows (from an ELF image) --
+    [elf] loaded from a real ELF image
+  elf: program ran and reported every check   [OK]
+  elf: teardown leaks nothing   [OK]
+  thread: probe loaded   [OK]
+  thread: probe spawned   [OK]
+[threads] new high-water: 10 live user threads (terminated=0 free=502 ceiling=512)
+  thread: probe reported every check   [OK]
+  thread: no thread outlived the process   [OK]
+  thread: teardown leaks nothing   [OK]
+[threads] new high-water: 11 live user threads (terminated=0 free=501 ceiling=512)
+[threads] new high-water: 12 live user threads (terminated=0 free=500 ceiling=512)
+  kill: the probe's threads came up   [OK]
+  [signal] pid=13 killed by signal 9 (default action)
+kill: kill(pid, SIGKILL) is accepted[signal] pid=14 killed by signal 9 (default action)
+   [OK]
+  kill: the group finished   [OK]
+  kill: the group was gone within a second   [OK]
+  kill: no thread was terminated by a peer   [OK]
+  kill: every thread came down   [OK]
+  kill: the status is a SIGKILL death   [OK]
+  kill: a zombie still answers kill(pid, 0)   [OK]
+  kill: a zombie still counts for its process group   [OK]
+  kill: a reaped process group is ESRCH   [OK]
+  kill: teardown leaks nothing   [OK]
+[MM] fault REFUSED #3 va=0x0 why=no-region
+[T0.82] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.82] [sig!-at] no region covers 0x0 (1 regions)
+[T0.82] [sig!-at] no PTE for 0x0
+[MM] fault REFUSED #4 va=0x0 why=no-region
+[T0.83] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.83] [sig!-at] no region covers 0x0 (1 regions)
+[T0.83] [sig!-at] no PTE for 0x0
+[MM] fault REFUSED #5 va=0x0 why=no-region
+[T0.83] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.83] [sig!-at] no region covers 0x0 (1 regions)
+[T0.83] [sig!-at] no PTE for 0x0
+[MM] fault REFUSED #6 va=0x0 why=no-region
+[T0.84] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.84] [sig!-at] no region covers 0x0 (1 regions)
+[T0.84] [sig!-at] no PTE for 0x0
+[MM] fault REFUSED #7 va=0x0 why=no-region
+[T0.84] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.84] [sig!-at] no region covers 0x0 (1 regions)
+[T0.84] [sig!-at] no PTE for 0x0
+[MM] fault REFUSED #8 va=0x0 why=no-region
+[T0.84] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.85] [sig!-at] no region covers 0x0 (1 regions)
+[T0.85] [sig!-at] no PTE for 0x0
+[T0.85] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.85] [sig!-at] no region covers 0x0 (1 regions)
+[T0.85] [sig!-at] no PTE for 0x0
+[T0.85] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.85] [sig!-at] no region covers 0x0 (1 regions)
+[T0.85] [sig!-at] no PTE for 0x0
+[T0.85] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.86] [sig!-at] no region covers 0x0 (1 regions)
+[T0.86] [sig!-at] no PTE for 0x0
+[T0.86] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.86] [sig!-at] no region covers 0x0 (1 regions)
+[T0.86] [sig!-at] no PTE for 0x0
+[T0.86] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.86] [sig!-at] no region covers 0x0 (1 regions)
+[T0.86] [sig!-at] no PTE for 0x0
+[T0.86] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.87] [sig!-at] no region covers 0x0 (1 regions)
+[T0.87] [sig!-at] no PTE for 0x0
+[T0.87] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.87] [sig!-at] no region covers 0x0 (1 regions)
+[T0.87] [sig!-at] no PTE for 0x0
+[T0.87] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.87] [sig!-at] no region covers 0x0 (1 regions)
+[T0.87] [sig!-at] no PTE for 0x0
+[T0.88] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.88] [sig!-at] no region covers 0x0 (1 regions)
+[T0.88] [sig!-at] no PTE for 0x0
+[T0.88] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.88] [sig!-at] no region covers 0x0 (1 regions)
+[T0.88] [sig!-at] no PTE for 0x0
+[T0.88] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.88] [sig!-at] no region covers 0x0 (1 regions)
+[T0.89] [sig!-at] no PTE for 0x0
+[T0.89] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.89] [sig!-at] no region covers 0x0 (1 regions)
+[T0.89] [sig!-at] no PTE for 0x0
+[T0.89] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.89] [sig!-at] no region covers 0x0 (1 regions)
+[T0.89] [sig!-at] no PTE for 0x0
+[T0.89] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.89] [sig!-at] no region covers 0x0 (1 regions)
+[T0.90] [sig!-at] no PTE for 0x0
+[T0.90] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.90] [sig!-at] no region covers 0x0 (1 regions)
+[T0.90] [sig!-at] no PTE for 0x0
+[T0.90] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.90] [sig!-at] no region covers 0x0 (1 regions)
+[T0.90] [sig!-at] no PTE for 0x0
+[T0.90] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.91] [sig!-at] no region covers 0x0 (1 regions)
+[T0.91] [sig!-at] no PTE for 0x0
+[T0.91] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.91] [sig!-at] no region covers 0x0 (1 regions)
+[T0.91] [sig!-at] no PTE for 0x0
+[T0.91] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.91] [sig!-at] no region covers 0x0 (1 regions)
+[T0.91] [sig!-at] no PTE for 0x0
+[T0.91] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.92] [sig!-at] no region covers 0x0 (1 regions)
+[T0.92] [sig!-at] no PTE for 0x0
+[T0.92] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.92] [sig!-at] no region covers 0x0 (1 regions)
+[T0.92] [sig!-at] no PTE for 0x0
+[T0.92] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.92] [sig!-at] no region covers 0x0 (1 regions)
+[T0.92] [sig!-at] no PTE for 0x0
+[T0.93] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.93] [sig!-at] no region covers 0x0 (1 regions)
+[T0.93] [sig!-at] no PTE for 0x0
+[T0.93] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.93] [sig!-at] no region covers 0x0 (1 regions)
+[T0.93] [sig!-at] no PTE for 0x0
+[T0.93] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.93] [sig!-at] no region covers 0x0 (1 regions)
+[T0.93] [sig!-at] no PTE for 0x0
+[T0.94] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.94] [sig!-at] no region covers 0x0 (1 regions)
+[T0.94] [sig!-at] no PTE for 0x0
+[T0.94] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.94] [sig!-at] no region covers 0x0 (1 regions)
+[T0.94] [sig!-at] no PTE for 0x0
+[T0.94] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.94] [sig!-at] no region covers 0x0 (1 regions)
+[T0.95] [sig!-at] no PTE for 0x0
+[T0.95] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.95] [sig!-at] no region covers 0x0 (1 regions)
+[T0.95] [sig!-at] no PTE for 0x0
+[T0.95] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.95] [sig!-at] no region covers 0x0 (1 regions)
+[T0.95] [sig!-at] no PTE for 0x0
+[T0.95] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.95] [sig!-at] no region covers 0x0 (1 regions)
+[T0.96] [sig!-at] no PTE for 0x0
+[T0.96] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.96] [sig!-at] no region covers 0x0 (1 regions)
+[T0.96] [sig!-at] no PTE for 0x0
+[T0.96] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.96] [sig!-at] no region covers 0x0 (1 regions)
+[T0.96] [sig!-at] no PTE for 0x0
+[T0.96] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.97] [sig!-at] no region covers 0x0 (1 regions)
+[T0.97] [sig!-at] no PTE for 0x0
+[T0.97] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.97] [sig!-at] no region covers 0x0 (1 regions)
+[T0.97] [sig!-at] no PTE for 0x0
+[T0.97] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.97] [sig!-at] no region covers 0x0 (1 regions)
+[T0.97] [sig!-at] no PTE for 0x0
+[T0.97] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.98] [sig!-at] no region covers 0x0 (1 regions)
+[T0.98] [sig!-at] no PTE for 0x0
+[T0.98] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.98] [sig!-at] no region covers 0x0 (1 regions)
+[T0.98] [sig!-at] no PTE for 0x0
+[T0.98] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.98] [sig!-at] no region covers 0x0 (1 regions)
+[T0.98] [sig!-at] no PTE for 0x0
+[T0.99] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.99] [sig!-at] no region covers 0x0 (1 regions)
+[T0.99] [sig!-at] no PTE for 0x0
+[T0.99] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.99] [sig!-at] no region covers 0x0 (1 regions)
+[T0.99] [sig!-at] no PTE for 0x0
+[T0.99] [sig!] pid=17 task=8 sig=11 code=0x1 rip=0x40078a addr=0x0 -> handler 0x400130
+[T0.99] [sig!-at] no region covers 0x0 (1 regions)
+[T0.99] [sig!-at] no PTE for 0x0
+[signal] pid=18 killed by signal 9 (default action)
+  sigregs: the probe finished   [OK]
+  sigregs: rcx, r11 and the SSE/AVX file survive tick- and fault-time signals (exit 0)   [OK]
+  sigregs: teardown leaks nothing   [OK]
+  socketpair: x86_64 53 decodes to Socketpair   [OK]
+  socketpair: AF_UNIX/SOCK_STREAM pair created   [OK]
+  socketpair: two distinct descriptors   [OK]
+  socketpair: a write reaches b   [OK]
+  socketpair: b reads what a wrote   [OK]
+  socketpair: and the bytes match   [OK]
+  socketpair: b writes back to a   [OK]
+  socketpair: a reads it   [OK]
+  socketpair: and those bytes match too   [OK]
+  socketpair: closing one end   [OK]
+  socketpair: closing the other   [OK]
+[read-ebadf] fd-not-in-table pid=1 tid=0 fd=3 buf=0xffff800000286344
+  socketpair: a closed endpoint is EBADF   [OK]
+  socketpair: teardown leaks no frames   [OK]
+  socketpair: AF_INET is EAFNOSUPPORT   [OK]
+  fdprobe: spawned   [OK]
+[read-ebadf] fd-not-in-table pid=19 tid=8 fd=3 buf=0x7fffffffedc8
+    [fdprobe] file and memory syscalls exercised from ring 3
+  fdprobe: every syscall claim held   [OK]
+  fdprobe: teardown leaks nothing   [OK]
+  spawn: sys_spawn returned a handle   [OK]
+  spawn: pid is a real child pid   [OK]
+  spawn: child exited before its fd table was read; stdio checks skipped 0
+  spawn: the child's stdout came back through the channel   [OK]
+  spawn: waitpid reported the child's exit status   [OK]
+  spawn: reading the child's stdout after the reap is EBADF   [OK]
+  spawn: teardown leaks nothing   [OK]
+  winsize: spawned a child to describe a terminal to   [OK]
+  winsize: TIOCSWINSZ on the child's stdout is accepted   [OK]
+  winsize: it landed on the CHILD's terminal state (rows)   [OK]
+  winsize: and its columns   [OK]
+  winsize: and NOT on the caller's, which is where it used to go   [OK]
+  winsize: TIOCGWINSZ on a console fd succeeds   [OK]
+  winsize: and reports the tracked size, not a compiled-in 24x80   [OK]
+  winsize: an unreadable TIOCSWINSZ argument is EFAULT   [OK]
+  winsize: the parent's stdout is a ChildStdout naming this child   [OK]
+  winsize: and names nobody once the descriptor is closed   [OK]
+  session-term: spawned a pty child   [OK]
+  session-term: the child's ISIG is set though the console's is not   [OK]
+  session-term: the child going raw leaves the console's state alone   [OK]
+  wait4: no children -> ECHILD   [OK]
+  wait4: child spawned   [OK]
+  wait4: -1 reaps our own child by pid   [OK]
+  wait4: after the last reap -> ECHILD again   [OK]
+  console_notify: a zero-length message is EINVAL   [OK]
+  console_notify: an unreadable pointer is EFAULT   [OK]
+  busybox: spawned   [OK]
+  busybox: exited 0   [OK]
+  busybox: `uname -m` printed x86_64   [OK]
+  busybox: teardown leaks nothing   [OK]
+  execve: sh spawned   [OK]
+  execve: `sh -c "uname -a"` exited 0   [OK]
+  execve: the exec'd program's output came back   [OK]
+  execve: teardown leaks nothing (one child reaped, not two)   [OK]
+  fork: sh spawned   [OK]
+  fork: `sh -c "uname; echo DONE"` exited 0   [OK]
+  fork: the forked child's output came back   [OK]
+  fork: the parent shell finished the command list   [OK]
+  fork: teardown leaks nothing   [OK]
+  proc: `readlink /proc/self/exe` exited 0   [OK]
+  proc: and it names an absolute path   [OK]
+  proc: opening through /proc/self/exe reads the ELF it names   [OK]
+  cwd: `cd /proc && pwd` exited 0   [OK]
+  cwd: and pwd reports the moved directory   [OK]
+  cwd: forked child's pwd exited 0   [OK]
+  cwd: and the fork child inherited the chdir   [OK]
+  exec: 80 environment entries exited 0   [OK]
+  exec: and the program ran with them (MAX_ENVP is not a cargo-sized cap)   [OK]
+  exec: an argument past the old 512-byte cap exited 0   [OK]
+  exec: and the whole command line survived   [OK]
+  exec: a 400-argument command line exited 0   [OK]
+  exec: and the program ran   [OK]
+  exec: no /busybox, so the relative-exec probe below means something   [OK]
+  exec: `cd /bin && ./busybox` exited 0   [OK]
+  exec: a relative path resolves against cwd, not /   [OK]
+  chmod: `chmod 755 file` exited 0   [OK]
+  chmod: and the on-disk mode is 755   [OK]
+  redirect: `echo … > file` exited 0   [OK]
+  redirect: the redirected file exists   [OK]
+  redirect: the redirected bytes reached the file   [OK]
+  redirect: `>` for the append case exited 0   [OK]
+  redirect: `>>` kept the first line   [OK]
+  redirect: `>>` added the second   [OK]
+  redirect: `cmd | cmd` exited 0   [OK]
+  redirect: the piped bytes came out the far end   [OK]
+[threads] new high-water: 13 live user threads (terminated=1 free=498 ceiling=512)
+[threads] new high-water: 14 live user threads (terminated=1 free=497 ceiling=512)
+[threads] new high-water: 15 live user threads (terminated=6 free=491 ceiling=512)
+  redirect: a 12-stage pipeline exited 0   [OK]
+  redirect: the bytes survived 12 stages   [OK]
+[signal] pid=58 killed by signal 13 (default action)
+  redirect: `yes | head -n 1` terminates   [OK]
+  redirect: `>` truncates a longer file to just the new bytes   [OK]
+  redirect: nothing of the old contents survives the truncate   [OK]
+  redirect: a zero-byte `>` still creates the file   [OK]
+  redirect: and creates it empty   [OK]
+  redirect: `2>` creates its file even when nothing is written to it   [OK]
+  redirect: teardown leaks nothing   [OK]
+  sigsuspend: the shell exited 0   [OK]
+  sigsuspend: trap ran, wait said 138, and the mask was restored (trap ran again)   [OK]
+  closed stdin: the shell printed its prompt   [OK]
+  closed stdin: the parked shell saw EOF and exited   [OK]
+  usermode: the borrowed identity was reclaimed   [OK]
+  mmap: user pages demand-paged from a region 0
+  mmap: faults served from a file 0
+  mmap: pages filled from a file (readahead included) 0
+  mmap: demand faults a peer had already served 0
+  mmap: no file page was filled short   [OK]
+  net: netpoll skipped (no stack) 0
+  lapic: the clock advances once interrupts are enabled   [OK]
+[bkls>] core=8 ticket=1348028 serving=1348027 owner=1 spins=1048576
+  lapic: ticks per 50ms (expect 5) 5
+  lapic: the tick rate matches US_PER_TICK_TARGET within 2x   [OK]
+  sched: parks over the whole suite 4
+  sched: wakes over the whole suite 6
+  sched: backstop releases (0 is the healthy value) 1
+  sched: thread slots reaped 43
+  suite: guest microseconds elapsed 2255166
+  bkl: longest waiter spins this boot 2134489
+
+Akuma/amd64 self-test: 820 passed, 0 failed
+Akuma/amd64 — all self-tests passed
+
+                      =#=      .-
+                      +*#*:.:-**
+                      +%%#%##***
+                      +%%%#%%#**.
+                      +%@@@%%%+*:
+          :::::--=+++*%@%@%%%%*-
+     :-+##%%%%%%%%@%@#%%@%%%%##%+
+  .=##%%%%%%%%%@@@@@%#%%@%%%@@@%%-
+.*%%%%%%%@%%%%@%@@@@%%%%@%%%%%@@#-
+%@%%%%%%%%%%@%%%%%@@@%%%@@@@@%%%#+
+*%%%%%@%@@%@@@%%%%#%@@@@@@@%%@@%@@@*+--
+ ::=+*#@@@@@@@@@@@%%%%%%@%%@#----=**@%@#
+         .--+**%@@@@@%@@%%@@%*       :-.
+                  ::::---#@%%*
+
+  Akuma/amd64  0.0.10-amd64
+
+-- running /bin/busybox --
+| model                          |       size |     params | backend    | threads |            test |                  t/s |
+[HEAP] 13MB used (alloc=65536 bytes)
+[HEAP-R] 17MB used (realloc 18816->37632)
+[HEAP] 18MB used (alloc=65536 bytes)
+[HEAP-R] 22MB used (realloc 32->64)
+[HEAP] 23MB used (alloc=65536 bytes)
+[HEAP] 28MB used (alloc=65536 bytes)
+[HEAP] 33MB used (alloc=65536 bytes)
+[HEAP-R] 35MB used (realloc 12288->24576)
+[HEAP] 38MB used (alloc=65536 bytes)
+[HEAP] 43MB used (alloc=65536 bytes)
+[HEAP] 48MB used (alloc=65536 bytes)
+[HEAP] 53MB used (alloc=65536 bytes)
+[HEAP] 58MB used (alloc=65536 bytes)
+[HEAP] 63MB used (alloc=65536 bytes)
+[HEAP] 68MB used (alloc=65536 bytes)
+[HEAP-R] 69MB used (realloc 24576->49152)
+[HEAP] 73MB used (alloc=65536 bytes)
+[HEAP-R] 77MB used (realloc 1024->2048)
+[HEAP] 78MB used (alloc=65536 bytes)
+[HEAP] 83MB used (alloc=65536 bytes)
+[HEAP] 88MB used (alloc=65536 bytes)
+[HEAP] 93MB used (alloc=65536 bytes)
+[HEAP] 98MB used (alloc=65536 bytes)
+[HEAP] 103MB used (alloc=65536 bytes)
+[HEAP] 108MB used (alloc=65536 bytes)
+[HEAP] 113MB used (alloc=65536 bytes)
+[HEAP] 118MB used (alloc=65536 bytes)
+[HEAP] 123MB used (alloc=65536 bytes)
+[HEAP] 128MB used (alloc=65536 bytes)
+[HEAP] 133MB used (alloc=65536 bytes)
+[HEAP-R] 137MB used (realloc 2048->4096)
+[HEAP] 138MB used (alloc=65536 bytes)
+[HEAP] 143MB used (alloc=65536 bytes)
+[HEAP-R] 144MB used (realloc 4096->8192)
+[bkls>] core=1 ticket=1387310 serving=1387309 owner=8 spins=1048576
+[bkls>] core=1 ticket=1388248 serving=1388247 owner=8 spins=1048576
+[bkls>] core=6 ticket=1389202 serving=1389201 owner=8 spins=1048576
+[bkls>] core=6 ticket=1389202 serving=1389201 owner=8 spins=2097152
+[HEAP] 148MB used (alloc=65536 bytes)
+[bkls>] core=7 ticket=1389814 serving=1389813 owner=8 spins=1048576
+[bkls>] core=4 ticket=1390594 serving=1390593 owner=8 spins=1048576
+[bkls>] core=5 ticket=1392002 serving=1392001 owner=8 spins=1048576
+[bkls>] core=6 ticket=1392448 serving=1392447 owner=8 spins=1048576
+[HEAP-R] 152MB used (realloc 32->64)
+[threads] new high-water: 16 live user threads (terminated=0 free=496 ceiling=512)
+[threads] new high-water: 17 live user threads (terminated=0 free=495 ceiling=512)
+[threads] new high-water: 18 live user threads (terminated=0 free=494 ceiling=512)
+[threads] new high-water: 19 live user threads (terminated=0 free=493 ceiling=512)
+[MM] fault race #1 (va=0x1aed5b000) — page already served by a peer
+[MM] fault race #4096 (va=0x1ae9ff000) — page already served by a peer
+[bkls>] core=5 ticket=1408703 serving=1408702 owner=2 spins=1048576
+[bkls>] core=5 ticket=1408703 serving=1408702 owner=2 spins=2097152
+[HEAP] 153MB used (alloc=65536 bytes)
+[bkls>] core=1 ticket=1411461 serving=1411460 owner=7 spins=1048576
+[bkls>] core=1 ticket=1411461 serving=1411460 owner=7 spins=2097152
+[bkls>] core=1 ticket=1414675 serving=1414674 owner=6 spins=1048576
+[bkls>] core=1 ticket=1414675 serving=1414674 owner=6 spins=2097152
+[bkls>] core=7 ticket=1419615 serving=1419614 owner=8 spins=1048576
+[bkls>] core=7 ticket=1419615 serving=1419614 owner=8 spins=2097152
+[bkls>] core=1 ticket=1421346 serving=1421345 owner=2 spins=1048576
+[HEAP-R] 157MB used (realloc 32->64)
+[HEAP] 158MB used (alloc=8 bytes)
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --------------: | -------------------: |
+| lfm3 1.7B Q4_K - Medium        |   1.02 GiB |     1.73 B | CPU        |       8 |           pp256 |        387.35 ± 2.90 |
+[MM] fault race #8192 (va=0x1bb5b8000) — page already served by a peer
+| lfm3 1.7B Q4_K - Medium        |   1.02 GiB |     1.73 B | CPU        |       8 |           tg128 |         39.08 ± 0.36 |
+| model                          |       size |     params | backend    | threads | rpk |            test |                  t/s |
+[PSTATS] PID 1 (/bin/busybox) 27.86s: 56 syscalls (2/s) in_kernel=27448ms pmm=1176349free/1572605tot retired=0/0p pgfault=18(18pg) | wait4=4(27446ms) amd64_only=5(1ms) mmap=4(0ms) openat=1(0ms) fstatat=6(0ms) read=1(0ms) close=5(0ms) pipe2=2(0ms) rt_sigprocmask=9(0ms) nr139=2(0ms)
+[FAULTSTAT] n=241412 bkl_wait=80367ns service=27830ns
+[FAULTSTAT] max_wait=81550us max_service=79383us hist <1us:129609 <2:2481 <4:80424 <8:7849 <16:455 <32:552 <64:3932 <128:4125 <256:4829 <512:4761 <1ms:1974 <2ms:285 <4ms:92 <8ms:9 <16ms:13 more:22
+[FAULTSTAT] anonfault=1 filefault=1 filebatch=1 anon_unlocked=202580 file_unlocked=0 file_batch_pages=0 willneed_skipped_pages=536928
+[MUNMAPSTAT] n=3431 releases=489438 detach_us=4002 walk_us=102859 free_us=11363
+[BKLHOLD] spins fault=1336470138 irq=127455080 idle=3719988
+[FAULTSTAT] file_faults=19959 pages=275769 shared=1708 file_service=296659ns
+[IDLESTAT] halts=5076 shots=0 shot_ticks_credited=0
+[MM] fault race #12288 (va=0x17e983000) — page already served by a peer
+[MM] fault race #16384 (va=0x17ee62000) — page already served by a peer
+[MM] fault race #20480 (va=0x17f37a000) — page already served by a peer
+[MM] fault race #24576 (va=0x17f640000) — page already served by a peer
+| ------------------------------ | ---------: | ---------: | ---------- | ------: | --: | --------------: | -------------------: |
+| lfm3 1.7B Q4_K - Medium        |   1.02 GiB |     1.73 B | CPU        |       8 |   0 |           pp256 |        571.49 ± 3.86 |
+| lfm3 1.7B Q4_K - Medium        |   1.02 GiB |     1.73 B | CPU        |       8 |   0 |           tg128 |         39.44 ± 0.36 |
+BENCH-DONE
+
+-- init exited --

@@ -1,0 +1,25 @@
+00:18:16 smu_thermal=soc_c:46.62 gfx_c:46.00 skin_c:0.00 core_max_c:49.75 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:10984.0 fans_rpm=3850/3600
+00:18:21 smu_thermal=soc_c:59.00 gfx_c:51.25 skin_c:0.00 core_max_c:64.50 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:20626.0 fans_rpm=3900/3600
+00:18:28 smu_thermal=soc_c:63.62 gfx_c:59.25 skin_c:0.00 core_max_c:69.62 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:34189.0 fans_rpm=3800/3450
+00:18:34 smu_thermal=soc_c:72.00 gfx_c:62.75 skin_c:0.00 core_max_c:78.25 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:35290.0 fans_rpm=3700/3350
+00:18:41 smu_thermal=soc_c:74.75 gfx_c:65.88 skin_c:0.00 core_max_c:81.00 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:35641.0 fans_rpm=3950/3550
+00:18:47 smu_thermal=soc_c:73.38 gfx_c:67.62 skin_c:0.00 core_max_c:81.00 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:36018.0 fans_rpm=4300/4000
+00:18:53 smu_thermal=soc_c:77.12 gfx_c:69.00 skin_c:0.00 core_max_c:83.25 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:36096.0 fans_rpm=4300/4000
+00:18:59 smu_thermal=soc_c:75.75 gfx_c:70.25 skin_c:0.00 core_max_c:83.25 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:36597.0 fans_rpm=4350/4050
+00:19:05 smu_thermal=soc_c:67.75 gfx_c:66.62 skin_c:0.00 core_max_c:69.12 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:30303.0 fans_rpm=4300/4000
+00:19:11 smu_thermal=soc_c:61.62 gfx_c:61.12 skin_c:0.00 core_max_c:61.88 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:7759.0 fans_rpm=4300/4000
+00:19:17 smu_thermal=soc_c:57.88 gfx_c:57.00 skin_c:0.00 core_max_c:58.75 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:7710.0 fans_rpm=4300/4000
+00:19:22 smu_thermal=soc_c:55.25 gfx_c:55.25 skin_c:0.00 core_max_c:56.88 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:7488.0 fans_rpm=4300/4000
+00:19:27 smu_thermal=soc_c:53.12 gfx_c:52.88 skin_c:0.00 core_max_c:55.00 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:7186.0 fans_rpm=4350/4050
+00:19:33 smu_thermal=soc_c:51.50 gfx_c:51.50 skin_c:0.00 core_max_c:52.75 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:7096.0 fans_rpm=4300/4050
+00:19:38 smu_thermal=soc_c:50.50 gfx_c:50.12 skin_c:0.00 core_max_c:51.25 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:7027.0 fans_rpm=4350/4050
+00:19:43 smu_thermal=soc_c:49.12 gfx_c:48.75 skin_c:0.00 core_max_c:48.50 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:6901.0 fans_rpm=4350/4050
+00:19:49 smu_thermal=soc_c:48.12 gfx_c:47.88 skin_c:0.00 core_max_c:49.00 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:6979.0 fans_rpm=4350/4000
+00:19:54 smu_thermal=soc_c:47.62 gfx_c:47.38 skin_c:0.00 core_max_c:48.50 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:7324.0 fans_rpm=4350/4000
+00:19:59 smu_thermal=soc_c:46.62 gfx_c:46.00 skin_c:0.00 core_max_c:47.12 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:6998.0 fans_rpm=4350/4000
+00:20:05 smu_thermal=soc_c:46.12 gfx_c:45.50 skin_c:0.00 core_max_c:48.50 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:6816.0 fans_rpm=4350/4000
+00:20:10 smu_thermal=soc_c:45.88 gfx_c:45.12 skin_c:0.00 core_max_c:45.00 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:6801.0 fans_rpm=4300/4000
+00:20:15 smu_thermal=soc_c:44.88 gfx_c:44.62 skin_c:0.00 core_max_c:44.38 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:6726.0 fans_rpm=4300/4000
+00:20:21 smu_thermal=soc_c:44.62 gfx_c:44.12 skin_c:0.00 core_max_c:44.88 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:7201.0 fans_rpm=4350/4000
+00:20:26 smu_thermal=soc_c:44.38 gfx_c:44.12 skin_c:0.00 core_max_c:45.12 stapm:51 throttle:prochot:0,spl:0,fppt:0,sppt:0,thm_core:0,thm_gfx:0,thm_soc:0 | socket_mw:6885.0 fans_rpm=4300/4000
+00:20:31 guard exit

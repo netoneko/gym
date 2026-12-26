@@ -1,0 +1,33 @@
+== faults=0 Fri Dec 25 21:21:29 UTC 2026
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma-ff0.JlpMpL
+runs/20261225T212134Z-lfm3-yoga-akuma-ff0-llama-8-1838
+runs/20261225T212145Z-lfm3-yoga-akuma-ff0-llama-12-1888
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== faults=1 Fri Dec 25 21:21:56 UTC 2026
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma-ff1.oDkFlB
+runs/20261225T212201Z-lfm3-yoga-akuma-ff1-llama-8-1976
+runs/20261225T212212Z-lfm3-yoga-akuma-ff1-llama-12-2027
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== faults=0 Fri Dec 25 21:22:22 UTC 2026
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma-ff0.MfcHGD
+runs/20261225T212228Z-lfm3-yoga-akuma-ff0-llama-8-2115
+runs/20261225T212239Z-lfm3-yoga-akuma-ff0-llama-12-2165
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+== faults=1 Fri Dec 25 21:22:50 UTC 2026
+runs/models/LFM3-1.7B-Q4_K_M.gguf: OK
+Results directory runs/lfm3-yoga-akuma-ff1.jhiebD
+runs/20261225T212255Z-lfm3-yoga-akuma-ff1-llama-8-2237
+runs/20261225T212306Z-lfm3-yoga-akuma-ff1-llama-12-2287
+backend	threads	load_ms	context_ms	ttft_ms	prefill_tok_s	decode_tok_s
+experiments/lfm3-bench.sh: line 49: jq: command not found
+exit 127
+FFAB-DONE

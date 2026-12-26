@@ -1,0 +1,77 @@
+Q4_K_M server up
+ 1650 root      0:03 build/bin/llama-server -m /src/github.com/netoneko/gym-lfm3/runs/models/LFM3-1.7B-Q4_K_M.gguf -t 8 -tb 12 -c 32768 -np 2 -fa on -ctk q8_0 --jinja --host 0.0.0.0 --port 8080 --alias lfm3 --no-webui
+
+system-bg12000 r0 ic-0      reward=1 any=1 req=7 bash=6 wall=65.2s cache=10782/11264 out=2611 ctx=3087 compact=0 wait=0.0s
+system-bg12000 r0 ic-11     reward=1 any=1 req=3 bash=2 wall=14.1s cache=1524/1585 out=544 ctx=809 compact=0 wait=0.0s
+system-bg12000 r0 ic-12     reward=1 any=1 req=3 bash=2 wall=35.2s cache=1912/3087 out=1304 ctx=1580 compact=0 wait=0.0s
+system-bg12000 r0 ic-14     reward=0 any=0 req=6 bash=5 wall=62.2s cache=7984/8433 out=2490 ctx=3140 compact=0 wait=0.0s
+system-bg12000 r0 ic-17     reward=1 any=1 req=2 bash=1 wall=4.1s cache=543/620 out=144 ctx=426 compact=0 wait=0.0s
+system-bg12000 r0 ic-19     reward=0 any=1 req=5 bash=4 wall=34.2s cache=4007/4171 out=1386 ctx=1752 compact=0 wait=0.0s
+system-bg12000 r0 nl-12055  reward=1 any=1 req=2 bash=1 wall=4.1s cache=508/553 out=137 ctx=387 compact=0 wait=0.0s
+system-bg12000 r0 nl-12333  reward=1 any=1 req=2 bash=1 wall=7.1s cache=613/654 out=257 ctx=503 compact=0 wait=0.0s
+system-bg12000 r0 nl-292    reward=1 any=1 req=2 bash=1 wall=6.1s cache=533/591 out=195 ctx=458 compact=0 wait=0.0s
+system-bg12000 r0 nl-905    reward=1 any=1 req=2 bash=1 wall=14.1s cache=974/1017 out=577 ctx=825 compact=0 wait=0.0s
+system-bg12000 r0 nl-944    reward=1 any=1 req=2 bash=1 wall=4.1s cache=511/556 out=138 ctx=388 compact=0 wait=0.0s
+system-bg12000 r0 nl-993    reward=1 any=1 req=2 bash=1 wall=5.1s cache=571/615 out=183 ctx=432 compact=0 wait=0.0s
+system-bg12000 r0 skip-0    reward=1 any=1 req=1 bash=0 wall=3.1s cache=206/227 out=77 ctx=304 compact=0 wait=0.0s
+system-bg12000 r0 skip-1    reward=1 any=1 req=1 bash=0 wall=3.1s cache=206/227 out=90 ctx=317 compact=0 wait=0.0s
+system-bg12000 r0 skip-2    reward=1 any=1 req=1 bash=0 wall=8.1s cache=206/225 out=319 ctx=544 compact=0 wait=0.0s
+system-bg12000 r0 skip-3    reward=1 any=1 req=1 bash=0 wall=3.1s cache=206/228 out=108 ctx=336 compact=0 wait=0.0s
+system-bg12000 r1 ic-0      reward=0 any=0 req=7 bash=6 wall=69.2s cache=14066/14526 out=2777 ctx=3437 compact=0 wait=0.0s
+system-bg12000 r1 ic-11     reward=1 any=1 req=3 bash=2 wall=22.1s cache=2313/2357 out=926 ctx=1191 compact=0 wait=0.0s
+system-bg12000 r1 ic-12     reward=1 any=1 req=11 bash=10 wall=51.2s cache=14785/15979 out=1865 ctx=2570 compact=0 wait=0.0s
+system-bg12000 r1 ic-14     reward=1 any=1 req=4 bash=3 wall=32.2s cache=3455/3730 out=1292 ctx=1770 compact=0 wait=0.0s
+system-bg12000 r1 ic-17     reward=1 any=1 req=2 bash=1 wall=4.1s cache=578/622 out=145 ctx=427 compact=0 wait=0.0s
+system-bg12000 r1 ic-19     reward=1 any=1 req=7 bash=6 wall=46.2s cache=6749/7464 out=1788 ctx=2184 compact=0 wait=0.0s
+system-bg12000 r1 nl-12055  reward=1 any=1 req=2 bash=1 wall=4.1s cache=508/553 out=137 ctx=387 compact=0 wait=0.0s
+system-bg12000 r1 nl-12333  reward=1 any=1 req=2 bash=1 wall=8.1s cache=633/674 out=317 ctx=563 compact=0 wait=0.0s
+system-bg12000 r1 nl-292    reward=1 any=1 req=2 bash=1 wall=4.1s cache=511/554 out=127 ctx=390 compact=0 wait=0.0s
+system-bg12000 r1 nl-905    reward=1 any=1 req=11 bash=10 wall=113.2s cache=29971/30231 out=4475 ctx=4931 compact=0 wait=0.0s
+system-bg12000 r1 nl-944    reward=1 any=1 req=2 bash=1 wall=4.1s cache=511/556 out=138 ctx=388 compact=0 wait=0.0s
+system-bg12000 r1 nl-993    reward=1 any=1 req=2 bash=1 wall=5.1s cache=571/615 out=183 ctx=432 compact=0 wait=0.0s
+system-bg12000 r1 skip-0    reward=1 any=1 req=1 bash=0 wall=3.1s cache=206/227 out=101 ctx=328 compact=0 wait=0.0s
+system-bg12000 r1 skip-1    reward=1 any=1 req=1 bash=0 wall=2.1s cache=206/227 out=73 ctx=300 compact=0 wait=0.0s
+system-bg12000 r1 skip-2    reward=1 any=1 req=1 bash=0 wall=3.1s cache=206/225 out=86 ctx=311 compact=0 wait=0.0s
+system-bg12000 r1 skip-3    reward=1 any=1 req=1 bash=0 wall=2.1s cache=206/228 out=75 ctx=303 compact=0 wait=0.0s
+Q3_K_M server up
+ 3647 root      0:18 build/bin/llama-server -m /src/github.com/netoneko/gym-lfm3/runs/models/LFM3-1.7B-Q3_K_M.gguf -t 8 -tb 12 -c 32768 -np 2 -fa on -ctk q8_0 --jinja --host 0.0.0.0 --port 8080 --alias lfm3 --no-webui
+
+system-bg12000 r0 ic-0      reward=1 any=1 req=2 bash=1 wall=35.2s cache=1248/1498 out=1551 ctx=1800 compact=0 wait=0.0s
+system-bg12000 r0 ic-11     reward=1 any=1 req=4 bash=3 wall=29.1s cache=4175/4260 out=1270 ctx=1558 compact=0 wait=0.0s
+system-bg12000 r0 ic-12     reward=1 any=1 req=4 bash=3 wall=57.2s cache=5079/7022 out=2262 ctx=2565 compact=0 wait=0.0s
+system-bg12000 r0 ic-14     reward=1 any=1 req=5 bash=4 wall=88.2s cache=7964/8127 out=3788 ctx=4153 compact=0 wait=0.0s
+system-bg12000 r0 ic-17     reward=1 any=1 req=2 bash=1 wall=10.1s cache=591/668 out=409 ctx=691 compact=0 wait=0.0s
+system-bg12000 r0 ic-19     reward=1 any=1 req=10 bash=9 wall=104.2s cache=16275/16549 out=4319 ctx=4790 compact=0 wait=0.0s
+system-bg12000 r0 nl-12055  reward=1 any=1 req=2 bash=1 wall=9.3s cache=639/684 out=352 ctx=602 compact=0 wait=0.0s
+system-bg12000 r0 nl-12333  reward=1 any=1 req=2 bash=1 wall=8.3s cache=647/688 out=333 ctx=579 compact=0 wait=0.0s
+system-bg12000 r0 nl-292    reward=1 any=1 req=2 bash=1 wall=4.3s cache=501/559 out=140 ctx=403 compact=0 wait=0.0s
+system-bg12000 r0 nl-905    reward=1 any=1 req=2 bash=1 wall=31.3s cache=1636/1679 out=1355 ctx=1603 compact=0 wait=0.0s
+system-bg12000 r0 nl-944    reward=1 any=1 req=2 bash=1 wall=4.2s cache=506/551 out=113 ctx=363 compact=0 wait=0.0s
+system-bg12000 r0 nl-993    reward=1 any=1 req=2 bash=1 wall=9.2s cache=651/695 out=380 ctx=629 compact=0 wait=0.0s
+system-bg12000 r0 skip-0    reward=1 any=1 req=1 bash=0 wall=7.2s cache=206/227 out=303 ctx=530 compact=0 wait=0.0s
+system-bg12000 r0 skip-1    reward=1 any=1 req=1 bash=0 wall=4.1s cache=206/227 out=164 ctx=391 compact=0 wait=0.0s
+system-bg12000 r0 skip-2    reward=1 any=1 req=1 bash=0 wall=4.2s cache=206/225 out=136 ctx=361 compact=0 wait=0.0s
+system-bg12000 r0 skip-3    reward=1 any=1 req=1 bash=0 wall=5.1s cache=206/228 out=193 ctx=421 compact=0 wait=0.0s
+system-bg12000 r1 ic-0      reward=1 any=1 req=2 bash=1 wall=20.1s cache=934/978 out=855 ctx=1104 compact=0 wait=0.0s
+system-bg12000 r1 ic-11     reward=1 any=1 req=2 bash=1 wall=8.2s cache=690/731 out=318 ctx=564 compact=0 wait=0.0s
+system-bg12000 r1 ic-12     reward=0 any=0 req=15 bash=14 wall=137.3s cache=53914/55676 out=5244 ctx=6114 compact=0 wait=0.0s
+system-bg12000 r1 ic-14     reward=1 any=1 req=3 bash=2 wall=41.4s cache=1530/2366 out=1713 ctx=2002 compact=0 wait=0.0s
+system-bg12000 r1 ic-17     reward=1 any=1 req=2 bash=1 wall=7.1s cache=626/670 out=255 ctx=537 compact=0 wait=0.0s
+system-bg12000 r1 ic-19     reward=0 any=1 req=9 bash=8 wall=105.2s cache=18545/18779 out=4332 ctx=4764 compact=0 wait=0.0s
+system-bg12000 r1 nl-12055  reward=1 any=1 req=2 bash=1 wall=8.1s cache=596/628 out=310 ctx=560 compact=0 wait=0.0s
+system-bg12000 r1 nl-12333  reward=1 any=1 req=2 bash=1 wall=9.1s cache=687/714 out=353 ctx=599 compact=0 wait=0.0s
+system-bg12000 r1 nl-292    reward=1 any=1 req=2 bash=1 wall=5.1s cache=501/559 out=158 ctx=421 compact=0 wait=0.0s
+system-bg12000 r1 nl-905    reward=1 any=1 req=2 bash=1 wall=16.1s cache=1030/1073 out=669 ctx=917 compact=0 wait=0.0s
+system-bg12000 r1 nl-944    reward=1 any=1 req=2 bash=1 wall=6.1s cache=507/552 out=239 ctx=489 compact=0 wait=0.0s
+system-bg12000 r1 nl-993    reward=1 any=1 req=2 bash=1 wall=12.1s cache=655/699 out=514 ctx=763 compact=0 wait=0.0s
+system-bg12000 r1 skip-0    reward=1 any=1 req=1 bash=0 wall=5.1s cache=223/227 out=211 ctx=438 compact=0 wait=0.0s
+system-bg12000 r1 skip-1    reward=1 any=1 req=1 bash=0 wall=4.1s cache=206/227 out=155 ctx=382 compact=0 wait=0.0s
+system-bg12000 r1 skip-2    reward=1 any=1 req=1 bash=0 wall=5.1s cache=206/225 out=198 ctx=423 compact=0 wait=0.0s
+system-bg12000 r1 skip-3    reward=1 any=1 req=1 bash=0 wall=4.1s cache=224/228 out=160 ctx=388 compact=0 wait=0.0s
+Q2_K server up
+ 6019 root      0:11 build/bin/llama-server -m /src/github.com/netoneko/gym-lfm3/runs/models/LFM3-1.7B-Q2_K.gguf -t 8 -tb 12 -c 32768 -np 2 -fa on -ctk q8_0 --jinja --host 0.0.0.0 --port 8080 --alias lfm3 --no-webui
+
+system-bg12000 r0 ic-0      reward=0 any=0 req=1 bash=0 wall=82.2s cache=0/228 out=4204 ctx=4432 compact=0 wait=0.0s
+system-bg12000 r0 ic-11     reward=0 any=0 req=1 bash=0 wall=133.2s cache=206/227 out=6570 ctx=6797 compact=0 wait=0.0s
+system-bg12000 r0 ic-12     reward=0 any=0 req=1 bash=0 wall=136.2s cache=206/235 out=6686 ctx=6921 compact=0 wait=0.0s
+system-bg12000 r0 ic-14     reward=0 any=0 req=1 bash=0 wall=123.2s cache=206/229 out=6118 ctx=6347 compact=0 wait=0.0s

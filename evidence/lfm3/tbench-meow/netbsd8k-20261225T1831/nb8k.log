@@ -1,0 +1,10 @@
+system r0 netbsd    reward=0 any=1 req=8 bash=7 wall=111.2s cache=24381/28322 out=3304 ctx=7238 compact=0 wait=0.0s
+system-sum6000 r0 netbsd    reward=0 any=0 req=40 bash=39 wall=900.1s cache=122371/140113 out=7960 ctx=7380 compact=3 wait=0.0s
+system-bg6000 r0 netbsd    reward=0 any=1 req=13 bash=12 wall=87.3s cache=33924/36336 out=2776 ctx=5382 compact=0 wait=0.0s
+system-bg6000 r1 netbsd    reward=0 any=1 req=40 bash=39 wall=900.0s cache=116936/134986 out=5786 ctx=6833 compact=3 wait=42.3s
+system-sum6000 r1 netbsd    reward=0 any=0 req=40 bash=39 wall=610.0s cache=109620/131991 out=8323 ctx=7345 compact=4 wait=0.0s
+system r1 netbsd    reward=1 any=1 req=21 bash=20 wall=143.2s cache=74856/78681 out=4159 ctx=8192 compact=0 wait=0.0s
+system r2 netbsd    reward=0 any=1 req=16 bash=15 wall=608.1s cache=47307/52343 out=3055 ctx=8077 compact=0 wait=0.0s
+system-sum6000 r2 netbsd    reward=0 any=0 req=21 bash=20 wall=397.4s cache=53270/70322 out=5898 ctx=7754 compact=3 wait=0.0s
+system-bg6000 r2 netbsd    reward=0 any=1 req=26 bash=25 wall=241.3s cache=62085/76642 out=4755 ctx=6292 compact=3 wait=42.7s
+NB8K-DONE

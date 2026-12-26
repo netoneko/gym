@@ -1,0 +1,27 @@
+processing request...
+Print the last 10 lines of the file /testbed/dir3/subdir1/subsubdir1/textfile3.txt
+executing bash with arguments {'command': 'tail -n 10 /testbed/dir3/subdir1/subsubdir1/textfile3.txt'}
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+Exit status: 0
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+shutting down...
+/usr/lib/python3/dist-packages/requests/__init__.py:87: RequestsDependencyWarning: urllib3 (1.26.5) or chardet (5.2.0) doesn't match a supported version!
+  warnings.warn("urllib3 ({}) or chardet ({}) doesn't match a supported "

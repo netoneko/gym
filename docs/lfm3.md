@@ -162,6 +162,22 @@ row entirely on the CPU. Output: [gpu/llama-bench-b13710.md](../evidence/lfm3/gp
 Power was not measured. Akuma has no GPU driver, so this is a Linux-only number: the size of the gain a
 compute path on Akuma could reach.
 
+### HRX (2026-12-26)
+
+llama.cpp's HRX backend (AMD's HRX runtime v0.2.0 and the Loom JIT: no Vulkan, Mesa or ROCm, only `/dev/kfd`
+and the render node) needed a three-line patch to accept `gfx1153`, now on the fork's `akuma` branch
+(877d0cb3c). Same machine and flags, A/B/A in one boot. Output: [gpu/hrx-2026-12-26/](../evidence/lfm3/gpu/hrx-2026-12-26).
+
+| llama-bench, 840M, all layers | pp512 | pp2048 | tg128 |
+|---|---:|---:|---:|
+| Vulkan b13710 | 695 | 688 | 65.9 |
+| HRX (akuma 877d0cb3c) | 134 | 127 | 31.3 |
+| Vulkan b13710 again | 697 | 684 | 66.8 |
+
+HRX is correct (greedy text matches the CPU for ~30 tokens, then both stay fluent) but runs at 19% of Vulkan's
+prefill and 47% of its decode. Its whole run uses 17 distinct ioctls; the steady state is `AMDKFD_IOC_WAIT_EVENTS`,
+6633 calls for 80 tokens, so the CPU waits on the GPU many times per token.
+
 ## A tool-calling task for scale
 
 To set a reference for a small research task with tool calls, GLM-5.3-Flash (z.ai) ran under `meow.py` with

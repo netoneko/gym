@@ -1,0 +1,28 @@
+--- a/ggml/src/ggml-hrx/ggml-hrx-arch.cpp
++++ b/ggml/src/ggml-hrx/ggml-hrx-arch.cpp
+@@ -81,6 +81,7 @@
+     { "gfx1150", "gfx1150", true, GGML_HRX_MATRIX_OP_WMMA_GFX11, GGML_HRX_WG_32BIT, GGML_HRX_WG_32BIT, &ggml_hrx_tune_rdna3_5 },
+     { "gfx1151", "gfx1151", true, GGML_HRX_MATRIX_OP_WMMA_GFX11, GGML_HRX_WG_32BIT, GGML_HRX_WG_32BIT, &ggml_hrx_tune_rdna3_5 },
+     { "gfx1152", "gfx1152", true, GGML_HRX_MATRIX_OP_WMMA_GFX11, GGML_HRX_WG_32BIT, GGML_HRX_WG_32BIT, &ggml_hrx_tune_rdna3_5 },
++    { "gfx1153", "gfx1153", true, GGML_HRX_MATRIX_OP_WMMA_GFX11, GGML_HRX_WG_32BIT, GGML_HRX_WG_32BIT, &ggml_hrx_tune_rdna3_5 },
+     // RDNA4. Only gfx1201 is tuned.
+     { "gfx1200", "gfx1200", true, GGML_HRX_MATRIX_OP_WMMA_GFX12, GGML_HRX_WG_32BIT, GGML_HRX_WG_16BIT, &ggml_hrx_tune_rdna4 },
+     { "gfx1201", "gfx1201", true, GGML_HRX_MATRIX_OP_WMMA_GFX12, GGML_HRX_WG_32BIT, GGML_HRX_WG_16BIT, &ggml_hrx_tune_gfx1201 },
+--- a/ggml/src/ggml-hrx/kernels/kernels.cmake
++++ b/ggml/src/ggml-hrx/kernels/kernels.cmake
+@@ -28,4 +28,4 @@
+ )
+ 
+ # The device architectures. Each one gets a .loomb file of its target records. The names must match the loom_target values in ggml-hrx-arch.cpp.
+-ggml_hrx_kernel_targets(gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1200 gfx1201)
++ggml_hrx_kernel_targets(gfx1100 gfx1101 gfx1102 gfx1103 gfx1150 gfx1151 gfx1152 gfx1153 gfx1200 gfx1201)
+--- a/ggml/src/ggml-hrx/kernels.h
++++ b/ggml/src/ggml-hrx/kernels.h
+@@ -179,6 +179,7 @@
+     { "gfx1150", ggml_hrx_target_gfx1150, sizeof(ggml_hrx_target_gfx1150) },
+     { "gfx1151", ggml_hrx_target_gfx1151, sizeof(ggml_hrx_target_gfx1151) },
+     { "gfx1152", ggml_hrx_target_gfx1152, sizeof(ggml_hrx_target_gfx1152) },
++    { "gfx1153", ggml_hrx_target_gfx1153, sizeof(ggml_hrx_target_gfx1153) },
+     { "gfx1200", ggml_hrx_target_gfx1200, sizeof(ggml_hrx_target_gfx1200) },
+     { "gfx1201", ggml_hrx_target_gfx1201, sizeof(ggml_hrx_target_gfx1201) },
+ };

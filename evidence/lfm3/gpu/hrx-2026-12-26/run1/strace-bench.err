@@ -1,0 +1,6 @@
+ggml_hrx_build_kernel: there is no Loom target file for gfx1153
+ggml_backend_hrx_graph_compute: failed to run node 2 (GET_ROWS, node_8)
+graph_compute: ggml_backend_sched_graph_compute_async failed with error -1
+process_ubatch: failed to compute graph, compute status: -1
+test_prompt: failed to decode prompt batch, res = -3
+llama_bench: error: failed to run prompt warmup

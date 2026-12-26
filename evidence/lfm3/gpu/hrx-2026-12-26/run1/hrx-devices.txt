@@ -1,0 +1,2 @@
+Available devices:
+  HRX0: AMD Radeon 840M Graphics (gfx1153) (15298 MiB, 15298 MiB free)

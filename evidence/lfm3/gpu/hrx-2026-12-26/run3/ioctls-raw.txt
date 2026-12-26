@@ -1,0 +1,22 @@
+     1  kfd        kfd nr 0x1                              0.0 ms  first 16:26:29.721263
+     1  renderD128 DRM_IOCTL_VERSION                       0.0 ms  first 16:26:29.722321
+     7  renderD128 DRM_AMDGPU_INFO                         2.1 ms  first 16:26:29.722337
+     2  renderD128 DRM_AMDGPU_CTX                          0.0 ms  first 16:26:29.723098
+     1  renderD128 DRM_AMDGPU_GEM_CREATE                   0.0 ms  first 16:26:29.723115
+     1  renderD128 DRM_AMDGPU_GEM_MMAP                     0.0 ms  first 16:26:29.723139
+     1  renderD128 DRM_AMDGPU_GEM_VA                       0.0 ms  first 16:26:29.723176
+     1  renderD128 DRM_AMDGPU_CS                           0.0 ms  first 16:26:29.723188
+     1  renderD128 DRM_AMDGPU_WAIT_CS                      0.2 ms  first 16:26:29.723229
+     1  kfd        kfd nr 0x15                             0.0 ms  first 16:26:29.723442
+     1  renderD128 DRM_IOCTL_GEM_CLOSE                     0.0 ms  first 16:26:29.723496
+    76  kfd        kfd nr 0x16                             2.1 ms  first 16:26:29.724920
+    76  kfd        kfd nr 0x18                             0.8 ms  first 16:26:29.724945
+     4  kfd        kfd nr 0x8                              0.0 ms  first 16:26:29.725060
+    50  kfd        kfd nr 0x24                             0.4 ms  first 16:26:29.725684
+     5  kfd        kfd nr 0x2                              1.6 ms  first 16:26:29.726072
+  6633  kfd        kfd nr 0xc                           1578.2 ms  first 16:26:29.730513
+    75  kfd        kfd nr 0x19                            14.2 ms  first 16:26:30.269412
+    75  kfd        kfd nr 0x17                             0.7 ms  first 16:26:30.269598
+     2  kfd        kfd nr 0xa                              0.0 ms  first 16:26:32.146912
+     5  kfd        kfd nr 0x3                              1.3 ms  first 16:26:32.151872
+     2  kfd        kfd nr 0x9                              0.0 ms  first 16:26:32.153812

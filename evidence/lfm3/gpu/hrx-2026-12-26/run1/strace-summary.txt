@@ -1,0 +1,51 @@
+% time     seconds  usecs/call     calls    errors syscall
+------ ----------- ----------- --------- --------- -----------------------
+ 44.78    0.261526         998       262        32 futex
+ 24.73    0.144409       36102         4           io_uring_enter
+ 24.64    0.143911         508       283         1 ioctl
+  5.22    0.030479         380        80           munmap
+  0.12    0.000713           0      2150           read
+  0.12    0.000706           2       246        44 openat
+  0.09    0.000552           2       197           mmap
+  0.08    0.000477           0       545        39 newfstatat
+  0.05    0.000319           1       229           close
+  0.03    0.000146           1        85           getdents64
+  0.02    0.000102           1        99           fstat
+  0.01    0.000078           3        22           mprotect
+  0.01    0.000070           0       402           brk
+  0.01    0.000068           0        86           fcntl
+  0.01    0.000064          16         4           clone3
+  0.01    0.000056           5        10           io_uring_register
+  0.01    0.000044           2        17           readlinkat
+  0.01    0.000042           2        17           rt_sigprocmask
+  0.01    0.000030          15         2           io_uring_setup
+  0.00    0.000029           7         4           prctl
+  0.00    0.000020           4         5           set_robust_list
+  0.00    0.000019           1        10           gettid
+  0.00    0.000018           3         5           rseq
+  0.00    0.000017           0        18           readlink
+  0.00    0.000012           0        18           getcwd
+  0.00    0.000011           2         4           sched_setaffinity
+  0.00    0.000010           2         5           madvise
+  0.00    0.000008           1         8           write
+  0.00    0.000008           4         2           eventfd2
+  0.00    0.000008           2         4           faccessat2
+  0.00    0.000005           0         7           lseek
+  0.00    0.000004           4         1           sched_getscheduler
+  0.00    0.000004           4         1           sched_getaffinity
+  0.00    0.000003           3         1           sched_setscheduler
+  0.00    0.000003           3         1           sched_get_priority_max
+  0.00    0.000003           3         1           sched_get_priority_min
+  0.00    0.000002           0         4           sysinfo
+  0.00    0.000002           2         1           arch_prctl
+  0.00    0.000002           2         1           prlimit64
+  0.00    0.000002           2         1           getrandom
+  0.00    0.000001           1         1           rt_sigaction
+  0.00    0.000001           1         1           sched_getparam
+  0.00    0.000001           1         1           set_tid_address
+  0.00    0.000000           0         2           pread64
+  0.00    0.000000           0         1         1 access
+  0.00    0.000000           0         1           execve
+  0.00    0.000000           0         1           fadvise64
+------ ----------- ----------- --------- --------- -----------------------
+100.00    0.583985         120      4850       117 total

@@ -387,6 +387,14 @@ Once the GPU driver supports reliable inference:
 8. Optimize agent behavior and model weights to reduce unnecessary generation without sacrificing success.
 9. Produce context, generation-throughput, power and BPM waveforms from actual telemetry.
 
+Candidate long-running verification tasks (verified work, checked from outside the agent):
+
+- Download the Eurobeat track *Back on the Rocks* from YouTube, on Akuma. The agent has to find the video, get or
+  build a downloader (`yt-dlp` via `apk`, or by hand), get past format selection and network errors, and extract the
+  audio. Verified by the file: present, a plausible duration, decodable audio. It touches search, package
+  management, networking, long transfers and media tooling in one task, and the result plays during the rollover
+  (§ 9). Keep the copy for personal use, and check the upload's licence before sharing it.
+
 The eventual research question is whether an entire computational system can be optimized jointly for verified
 autonomous work per unit of energy.
 

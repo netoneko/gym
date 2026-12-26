@@ -76,3 +76,16 @@ pp512: OpenMP t12 264.6; no OpenMP t6 strict 285.6, t8 281 ± 18, t12 265.2, **t
 `experiments/llama-serve/serve-q.sh` now runs `-t 6 -C 3f --cpu-strict 1 -tb 11 -Cb fff
 --cpu-strict-batch 0` from the no-OpenMP build. Same 1424-token request: old 199 / 41.3, new
 262 / 44.4 tok/s (prefill / decode).
+
+## Linux with and without OpenMP (04:00)
+
+Pop, performance profile, Akuma's musl binaries through p5's loader, llama-bench tg128, same boot:
+
+| placement | Linux no OpenMP | Linux OpenMP | Akuma no OpenMP | Akuma vs Linux (no OpenMP) |
+|---|---|---|---|---|
+| t4 on 2-5 | 49.66 ± 1.02 | 48.75 ± 0.91 | 46.88 | -5.6 % |
+| t6 one per core (0-5) | 50.45 ± 0.65 | 51.47 ± 0.42 | 49.85 | -1.2 % |
+| t6 free | 51.54 ± 0.12 | 51.62 ± 0.03 | 48.71 | -5.5 % |
+| t8 free | 49.85 ± 2.16 | 49.49 ± 2.86 | 48.01 | -3.7 % |
+
+OpenMP costs Linux nothing; on Akuma it cost 4 tok/s. Best against best: Akuma 49.85 vs Linux 51.6, 3.4 %.

@@ -70,3 +70,25 @@ the MIT uapi headers `linux/kfd_ioctl.h` and `drm/amdgpu_drm.h`. First-use order
 plus warmup, i.e. the CPU sleeps on a GPU completion event many times per token. That is the obvious
 suspect for HRX's tg128 being half of Vulkan's. Not yet measured: the ALLOC flags (VRAM/GTT/USERPTR) — the
 strace has pointers, not the structs.
+
+## The Vulkan side (vulkan-strace/, same pp64 + tg16 run on b13710)
+
+Vulkan (RADV) never opens `/dev/kfd`. Everything goes through the render node (`ioctls-raw.txt`; the
+`amdgpu nr 0xNN` rows are DRM core sync-object calls, named from the MIT `drm/drm.h`):
+
+| calls | ioctl | total |
+|---:|---|---:|
+| 6 / 3 | DRM VERSION / GET_CAP | |
+| 67 | AMDGPU_INFO | 0.6 ms |
+| 1 | AMDGPU_CTX | |
+| 154 / 153 / 301 / 147 | GEM_CREATE / GEM_MMAP / GEM_VA / GEM_CLOSE | 20.4 ms |
+| **1437** | **AMDGPU_CS** (command submission) | 10.4 ms |
+| 14 / 11 | SYNCOBJ_CREATE (0xbf) / DESTROY (0xc0) | |
+| **6212** | **SYNCOBJ_WAIT (0xc3)**, 6166 of them return ETIME (zero-timeout polls) | 284 ms |
+| 1264 | SYNCOBJ_TIMELINE_WAIT (0xca) | 3.7 ms |
+| 45 / 26 | SYNCOBJ_RESET (0xc4) / TRANSFER (0xcc) | |
+| 1 + 1 | udmabuf create, a dma-buf sync | |
+
+Both runtimes synchronise thousands of times per 80 tokens. RADV polls (a zero-timeout wait costs ~46 us)
+and blocks rarely; HRX blocks in `WAIT_EVENTS` (6633 calls, 1578 ms). RADV also loads `libdrm_amdgpu` and
+`libLLVM.so.20.1`.

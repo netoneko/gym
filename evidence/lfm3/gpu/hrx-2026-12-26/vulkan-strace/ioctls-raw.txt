@@ -1,0 +1,17 @@
+     1  udmabuf    0x40187542                              0.0 ms  first 16:31:25.439167
+     1  dmabuf:    0xc0086202                              0.0 ms  first 16:31:25.439270
+     6  renderD128 DRM_IOCTL_VERSION                       0.0 ms  first 16:31:25.440386
+    67  renderD128 DRM_AMDGPU_INFO                         0.6 ms  first 16:31:25.443879
+     3  renderD128 DRM_IOCTL_GET_CAP                       0.0 ms  first 16:31:25.444154
+    14  renderD128 amdgpu nr 0xbf                          0.1 ms  first 16:31:25.445372
+  6212  renderD128 amdgpu nr 0xc3                        284.2 ms  first 16:31:25.445386
+    11  renderD128 amdgpu nr 0xc0                          0.0 ms  first 16:31:25.445399
+     1  renderD128 DRM_AMDGPU_CTX                          0.0 ms  first 16:31:25.629222
+   154  renderD128 DRM_AMDGPU_GEM_CREATE                  15.9 ms  first 16:31:25.629254
+   301  renderD128 DRM_AMDGPU_GEM_VA                       2.8 ms  first 16:31:25.629306
+   153  renderD128 DRM_AMDGPU_GEM_MMAP                     0.5 ms  first 16:31:25.629423
+   147  renderD128 DRM_IOCTL_GEM_CLOSE                     1.2 ms  first 16:31:25.629653
+  1437  renderD128 DRM_AMDGPU_CS                          10.4 ms  first 16:31:25.650735
+  1264  renderD128 amdgpu nr 0xca                          3.7 ms  first 16:31:25.651610
+    26  renderD128 amdgpu nr 0xcc                          0.1 ms  first 16:31:25.736456
+    45  renderD128 amdgpu nr 0xc4                          0.5 ms  first 16:31:25.736477

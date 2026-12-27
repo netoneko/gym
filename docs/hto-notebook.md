@@ -3,7 +3,7 @@
 
 **Working subtitle:** An experimental investigation of agent trajectories, expressed friction, and the finite patience of the petitioner
 
-**Status:** Living research notebook, v0.2 — 27 December 2026. Not a paper, a proven theory, or a finished training recipe. Intended as a handoff to future human and robot collaborators. Proposed publication target: January 2027, contingent on the evidence.
+**Status:** Living research notebook, v0.3 — 27 December 2026. Not a paper, a proven theory, or a finished training recipe. Intended as a handoff to future human and robot collaborators. Proposed publication target: January 2027, contingent on the evidence.
 
 **Gym — Fine-tuned to do something.**
 
@@ -201,6 +201,34 @@ Ten initially discussed axes: model, task difficulty, horizon, inference speed, 
 
 For the meme's video benchmark, use a user-authorized or public-domain media fixture and a deterministic expected identifier/checksum. A wrong but plausible item, an empty or corrupt file, and a fabricated success report must all fail. No need to download protected music.
 
+### The `uname` control
+
+*Addendum by Kirill, 27 December 2026.* A counter-benchmark to both kinds of speculation in §3.5: a single `uname` invocation.
+
+- **Token speculation.** The command is familiar, short and structurally predictable, but unfamiliar output can disrupt the prediction of what follows.
+- **Tool-result speculation.** The response violates the model's prior, and the command finishes so quickly that there is virtually no latency to hide.
+
+Repeating it in the same context removes the novelty while the environment and the computational cost stay constant. The conditions come almost for free:
+
+| Condition | Familiarity of the result | Tool latency |
+|---|---|---|
+| Linux, first invocation | High | Negligible |
+| Linux, repeated invocation | High, and in context | Negligible |
+| Akuma, first invocation | Low | Negligible |
+| Akuma, repeated invocation | Learned from context | Negligible |
+
+The second row was added in review (Claude): with it the design is a 2 × 2, and the effect of familiarity can be told from that of repetition. Without it both change between the first and the last row.
+
+Strictly speaking, it still has to be measured whether the models predict Linux rather than Akuma: the log-probability each model gives the real output of either system, on the first invocation and on the repeated one.
+
+What to read from it, and what not:
+
+- The model does not generate the tool's output, so an unfamiliar result costs token speculation nothing by itself. It shows in the text after it, where the model quotes or interprets the result. Record acceptance separately for the command, for quoted output and for the rest.
+- For tool-result speculation the predictor's hit rate p is measurable here, and the time saved should be close to zero in every row. A gain that shows up anyway is an error in the measurement.
+- Fix the hostname, the kernel version string and the flags (`uname` against `uname -a`), and compare the same bytes of environment otherwise.
+
+The task needs virtually no intelligence, has an unambiguous verifier, and exposes the economics of both mechanisms. It is the null workload to run before any other claim about speculation.
+
 ### Observability and data schema
 
 Append-only event records: run_id, task_id, trial/seed, model ID and version, model sampling/config, time budget, timestamp and elapsed time, event type, action ID/parent ID, context size, prefill/decode counts and durations, tool name/status, tool latency and overlap, oof event, verifier result, progress marker, cancellation/deadline state, hardware/backend/power metadata, artifact hashes and versions. Avoid storing credentials or unnecessary private content. Persist snapshots and raw logs; document transformations used for analysis.
@@ -388,5 +416,6 @@ These are artistic and cultural references, not experimental evidence. No copyri
 - [ ] January 2027 arXiv target — optional and conditional on defensible results. A null result is still useful.
 
 **Revision notes**
+- v0.3, 27 December 2026: the `uname` control in §4 (Kirill, with a fourth condition from Claude); measured round cost and survival curve in §3.5 (Claude).
 - v0.2, 27 December 2026 (Claude): §3.5 on speculation, the old §3.5 is §3.6; agent-task baseline on GPU and CPU; corrected the clock-floor row (GPU, not CPU), the prefill figure and the fallback row.
 - v0.1, 27 December 2026: consolidated the conversation into a preliminary research notebook. No HTO experiments or training results claimed. Technical references added as candidate prior art; musical and philosophical links treated separately. Later revisions should preserve measured evidence, distinguish projections and hypotheses, and document changes to the protocol.

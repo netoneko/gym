@@ -141,6 +141,8 @@ The server measured 63.9 for match 5 and n = 7, with the same text as without lo
 
 *Updated 27 December, night.* The best rule turned over: **guess one token after one matching token**, for both models. A new kernel makes a pass of two tokens cost little more than a pass of one, so many cheap, weak guesses beat a few long ones. LFM3 runs at 87.5 tok/s on the 20 recorded requests with match 1, n = 1 (32 % of guesses accepted), 85.1 with 2/2, 77.5 with 3/5; Ministral at 47.3 with 1/1, the same as its old best 4/15. Guesses are capped at 5 for now. Part of the gain is not speculation: GPU memory is now cached, which alone took LFM3 from 75.4 to 83.0 without guesses.
 
+*Later that night.* Guessing by measured odds, 0 to 3 tokens a pass, gives 92.0 tok/s for LFM3 and 52.8 for Ministral on the recorded requests (44 % and 54 % accepted). By default the table also remembers earlier requests, so **a run's speed now depends on the runs before it**: four rounds of the same tasks went 50.4, 56.2, 57.8, 58.7 tok/s with Ministral. For experiments start the server with `ADAPT=1`, or restart it before every run, and log which.
+
 **Tempo is then no longer independent of the trajectory (§3.4).** D(C) becomes D(C, c, a), and c and a are properties of the text. An agent repeating itself is easy to guess, so it runs *faster*: throughput can rise because a run is stagnating. Record c and a with every turn, and do not read tokens per second or turns per hour as tempo without them.
 
 **Acceptance is also telemetry.** It measures repetition on every turn without asking the model for anything. H1 should be tested against it: do oofs predict stagnation beyond what the acceptance rate already says?

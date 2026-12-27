@@ -20,6 +20,9 @@ revisions and SHA256, and never executes downloaded code. Checked-in
 instructions suffice offline. To refresh from those revisions run
 `sh experiments/import.sh` and review the diff.
 
+experiments/tasks-more holds 34 more prompts from the same two sources, chosen as import.sh says and scored apart
+from these. experiments/tasks-slow holds three of our own whose commands take seconds.
+
 Run `bash experiments/fixtures.sh` to materialize the [Harbor layout](https://docs.harborframework.com/tasks/overview)
 in experiments/tasks. Edit the generator, since generated files are ignored.
 Each folder has instruction.md, task.toml, environment/Dockerfile and setup.sh,

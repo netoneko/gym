@@ -15,3 +15,13 @@ for i in 0 11 12 14 17 19; do
  mkdir -p tasks/ic-$i
  jq -r ".[$i].query" "$tmp/ic" > tasks/ic-$i/instruction.md
 done
+# The larger set, scored apart from the first 16. NL2Bash: the lines in the order of a shuffle seeded with 20261227, less those that are
+# vague, repeat another or need more than files under /testbed. InterCode: what is left of its 24 that has one checkable answer.
+for n in 2150 2061 7457 11998 831 2307 5952 8318 1475 11638 6274 7423 1408 3242 894 2439 965 6211 12529 1436 12406 280; do
+ mkdir -p tasks-more/nl-$n
+ sed -n "${n}p" "$tmp/nl" > tasks-more/nl-$n/instruction.md
+done
+for i in 1 2 3 4 6 8 9 13 16 18 20 22; do
+ mkdir -p tasks-more/ic-$i
+ jq -r ".[$i].query" "$tmp/ic" > tasks-more/ic-$i/instruction.md
+done

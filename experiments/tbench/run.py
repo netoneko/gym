@@ -70,7 +70,7 @@ def outputs(log):
                 if i >= 0:
                     c = c[:i]
             res.append(c.strip())
-    return recs, res, [r for r in allrecs if r.get("kind", "turn") != "turn"]
+    return recs, res, [r for r in allrecs if r.get("kind", "turn").startswith("compact")]
 
 
 def score(testbed, logs, task, stdout):
@@ -93,6 +93,7 @@ def one(cond, rep, task):
            "LANG": "C.UTF-8", "OPENAI_API_KEY": "none", "OPENAI_HOST": server, "OPENAI_MODEL": "lfm3",
            "OPENAI_BASE_PATH": "v1/chat/completions", "MEOW_LOG": "/logs/agent/requests.jsonl",
            "MEOW_MAX_REQUESTS": os.getenv("TBENCH_MAX_REQUESTS", "20"),
+           "MEOW_BRANCH": os.getenv("TBENCH_BRANCH", "0"),
            "MEOW_TOOL_MAX_CHARS": os.getenv("TBENCH_TOOL_MAX_CHARS", "0")}
     # cond: none | system, optionally -sum<N> / -bg<N> (compaction mode and trigger in tokens)
     base, _, comp = cond.partition("-")

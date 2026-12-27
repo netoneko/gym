@@ -1,0 +1,201 @@
+# LFM3 decode on the Radeon 840M: 24 to 66 tok/s (2026-12-26)
+
+> Copy of Akuma's `docs/archive/LFM3_GPU_DECODE_840M.md` as of 27 December 2026. Paths under `userspace/`, `crates/` and `docs/archive/`
+> are in the Akuma repository, on a branch that is not public yet. The kernels are public:
+> [`mmvq-rdna35.cu`](https://github.com/netoneko/llama.cpp/blob/akuma-hip/ggml/src/ggml-cuda/mmvq-rdna35.cu) in the llama.cpp fork, branch
+> `akuma-hip`. How prompt lookup behaves on real agent turns: [`hto-notebook.md`](hto-notebook.md) 3.5.
+
+**Highest results so far** (LFM3-1.7B Q4_K_M, Radeon 840M, 42 W): decode 67.8 tok/s in a short run, 66.6 sustained; prefill 1,125 tok/s at best,
+1,118 sustained at 512 tokens; `llama-server` on recorded agent requests 65.1 tok/s with prompt lookup, 60 to 62 without.
+
+**Open question.** Prompt lookup now guesses the 7 tokens that followed the latest earlier occurrence of the last 5. A round costs
+V(n) = 35.6 + 0.95n ms for n guesses, a token 16.45 ms. Which rule for when to guess, what, and how much does better on the survival curve
+in the notebook? Any rule can be replayed offline over the 205 recorded turns.
+
+LFM3-1.7B Q4_K_M, `llama-bench`, ggml-hip (llama.cpp fork `akuma-hip`) on Akuma's HIP runtime, yoga7 on the charger.
+
+| state | tg128 tok/s | pp512 tok/s |
+|---|---:|---:|
+| ggml's kernels | 22-25 | ~290 |
+| + Q6_K weights on the GPU | ~34 | |
+| + RDNA3.5 mat-vec kernels (`userspace/hip/tests/matvec`) | ~40 sustained, 50.7 at best | 505 |
+| + packed gate/up and Q6_K down | 42 sustained, 55 for the first ~8 s | |
+| + no 2900 MHz GPU clock floor (measured at 2400) | **54.3 +- 0.5** (10 runs back to back) | **718 +- 43** |
+| + activation loads in batches, packed Q4_K down | **57.9** (57.6-58.2, 3 runs of 4) | |
+| + two rows per lane group for plain Q4_K | **66.35 +- 0.94** (15 repetitions) | **749 +- 9** |
+| + FP16 WMMA prefill (2026-12-27) | 66 | **1009 +- 2** |
+| + prefill gate/up and convolution fused, no spill | 66 | **1118 +- 5** |
+
+Linux Vulkan on the same machine: 66 and ~900 (stock llama.cpp).
+
+The same model on the same boot, one after the other, with the package power the firmware reports (`gpumem=4096`):
+
+| | decode tok/s | W | J/token | prefill tok/s | W | J/token |
+|---|---:|---:|---:|---:|---:|---:|
+| GPU | 66.6 | 44.3 | 0.67 | 736 | 42.1 | 0.057 |
+| CPU (6 threads decode, 12 prefill) | 50.4 | 31.0 | 0.61 | 310 | 42.4 | 0.137 |
+
+## Q6_K ran on the CPU
+
+ggml's MMQ rule leaves Q6_K above 256 columns to hipBLAS on RDNA3.5. Our build has none, so `supports_op` refused such a
+product. llama.cpp's loader places a weight by asking about a batch of 512, so every Q6_K tensor (the head, half the
+`ffn_down`, five `attn_v`) was loaded into CPU memory and decoded there: 37 graph splits. It showed as Q6_K kernels
+missing from `AKUMA_HIP_STATS` and ~10 ms a token unaccounted for. Without hipBLAS, MMQ is now always used.
+
+## The clock floor starved the memory
+
+Decode ran at 55 tok/s for ~8 s and then stepped down to 42. `/proc/power` through a run (`smu_metrics=`):
+
+| | FCLK | MEMCLK | GFXCLK | socket |
+|---|---:|---:|---:|---:|
+| first seconds, floor 2900 | ~1210 | 999 | 2900 | 48.4 W |
+| sustained, floor 2900 | ~850 | ~700 | 2900 | 42.0 W |
+| sustained, floor 2400 or 2000 | ~1200 | ~1000 | ~2820 | 42.0 W |
+
+`sppt` is the only throttle counter that climbs: the package's sustained limit is 42 W. The hand-set floor
+(`smu=p:1c:b54`, 2900 MHz) kept the firmware from lowering the GPU clock, so it took the power from the fabric and the
+memory, which is what a mat-vec needs. A floor of 2400 (`smu=p:1c:960`) gives up 3 % of GFXCLK and keeps memory at full
+speed. Back and forth twice: 41-42 against 54-55.
+
+**No floor is needed.** At the boot level (600, `smu=p:1c:258`) the firmware ramps GFXCLK itself, 600 to ~2800 within
+about 4 s of load, and decode is the same: 54.2, 55.0, 55.0 tok/s. The floor's price is at idle:
+
+| floor, MHz | 600 | 800 | 1200 | 2400 |
+|---|---:|---:|---:|---:|
+| idle socket, W | 5.4 | 5.7 | 6.3 | 14.0 |
+
+So do not send one after boot.
+
+## powersaved follows the GPU
+
+On battery its fabric ladder opened on CPU load alone. That worked by accident: the launch thread spins, one core of
+twelve is 8.3 % and the threshold is 8 %. Sleeping while the GPU works would have closed the fabric to 400 MHz in the
+middle of a decode. `policy::Fabric` now takes the firmware's `gfx_mw`: 2 W or more puts the ceiling at 1200, and it
+stays until the GPU is under 1 W. Decode under `policy=trial`, on the charger: 54.6-55.5 tok/s, old and new daemon
+alike (the old one still sees the spinning thread). Not yet run unplugged.
+
+## The activation was loaded one vector at a time
+
+Every mat-vec workgroup copies the activation to LDS first. The loop waited for each load before issuing the next: 4
+round trips to memory for K = 2048, 15 for K = 7680. With up to five in flight (`stage_x`), medians on the 840M: Q4_K
+down 217 -> 195 us, Q6_K down 182 -> 163, head 2772 -> 2593, gate/up 259 -> 248 (`userspace/hip/tests/matvec`).
+`__syncthreads()` after it also invalidated L0 for every workgroup, because it fences global memory; an LDS-only
+barrier is enough, though alone it measured within noise.
+
+## Two rows per lane group
+
+By throughput the mat-vecs fell into tiers: Q6_K down 91 GB/s, head 85, fused gate/up 74, and every plain Q4_K one at
+33-42, although gate/up does the same arithmetic. It streams two matrices against one activation block. Giving a single
+matrix that loop, on rows r and r + 16 of a 32-row tile (`q4_matvec_pair`), medians on packed weights: 6144x2048 157 ->
+105 us, 2048x2048 61 -> 43.5, 2048x7680 195 -> 125. The same on Q6_K (down 166 -> 182, head 2528 -> 2518) and on four
+gate/up streams (249 -> 264) does not pay.
+
+Three chat prompts, 200 greedy tokens each, against ggml's kernels: they part after 118, 16 and 172 tokens, each time
+between two tokens within 0.1 in log-probability; up to there log-probabilities agree within 0.21. Perplexity one token at a
+time (so through these kernels), 12 chunks of 512 tokens of `docs/reference`: 43.118 against 43.120.
+
+Every packed copy together is ~870 MB beside the 1.04 GB model, so the yoga7 now boots with `gpumem=4096`.
+
+## Prefill: 760 to 1009 tok/s
+
+83 % of a prefill was ggml's MMQ. Ceilings measured with `userspace/hip/tests/matmul/ceilings.hip`: 2.79 TMAC/s for WMMA
+from registers, int8 and FP16 alike, 2.5 and 2.3 from LDS; MMQ ran at ~1.4. It scales and offsets in FP32 after every 32
+weights. `mm_wmma` unpacks weights to FP16 with the scales applied and has nothing but WMMA left.
+
+That alone was slower than MMQ (490-550 tok/s). `extract.py` builds the kernel without its loads or without its matrix
+instructions; with neither, a 7680x2048x512 product still took 4.6 of 10 ms, all of it writing results:
+
+| 7680x2048, 512 columns | us |
+|---|---:|
+| each result its own 4-byte store, a quarter superblock a load | 9961 |
+| results through LDS and out as whole lines, a superblock a load | 4439 |
+
+Two guesses before that measurement (transfer sizes, prefetch) were worth 10 %. Perplexity at a batch of 512: 45.319
+against 45.332. Decode reads for comparison, no arithmetic, packed Q4_K: 87-100 GB/s, where the kernels run at 70-80 % of it.
+
+### Then 1007 to 1118: what never has to reach memory
+
+Codex's review of the assembly (`sol-cast`) found `mm_wmma` using 288 bytes a lane of private memory: the write-back indexed
+the accumulators at run time. Unrolled, none. Then, each measured with the other off: gate, up and SWIGLU as one kernel (two of
+three 16 MB results are never written) +41-62 tok/s, the short convolution along the batch's rows instead of through a
+transposing concat +40-62. Nothing is computed less: perplexity is 45.319 as before, and the convolution is bit-identical at
+ubatch 2 to 512.
+
+A 1 % perplexity difference in that check was a process that found the GPU taken and ran on the CPU without a word
+(83.5707, the CPU's exact value). The build now refuses to start without a GPU.
+
+## Agent tasks: GPU against CPU
+
+The gym's 16 terminal tasks, twice each, agent on the workstation, `llama-server` on the yoga7 on the charger (GPU: kernels
+as of tg128 66 / pp512 1007, F16 KV; CPU: `serve-q.sh`, Q8_0 K). Package power sampled each second:
+
+| | GPU | CPU |
+|---|---:|---:|
+| tasks passed | 25/32 | 28/32 |
+| wall time | 470 s | 575 s |
+| generated | 25054 tokens at 59.7/s | 23545 at 45.6/s |
+| prompt tokens not cached | 5866 at 473/s | 4946 at 227/s |
+| time generating / prefilling | 419 s / 12 s | 517 s / 22 s |
+| average power | 41.2 W | 29.7 W |
+| verified tasks an hour | 192 | 175 |
+| verified tasks a Wh | 4.6 | 5.9 |
+
+The pass counts differ by less than the runs vary. 94 % of the model's time is decode, so prefill hardly matters here, and
+per Wh the CPU is ahead. A 3-gram lookup over these outputs (words, not model tokens; three guesses) has a mean of 1.2 accepted
+and covers 38 % of the output.
+
+## Merging small launches buys little
+
+The five launches in the middle of each short convolution are one kernel now (12 of 13 layers; the last falls to an overlap
+check): 48 launches a token fewer for ~0.1 ms, 66.4 -> 66.9 tok/s, about the noise. So a small launch costs a batched
+decode ~2-3 us. Grouping Q, K, V and the attention gate would remove at most 33 more, ~0.1 ms, and was not built.
+
+## Speculative rounds: what a pass of a few tokens costs
+
+Prompt lookup runs in the server since 2026-12-27 (+5 % on recorded agent turns, same text; policy and survival curve in the
+gym's `docs/hto-notebook.md` 3.5). A round costs 35.6 + 0.95n ms for n guesses against 16.45 for a token. The sums below are
+the GPU kernels alone, each timed by itself, weighted by their count in a pass, output head for every column included:
+
+| kernel | 2 columns | 4 | 8 | 16 |
+|---|---:|---:|---:|---:|
+| `mm_wmma` (in use) | | 30.8 | 31.6 | 32.0 |
+| the same without global loads | | 21.6 | 22.2 | 22.9 |
+| the same without loads or WMMA | | 17.0 | 17.5 | 18.4 |
+| tiles of 128 or 64 rows, 16 columns | | 28.6-29.9 | 29.1-29.6 | |
+| decode loop with C activations (dot2) | 27.5 | 54.1 | 124.7 | |
+| weights unpacked to registers, no LDS or barriers (`mm_few`) | 29.1 | 30.4 | 35.4 | |
+
+Unpacking Q4_K/Q6_K to FP16 is what a narrow pass pays for: 17 ms before anything is read or multiplied, and no arrangement tried
+made it cheaper. Storing the weights unpacked is worse: FP16 is 3.9 GB a pass instead of 1.09, ~39 ms of reading. The estimates that
+led to the last two rows (18 and 20 ms) counted instructions and were wrong by a factor of 1.5 to 3. `mm_few-not-used.patch` beside
+`extract.py` is the last one.
+
+## The runtime: draining, parking, and a comparison that was not one
+
+Every runtime comparison before 2026-12-27 tested `/opt/hip/lib`'s library against itself. `libamdhip64.so` had no
+soname, so the linker had recorded its absolute path in `libggml-hip.so` and `LD_LIBRARY_PATH` did not apply. "Batched
+doorbells: no gain" was therefore never measured. The library now has a soname; a consumer linked before that still
+needs the file itself replaced. Measured that way, 4 repetitions each, twice:
+
+| runtime | tg128 tok/s | cores, W | GPU, W | fence reads per 20 000 launches |
+|---|---:|---:|---:|---:|
+| mode 4 as first written | 66.1, 66.3 | 3.7 | 26.2 | |
+| + batched doorbells, no per-launch allocation, drain, spinning | 66.4, 66.1 | 3.3 | 26.5 | 21.8 million |
+| the same, parked on the fence | 66.3, 66.5 | 2.55 | 27.0 | 16 thousand (13 thousand waits) |
+
+- **Parking.** `MONITORX`/`MWAITX` on the fence's line, bounded at 100 000 TSC ticks: the GPU's coherent write wakes the
+  core, with no kernel or interrupt involved. It is the default; `AKUMA_HIP_WAIT=0` spins. The power goes to the GPU at the
+  42 W limit, and decode does not get faster for it: memory is what it waits for.
+- **Draining.** A killed process's launches keep running, and the next process fills the same arena. `Runtime::init` now
+  queues a bare fence and waits for it first. Four `kill -9`s in the middle of a run, each followed at once by a new
+  run: 66.5-67.1 tok/s. A stuck queue fails `init` with what to do, and after one timeout every later call fails at once
+  instead of after its own 10 s.
+- **The fence read** was a plain copy in a loop, which a compiler may read once. It is volatile now.
+- Copies per token are ~10, not ~110, now that no weights are on the CPU, so tracking which need a drain was not done.
+
+## Still open
+
+- `llama-server` hung on SIGTERM once with a GPU build; not investigated.
+- Packed weights are a second copy (~870 MB); MMQ would have to read the packed layout to drop it.
+
+Where each part of a token goes, function by function, and what could be cut: `LFM3_DECODE_TOKEN_CATALOGUE.md`.

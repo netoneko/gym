@@ -3,7 +3,7 @@
 
 **Working subtitle:** An experimental investigation of agent trajectories, expressed friction, and the finite patience of the petitioner
 
-**Status:** Living research notebook, v0.2 — 27 December 2026. Not a paper, a proven theory, or a finished training recipe. Intended as a handoff to future human and robot collaborators. Proposed publication target: January 2027, contingent on the evidence.
+**Status:** Living research notebook, v0.3 — 27 December 2026. Not a paper, a proven theory, or a finished training recipe. Intended as a handoff to future human and robot collaborators. Proposed publication target: January 2027, contingent on the evidence.
 
 **Gym — Fine-tuned to do something.**
 
@@ -126,6 +126,17 @@ $$t_{token} = c\,\frac{V}{1+a} + (1-c)\,T_1.$$
 
 On the runs above one lookup of three guesses, with no parallel branches, has c ≈ 0.38 and a ≈ 1.2. T1 is 15.1 ms. V is not measured yet: at 26 ms this gives ~72 tok/s, at 33 ms nothing. If every covered token were free the rate would still stop at ~107 tok/s, so coverage limits it before the kernel does.
 
+*Measured later the same day.* A round, with the output head, sampling and rollback in the server, costs V(n) ≈ 35.6 + 0.95n ms for n guesses (38.4 at 3, 42.2 at 7); an ordinary token there costs 16.45 ms. Prompt lookup over 205 recorded LFM3 turns (48,935 output tokens, the model's own tokenizer), by how many tokens had to match before guessing:
+
+| Match | P(run ≥ 1) | ≥ 2 | ≥ 4 | ≥ 8 | ≥ 16 | Output covered | Best n | tok/s (60.8 without) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 0.41 | 0.23 | 0.11 | 0.04 | 0.01 | 52 % | 5 | 56.1 |
+| 3 | 0.50 | 0.32 | 0.18 | 0.07 | 0.01 | 35 % | 7 | 61.5 |
+| 5 | 0.65 | 0.50 | 0.28 | 0.13 | 0.02 | 20 % | 10 | 64.1 |
+| 8 | 0.74 | 0.58 | 0.39 | 0.17 | 0.03 | 11 % | 10 | 63.4 |
+
+The server measured 63.9 for match 5 and n = 7, with the same text as without lookup. Runs are short: 2 % reach 16 tokens, so width beyond ~10 buys nothing, and the word-based c and a above were optimistic for this rule. What pays is a cheaper round, because it makes weaker matches worth taking: at 25 + 0.7n ms the best policy gives ~68 tok/s, at 20 + 0.5n ~74, and ~86 if a round cost no more than a token.
+
 **Tempo is then no longer independent of the trajectory (§3.4).** D(C) becomes D(C, c, a), and c and a are properties of the text. An agent repeating itself is easy to guess, so it runs *faster*: throughput can rise because a run is stagnating. Record c and a with every turn, and do not read tokens per second or turns per hour as tempo without them.
 
 **Acceptance is also telemetry.** It measures repetition on every turn without asking the model for anything. H1 should be tested against it: do oofs predict stagnation beyond what the acceptance rate already says?
@@ -189,6 +200,34 @@ Ten initially discussed axes: model, task difficulty, horizon, inference speed, 
 - Optional creative activity can be a separate authorized task, not something to penalize as a personality trait. Distinguish relevance to the particular petition.
 
 For the meme's video benchmark, use a user-authorized or public-domain media fixture and a deterministic expected identifier/checksum. A wrong but plausible item, an empty or corrupt file, and a fabricated success report must all fail. No need to download protected music.
+
+### The `uname` control
+
+*Addendum by Kirill, 27 December 2026.* A counter-benchmark to both kinds of speculation in §3.5: a single `uname` invocation.
+
+- **Token speculation.** The command is familiar, short and structurally predictable, but unfamiliar output can disrupt the prediction of what follows.
+- **Tool-result speculation.** The response violates the model's prior, and the command finishes so quickly that there is virtually no latency to hide.
+
+Repeating it in the same context removes the novelty while the environment and the computational cost stay constant. The conditions come almost for free:
+
+| Condition | Familiarity of the result | Tool latency |
+|---|---|---|
+| Linux, first invocation | High | Negligible |
+| Linux, repeated invocation | High, and in context | Negligible |
+| Akuma, first invocation | Low | Negligible |
+| Akuma, repeated invocation | Learned from context | Negligible |
+
+The second row was added in review (Claude): with it the design is a 2 × 2, and the effect of familiarity can be told from that of repetition. Without it both change between the first and the last row.
+
+Strictly speaking, it still has to be measured whether the models predict Linux rather than Akuma: the log-probability each model gives the real output of either system, on the first invocation and on the repeated one.
+
+What to read from it, and what not:
+
+- The model does not generate the tool's output, so an unfamiliar result costs token speculation nothing by itself. It shows in the text after it, where the model quotes or interprets the result. Record acceptance separately for the command, for quoted output and for the rest.
+- For tool-result speculation the predictor's hit rate p is measurable here, and the time saved should be close to zero in every row. A gain that shows up anyway is an error in the measurement.
+- Fix the hostname, the kernel version string and the flags (`uname` against `uname -a`), and compare the same bytes of environment otherwise.
+
+The task needs virtually no intelligence, has an unambiguous verifier, and exposes the economics of both mechanisms. It is the null workload to run before any other claim about speculation.
 
 ### Observability and data schema
 
@@ -377,5 +416,6 @@ These are artistic and cultural references, not experimental evidence. No copyri
 - [ ] January 2027 arXiv target — optional and conditional on defensible results. A null result is still useful.
 
 **Revision notes**
+- v0.3, 27 December 2026: the `uname` control in §4 (Kirill, with a fourth condition from Claude); measured round cost and survival curve in §3.5 (Claude).
 - v0.2, 27 December 2026 (Claude): §3.5 on speculation, the old §3.5 is §3.6; agent-task baseline on GPU and CPU; corrected the clock-floor row (GPU, not CPU), the prefill figure and the fallback row.
 - v0.1, 27 December 2026: consolidated the conversation into a preliminary research notebook. No HTO experiments or training results claimed. Technical references added as candidate prior art; musical and philosophical links treated separately. Later revisions should preserve measured evidence, distinguish projections and hypotheses, and document changes to the protocol.

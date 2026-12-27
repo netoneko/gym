@@ -6,3 +6,5 @@ tasks, `combo.py FOLD` scores tables, network and both. `adapt_c.cpp` wraps `com
 
 `tool-response.cpp` scores guesses by distance from the tool response, with a table for openings and extra weight for the latest message
 (same document, "Tool responses").
+
+`result-branches.py` (needs `prefix.py` beside it) and `empty.py` score guesses of whole tool results (same document, "Branching on a tool result").

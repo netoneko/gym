@@ -5,9 +5,9 @@
 > [`mmvq-rdna35.cu`](https://github.com/netoneko/llama.cpp/blob/akuma-hip/ggml/src/ggml-cuda/mmvq-rdna35.cu) in the llama.cpp fork, branch
 > `akuma-hip`. How prompt lookup behaves on real agent turns: [`hto-notebook.md`](hto-notebook.md) 3.5.
 
-**Highest results so far** (LFM3-1.7B Q4_K_M, Radeon 840M, 42 W): decode 67.8 tok/s in a short run, 66.6 sustained; prefill 1,125 tok/s at best,
-1,118 sustained at 512 tokens; `llama-server` on recorded agent requests 68.7 tok/s with prompt lookup, 67.2 under the 2400 MHz clock ceiling it
-runs with. Ministral 3 3B Q4_K_M: decode 34.4, 37.1 in the server with lookup.
+**Highest results so far** (LFM3-1.7B Q4_K_M, Radeon 840M): decode 73.5 tok/s, 70.5 under the 2400 MHz clock ceiling it runs with; prefill 1,125 at
+best, 1,118 sustained at 512 tokens; `llama-server` on recorded agent requests 73.4 with prompt lookup, under the ceiling. Ministral 3 3B
+Q4_K_M: decode 37.5, 36.1 under the ceiling.
 
 **Open question.** A round of 7 guesses costs LFM3 36.3 ms in the server, plus about 2 for rebuilding graphs, against 15.9 for a token.
 Match and guess length are at their optimum for these costs; better guesses than the latest earlier occurrence, or a cheaper round, are not
@@ -312,6 +312,40 @@ With the last one, tg128, alternating runs:
 In the server, 20 recorded requests under the 2400 MHz ceiling: 67.2 -> 68.7 tok/s. 18 of 20 replies are identical, the other two part at a near-tie
 and stay sensible. It is rounding: decode perplexity over 6 x 512 tokens is 59.2913 against 59.2864, chunks move both ways, and a second run
 repeats the first exactly.
+
+### What a wave reads belongs in one run of memory
+
+The table above has the reads of gate/up at 191 us, taken with one row per lane group. With the three rows of the kernel in use the same
+reads, no arithmetic, take **249 us**, longer than that whole kernel (222). So the limit was neither arithmetic nor bandwidth but the order of the requests: a wave
+read 12 places at once, three tiles of rows in each of two matrices, each with its headers in a separate plane.
+
+The packed copy now holds what each wave reads as one run: for every block of K two tiles of four rows with their headers, two of one matrix, or
+one of `up` and one of `gate` in the same copy. Microseconds, 7680x2048 pair, 2400 MHz:
+
+| | reads alone | whole kernel |
+|---|---:|---:|
+| separate tiles and headers, 3 rows per lane group (before) | 249-253 | 222-225 |
+| one run, 1 row per lane group | 172 | 225 |
+| one run, 3 rows per lane group | **157** (113 GB/s) | 244 |
+| one run, 1 row, activation spread over LDS banks | | 209 |
+| one run, 1 row, spread, nibbles as shift and mask (**in use**) | | **204** |
+
+The last two steps are Sol's (GPT) drafts: eight lanes read four pairs of the activation each, which natural order puts on a quarter of the
+LDS banks; and nibbles stored so that a shift, an AND and an OR make the FP16 operand 16 + q, the 16 taken off once a group. On the old layout
+both made the compute-alone time shorter and the kernel no faster. **Neither the layout nor the arithmetic was worth much without the other.**
+
+Result, tok/s, alternating runs:
+
+| | before | after |
+|---|---:|---:|
+| LFM3-1.7B tg128, 2900 MHz | 67.2, 67.1 | **73.3, 73.5** |
+| LFM3-1.7B tg128, 2400 MHz | 64.7, 64.7 | **70.6, 70.4** |
+| Ministral 3 3B tg128, 2900 / 2400 MHz | 34.5 / 33.7 | **37.5 / 36.1** |
+| LFM3 in the server, 20 recorded requests, 2400 MHz | 68.7 | **73.4** |
+
+19 of 20 replies are identical; decode perplexity over 6 x 512 tokens is 59.277 against 59.291. The copies take the same memory.
+The earlier "about 100 GB/s is all memory gives" was a property of the layouts measured, not of the memory. Q6_K has not been moved to such a
+layout yet.
 
 ### Agent tasks after the evening's changes
 

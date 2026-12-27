@@ -6,6 +6,8 @@
 # influence each other's speed); ADAPT=0 guesses GUESS tokens after every MATCH known ones.
 # LOG=1 (with ADAPT=2) keeps what the model wrote in /var/lib/llama/MODEL.ngl, so that a restart does not forget it: +20 % and
 # more on work like earlier work, +1 % on new tasks. Off by default: with it every run changes the speed of all later ones.
+# CACHE_MB: memory for the prompts of earlier conversations. The server's own default, 8 GiB, does not fit beside the 6 GiB GPU
+# pool in 16 GB: it ended the server (out of memory) on 27 December 2026.
 # GPU clock ceiling (SetSoftMaxGfxClk, MHz; GPU_MHZ=2900 is the top): decode waits for memory, so 2400 costs 6 % of
 # its speed and 31 % of the package power (docs/lfm3-gpu-840m.md).
 echo "smu=p:1b:$(printf %x ${GPU_MHZ:-2400})" > /dev/power
@@ -19,4 +21,4 @@ if [ "${LOG:-0}" = 1 ]; then
 fi
 LLAMA_NGRAM_ADAPT=${ADAPT:-2} LD_LIBRARY_PATH=$B:/opt/hip/lib exec $B/llama-server -m $M -ngl 99 -t 6 \
     --spec-type ngram-simple --spec-ngram-simple-size-n ${MATCH:-1} --spec-ngram-simple-size-m ${GUESS:-3} \
-    -c ${CTX:-32768} -np 2 -fa on -ctk f16 -ctv f16 --jinja --host 0.0.0.0 --port 8080 --alias lfm3 --no-webui
+    -c ${CTX:-32768} -np 2 -cram ${CACHE_MB:-1024} -fa on -ctk f16 -ctv f16 --jinja --host 0.0.0.0 --port 8080 --alias lfm3 --no-webui

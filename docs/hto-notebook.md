@@ -139,6 +139,8 @@ The server measured 63.9 for match 5 and n = 7, with the same text as without lo
 
 *Updated 27 December, evening.* Sampling is now cheaper, so in the server a token costs 15.9 ms and a round of 7 guesses about 38, and LFM3 runs at 68.7 tok/s on recorded requests. The best rule is still match 5. For Ministral 3 3B a round is cheaper relative to a token, half its guesses are accepted at match 5 and n = 7, and match 4 with n = 15 is best: 37.1 tok/s against 33.0 without lookup. Same text in every case. On the 16 short agent tasks Ministral finishes 724 to 990 verified tasks an hour over two runs, LFM3 246, although it decodes at half the speed: it writes 25 to 39 tokens a turn where LFM3 writes 232. The spread between Ministral's runs is one task that looped until its request limit, which is the stagnation this notebook is about. Details: [`lfm3-gpu-840m.md`](lfm3-gpu-840m.md).
 
+*Updated 27 December, night.* The best rule turned over: **guess one token after one matching token**, for both models. A new kernel makes a pass of two tokens cost little more than a pass of one, so many cheap, weak guesses beat a few long ones. LFM3 runs at 87.5 tok/s on the 20 recorded requests with match 1, n = 1 (32 % of guesses accepted), 85.1 with 2/2, 77.5 with 3/5; Ministral at 47.3 with 1/1, the same as its old best 4/15. Guesses are capped at 5 for now. Part of the gain is not speculation: GPU memory is now cached, which alone took LFM3 from 75.4 to 83.0 without guesses.
+
 **Tempo is then no longer independent of the trajectory (§3.4).** D(C) becomes D(C, c, a), and c and a are properties of the text. An agent repeating itself is easy to guess, so it runs *faster*: throughput can rise because a run is stagnating. Record c and a with every turn, and do not read tokens per second or turns per hour as tempo without them.
 
 **Acceptance is also telemetry.** It measures repetition on every turn without asking the model for anything. H1 should be tested against it: do oofs predict stagnation beyond what the acceptance rate already says?
@@ -265,13 +267,14 @@ Metrics: success by deadline, time-to-success (censor at deadline), actual tool 
 | Decode perplexity | 43.118 vs 43.120 GGML on the test corpus |
 | Final CPU/GPU same-boot example | GPU 66.6 tok/s at 44.3 W; CPU 50.4 at 31 W |
 | New sleeping dispatch | 66.4 vs 66.2 tok/s, CPU-core 2.55 vs 3.7 W, GPU 27.0 vs 26.2 W |
-| Prefill coalesced writes/loads | Isolated kernel 9,961 → 4,439 µs; prefill 760 → 1,009 tok/s vs Vulkan ~900; 256 tests passed |
+| Prefill coalesced writes/loads | Isolated kernel 9,961 → 4,439 µs; prefill 760 → 1,009 tok/s vs Vulkan 698 (corrected: ~900 was Q4_0); 256 tests passed |
 | Prefill perplexity | 45.319 vs 45.332, same test path; faster at batch 32–2,048 |
+| GPU memory cached, packed Q6_K, 2-4 token passes | LFM3 85.4 decode, 1,147 prefill; Ministral 3 3B 42.9, 529. Linux Vulkan the same evening: 66.5, 698; 35.2, 346. Akuma CPU: 48.7, 297; 25.3, 143 |
 | Prefill, gate/up and convolution fused | 1,007 → 1,118 tok/s sustained at 512, 1,050 at 2,048; perplexity unchanged at 45.319 |
 
 PPL comparisons indicate no material regression on the tested corpora, not proof of complete numerical or behavioral equivalence. Preserve independent logit/quality checks and report benchmark context, model and settings. The doorbell comparison was initially invalid because a baked library path kept loading the old runtime; remeasurement and corrected documentation are a useful recovery example.
 
-At 66.6 tok/s, 10 seconds = 666 tokens (HIM reference); 15 minutes = 59,940 continuously decoded tokens. GPU ~5,412 tokens/Wh and CPU ~5,853 in the same-boot example. GPU is ~32% faster decode, CPU ~8% more tokens/Wh; prefill and tools alter whole-task efficiency. Latest prefill ~24% above stock Vulkan (1,118 against ~900). 100 tok/s is an aspirational target, not a result.
+At 66.6 tok/s, 10 seconds = 666 tokens (HIM reference); 15 minutes = 59,940 continuously decoded tokens. GPU ~5,412 tokens/Wh and CPU ~5,853 in the same-boot example. GPU is ~32% faster decode, CPU ~8% more tokens/Wh; prefill and tools alter whole-task efficiency. Prefill was ~60% above stock Vulkan (1,118 against 698; corrected, ~900 was Q4_0). 100 tok/s is an aspirational target, not a result.
 
 **Agent tasks, GPU against CPU (27 December 2026, not HTO trials).** The 16 `experiments/tasks`, twice each, meow.py on the workstation, `llama-server` on the yoga7, package power sampled each second. GPU kernels as of prefill 1,007.
 

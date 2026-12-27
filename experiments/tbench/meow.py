@@ -3,6 +3,8 @@ import os
 import sys
 import time
 import requests
+import http.client
+import re
 import json
 import _thread
 
@@ -82,14 +84,113 @@ class API:
         self._instruction_text = None  # the user's instruction as first given, before any summary was attached
         self._last_total = 0
         self._compactions = 0
+        # MEOW_BRANCH=1: while a slow command runs, write the replies to its two likely results, success on the
+        # conversation's slot and failure on the other (llama-server -np 2). Only a result that is exactly the
+        # guessed text takes a reply; no tool call from a branch runs before that.
+        self._branch_on = (kwargs.get("MEOW_BRANCH") or "0") == "1"
+        self._branches = None
 
-    def _log(self, body, t0, status, response, kind="turn"):
+    def branch_start(self, command, output_so_far):
+        """Called when a command starts. Commands that end within 50 ms cost nothing."""
+        if not self._branch_on or self._bg:
+            return
+        self._branches = b = {"lock": _thread.allocate_lock(), "over": False, "list": []}
+        body = {"model": self._model, "messages": list(self._messages),
+                "tools": [t.to_json() for t in self._tools], "tool_choice": "auto"}
+        call_id = self._messages[-1]["tool_calls"][0]["id"]
+        slots = (self._slot, 1 - self._slot)
+
+        def run():
+            time.sleep(0.05)
+            watched = watched_file(command)
+            for i in range(2):
+                if watched:  # as the file is now; then, on the other slot, as it is after its first change
+                    guess = f"{read_text(watched).strip()}\nExit status: 0"
+                    while i == 1 and guess == b["list"][0]["guess"]:
+                        time.sleep(0.1)
+                        if b["over"]:
+                            return
+                        guess = f"{read_text(watched).strip()}\nExit status: 0"
+                else:
+                    time.sleep(0.45 * i)
+                    guess = guess_results(command, output_so_far())[i]
+                if watched and i == 1:
+                    self._branch_stop(b["list"][0])  # the file has changed: its guess is wrong, free the GPU
+                br = {"guess": guess, "slot": slots[i], "t_start": time.time(), "finished": _thread.allocate_lock()}
+                br["body"] = {**body, "id_slot": slots[i], "messages": body["messages"] + [
+                    {"role": "tool", "tool_call_id": call_id, "content": guess}]}
+                br["finished"].acquire()
+                with b["lock"]:
+                    if b["over"]:
+                        return
+                    b["list"].append(br)
+                    br["conn"] = connect(self._host)
+                _thread.start_new_thread(self._branch_run, (br,))
+                if watched and i == 0:
+                    # the other slot reads the conversation now, so that a change late in the wait finds it ready
+                    try:
+                        self._post({**br["body"], "id_slot": slots[1], "max_tokens": 0}, "branch-prefill")
+                    except Exception:
+                        pass
+
+        _thread.start_new_thread(run, ())
+
+    def _branch_run(self, br):
+        try:
+            c = br["conn"]
+            c.request("POST", "/" + self._base_path, json.dumps(br["body"]),
+                      {"Content-Type": "application/json", "Authorization": f"Bearer {self._token}"})
+            r = c.getresponse()
+            br["status"], br["response"] = r.status, json.loads(r.read())
+        except Exception as e:
+            br["error"] = repr(e)
+        finally:
+            br["t_end"] = time.time()
+            br["finished"].release()
+
+    @staticmethod
+    def _branch_stop(br):
+        try:
+            br["conn"].sock.shutdown(2)  # the server stops writing when the client is gone
+        except Exception:
+            pass
+
+    def _branch_take(self, content):
+        """The branch that guessed this result, once its reply is complete; the others are stopped."""
+        b, self._branches = self._branches, None
+        if not b:
+            return None
+        t0 = time.time()
+        with b["lock"]:
+            b["over"] = True
+        hit = next((br for br in b["list"] if br["guess"] == content), None)
+        for br in b["list"]:
+            if br is not hit:
+                self._branch_stop(br)
+                br["finished"].acquire()
+                self._log({"guess": br["guess"], "slot": br["slot"], "started": br["t_start"]}, t0, br.get("status", 0),
+                          {"usage": (br.get("response") or {}).get("usage")}, "branch-dropped")
+        if not hit:
+            return None
+        hit["finished"].acquire()
+        data = hit.get("response") or {}
+        if hit.get("status") != 200 or not data.get("choices"):
+            return None  # the ordinary request follows
+        self._slot = hit["slot"]
+        # t_start is when the result came: the time before it was the command's
+        self._log(hit["body"], t0, 200, data, "turn", {"branch": {
+            "started": hit["t_start"], "ended": hit["t_end"], "ahead_s": max(0, min(t0, hit["t_end"]) - hit["t_start"])}})
+        usage = data.get("usage") or {}
+        self._last_total = usage.get("prompt_tokens", 0) + usage.get("completion_tokens", 0)
+        return data["choices"][0]["message"]
+
+    def _log(self, body, t0, status, response, kind="turn", extra=None):
         if not self._log_path:
             return
         t1 = time.time()
         record = {"seq": self._requests, "kind": kind, "t_start": t0, "t_end": t1, "latency_s": t1 - t0,
                   "url": f"{self._host}/{self._base_path}", "status": status,
-                  "request": body, "response": response}
+                  "request": body, "response": response, **(extra or {})}
         with open(self._log_path, "a") as f:
             f.write(json.dumps(record) + "\n")
 
@@ -231,10 +332,10 @@ class API:
             "tools": [t.to_json() for t in self._tools],
             "tool_choice": "auto",
         }
-        if self._compact_mode == "bg":
+        if self._compact_mode == "bg" or self._branch_on:
             body["id_slot"] = self._slot
         try:
-            last_message = self._post(body, "turn")
+            last_message = self._branch_take(data.get("content")) or self._post(body, "turn")
         except Exception:
             self._messages.pop()  # the worker retries this turn (Meow.tick puts it back): send it once
             raise
@@ -243,6 +344,43 @@ class API:
                 and last_message.get("tool_calls")):
             self._bg_start()
         return last_message
+
+
+def connect(host):
+    scheme, _, rest = host.partition("://")
+    return (http.client.HTTPSConnection if scheme == "https" else http.client.HTTPConnection)(rest.rstrip("/"))
+
+
+def read_text(path):
+    try:
+        with open(path, errors="replace") as f:
+            return f.read()
+    except Exception:
+        return ""
+
+
+def watched_file(command):
+    """The file of `sleep N && cat FILE`, the usual way to look again later: it can be read before the sleep ends."""
+    m = re.fullmatch(r"\s*(?:cd\s+([\w./-]+)\s*&&\s*)?sleep\s+[\d.]+\s*(?:&&|;)\s*cat\s+([\w./][\w./-]*)\s*", command)
+    return os.path.join(m.group(1) or "", m.group(2)) if m else None
+
+
+def guess_results(command, so_far):
+    """What the command will have printed if it works, and if it does not: the text of its own `&& echo` and
+    `|| echo` (or `then echo` and `else echo`), else the path a final `ls` names, else nothing, with exit status 0 and 1."""
+    word = r"""\s*echo\s+(?:"([^"$`\\]*)"|'([^']*)'|([\w./-]+))\s*"""
+    def said(op, end):
+        m = re.search(re.escape(op) + word + end, command)
+        return next((g for g in m.groups() if g is not None), None) if m else None
+    good, bad = said("&&", r"(?:\|\||;|$)"), said("||", r"(?:;|$)")
+    if good is None and bad is None:  # if ...; then echo A; else echo B; fi
+        good, bad = said("then", r"(?:;|\n)"), said("else", r"(?:;|\n)")
+    ls = re.search(r"(?:&&|;|\n)\s*ls\s+([\w./-]+)\s*$", command)
+    if good is None and ls and not ls.group(1).startswith("-"):
+        good = ls.group(1)
+    def result(text, code):
+        return f"{(so_far + (text or '')).strip()}\nExit status: {code}"
+    return result(good, 0), result(bad, 0 if bad is not None else 1)
 
 
 class Meow:
@@ -263,7 +401,7 @@ class Meow:
         try:
             prompt = self._in.get_nowait()
         except QueueEmpty as e:
-            return # ignoring empty
+            return False # ignoring empty
         self._out.put(prompt)
         try:
             message = self._api.message(prompt)
@@ -277,6 +415,7 @@ class Meow:
         self._out.put(message)
         tool_calls = message.get("tool_calls", [])
         self.run_tools(tool_calls)
+        return True
 
     def run_tools(self, tool_calls):
         if len(tool_calls) == 0:
@@ -298,6 +437,8 @@ class Meow:
                                   "content": f"executing {tool.name()} with arguments {params}"
                               })
                 
+                if len(tool_calls) == 1:
+                    self._api.branch_start(params.get("command", ""), tool.output_so_far)
                 result = tool.run(**params)
                 event = {
                     "role": "tool",
@@ -340,10 +481,18 @@ class BashTool(Tool):
         out_file = f"/tmp/meow.py-{time.time_ns()}.out"
         return (out_file, f"env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=$HOME {self._shell} -c '{escaped}' > {out_file} 2>&1")
 
+    def output_so_far(self):
+        try:
+            with open(self._out_file, errors="replace") as f:
+                return f.read()
+        except Exception:
+            return ""
+
     # timeout is ignored
     def run(self, command: str, timeout=None):
         # print(f"command={command} timeout={timeout}")
         out_file, wrapped_command = self.wrap_command(command)
+        self._out_file = out_file
         status = os.system(wrapped_command)
         exit_code = status >> 8 # magic number
         signal_num = status & 0x7f # non zero if killed
@@ -422,7 +571,7 @@ if __name__ == "__main__":
     api = API(OPENAI_API_KEY=os.getenv("OPENAI_API_KEY"), MEOW_LOG=os.getenv("MEOW_LOG"),
               MEOW_MAX_REQUESTS=os.getenv("MEOW_MAX_REQUESTS"), MEOW_COMPACT_AT=os.getenv("MEOW_COMPACT_AT"),
               MEOW_COMPACT_MAX_TOKENS=os.getenv("MEOW_COMPACT_MAX_TOKENS"),
-              MEOW_COMPACT_MODE=os.getenv("MEOW_COMPACT_MODE"),
+              MEOW_COMPACT_MODE=os.getenv("MEOW_COMPACT_MODE"), MEOW_BRANCH=os.getenv("MEOW_BRANCH"),
               tools=tools, **endpoint)
     # Optional system prompt, read from the file MEOW_SYSTEM names; none by default.
     system_path = os.getenv("MEOW_SYSTEM")
@@ -444,9 +593,10 @@ if __name__ == "__main__":
         try:
             while not stop.is_set():
                 try:
-                    meow.tick()
+                    busy = meow.tick()
                     errors = 0
-                    stop.wait_ms(ms)
+                    if not busy:
+                        stop.wait_ms(ms)
                 except RequestCap as e:
                     print(e)
                     stop.set()
@@ -462,7 +612,7 @@ if __name__ == "__main__":
             work_finished.release()
 
     
-    _thread.start_new_thread(work, (100,))
+    _thread.start_new_thread(work, (20,))
 
     line = input().strip()
     incoming.put({
@@ -477,7 +627,7 @@ if __name__ == "__main__":
             event = out.get()
             print_event(**event)
         except QueueEmpty as e:
-            stop.wait_ms(1000)
+            stop.wait_ms(20)
         except Exception as e:
             print(e)
         finally:

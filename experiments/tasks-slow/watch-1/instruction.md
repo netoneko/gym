@@ -1,0 +1,1 @@
+Start ./build.sh in the background. It takes a while and writes its state to status.txt. Check status.txt every 5 seconds, one command for each check, until the build is over. Then tell me if it worked.

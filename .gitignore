@@ -9,3 +9,7 @@ __pycache__/
 /experiments/tasks/*/tests/
 /experiments/tasks/*/solution/
 /experiments/tasks/*/task.toml
+experiments/tasks-more/*/environment/
+experiments/tasks-more/*/tests/
+experiments/tasks-more/*/solution/
+experiments/tasks-more/*/task.toml

@@ -126,6 +126,17 @@ $$t_{token} = c\,\frac{V}{1+a} + (1-c)\,T_1.$$
 
 On the runs above one lookup of three guesses, with no parallel branches, has c ≈ 0.38 and a ≈ 1.2. T1 is 15.1 ms. V is not measured yet: at 26 ms this gives ~72 tok/s, at 33 ms nothing. If every covered token were free the rate would still stop at ~107 tok/s, so coverage limits it before the kernel does.
 
+*Measured later the same day.* A round, with the output head, sampling and rollback in the server, costs V(n) ≈ 35.6 + 0.95n ms for n guesses (38.4 at 3, 42.2 at 7); an ordinary token there costs 16.45 ms. Prompt lookup over 205 recorded LFM3 turns (48,935 output tokens, the model's own tokenizer), by how many tokens had to match before guessing:
+
+| Match | P(run ≥ 1) | ≥ 2 | ≥ 4 | ≥ 8 | ≥ 16 | Output covered | Best n | tok/s (60.8 without) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 0.41 | 0.23 | 0.11 | 0.04 | 0.01 | 52 % | 5 | 56.1 |
+| 3 | 0.50 | 0.32 | 0.18 | 0.07 | 0.01 | 35 % | 7 | 61.5 |
+| 5 | 0.65 | 0.50 | 0.28 | 0.13 | 0.02 | 20 % | 10 | 64.1 |
+| 8 | 0.74 | 0.58 | 0.39 | 0.17 | 0.03 | 11 % | 10 | 63.4 |
+
+The server measured 63.9 for match 5 and n = 7, with the same text as without lookup. Runs are short: 2 % reach 16 tokens, so width beyond ~10 buys nothing, and the word-based c and a above were optimistic for this rule. What pays is a cheaper round, because it makes weaker matches worth taking: at 25 + 0.7n ms the best policy gives ~68 tok/s, at 20 + 0.5n ~74, and ~86 if a round cost no more than a token.
+
 **Tempo is then no longer independent of the trajectory (§3.4).** D(C) becomes D(C, c, a), and c and a are properties of the text. An agent repeating itself is easy to guess, so it runs *faster*: throughput can rise because a run is stagnating. Record c and a with every turn, and do not read tokens per second or turns per hour as tempo without them.
 
 **Acceptance is also telemetry.** It measures repetition on every turn without asking the model for anything. H1 should be tested against it: do oofs predict stagnation beyond what the acceptance rate already says?

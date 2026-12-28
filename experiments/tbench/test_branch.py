@@ -41,4 +41,9 @@ api, n, dt = session("sleep 1.2 && cat s"); assert api._messages[-1]["content"] 
 api, n, dt = session("true"); assert n == 2                         # a fast command starts no branch
 api, n, dt = session("sleep 1", bad=True); assert api._messages[-1]["content"] == "re:\nExit status: 0" and n == 4   # the branch failed: asked again
 api, n, dt = session("sleep 1", on="0"); assert n == 2
+os.environ["MEOW_TOOL_TIMEOUT"] = "1"; b = meow.BashTool(); t = time.time()
+assert b.run("echo a; while true; do sleep .2; done") == "a\n[stopped: the command was still running after 1 seconds]\nExit status: 124" and time.time() - t < 2
+t = time.time(); assert b.run("(sleep 1.5; echo late > late) & echo b") == "b\nExit status: 0" and time.time() - t < .5
+time.sleep(1.8); assert os.path.exists("late")      # a background job outlives a command that ended in time
+del os.environ["MEOW_TOOL_TIMEOUT"]
 print("ok")

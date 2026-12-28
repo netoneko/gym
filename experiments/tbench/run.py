@@ -93,6 +93,9 @@ def one(cond, rep, task):
            "LANG": "C.UTF-8", "OPENAI_API_KEY": "none", "OPENAI_HOST": server, "OPENAI_MODEL": "lfm3",
            "OPENAI_BASE_PATH": "v1/chat/completions", "MEOW_LOG": "/logs/agent/requests.jsonl",
            "MEOW_MAX_REQUESTS": os.getenv("TBENCH_MAX_REQUESTS", "20"),
+           "MEOW_TOOL_TIMEOUT": os.getenv("TBENCH_TOOL_TIMEOUT", "0"),
+           "MEOW_STOP_CHECKED": os.getenv("TBENCH_STOP_CHECKED", "0"),
+           "MEOW_VERIFY": os.getenv("TBENCH_VERIFY", "0"),
            "MEOW_BRANCH": os.getenv("TBENCH_BRANCH", "0"),
            "MEOW_TOOL_MAX_CHARS": os.getenv("TBENCH_TOOL_MAX_CHARS", "0")}
     # cond: none | system, optionally -sum<N> / -bg<N> (compaction mode and trigger in tokens)

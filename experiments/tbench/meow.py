@@ -89,6 +89,33 @@ class API:
         # guessed text takes a reply; no tool call from a branch runs before that.
         self._branch_on = (kwargs.get("MEOW_BRANCH") or "0") == "1"
         self._branches = None
+        # MEOW_STOP_CHECKED=1: once a command has changed files and a later one has looked at the result
+        # (docs/lifecycle.md), the next reply is the closing one: the model may not call a tool again.
+        # =2: it may, but only a command that would change files again runs; one that would only look ends the task.
+        self._stop_on = kwargs.get("MEOW_STOP_CHECKED") or "0"
+        # MEOW_VERIFY=1: a model that wants to finish right after changing files has to run one more command first, once a task.
+        self._verify = (kwargs.get("MEOW_VERIFY") or "0") == "1"
+        self._state, self._seen = "start", set()
+
+    def observe(self, command, result):
+        """Moves the lifecycle state by one finished command."""
+        if self._stop_on == "0" and not self._verify:
+            return
+        import automaton
+        m = re.search(r"\n?Exit status: (-?\d+)", result)
+        output = (result[:m.start()] if m else result).strip()
+        ev = automaton.event(command, output, int(m.group(1)) if m else None, self._seen)
+        self._seen.add((command.strip(), output))
+        self._state = automaton.step(self._state, ev)
+
+    def _only_looks(self, message):
+        import automaton
+        calls = message.get("tool_calls") or []
+        try:
+            return bool(calls) and all(automaton.event(json.loads(c["function"]["arguments"]).get("command", ""), "x", 0, ())
+                                       != "change" for c in calls)
+        except Exception:
+            return False
 
     def branch_start(self, command, output_so_far):
         """Called when a command starts. Commands that end within 50 ms cost nothing."""
@@ -330,15 +357,20 @@ class API:
             "model": self._model,
             "messages": self._messages,
             "tools": [t.to_json() for t in self._tools],
-            "tool_choice": "auto",
+            "tool_choice": "none" if self._stop_on == "1" and self._state == "checked" else "auto",
         }
         if self._compact_mode == "bg" or self._branch_on:
             body["id_slot"] = self._slot
         try:
             last_message = self._branch_take(data.get("content")) or self._post(body, "turn")
+            if self._verify and self._state == "changed" and not last_message.get("tool_calls"):
+                self._verify = False
+                last_message = self._post({**body, "tool_choice": "required"}, "turn")
         except Exception:
             self._messages.pop()  # the worker retries this turn (Meow.tick puts it back): send it once
             raise
+        if self._stop_on == "2" and self._state == "checked" and self._only_looks(last_message):
+            last_message = {**last_message, "tool_calls": [], "content": last_message.get("content") or "Done."}
         self._messages.append(last_message)
         if (self._compact_mode == "bg" and self._compact_at and self._last_total >= self._compact_at
                 and last_message.get("tool_calls")):
@@ -440,6 +472,7 @@ class Meow:
                 if len(tool_calls) == 1:
                     self._api.branch_start(params.get("command", ""), tool.output_so_far)
                 result = tool.run(**params)
+                self._api.observe(params.get("command", ""), result)
                 event = {
                     "role": "tool",
                     "tool_call_id": tool_call["id"],
@@ -466,6 +499,9 @@ class BashTool(Tool):
     def __init__(self, name="bash", shell="/bin/bash"):
         self._name = name
         self._shell = shell
+        # MEOW_TOOL_TIMEOUT: seconds a command may run (0 = no limit). What it started and left running dies with it.
+        self._seconds = int(os.getenv("MEOW_TOOL_TIMEOUT") or 0)
+        self._limit = f"timeout -k 2 {self._seconds} " if self._seconds else ""
         self._params = {
                  "command": {
                     "type": "string",
@@ -479,7 +515,7 @@ class BashTool(Tool):
     def wrap_command(self, command: str):
         escaped = command.replace("'", "'\\''")
         out_file = f"/tmp/meow.py-{time.time_ns()}.out"
-        return (out_file, f"env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=$HOME {self._shell} -c '{escaped}' > {out_file} 2>&1")
+        return (out_file, f"env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=$HOME {self._limit}{self._shell} -c '{escaped}' > {out_file} 2>&1")
 
     def output_so_far(self):
         try:
@@ -511,6 +547,8 @@ class BashTool(Tool):
         if cap and len(output) > cap:
             output = (f"{output[:cap // 2]}\n[... {len(output) - cap} of {len(output)} characters cut: "
                       f"use grep, sed -n or head/tail to read the part you need ...]\n{output[-cap // 2:]}")
+        if self._seconds and exit_code in (124, 137):
+            output = f"{output}\n[stopped: the command was still running after {self._seconds} seconds]".strip()
         result = f"{output}\nExit status: {exit_code}"
         if not signal_num:
             return result
@@ -572,6 +610,8 @@ if __name__ == "__main__":
               MEOW_MAX_REQUESTS=os.getenv("MEOW_MAX_REQUESTS"), MEOW_COMPACT_AT=os.getenv("MEOW_COMPACT_AT"),
               MEOW_COMPACT_MAX_TOKENS=os.getenv("MEOW_COMPACT_MAX_TOKENS"),
               MEOW_COMPACT_MODE=os.getenv("MEOW_COMPACT_MODE"), MEOW_BRANCH=os.getenv("MEOW_BRANCH"),
+              MEOW_STOP_CHECKED=os.getenv("MEOW_STOP_CHECKED"),
+              MEOW_VERIFY=os.getenv("MEOW_VERIFY"),
               tools=tools, **endpoint)
     # Optional system prompt, read from the file MEOW_SYSTEM names; none by default.
     system_path = os.getenv("MEOW_SYSTEM")

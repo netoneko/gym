@@ -60,6 +60,36 @@ close. LFM3 on the yoga's 840M, 2026-12-28, the 18 tasks where a recorded run ev
 - Next: let the model write its call, run it if it would change files, and stop if it would only look. The automaton already tells the two apart.
 - These tasks were picked because they change files. Over all tasks the gain is smaller.
 
+### Second version: only a command that would change files
+
+`MEOW_STOP_CHECKED=2`: after the check the model may write another command. It runs if it would change files; if it would only look, the task ends there. Same 18 tasks, two rounds each, order
+off, 2, 1, 1, 2, off, all with a 30 s limit on commands.
+
+| | off | 1: no more commands | 2: changes only |
+|---|---:|---:|---:|
+| passed | 31/36 | 33/36 | 33/36 |
+| seconds a task | 23.0 | 12.0 | 12.7 |
+| verified tasks an hour | 135 | 274 | 260 |
+
+Over both tests version 1 passed 78 of 90 and no rule 79 of 90: the earlier loss of three was chance. Version 2 is no better by these numbers; it is preferred because it lets
+the model repair what it has just found, and never makes it write a command as its closing words.
+
+## Handing over from Ministral to LFM3, computed
+
+From the replayed recordings of the 12 tasks both models ran (each task weighs the same; an LFM3 run costs its mean on that task; reading the prompt again is not counted).
+
+| | passed | seconds a task | verified an hour |
+|---|---:|---:|---:|
+| Ministral alone | 69 % | 2.0 | 1247 |
+| LFM3 alone | 74 % | 12.8 | 208 |
+| hand over when it ends failed, stuck, going on, or without a reply | 72 % | 3.0 | 882 |
+| and when it ends on an unchecked change | 79 % | 5.0 | 565 |
+| a perfect detector: the limit | 90 % | 6.8 | 479 |
+
+What can be seen from outside finds 12 of the 31 points Ministral loses. The other 19 are printed answers that look fine. `experiments/lifecycle/second.py` tests ways to ask again.
+
+A deadline for LFM3 (cut the run at T seconds of model time, keep the files as they are): 10 s passes 66 % at 324 an hour, 45 s passes 76 % at 176, none passes 76 % at 156.
+
 ## A time limit on commands, and a prompt that says when to stop
 
 Same day, 53 tasks, old prompt against `experiments/tbench/system-stop.txt` with `MEOW_TOOL_TIMEOUT=30`, order old, new, new, old; then the limit alone on the three slow tasks, four times.

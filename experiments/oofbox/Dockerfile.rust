@@ -1,0 +1,11 @@
+# oofbox:rust - Alpine, bash, curl, git and Rust, with oof-rs-nostd ready to build offline.
+FROM docker.io/library/alpine:latest
+RUN apk add --no-cache bash curl git build-base rust cargo
+# Only for what lives under /work: an ordinary Rust program elsewhere needs its libc.
+COPY cargo-config.toml /work/.cargo/config.toml
+COPY oof-rs-nostd /work/oof-rs-nostd
+WORKDIR /work/oof-rs-nostd
+# The repo asks for x86_64-unknown-linux-musl; Alpine's own Rust has one target, x86_64-alpine-linux-musl.
+ENV CARGO_BUILD_TARGET=x86_64-alpine-linux-musl HOME=/root
+RUN cargo fetch && cargo build --release --offline && cargo build --offline
+CMD ["/bin/bash"]

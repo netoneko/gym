@@ -3,7 +3,7 @@
 Writes one line a run: for each command its event, the automaton's state after it, whether the task was solved at that point, and the time of the turn that wrote it."""
 import json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
-here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
+here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(here, "../tbench"))
 from automaton import event, step
 OUT, taskdir, runs = sys.argv[1], sys.argv[2], sys.argv[3:]
 src = open(os.path.join(here, "../tbench/run.py")).read(); argv, sys.argv = sys.argv, ["run.py", tempfile.mkdtemp(), taskdir, here, "x", "system", "1"]

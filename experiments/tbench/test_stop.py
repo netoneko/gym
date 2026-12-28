@@ -1,0 +1,24 @@
+"""python3 test_stop.py: MEOW_STOP_CHECKED takes the tools away exactly once a change has been looked at (a fake server)."""
+import json, os, tempfile, threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import meow
+asked, script = [], []
+class H(BaseHTTPRequestHandler):
+    def log_message(self, *a): pass
+    def do_POST(self):
+        b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); asked.append(b["tool_choice"]); m = {"role": "assistant", "content": "done"}
+        if b["tool_choice"] != "none" and script: m["tool_calls"] = [{"id": f"c{len(asked)}", "type": "function", "function": {"name": "bash", "arguments": json.dumps({"command": script.pop(0)})}}]
+        d = json.dumps({"choices": [{"message": m}], "usage": {}}).encode(); self.send_response(200); self.send_header("Content-Length", str(len(d))); self.end_headers(); self.wfile.write(d)
+srv = ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
+def session(*commands, on="1"):
+    os.chdir(tempfile.mkdtemp()); asked.clear(); script[:] = commands; tools = [meow.BashTool()]
+    api = meow.API(OPENAI_HOST=f"http://127.0.0.1:{srv.server_port}", OPENAI_BASE_PATH="x", MEOW_STOP_CHECKED=on, tools=tools)
+    q, o = meow.Queue(), meow.Queue(); m = meow.Meow(api=api, _in=q, out=o, tools=tools); q.put({"role": "user", "content": "go"})
+    while not m.done(): m.tick()
+    return asked[:]
+assert session("echo a > f", "cat f", "ls", "ls -l") == ["auto", "auto", "none"]
+assert session("echo a > f", "cat f", "ls", on="0") == ["auto"] * 4
+assert session("echo a > f", "echo b > g", "ls") == ["auto", "auto", "auto", "none"]       # two changes, then the look
+assert session("ls", "echo hi", "pwd") == ["auto"] * 4                                      # nothing was changed
+assert session("echo a > f", "cat nofile", "cat f", "ls") == ["auto"] * 5                   # a failed look is not a check
+print("ok")

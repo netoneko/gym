@@ -1,0 +1,8 @@
+processing request...
+Download the song "Back on the Rocks" by Mega NRG Man from YouTube.
+executing bash with arguments {'command': 'youtube-dl "https://www.youtube.com/watch?v=..."'}
+/bin/bash: line 1: youtube-dl: command not found
+Exit status: 127
+The tool execution failed because `youtube-dl` is not installed or not in the PATH. I cannot perform the download without the necessary tools.
+
+shutting down...

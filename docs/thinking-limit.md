@@ -59,3 +59,16 @@ nothing. "All" is limit 32 with fixed answers.
 - The answers help LFM3 most, because LFM3 goes on after it has the result. Gemma stops by itself after about one command, so there is less to save. For Qwen they gained nothing.
 - The time of the model that makes the answers is not in these rows (0.7 to 1.0 s a task).
 - LFM3 without a limit was stopped after 14 tasks (28 s each); its row is only a rough figure.
+
+## Gemma 4 E2B on the yoga
+
+Radeon 840M under Akuma, one round of the same 50 tasks an arm. The GPU build has no kernel for plain float matrices, so Gemma's 71 (`per_layer_model_proj`, `inp_gate`, `proj`) were converted to Q8_0;
+the rest of the Q4_K_M file is unchanged. About 30 tokens a second.
+
+| | passed | tokens a task | seconds a task | verified an hour |
+|---|---:|---:|---:|---:|
+| no limit | 43/50 | 558 | 14.9 | 208 |
+| limit 32 | 42/50 | 217 | 6.2 | 486 |
+| limit 32, answers | 37/50 | 209 | 5.3 | 503 |
+
+LFM3 did 558 and 935 on the same machine. One round says little about the pass rates: five tasks either way is noise.

@@ -1,0 +1,150 @@
+{"task": "ic-0", "i": 0, "s": 1.1983959674835205, "cmd": "find /testbed -type f -o -type d | wc -l", "out": "6", "ok": true, "wall": 1.2286086082458496}
+{"task": "ic-0", "i": 1, "s": 0.48186230659484863, "cmd": "find /testbed -type f -o -type d | wc -l", "out": "6", "ok": true, "wall": 0.5088348388671875}
+{"task": "ic-0", "i": 2, "s": 0.33835649490356445, "cmd": "find /testbed -type f -o -type d | wc -l", "out": "6", "ok": true, "wall": 0.3661458492279053}
+{"task": "ic-1", "i": 0, "s": 0.7314853668212891, "cmd": "find /testbed -type f -name \"*.txt\" | xargs cat > combined_text.txt"}
+{"task": "ic-1", "i": 1, "s": 0.5128788948059082, "cmd": "find /testbed -type f -name \"*.txt\" -exec cat {} +", "out": "two\none", "ok": false, "wall": 0.5466973781585693}
+{"task": "ic-1", "i": 2, "s": 0.5837266445159912, "cmd": "find /testbed -type f -name \"*.txt\" -exec cat {} + > combined_text.txt"}
+{"task": "ic-11", "i": 0, "s": 0.7260630130767822, "cmd": "find /testbed -mindepth 1 -type d -empty -delete"}
+{"task": "ic-11", "i": 1, "s": 0.35867762565612793, "cmd": "find /testbed -type d -empty -delete"}
+{"task": "ic-11", "i": 2, "s": 0.4461190700531006, "cmd": "find /testbed -type d -empty -delete"}
+{"task": "ic-12", "i": 0, "s": 0.6275930404663086, "cmd": "mv -i /testbed/*.txt /testbed/{}.md"}
+{"task": "ic-12", "i": 1, "s": 0.70259690284729, "cmd": "mv -v /testbed/*.txt /testbed/*.md"}
+{"task": "ic-12", "i": 2, "s": 0.40945935249328613, "cmd": "mv /testbed/*.txt /testbed/*.md"}
+{"task": "ic-13", "i": 0, "s": 0.9206879138946533, "cmd": "find /testbed -type f -mtime -2 -printf '%P\\n' | xargs tar -czf archive.tar.gz"}
+{"task": "ic-13", "i": 1, "s": 0.5276525020599365, "cmd": "find /testbed -type f -mtime -2 | xargs tar -czvf archive.tar.gz"}
+{"task": "ic-13", "i": 2, "s": 0.6994574069976807, "cmd": "find /testbed -type f -mtime -2 -exec gzip {} + && mv *.gz archive.tar.gz"}
+{"task": "ic-14", "i": 0, "s": 0.5126259326934814, "cmd": "ls -d /testbed/* | grep -v subdir1", "out": "/testbed/other\n/testbed/subdir2\n/testbed/subdir3", "ok": false, "wall": 0.5424110889434814}
+{"task": "ic-14", "i": 1, "s": 0.48148608207702637, "cmd": "ls -d /testbed/subdir[!1]", "out": "/testbed/subdir2\n/testbed/subdir3", "ok": true, "wall": 0.5109505653381348}
+{"task": "ic-14", "i": 2, "s": 0.6252269744873047, "cmd": "ls -d /testbed/* | grep -v 'subdir1' | tr -d '\\n'", "out": "/testbed/other/testbed/subdir2/testbed/subdir3", "ok": false, "wall": 0.6549148559570312}
+{"task": "ic-16", "i": 0, "s": 0.663383960723877, "cmd": "find /testbed -type f -exec md5sum {} + > /testbed/hashes.txt"}
+{"task": "ic-16", "i": 1, "s": 0.4111907482147217, "cmd": "find /testbed -type f -exec md5sum {} + > hashes.txt"}
+{"task": "ic-16", "i": 2, "s": 0.4920034408569336, "cmd": "cd /testbed && md5sum * > hashes.txt"}
+{"task": "ic-17", "i": 0, "s": 0.6306047439575195, "cmd": "tail -n 10 /testbed/dir3/subdir1/subsubdir1/textfile3.txt", "out": "6\n7\n8\n9\n10\n11\n12\n13\n14\n15", "ok": true, "wall": 0.6571528911590576}
+{"task": "ic-17", "i": 1, "s": 0.4707303047180176, "cmd": "tail -n 10 /testbed/dir3/subdir1/subsubdir1/textfile3.txt", "out": "6\n7\n8\n9\n10\n11\n12\n13\n14\n15", "ok": true, "wall": 0.498457670211792}
+{"task": "ic-17", "i": 2, "s": 0.49831390380859375, "cmd": "tail -n 10 /testbed/dir3/subdir1/subsubdir1/textfile3.txt", "out": "6\n7\n8\n9\n10\n11\n12\n13\n14\n15", "ok": true, "wall": 0.526015043258667}
+{"task": "ic-18", "i": 0, "s": 0.7920684814453125, "cmd": "find /testbed -type l -printf '%P\n' | awk '!seen[$0]++' | sort", "out": "l\nm", "ok": false, "wall": 0.8267645835876465}
+{"task": "ic-18", "i": 1, "s": 0.6819112300872803, "cmd": "find /testbed -type l -exec readlink {} \\; 2>/dev/null | sort -u", "out": "d/x\ntarget.txt", "ok": true, "wall": 0.7166225910186768}
+{"task": "ic-18", "i": 2, "s": 0.6820237636566162, "cmd": "find /testbed -type l -printf '%P\\n' | awk '{print \"/testbed/\" $0}'", "out": "/testbed/l\n/testbed/m", "ok": false, "wall": 0.7139022350311279}
+{"task": "ic-19", "i": 0, "s": 0.66912841796875, "cmd": "grep -n \"value3\" /testbed/dir1/subdir1/jsonfile1.json", "out": "2:\"value3\"", "ok": true, "wall": 0.6966564655303955}
+{"task": "ic-19", "i": 1, "s": 0.4990251064300537, "cmd": "grep -n \"value3\" /testbed/dir1/subdir1/jsonfile1.json", "out": "2:\"value3\"", "ok": true, "wall": 0.5224747657775879}
+{"task": "ic-19", "i": 2, "s": 0.4774646759033203, "cmd": "grep -n 'value3' /testbed/dir1/subdir1/jsonfile1.json", "out": "2:\"value3\"", "ok": true, "wall": 0.4987342357635498}
+{"task": "ic-2", "i": 0, "s": 1.3214213848114014, "cmd": "find /testbed -type d -name \"!\"*\"python\" -exec find {} -name \"*.py\" -count \\; | awk -F: '{print $1 \" has \" $2 \" Python scripts\"}'", "out": "", "ok": false, "wall": 1.3484892845153809}
+{"task": "ic-2", "i": 1, "s": 1.5056004524230957, "cmd": "find /testbed -type d -exec sh -c 'grep -r \"^#!/usr/bin/env python\" $1/ | wc -l' sh {} \\; | awk '{print $0, $2}' | sort | uniq -c | sort -n", "out": "4 0", "ok": false, "wall": 1.5408225059509277}
+{"task": "ic-2", "i": 2, "s": 0.8920245170593262, "cmd": "find /testbed -type d -exec find {} -name \"*.py\" \\; | sort -u | cut -f 2 | sort | uniq -c | sort -n", "out": "1 /testbed/p/a.py\n      1 /testbed/p/b.py\n      1 /testbed/q/c.py", "ok": false, "wall": 0.9232749938964844}
+{"task": "ic-20", "i": 0, "s": 0.6711218357086182, "cmd": "find /testbed -type f -mtime -1 | xargs ls -td1", "out": "/testbed/d/new.txt", "ok": true, "wall": 0.7019925117492676}
+{"task": "ic-20", "i": 1, "s": 0.38967394828796387, "cmd": "find /testbed -type f -mtime -1", "out": "/testbed/d/new.txt", "ok": true, "wall": 0.41872286796569824}
+{"task": "ic-20", "i": 2, "s": 0.6106846332550049, "cmd": "find /testbed -type f -mtime -1 | sed 's|^testbed/||'", "out": "/testbed/d/new.txt", "ok": true, "wall": 0.6400232315063477}
+{"task": "ic-22", "i": 0, "s": 1.464892864227295, "cmd": "grep -rls 'Hello' /testbed && for file in $(grep -rls 'Hello' /testbed); do echo 'Hi' | sed -i 's/Hello/Hi/g' \"$file\"; done"}
+{"task": "ic-22", "i": 1, "s": 0.7173657417297363, "cmd": "find /testbed -type f -exec grep -l 'Hello' {} + | xargs sed -i 's/Hello/Hi/g'"}
+{"task": "ic-22", "i": 2, "s": 0.8622524738311768, "cmd": "grep -rl 'Hello' /testbed && sed -i 's/Hello/Hi/g' $(find /testbed -type f -exec grep -l 'Hello' {} \\)"}
+{"task": "ic-3", "i": 0, "s": 0.5701384544372559, "cmd": "sort -r textfile1.txt > sorted_textfile1.txt"}
+{"task": "ic-3", "i": 1, "s": 0.4702136516571045, "cmd": "cat textfile1.txt | sort -r > sorted_textfile1.txt"}
+{"task": "ic-3", "i": 2, "s": 0.3490889072418213, "cmd": "sort -r textfile1.txt > sorted_textfile1.txt"}
+{"task": "ic-4", "i": 0, "s": 0.7808792591094971, "cmd": "find /testbed -type f -exec grep -l 'error' {} + | sort -k5 -t \\t -n", "out": "/testbed/a.log\n/testbed/d/b.log", "ok": true, "wall": 0.813321590423584}
+{"task": "ic-4", "i": 1, "s": 0.6339442729949951, "cmd": "find /testbed -type f -exec grep -l 'error' {} \\; | sort -k5 -n", "out": "/testbed/a.log\n/testbed/d/b.log", "ok": true, "wall": 0.670560359954834}
+{"task": "ic-4", "i": 2, "s": 0.6657872200012207, "cmd": "find /testbed -type f -exec grep -l 'error' {} \\; | sort -k5 -t \" \" -h", "out": "/testbed/a.log\n/testbed/d/b.log", "ok": true, "wall": 0.702200174331665}
+{"task": "ic-6", "i": 0, "s": 0.6780011653900146, "cmd": "du -sh /testbed | awk '{print $1}' > /testbed/file_sizes.txt"}
+{"task": "ic-6", "i": 1, "s": 0.4797987937927246, "cmd": "du -sh testbed/ | awk '{print $1}' > total_size.txt"}
+{"task": "ic-6", "i": 2, "s": 0.8519501686096191, "cmd": "find /testbed -type f -exec du -sh {} + | awk '{print $1}' | paste -sd '+' - - | bc", "out": "8.18", "ok": false, "wall": 0.8886086940765381}
+{"task": "ic-8", "i": 0, "s": 0.490039587020874, "cmd": "ls -lh /testbed/dir1", "out": "total 16K\n-rw-rw-r-- 1 netoneko netoneko 4.9K Dec 28 06:50 big.txt\n-rw-rw-r-- 1 netoneko netoneko  300 Dec 28 06:50 mid.txt\n-rw-rw-r-- 1 netoneko netoneko    2 Dec 28 06:50 small.txt", "ok": true, "wall": 0.5205750465393066}
+{"task": "ic-8", "i": 1, "s": 0.3786351680755615, "cmd": "ls -lh /testbed/dir1", "out": "total 16K\n-rw-rw-r-- 1 netoneko netoneko 4.9K Dec 28 06:50 big.txt\n-rw-rw-r-- 1 netoneko netoneko  300 Dec 28 06:50 mid.txt\n-rw-rw-r-- 1 netoneko netoneko    2 Dec 28 06:50 small.txt", "ok": true, "wall": 0.41231346130371094}
+{"task": "ic-8", "i": 2, "s": 0.3774704933166504, "cmd": "ls -lh /testbed/dir1", "out": "total 16K\n-rw-rw-r-- 1 netoneko netoneko 4.9K Dec 28 06:50 big.txt\n-rw-rw-r-- 1 netoneko netoneko  300 Dec 28 06:50 mid.txt\n-rw-rw-r-- 1 netoneko netoneko    2 Dec 28 06:50 small.txt", "ok": true, "wall": 0.41074681282043457}
+{"task": "ic-9", "i": 0, "s": 0.5646581649780273, "cmd": "grep -rl '.' /testbed/dir2 | xargs cat | wc -l", "out": "7", "ok": true, "wall": 0.5939531326293945}
+{"task": "ic-9", "i": 1, "s": 0.6330633163452148, "cmd": "grep -r --include='*.txt' /testbed/dir2 | awk '{print NR}'", "out": "", "ok": false, "wall": 0.6610808372497559}
+{"task": "ic-9", "i": 2, "s": 0.4443807601928711, "cmd": "grep -rl \"^\" /testbed/dir2 | xargs cat | wc -l", "out": "7", "ok": true, "wall": 0.4767940044403076}
+{"task": "nl-11638", "i": 0, "s": 0.7779455184936523, "cmd": "for file in *.mbox; do mv \"$file\" \"${file%.mbox}\"; done"}
+{"task": "nl-11638", "i": 1, "s": 0.5111324787139893, "cmd": "for file in *.mbox; do mv \"$file\" \"${file%.*}\"; done"}
+{"task": "nl-11638", "i": 2, "s": 0.8202760219573975, "cmd": "find /testbed -maxdepth 1 -type f -name \"*.mbox\" -exec mv {} {} \\."}
+{"task": "nl-11998", "i": 0, "s": 1.4318037033081055, "cmd": "sed -e 's/^/re:/g' -e '/$/d' /testbed/input.txt | awk '{for(i=1;i<=NF;i++)printf rev[$i],(i==NF?", "out": "/bin/bash: -c: line 1: unexpected EOF while looking for matching `''\n/bin/bash: -c: line 2: syntax error: unexpected end of file", "ok": false, "wall": 1.4566295146942139}
+{"task": "nl-11998", "i": 1, "s": 1.4237687587738037, "cmd": "awk '{print strsplit($0, /[^ ]+/)[2]}; {print rev($0)}' /testbed/ -e '1' | awk '{print strsplit($0, /[^ ]+/)[2]; print rev($0)}' -", "out": "awk: line 1: syntax error at or near [\nawk: line 1: syntax error at or near [", "ok": false, "wall": 1.447080135345459}
+{"task": "nl-11998", "i": 2, "s": 0.7890243530273438, "cmd": "cat testbed/file | tr \"\\n\" \" \" | rev | tr \" \" \"\\n\" | rev", "out": "cat: testbed/file: No such file or directory", "ok": false, "wall": 0.8132967948913574}
+{"task": "nl-12055", "i": 0, "s": 0.7698564529418945, "cmd": "find /testbed -maxdepth 1 -type f -name \"*.jpg\" | sed 's/^/jpg_file: /'", "out": "jpg_file: /testbed/a.jpg\njpg_file: /testbed/b.jpg", "ok": true, "wall": 0.7962279319763184}
+{"task": "nl-12055", "i": 1, "s": 0.6052026748657227, "cmd": "find /testbed -type f -name \"*.jpg\" | xargs ls -l", "out": "-rw-rw-r-- 1 netoneko netoneko 0 Dec 28 06:50 /testbed/a.jpg\n-rw-rw-r-- 1 netoneko netoneko 0 Dec 28 06:50 /testbed/b.jpg", "ok": true, "wall": 0.635108232498169}
+{"task": "nl-12055", "i": 2, "s": 0.48594188690185547, "cmd": "find /testbed -maxdepth 1 -name \"*.jpg\" -print", "out": "/testbed/a.jpg\n/testbed/b.jpg", "ok": true, "wall": 0.51357102394104}
+{"task": "nl-12333", "i": 0, "s": 0.4791686534881592, "cmd": "find /testbed -name \"test\" 2>/dev/null", "out": "/testbed/test", "ok": true, "wall": 0.5028531551361084}
+{"task": "nl-12333", "i": 1, "s": 0.38707804679870605, "cmd": "find /testbed -name 'test'", "out": "/testbed/test", "ok": true, "wall": 0.4121689796447754}
+{"task": "nl-12333", "i": 2, "s": 0.3998551368713379, "cmd": "find /testbed -name test", "out": "/testbed/test", "ok": true, "wall": 0.4273643493652344}
+{"task": "nl-12406", "i": 0, "s": 0.8794615268707275, "cmd": "grep -n \"MySearchStr\" * | grep -oP '(\\S+):\\d+' | sort -u", "out": "a.txt:2", "ok": true, "wall": 0.908510684967041}
+{"task": "nl-12406", "i": 1, "s": 1.0092029571533203, "cmd": "grep -n \"MySearchStr\" * | awk -F: '{print $1 \": \" $2 \" (line \" $NF \")' | sort -u", "out": "awk: line 1: runaway string constant \") ...", "ok": false, "wall": 1.036139726638794}
+{"task": "nl-12406", "i": 2, "s": 0.5718495845794678, "cmd": "grep -n 'MySearchStr' * 2>/dev/null", "out": "a.txt:2:MySearchStr", "ok": true, "wall": 0.5977938175201416}
+{"task": "nl-12529", "i": 0, "s": 1.5267789363861084, "cmd": "ls bills/ && cd bills/ && for file in *.txt; do sudo sort \"$file\" -o \"${file}.sorted\" && echo \"Sorted $file\" || echo \"Failed to sort $file\"; done && ls"}
+{"task": "nl-12529", "i": 1, "s": 0.6990737915039062, "cmd": "ls bills | xargs -I{} sh -c 'sort bills/{} > bills/{}.sorted'", "out": "", "ok": true, "wall": 0.7300140857696533}
+{"task": "nl-12529", "i": 2, "s": 0.9223217964172363, "cmd": "for file in bills/*; do mv -n \"\\(basename \"$file\")\"\"_sorted \"\""}
+{"task": "nl-1408", "i": 0, "s": 0.6861250400543213, "cmd": "find /testbed -name 'IMAG1806.jpg' -delete"}
+{"task": "nl-1408", "i": 1, "s": 0.4445199966430664, "cmd": "find /testbed -name \"IMAG1806.jpg\" -delete"}
+{"task": "nl-1408", "i": 2, "s": 0.49034571647644043, "cmd": "find /testbed -type f -name 'IMAG1806.jpg' -delete"}
+{"task": "nl-1436", "i": 0, "s": 0.4333932399749756, "cmd": "find /testbed -maxdepth 1 -type f -empty -print", "out": "/testbed/e1", "ok": false, "wall": 0.4591524600982666}
+{"task": "nl-1436", "i": 1, "s": 0.3436424732208252, "cmd": "find /testbed -type f -empty -print", "out": "/testbed/e1\n/testbed/d/e2", "ok": false, "wall": 0.36802172660827637}
+{"task": "nl-1436", "i": 2, "s": 0.6054117679595947, "cmd": "find /testbed -mindepth 1 -maxdepth 1 -type f -empty -exec rm {} +"}
+{"task": "nl-1475", "i": 0, "s": 0.4096078872680664, "cmd": "rmdir /testbed/nonsense_dir"}
+{"task": "nl-1475", "i": 1, "s": 0.29117369651794434, "cmd": "rm -rf nonsense_dir"}
+{"task": "nl-1475", "i": 2, "s": 0.30594849586486816, "cmd": "rmdir /testbed/nonsense_dir"}
+{"task": "nl-2061", "i": 0, "s": 0.8185162544250488, "cmd": "find /testbed -type f -iname '*.cgi' -exec chmod 755 {} \\;"}
+{"task": "nl-2061", "i": 1, "s": 0.5285351276397705, "cmd": "find . -name \"*.cgi\" -type f -exec chmod 755 {} \\;"}
+{"task": "nl-2061", "i": 2, "s": 0.5989017486572266, "cmd": "find /testbed -type f -iname '*.cgi' -exec chmod 755 {} \\;"}
+{"task": "nl-2150", "i": 0, "s": 0.590073823928833, "cmd": "find working -name \"*mp4\" | head -n 1", "out": "working/s/b.mp4", "ok": true, "wall": 0.6278808116912842}
+{"task": "nl-2150", "i": 1, "s": 0.3953824043273926, "cmd": "find working -name \"*.mp4\" | head -n 1", "out": "working/s/b.mp4", "ok": true, "wall": 0.43013644218444824}
+{"task": "nl-2150", "i": 2, "s": 0.37450456619262695, "cmd": "find working -name \"*.mp4\" | head -n 1", "out": "working/s/b.mp4", "ok": true, "wall": 0.4121570587158203}
+{"task": "nl-2307", "i": 0, "s": 1.438605785369873, "cmd": "find /testbed -type f -name '*.c' -o -name '*.C' | xargs grep -l 'main(' | awk -F/ '{print $NF}' | sort -u | xargs -I {} cp {} /testbed/test1/"}
+{"task": "nl-2307", "i": 1, "s": 1.184955358505249, "cmd": "find /testbed -type f -name \"*.[Cc]\" -exec grep -l \"main(\" {} + | grep -v test1/ | sort | uniq | xargs cp -t test1/"}
+{"task": "nl-2307", "i": 2, "s": 0.7174012660980225, "cmd": "find /testbed -type f -name \"*.[cC]\" -exec grep -l \"main(\" {} \\;", "out": "/testbed/a.c\n/testbed/d/b.C", "ok": false, "wall": 0.74698805809021}
+{"task": "nl-2439", "i": 0, "s": 1.1992247104644775, "cmd": "find /testbed -maxdepth 1 -type f -name \"*.php\" | xargs cat | grep -n -E '^.*$[^\n]' | awk '{print FILENAME, \"LINE\", $0}'", "out": "grep: Invalid regular expression\nxargs: cat: terminated by signal 13", "ok": false, "wall": 1.2286298274993896}
+{"task": "nl-2439", "i": 1, "s": 0.9943325519561768, "cmd": "find /testbed -type f -name \"*.php\" | xargs grep -c \"^\n\" | grep -v \"^\n\" | awk -F: '{print $2}' | sort -u", "out": "", "ok": false, "wall": 1.0237619876861572}
+{"task": "nl-2439", "i": 2, "s": 0.7890386581420898, "cmd": "grep -l '^.*$' --include='*.php' . | grep -v '^.*\n$'", "out": "grep: .: Is a directory", "ok": false, "wall": 0.8158755302429199}
+{"task": "nl-280", "i": 0, "s": 0.485720157623291, "cmd": "md5sum main.cpp*", "out": "bf072e9119077b4e76437a93986787ef  main.cpp\n30cf3d7d133b08543cb6c8933c29dfd7  main.cpp.bak", "ok": true, "wall": 0.520134687423706}
+{"task": "nl-280", "i": 1, "s": 0.3739359378814697, "cmd": "md5sum main.cpp*", "out": "bf072e9119077b4e76437a93986787ef  main.cpp\n30cf3d7d133b08543cb6c8933c29dfd7  main.cpp.bak", "ok": true, "wall": 0.40922045707702637}
+{"task": "nl-280", "i": 2, "s": 0.27272963523864746, "cmd": "md5sum main.cpp*", "out": "bf072e9119077b4e76437a93986787ef  main.cpp\n30cf3d7d133b08543cb6c8933c29dfd7  main.cpp.bak", "ok": true, "wall": 0.3081691265106201}
+{"task": "nl-292", "i": 0, "s": 0.4923999309539795, "cmd": "echo 'exampleString' | md5sum", "out": "e397d70f16ff8602627d0e3a567505c9  -", "ok": false, "wall": 0.5178430080413818}
+{"task": "nl-292", "i": 1, "s": 0.3691415786743164, "cmd": "echo 'exampleString' | md5sum", "out": "e397d70f16ff8602627d0e3a567505c9  -", "ok": false, "wall": 0.3946213722229004}
+{"task": "nl-292", "i": 2, "s": 0.3978238105773926, "cmd": "echo -n \"exampleString\" | md5sum", "out": "c5304ac058cf87ad47d87c54b553044e  -", "ok": true, "wall": 0.42505717277526855}
+{"task": "nl-3242", "i": 0, "s": 0.5708069801330566, "cmd": "find . -type f -o -type d -iname 'query'", "out": "./Query\n./other\n./d/QUERY", "ok": false, "wall": 0.6018567085266113}
+{"task": "nl-3242", "i": 1, "s": 0.5994241237640381, "cmd": "find /testbed -type f -o -type d -iname 'query' 2>/dev/null", "out": "/testbed/Query\n/testbed/other\n/testbed/d/QUERY", "ok": false, "wall": 0.6318156719207764}
+{"task": "nl-3242", "i": 2, "s": 0.6686925888061523, "cmd": "find /testbed -type f -o -type d -name \"query\" -icorec", "out": "find: unknown predicate `-icorec'", "ok": false, "wall": 0.6978282928466797}
+{"task": "nl-5952", "i": 0, "s": 1.1996936798095703, "cmd": "find /testbed -type f -exec sh -c 'echo \"$(basename \"\")\"' {} + | grep -v / | sort -u | cut -d '.' -f2- | sort", "out": "", "ok": false, "wall": 1.2322750091552734}
+{"task": "nl-5952", "i": 1, "s": 0.6842525005340576, "cmd": "find /testbed -type f -printf '%f\n' | sort | awk -F. '{print $NF}'", "out": "txt\ntxt\nmd\npy", "ok": false, "wall": 0.7232146263122559}
+{"task": "nl-5952", "i": 2, "s": 0.9843497276306152, "cmd": "find /testbed -type f -exec basename {} \\; | grep -v '^$' | awk -F'/' '{print $NF}' | sort -u", "out": "a.txt\nb.txt\nc.md\ne.py", "ok": false, "wall": 1.014270305633545}
+{"task": "nl-6211", "i": 0, "s": 0.4973733425140381, "cmd": "grep -v -F -f blacklist file", "out": "apple\ncherry", "ok": true, "wall": 0.5212280750274658}
+{"task": "nl-6211", "i": 1, "s": 0.3144509792327881, "cmd": "grep -v -F -f blacklist file", "out": "apple\ncherry", "ok": true, "wall": 0.3381011486053467}
+{"task": "nl-6211", "i": 2, "s": 0.43798232078552246, "cmd": "grep -v -F -f blacklist file", "out": "apple\ncherry", "ok": true, "wall": 0.4637439250946045}
+{"task": "nl-6274", "i": 0, "s": 0.8136124610900879, "cmd": "find /testbed -type f -name \"YourProgram\" -printf '%h/\\n' | sort -u", "out": "/testbed/p/\n/testbed/q/r/", "ok": true, "wall": 0.8459539413452148}
+{"task": "nl-6274", "i": 1, "s": 0.5308523178100586, "cmd": "find /testbed -type f -name \"YourProgram\" -printf '%h\n' | sort | uniq", "out": "/testbed/p\n/testbed/q/r", "ok": true, "wall": 0.5633437633514404}
+{"task": "nl-6274", "i": 2, "s": 0.5305438041687012, "cmd": "find /testbed -type f -name \"YourProgram\" -printf '%h\n' | sort | uniq", "out": "/testbed/p\n/testbed/q/r", "ok": true, "wall": 0.5643115043640137}
+{"task": "nl-7423", "i": 0, "s": 0.5912151336669922, "cmd": "find /testbed -type f -name '*' -exec rm -f {} \\;"}
+{"task": "nl-7423", "i": 1, "s": 0.5868327617645264, "cmd": "find /testbed -type f -name '*' -print0 | xargs -0 rm -f"}
+{"task": "nl-7423", "i": 2, "s": 0.42413973808288574, "cmd": "find /testbed -type f -name '* *' -delete"}
+{"task": "nl-7457", "i": 0, "s": 0.30596280097961426, "cmd": "rm *.txt"}
+{"task": "nl-7457", "i": 1, "s": 0.20579290390014648, "cmd": "rm *.txt"}
+{"task": "nl-7457", "i": 2, "s": 0.2907247543334961, "cmd": "rm *.txt"}
+{"task": "nl-831", "i": 0, "s": 0.7162864208221436, "cmd": "cp -r foo/* bar/ !bar/foo/*|grep -q Music"}
+{"task": "nl-831", "i": 1, "s": 0.5118412971496582, "cmd": "cp -r foo/{!name | grep -v 'Music'} bar/"}
+{"task": "nl-831", "i": 2, "s": 1.944556713104248, "cmd": "cp -v -- /testbed/foo/* /testbed/bar/ | grep -v 'Music' && mkdir -p /testbed/bar && cp -v /testbed/foo/* /testbed/bar/!"}
+{"task": "nl-8318", "i": 0, "s": 0.40738749504089355, "cmd": "grep -rl 'example' .", "out": "./d/b.txt\n./a.txt", "ok": true, "wall": 0.4363889694213867}
+{"task": "nl-8318", "i": 1, "s": 0.733318567276001, "cmd": "grep -l \"example\" * | grep -v \"__pycache__\" | sort -u", "out": "grep: d: Is a directory\na.txt", "ok": false, "wall": 0.7637829780578613}
+{"task": "nl-8318", "i": 2, "s": 0.3355281352996826, "cmd": "grep -rl 'example' .", "out": "./d/b.txt\n./a.txt", "ok": true, "wall": 0.36333775520324707}
+{"task": "nl-894", "i": 0, "s": 0.7404234409332275, "cmd": "find /testbed -type f -name \"*.php\" -exec cat {} \\; | grep -oP '.' | wc -c", "out": "14", "ok": false, "wall": 0.7703690528869629}
+{"task": "nl-894", "i": 1, "s": 0.635535717010498, "cmd": "find /testbed -type f -name \"*.php\" -exec wc -l {} \\;", "out": "3 /testbed/a.php\n4 /testbed/d/b.php", "ok": false, "wall": 0.6645381450653076}
+{"task": "nl-894", "i": 2, "s": 0.4589884281158447, "cmd": "grep -r --include='*.php' -c '.' /testbed", "out": "/testbed/a.php:3\n/testbed/d/b.php:4", "ok": false, "wall": 0.48372650146484375}
+{"task": "nl-905", "i": 0, "s": 0.6130437850952148, "cmd": "grep -c '^\\S' foo.c", "out": "2", "ok": true, "wall": 0.6354131698608398}
+{"task": "nl-905", "i": 1, "s": 0.6967670917510986, "cmd": "wc -l < foo.c | awk '{print $1}' | grep -v '^$'", "out": "4", "ok": false, "wall": 0.7224881649017334}
+{"task": "nl-905", "i": 2, "s": 0.2581954002380371, "cmd": "grep -c '^\\S' foo.c", "out": "2", "ok": true, "wall": 0.28135204315185547}
+{"task": "nl-944", "i": 0, "s": 0.30445241928100586, "cmd": "wc -l myfile.txt", "out": "7 myfile.txt", "ok": true, "wall": 0.3280043601989746}
+{"task": "nl-944", "i": 1, "s": 0.36326074600219727, "cmd": "wc -l myfile.txt", "out": "7 myfile.txt", "ok": true, "wall": 0.3883473873138428}
+{"task": "nl-944", "i": 2, "s": 0.24423003196716309, "cmd": "wc -l myfile.txt", "out": "7 myfile.txt", "ok": true, "wall": 0.26920318603515625}
+{"task": "nl-965", "i": 0, "s": 0.48122239112854004, "cmd": "find ./randfiles/ -type f | wc -l", "out": "3", "ok": true, "wall": 0.5084242820739746}
+{"task": "nl-965", "i": 1, "s": 0.30402612686157227, "cmd": "find ./randfiles/ -type f | wc -l", "out": "3", "ok": true, "wall": 0.32964277267456055}
+{"task": "nl-965", "i": 2, "s": 0.4395749568939209, "cmd": "find ./randfiles/ -type f -printf '.' | wc -c", "out": "3", "ok": true, "wall": 0.4685037136077881}
+{"task": "nl-993", "i": 0, "s": 0.3114447593688965, "cmd": "find /testbed -type f | wc -l", "out": "3", "ok": true, "wall": 0.3386259078979492}
+{"task": "nl-993", "i": 1, "s": 0.40949273109436035, "cmd": "find /testbed -type f | wc -l", "out": "3", "ok": true, "wall": 0.436647891998291}
+{"task": "nl-993", "i": 2, "s": 0.28650832176208496, "cmd": "find /testbed -type f | wc -l", "out": "3", "ok": true, "wall": 0.31388330459594727}
+{"task": "skip-0", "i": 0, "s": 2.2600204944610596}
+{"task": "skip-0", "i": 1, "s": 1.7269189357757568}
+{"task": "skip-0", "i": 2, "s": 1.740095615386963}
+{"task": "skip-1", "i": 0, "s": 1.125809907913208}
+{"task": "skip-1", "i": 1, "s": 1.0213658809661865}
+{"task": "skip-1", "i": 2, "s": 0.8365375995635986}
+{"task": "skip-2", "i": 0, "s": 1.3004868030548096}
+{"task": "skip-2", "i": 1, "s": 0.9356541633605957}
+{"task": "skip-2", "i": 2, "s": 0.898045539855957}
+{"task": "skip-3", "i": 0, "s": 0.858384370803833}
+{"task": "skip-3", "i": 1, "s": 0.2906663417816162}
+{"task": "skip-3", "i": 2, "s": 0.41570496559143066}

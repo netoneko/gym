@@ -91,12 +91,15 @@ class API:
         self._branches = None
         # MEOW_STOP_CHECKED=1: once a command has changed files and a later one has looked at the result
         # (docs/lifecycle.md), the next reply is the closing one: the model may not call a tool again.
-        self._stop_on = (kwargs.get("MEOW_STOP_CHECKED") or "0") == "1"
+        # =2: it may, but only a command that would change files again runs; one that would only look ends the task.
+        self._stop_on = kwargs.get("MEOW_STOP_CHECKED") or "0"
+        # MEOW_VERIFY=1: a model that wants to finish right after changing files has to run one more command first, once a task.
+        self._verify = (kwargs.get("MEOW_VERIFY") or "0") == "1"
         self._state, self._seen = "start", set()
 
     def observe(self, command, result):
         """Moves the lifecycle state by one finished command."""
-        if not self._stop_on:
+        if self._stop_on == "0" and not self._verify:
             return
         import automaton
         m = re.search(r"\n?Exit status: (-?\d+)", result)
@@ -104,6 +107,15 @@ class API:
         ev = automaton.event(command, output, int(m.group(1)) if m else None, self._seen)
         self._seen.add((command.strip(), output))
         self._state = automaton.step(self._state, ev)
+
+    def _only_looks(self, message):
+        import automaton
+        calls = message.get("tool_calls") or []
+        try:
+            return bool(calls) and all(automaton.event(json.loads(c["function"]["arguments"]).get("command", ""), "x", 0, ())
+                                       != "change" for c in calls)
+        except Exception:
+            return False
 
     def branch_start(self, command, output_so_far):
         """Called when a command starts. Commands that end within 50 ms cost nothing."""
@@ -345,15 +357,20 @@ class API:
             "model": self._model,
             "messages": self._messages,
             "tools": [t.to_json() for t in self._tools],
-            "tool_choice": "none" if self._state == "checked" else "auto",
+            "tool_choice": "none" if self._stop_on == "1" and self._state == "checked" else "auto",
         }
         if self._compact_mode == "bg" or self._branch_on:
             body["id_slot"] = self._slot
         try:
             last_message = self._branch_take(data.get("content")) or self._post(body, "turn")
+            if self._verify and self._state == "changed" and not last_message.get("tool_calls"):
+                self._verify = False
+                last_message = self._post({**body, "tool_choice": "required"}, "turn")
         except Exception:
             self._messages.pop()  # the worker retries this turn (Meow.tick puts it back): send it once
             raise
+        if self._stop_on == "2" and self._state == "checked" and self._only_looks(last_message):
+            last_message = {**last_message, "tool_calls": [], "content": last_message.get("content") or "Done."}
         self._messages.append(last_message)
         if (self._compact_mode == "bg" and self._compact_at and self._last_total >= self._compact_at
                 and last_message.get("tool_calls")):
@@ -594,6 +611,7 @@ if __name__ == "__main__":
               MEOW_COMPACT_MAX_TOKENS=os.getenv("MEOW_COMPACT_MAX_TOKENS"),
               MEOW_COMPACT_MODE=os.getenv("MEOW_COMPACT_MODE"), MEOW_BRANCH=os.getenv("MEOW_BRANCH"),
               MEOW_STOP_CHECKED=os.getenv("MEOW_STOP_CHECKED"),
+              MEOW_VERIFY=os.getenv("MEOW_VERIFY"),
               tools=tools, **endpoint)
     # Optional system prompt, read from the file MEOW_SYSTEM names; none by default.
     system_path = os.getenv("MEOW_SYSTEM")

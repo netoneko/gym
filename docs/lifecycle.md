@@ -90,6 +90,48 @@ What can be seen from outside finds 12 of the 31 points Ministral loses. The oth
 
 A deadline for LFM3 (cut the run at T seconds of model time, keep the files as they are): 10 s passes 66 % at 324 an hour, 45 s passes 76 % at 176, none passes 76 % at 156.
 
+## Ministral on all 50 tasks, and a forced look
+
+2026-12-28, 50 regular tasks, four rounds each way in the order off, on, on, off, off, on, on, off. `MEOW_VERIFY=1` sends a model that wants to finish right after changing files back once, with a
+command required.
+
+| | off | on |
+|---|---:|---:|
+| passed | 113/200 | 111/200 |
+| seconds a task | 2.9 | 7.7 |
+| verified tasks an hour | 711 | 259 |
+
+- The forced look does not help. It fired 44 times. Told only that it has to run something, the model may look, but also runs `echo 'Done.'` or deletes its own result.
+- On the 12 familiar tasks Ministral passes 34 of 48, on the other 38 only 79 of 152. The rates computed from the 12 tasks alone flatter it.
+
+## A second opinion on a printed answer
+
+`second.py` on the 53 of 100 runs (two of the rounds without the forced look) that ended on a printed answer, 31 right and 22 wrong. The answer counts as doubted when the second output differs.
+
+| second opinion | wrong answers caught | right answers doubted | seconds |
+|---|---:|---:|---:|
+| the same request again, fresh | 17/22 | **2/31** | 0.6 |
+| "someone ran this; use a different command" | 17/22 | 18/31 | 0.7 |
+| "use a less common command" | 18/22 | 19/31 | 0.8 |
+| "is this right, yes or no" | 16/22 | 14/31 | 0.4 |
+
+Asking again, with nothing added, is by far the best: a wrong answer seldom comes out the same twice. Asked for another way, the model does worse and spoils the comparison.
+
+## The strategy, computed on 50 tasks
+
+LFM3 starts afresh on a task handed over; its pass rate and time on each task are its recorded ones (with the second stop rule on the 18 tasks that have it).
+
+| | passed | seconds a task | verified an hour | handed over |
+|---|---:|---:|---:|---:|
+| Ministral alone | 53 % | 2.6 | 742 | |
+| LFM3 alone | 83 % | 14.9 | 201 | |
+| visible trouble, or an unchecked change | 72 % | 8.4 | 308 | 44 % |
+| and the same request again disagrees | 84 % | 13.8 | 218 | 63 % |
+| a perfect detector | 92 % | 12.7 | 259 | 47 % |
+
+With both checks the pair is about as good as LFM3 alone: one point and 8 % more tasks an hour, well inside the noise. Even a perfect detector gains nine points and 29 %. The gain depends on tasks
+Ministral does well. Computed, not run.
+
 ## A time limit on commands, and a prompt that says when to stop
 
 Same day, 53 tasks, old prompt against `experiments/tbench/system-stop.txt` with `MEOW_TOOL_TIMEOUT=30`, order old, new, new, old; then the limit alone on the three slow tasks, four times.

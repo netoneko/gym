@@ -39,6 +39,11 @@ def event(command, output, status, seen):
     return "look" if LOOK.match(command) else "read"
 
 
+def plain(output):
+    """An output for comparing two models' answers: order of lines, spacing, ./ and /testbed/ do not count."""
+    return "\n".join(sorted(re.sub(r"\s+", " ", re.sub(r"(^|\s)(\./|/testbed/?)", r"\1", l)).strip() for l in output.strip().split("\n")))
+
+
 def step(state, ev):
     s = [int(x == state) for x in STATES]; e = [int(x == ev) for x in EVENTS]
     out = [sum(T[k][i][j]*s[i]*e[j] for i in range(len(s)) for j in range(len(e))) for k in range(len(STATES))]
@@ -63,6 +68,7 @@ def test():
         return s
     assert path("read", "say") == "done" and path("change", "look") == "checked" and path("fail", "fail") == "stuck" and path("fail", "read") == "answered" and path("read", "look", "look") == "again"
     assert path("say", "change") == "done" and path("look", "change", "read", "change") == "changed"
+    assert plain("./b  x\n/testbed/a\n") == plain("a\nb x") != plain("a\nb y")
     print("ok")
 
 

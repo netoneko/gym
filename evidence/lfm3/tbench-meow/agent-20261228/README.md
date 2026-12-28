@@ -10,6 +10,7 @@ transcript. Run by `experiments/tbench/run.py`. Yoga = Radeon 840M under Akuma; 
 | `fix1228` | yoga, LFM3, the same with the fixed answers (`answers-fixed`) | t32, t32+b, t16+b, t96+b |
 | `lin1228` | workstation, Qwen3.5-2B, Gemma 4 E2B, LFM3 | base, t32, t32+a (fixed answers) |
 | `gemy1228` | yoga, Gemma 4 E2B (71 float matrices converted to Q8_0) | t32, t32+a, base; one round each |
+| `runtime-ryzen` | workstation, Gemma 4 E2B: 24 recorded requests replayed (`ab.py`) | three builds/settings, two passes; only the last server log was kept |
 | `youtube` | "Download the song … from YouTube" (`docs/youtube-task.md`) | Gemma, Ministral, LFM3; with and without a hint |
 | `stop1228` | a time limit on commands and a prompt that says when to stop (`docs/lifecycle.md`) | old, new, limit |
 | `chk1228`, `ver1228` | stopping once a change has been checked; its second version, and Ministral with and without a forced look | off, on; s0, s1, s2; v0, v1 |

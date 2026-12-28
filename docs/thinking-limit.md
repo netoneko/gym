@@ -72,3 +72,15 @@ the rest of the Q4_K_M file is unchanged. About 30 tokens a second.
 | limit 32, answers | 37/50 | 209 | 5.3 | 503 |
 
 LFM3 did 558 and 935 on the same machine. One round says little about the pass rates: five tasks either way is noise.
+
+## Our build against the older Vulkan build, Gemma on the workstation
+
+Both use Vulkan on the workstation: our own GPU kernels run only on the yoga. 24 recorded requests replayed at temperature 0, two passes, the same 1561 tokens written each time.
+
+| | written, tokens a second |
+|---|---:|
+| older Vulkan build (our fork at `9d50d17f7`, not upstream llama.cpp) | 48.0 / 46.9 |
+| ours (`9e7e0817e`), no guessing | 48.6 / 47.4 |
+| ours, guessing the next tokens from earlier text | 65.5 / 62.0 |
+
+Reading was 290 to 312 tokens a second in all three. The whole gain, about a third, comes from the guessing.

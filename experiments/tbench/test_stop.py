@@ -2,17 +2,17 @@
 import json, os, tempfile, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import meow
-asked, script = [], []
+asked, script, limits = [], [], []
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_POST(self):
-        b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); asked.append(b["tool_choice"]); m = {"role": "assistant", "content": "done"}
+        b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); asked.append(b["tool_choice"]); limits.append(b.get("reasoning_budget_tokens")); m = {"role": "assistant", "content": "done"}
         if b["tool_choice"] != "none" and script: m["tool_calls"] = [{"id": f"c{len(asked)}", "type": "function", "function": {"name": "bash", "arguments": json.dumps({"command": script.pop(0)})}}]
         d = json.dumps({"choices": [{"message": m}], "usage": {}}).encode(); self.send_response(200); self.send_header("Content-Length", str(len(d))); self.end_headers(); self.wfile.write(d)
 srv = ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
-def session(*commands, on="1", verify="0"):
-    os.chdir(tempfile.mkdtemp()); asked.clear(); script[:] = commands; tools = [meow.BashTool()]
-    api = meow.API(OPENAI_HOST=f"http://127.0.0.1:{srv.server_port}", OPENAI_BASE_PATH="x", MEOW_STOP_CHECKED=on, MEOW_VERIFY=verify, tools=tools)
+def session(*commands, on="1", verify="0", think=""):
+    os.chdir(tempfile.mkdtemp()); asked.clear(); limits.clear(); script[:] = commands; tools = [meow.BashTool()]
+    api = meow.API(OPENAI_HOST=f"http://127.0.0.1:{srv.server_port}", OPENAI_BASE_PATH="x", MEOW_STOP_CHECKED=on, MEOW_VERIFY=verify, MEOW_THINK=think, tools=tools)
     q, o = meow.Queue(), meow.Queue(); m = meow.Meow(api=api, _in=q, out=o, tools=tools); q.put({"role": "user", "content": "go"})
     while not m.done(): m.tick()
     return asked[:]
@@ -27,7 +27,7 @@ assert session("echo a > f", "cat f", "ls -l", "touch ran", on="2") == ["auto"] 
 # verify: a finish right after a change is sent back once with a tool required; a finish after a look, or with no change, is not
 class V(H):
     def do_POST(self):
-        b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); asked.append(b["tool_choice"]); c = script.pop(0) if script else None
+        b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); asked.append(b["tool_choice"]); limits.append(b.get("reasoning_budget_tokens")); c = script.pop(0) if script else None
         if b["tool_choice"] == "required" and not c: c = "ls"
         m = {"role": "assistant", "content": "done"}
         if c: m["tool_calls"] = [{"id": f"c{len(asked)}", "type": "function", "function": {"name": "bash", "arguments": json.dumps({"command": c})}}]
@@ -37,4 +37,7 @@ assert session("echo a > f", on="0", verify="1") == ["auto", "auto", "required",
 assert session("echo a > f", "cat f", on="0", verify="1") == ["auto"] * 3
 assert session("cat /etc/hosts", on="0", verify="1") == ["auto"] * 2
 assert session("echo a > f", None, "echo b > f", on="0", verify="1") == ["auto", "auto", "required", "auto"]   # once a task
+# thinking limits follow the state
+session("echo a > f", "cat f", on="0", think="start:512,changed:32,any:64"); assert limits == [512, 32, 64], limits
+session("ls", on="0"); assert limits == [None, None]
 print("ok")

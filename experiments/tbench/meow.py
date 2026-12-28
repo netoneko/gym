@@ -95,11 +95,13 @@ class API:
         self._stop_on = kwargs.get("MEOW_STOP_CHECKED") or "0"
         # MEOW_VERIFY=1: a model that wants to finish right after changing files has to run one more command first, once a task.
         self._verify = (kwargs.get("MEOW_VERIFY") or "0") == "1"
+        # MEOW_THINK=any:256 or start:512,failed:512,any:64: at most so many thinking tokens a reply, by lifecycle state.
+        self._think = {k: int(v) for k, v in (p.split(":") for p in (kwargs.get("MEOW_THINK") or "").split(",") if p)}
         self._state, self._seen = "start", set()
 
     def observe(self, command, result):
         """Moves the lifecycle state by one finished command."""
-        if self._stop_on == "0" and not self._verify:
+        if self._stop_on == "0" and not self._verify and not self._think:
             return
         import automaton
         m = re.search(r"\n?Exit status: (-?\d+)", result)
@@ -359,6 +361,9 @@ class API:
             "tools": [t.to_json() for t in self._tools],
             "tool_choice": "none" if self._stop_on == "1" and self._state == "checked" else "auto",
         }
+        limit = self._think.get(self._state, self._think.get("any"))
+        if limit:
+            body["reasoning_budget_tokens"] = limit
         if self._compact_mode == "bg" or self._branch_on:
             body["id_slot"] = self._slot
         try:
@@ -612,6 +617,7 @@ if __name__ == "__main__":
               MEOW_COMPACT_MODE=os.getenv("MEOW_COMPACT_MODE"), MEOW_BRANCH=os.getenv("MEOW_BRANCH"),
               MEOW_STOP_CHECKED=os.getenv("MEOW_STOP_CHECKED"),
               MEOW_VERIFY=os.getenv("MEOW_VERIFY"),
+              MEOW_THINK=os.getenv("MEOW_THINK"),
               tools=tools, **endpoint)
     # Optional system prompt, read from the file MEOW_SYSTEM names; none by default.
     system_path = os.getenv("MEOW_SYSTEM")

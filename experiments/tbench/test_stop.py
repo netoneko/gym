@@ -10,9 +10,9 @@ class H(BaseHTTPRequestHandler):
         if b["tool_choice"] != "none" and script: m["tool_calls"] = [{"id": f"c{len(asked)}", "type": "function", "function": {"name": "bash", "arguments": json.dumps({"command": script.pop(0)})}}]
         d = json.dumps({"choices": [{"message": m}], "usage": {}}).encode(); self.send_response(200); self.send_header("Content-Length", str(len(d))); self.end_headers(); self.wfile.write(d)
 srv = ThreadingHTTPServer(("127.0.0.1", 0), H); threading.Thread(target=srv.serve_forever, daemon=True).start()
-def session(*commands, on="1", verify="0", think=""):
+def session(*commands, on="1", verify="0", think="", agree=""):
     os.chdir(tempfile.mkdtemp()); asked.clear(); limits.clear(); script[:] = commands; tools = [meow.BashTool()]
-    api = meow.API(OPENAI_HOST=f"http://127.0.0.1:{srv.server_port}", OPENAI_BASE_PATH="x", MEOW_STOP_CHECKED=on, MEOW_VERIFY=verify, MEOW_THINK=think, tools=tools)
+    api = meow.API(OPENAI_HOST=f"http://127.0.0.1:{srv.server_port}", OPENAI_BASE_PATH="x", MEOW_STOP_CHECKED=on, MEOW_VERIFY=verify, MEOW_THINK=think, MEOW_AGREE=agree, tools=tools)
     q, o = meow.Queue(), meow.Queue(); m = meow.Meow(api=api, _in=q, out=o, tools=tools); q.put({"role": "user", "content": "go"})
     while not m.done(): m.tick()
     return asked[:]
@@ -40,4 +40,9 @@ assert session("echo a > f", None, "echo b > f", on="0", verify="1") == ["auto",
 # thinking limits follow the state
 session("echo a > f", "cat f", on="0", think="start:512,changed:32,any:64"); assert limits == [512, 32, 64], limits
 session("ls", on="0"); assert limits == [None, None]
+# another model's answer: the task ends when a command prints it, and never on an empty output
+f = tempfile.mkstemp()[1]; json.dump(["a 1\nb"], open(f, "w"))
+assert session("echo x", "printf './b\\na  1\\n'", "ls", on="0", agree=f) == ["auto"] * 2 and script == ["ls"]
+json.dump([""], open(f, "w")); assert session("true", "echo x", on="0", agree=f) == ["auto"] * 3
+assert session("echo x", on="0", agree="/none") == ["auto"] * 2
 print("ok")

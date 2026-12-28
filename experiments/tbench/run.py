@@ -96,6 +96,7 @@ def one(cond, rep, task):
            "MEOW_TOOL_TIMEOUT": os.getenv("TBENCH_TOOL_TIMEOUT", "0"),
            "MEOW_STOP_CHECKED": os.getenv("TBENCH_STOP_CHECKED", "0"),
            "MEOW_VERIFY": os.getenv("TBENCH_VERIFY", "0"),
+           "MEOW_AGREE": f"/meow/{os.environ['TBENCH_AGREE']}/{task}.json" if os.getenv("TBENCH_AGREE") else "",
            "MEOW_THINK": os.getenv("TBENCH_THINK", ""),
            "MEOW_BRANCH": os.getenv("TBENCH_BRANCH", "0"),
            "MEOW_TOOL_MAX_CHARS": os.getenv("TBENCH_TOOL_MAX_CHARS", "0")}

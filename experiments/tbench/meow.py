@@ -97,7 +97,24 @@ class API:
         self._verify = (kwargs.get("MEOW_VERIFY") or "0") == "1"
         # MEOW_THINK=any:256 or start:512,failed:512,any:64: at most so many thinking tokens a reply, by lifecycle state.
         self._think = {k: int(v) for k, v in (p.split(":") for p in (kwargs.get("MEOW_THINK") or "").split(",") if p)}
+        # MEOW_AGREE=FILE: outputs another model got for this task, a JSON list. A command that prints one of them ends the task.
+        try:
+            self._agree = json.loads(read_text(kwargs["MEOW_AGREE"])) if kwargs.get("MEOW_AGREE") else []
+        except ValueError:
+            self._agree = []
         self._state, self._seen = "start", set()
+
+    def agreed(self, result, event):
+        if not self._agree:
+            return False
+        import automaton
+        output = automaton.plain(re.sub(r"\n?Exit status: -?\d+\s*$", "", result))
+        if not output or output not in self._agree:
+            return False
+        self._messages.append(event)
+        self._log({"messages": self._messages, "agreed": True}, time.time(), 200,
+                  {"choices": [{"message": {"role": "assistant", "content": "Done."}}], "usage": {}})
+        return True
 
     def observe(self, command, result):
         """Moves the lifecycle state by one finished command."""
@@ -483,6 +500,8 @@ class Meow:
                     "tool_call_id": tool_call["id"],
                     "content": result,
                 }
+                if len(tool_calls) == 1 and self._api.agreed(result, event):
+                    self._done = True
 
             except Exception as e:
                 event = {
@@ -618,6 +637,7 @@ if __name__ == "__main__":
               MEOW_STOP_CHECKED=os.getenv("MEOW_STOP_CHECKED"),
               MEOW_VERIFY=os.getenv("MEOW_VERIFY"),
               MEOW_THINK=os.getenv("MEOW_THINK"),
+              MEOW_AGREE=os.getenv("MEOW_AGREE"),
               tools=tools, **endpoint)
     # Optional system prompt, read from the file MEOW_SYSTEM names; none by default.
     system_path = os.getenv("MEOW_SYSTEM")

@@ -5,15 +5,17 @@
 
 // Keep by-value llama structs on the C side of the ABI.
 typedef void (*emit_fn)(const char *, const float *, size_t);
-struct capture { emit_fn emit; int count; };
+struct capture { emit_fn emit; int count; bool tools; };
 
 static bool capture(struct ggml_tensor *t, bool ask, void *data) {
+    struct capture *cap = data;
     if (ask) {
         return t->type == GGML_TYPE_F32 && ggml_is_contiguous(t) &&
             (!strncmp(t->name, "l_out-", 6) || !strncmp(t->name, "ffn_out-", 8) ||
-             !strncmp(t->name, "attn_residual-", 14));
+             !strncmp(t->name, "attn_residual-", 14) ||
+             (cap->tools && (!strncmp(t->name, "kqv_out-", 8) ||
+                             !strncmp(t->name, "ffn_inp-", 8))));
     }
-    struct capture *cap = data;
     size_t bytes = t->ne[0] * sizeof(float);
     float *row = malloc(bytes);
     if (!row) return false;
@@ -30,10 +32,11 @@ int gym_probe(const char *path, const char *prompt, emit_fn emit) {
     mp.n_gpu_layers = 0;
     struct llama_model *m = llama_model_load_from_file(path, mp);
     if (!m) { llama_backend_free(); return -1; }
-    struct capture cap = {emit, 0};
+    struct capture cap = {emit, 0, getenv("GYM_PROBE_TOOLS") != NULL};
     struct llama_context_params cp = llama_context_default_params();
     cp.n_ctx = cp.n_batch = cp.n_ubatch = 512;
-    cp.n_threads = cp.n_threads_batch = 4;
+    cp.n_threads = cp.n_threads_batch = cap.tools ? 2 : 4;
+    if (cap.tools) cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_DISABLED;
     cp.cb_eval = capture;
     cp.cb_eval_user_data = &cap;
     struct llama_context *ctx = llama_init_from_model(m, cp);
@@ -46,8 +49,17 @@ int gym_probe(const char *path, const char *prompt, emit_fn emit) {
             struct llama_batch_ext *batch = llama_batch_ext_init(ctx);
             if (batch) {
                 int i = 0;
-                while (i < n && llama_batch_ext_add_token(batch, 0, tokens[i]) >= 0) i++;
-                rc = i == n && llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch) == 0 ? cap.count : -4;
+                for (; i < n; ++i) {
+                    llama_pos pos = i;
+                    if (llama_batch_ext_add_token(batch, 0, tokens[i]) < 0 ||
+                        !llama_batch_ext_set_pos(batch, i, &pos)) break;
+                }
+                if (i == n && llama_batch_ext_set_output_logits(batch, n-1, true) &&
+                    llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch) == 0) {
+                    rc = cap.count;
+                } else {
+                    rc = -4;
+                }
                 llama_batch_ext_free(batch);
             }
         }

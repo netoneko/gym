@@ -679,6 +679,7 @@ class PythonTool(BashTool):
     """Every call is a fresh interpreter; the source is one argument."""
     def __init__(self):
         super().__init__("python", "/usr/bin/python3")
+        self._about = "Runs Python source in a fresh interpreter and returns what it prints. No shell reads the source."
         self._params = {"code": {"type": "string"}}
         self._required = ["code"]
 
@@ -760,10 +761,9 @@ if __name__ == "__main__":
     shell_name, shell = find_shell(shell_env=os.getenv("SHELL", "/bin/sh"),
                                    path_env=os.getenv("PATH", "/usr/local/bin:/usr/bin:/bin"),
                                    shell_options=["bash", "zsh", "sh"])
-    # MEOW_TOOLS: bash (default), python, or bash+write
-    tools = {"python": lambda: [PythonTool()],
-             "bash+write": lambda: [BashTool(name=shell_name, shell=shell), WriteTextTool()],
-             }.get(os.getenv("MEOW_TOOLS"), lambda: [BashTool(name=shell_name, shell=shell)])()
+    # MEOW_TOOLS: any of bash, python and write joined with +, e.g. bash+write; bash alone by default
+    makers = {"bash": lambda: BashTool(name=shell_name, shell=shell), "python": PythonTool, "write": WriteTextTool}
+    tools = [makers[t]() for t in (os.getenv("MEOW_TOOLS") or "bash").split("+")]
     endpoint = {k: os.getenv(k) for k in ("OPENAI_HOST", "OPENAI_MODEL", "OPENAI_BASE_PATH") if os.getenv(k)}
     api = API(OPENAI_API_KEY=os.getenv("OPENAI_API_KEY"), MEOW_LOG=os.getenv("MEOW_LOG"),
               MEOW_MAX_REQUESTS=os.getenv("MEOW_MAX_REQUESTS"), MEOW_COMPACT_AT=os.getenv("MEOW_COMPACT_AT"),

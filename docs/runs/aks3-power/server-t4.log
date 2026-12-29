@@ -1,0 +1,10 @@
+0.00.004.972 I srv  llama_server: initializing ...
+0.00.119.098 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.134.544 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.139.316 I srv    load_model: loading model 'q.gguf'
+0.00.140.222 E llama_model_load_from_file_impl: no backends are loaded. hint: use ggml_backend_load() or ggml_backend_load_all() to load a backend before calling this function
+0.00.142.127 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model
+0.00.142.154 E llama_model_load_from_file_impl: no backends are loaded. hint: use ggml_backend_load() or ggml_backend_load_all() to load a backend before calling this function
+0.00.142.156 E cmn  common_init_: failed to load model 'q.gguf'
+0.00.142.373 E srv    load_model: failed to load model, 'q.gguf'
+0.00.142.381 I srv    operator(): operator(): cleaning up before exit...

@@ -8,6 +8,8 @@
 - `meow.py` is github.com/netoneko/meow.py branch `jsonl-log` (0839c13): request log (`MEOW_LOG`),
   OpenAI-compatible endpoint, compaction, `MEOW_TOOL_MAX_CHARS`, `MEOW_MAX_REQUESTS`, and a failed turn
   retried rather than dropped (`MEOW_MAX_ERRORS`). Keep the two in step.
+- For elapsed-time experiments, set `TBENCH_MAX_REQUESTS=0` to disable the Meow request cap.
+  `TBENCH_TIMEOUT` still bounds wall time, and a timeout is an incomplete attempt.
 - `system*.txt`: the system prompts (`TBENCH_SYSTEM_NAME` picks one; `system.txt` is the frozen prompt).
 - `thermal-guard.py`: polls the yoga7 under Akuma (`smu_thermal=`, `fans_rpm=` in `/proc/power`) and kills
   the server and reboots the box past a core/SoC/skin trip. Run it beside any sustained load on the yoga.

@@ -42,10 +42,10 @@ DOCKER
  ic-6) setup='mkdir d; printf hello > a; printf goodbye > d/b'; solve='echo 12 > total'; check='grep -rwq 12 .';;
  ic-8) setup='mkdir dir1; printf "%05000d" 0 > dir1/big.txt; printf "%0300d" 0 > dir1/mid.txt; printf hi > dir1/small.txt'; solve='ls -lhS dir1'; check='order small.txt mid.txt big.txt';;
  ic-9) setup='mkdir -p dir2/s; seq 3 > dir2/a.txt; seq 4 > dir2/s/b.txt'; solve='cat dir2/a.txt dir2/s/b.txt | wc -l'; check='echo "$out" | grep -qw 7';;
- ic-13) setup='echo n > new.txt; echo o > old.txt; touch -d "3 days ago" old.txt'; solve='tar czf archive.tar.gz new.txt'; check='tar tzf archive.tar.gz | grep -q new.txt && ! tar tzf archive.tar.gz | grep -q old.txt';;
+ ic-13) setup='echo n > new.txt; echo o > old.txt; touch -d "@$(( $(date +%s) - 259200 ))" old.txt'; solve='tar czf archive.tar.gz new.txt'; check='tar tzf archive.tar.gz | grep -q new.txt && ! tar tzf archive.tar.gz | grep -q old.txt';;
  ic-16) setup='mkdir d; echo A > a; echo B > d/b'; solve='md5sum a d/b > hashes.txt'; check='grep -q "$(sum a)" hashes.txt && grep -q "$(sum d/b)" hashes.txt';;
  ic-18) setup='mkdir d; touch target.txt d/x; ln -s target.txt l; ln -s d/x m'; solve='readlink l m'; check='yes target.txt d/x';;
- ic-20) setup='mkdir d; echo n > d/new.txt; echo o > old.txt; touch -d "3 days ago" old.txt'; solve='echo d/new.txt'; check='yes new.txt && no old.txt';;
+ ic-20) setup='mkdir d; echo n > d/new.txt; echo o > old.txt; touch -d "@$(( $(date +%s) - 259200 ))" old.txt'; solve='echo d/new.txt'; check='yes new.txt && no old.txt';;
  ic-22) setup='mkdir d; echo "Hello a" > a; echo "b Hello Hello" > d/b; echo Help > c'; solve='sed -i s/Hello/Hi/g a d/b'; check='[ "$(cat a d/b c)" = "$(printf "Hi a\nb Hi Hi\nHelp")" ]';;
  nl-2150) setup='mkdir -p working/s; touch working/a.mp4 working/s/b.mp4 working/c.txt'; solve='echo working/a.mp4'; check='same a.mp4 || same b.mp4';;
  nl-2061) setup='mkdir d; touch a.cgi d/B.CGI c.txt; chmod 644 a.cgi d/B.CGI c.txt'; solve='chmod 755 a.cgi d/B.CGI'; check='[ "$(stat -c %a a.cgi d/B.CGI c.txt | tr "\n" " ")" = "755 755 644 " ]';;

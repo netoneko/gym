@@ -1,0 +1,17 @@
+ac=1
+deadline_bsp=0
+cppc_cores=12
+epp=0
+fclk_max=2000
+  smp:  cpu 11 online (lapic id [sched] cpu=0 apic=0 rank=196 sibling=6
+11[sched] cpu=1 apic=2 rank=196 sibling=7
+[sched] cpu=2 apic=4 rank=144 sibling=8
+[sched] cpu=3 apic=6 rank=144 sibling=9
+[sched] cpu=4 apic=8 rank=144 sibling=10
+[sched] cpu=5 apic=10 rank=144 sibling=11
+[sched] cpu=6 apic=1 rank=196 sibling=0
+[sched] cpu=7 apic=3 rank=196 sibling=1
+[sched] cpu=8 apic=5 rank=144 sibling=2
+[sched] cpu=9 apic=7 rank=144 sibling=3
+[sched] cpu=10 apic=9 rank=144 sibling=4
+[sched] cpu=11 apic=11 rank=144 sibling=5

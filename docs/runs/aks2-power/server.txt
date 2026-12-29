@@ -1,0 +1,4 @@
+t4 exited after SIGTERM in <=0s
+t4 second-interrupt lines: 0
+t8 exited after SIGTERM in <=0s
+t8 second-interrupt lines: 0

@@ -65,6 +65,7 @@ class API:
         self._tools = kwargs.get("tools", [])
         # One JSON line per round trip: request body, response, timing. Never the Authorization header.
         self._log_path = kwargs.get("MEOW_LOG")
+        # Zero leaves termination to the task's wall-clock deadline.
         self._max_requests = int(kwargs.get("MEOW_MAX_REQUESTS") or 60)
         self._requests = 0
         # Compaction: when the last response's prompt + completion tokens reach this, summarize the earlier turns
@@ -370,7 +371,7 @@ class API:
             self._summarize()
         self._messages.append(data)
         self._requests += 1
-        if self._requests > self._max_requests:
+        if self._max_requests and self._requests > self._max_requests:
             raise RequestCap(f"request cap {self._max_requests} reached")
         body = {
             "model": self._model,

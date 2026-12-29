@@ -1,0 +1,64 @@
+#![forbid(unsafe_code)]
+
+//! Token-oriented, single-sequence inference with llama.cpp.
+
+pub use sage_sys::{Config, Error, FlashAttention, Model, Result, Snapshot};
+
+pub type Token = i32;
+
+/// One mutable sequence. The model must outlive all of its sessions.
+///
+/// ```compile_fail
+/// fn send<T: Send>(_: T) {}
+/// fn transfer(session: sage::Session<'_>) {
+///     send(session);
+/// }
+/// ```
+///
+/// ```compile_fail
+/// fn create(model: sage::Model) -> sage::Session<'static> {
+///     sage::Session::new(&model, sage::Config::default()).unwrap()
+/// }
+/// ```
+pub struct Session<'m>(sage_sys::Session<'m>);
+
+impl<'m> Session<'m> {
+    pub fn new(model: &'m Model, config: Config) -> Result<Self> {
+        sage_sys::Session::new(model, config).map(Self)
+    }
+
+    /// Append token IDs and make the final logit row available for sampling.
+    pub fn advance(&mut self, tokens: &[Token]) -> Result<()> {
+        self.0.advance(tokens)
+    }
+
+    /// Preserve caller-supplied batch boundaries and request the final logit row.
+    pub fn advance_batches(&mut self, batches: &[&[Token]]) -> Result<()> {
+        self.0.advance_batches(batches)
+    }
+
+    pub fn logits(&self) -> Result<&[f32]> {
+        self.0.logits()
+    }
+
+    pub fn snapshot(&mut self) -> Result<Snapshot<'m>> {
+        self.0.snapshot()
+    }
+
+    pub fn restore(&mut self, snapshot: &Snapshot<'m>) -> Result<()> {
+        self.0.restore(snapshot)
+    }
+
+    /// Break ties by choosing the lowest token ID, as llama.cpp's greedy sampler does.
+    pub fn greedy(&self, ignore_eog: bool) -> Result<Token> {
+        let mut maximum = f32::NEG_INFINITY;
+        let mut best = None;
+        for (id, &logit) in self.logits()?.iter().enumerate() {
+            if logit > maximum && (!ignore_eog || !self.0.model().is_eog(id as i32)?) {
+                maximum = logit;
+                best = Some(id as i32);
+            }
+        }
+        best.ok_or(Error::NoLogits)
+    }
+}

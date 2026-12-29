@@ -100,6 +100,7 @@ def one(cond, rep, task):
            "MEOW_THINK": os.getenv("TBENCH_THINK", ""),
            "MEOW_TOOL_SYNTAX": os.getenv("TBENCH_TOOL_SYNTAX", ""),
            "MEOW_TOOLS": os.getenv("TBENCH_TOOLS", ""),
+           "MEOW_PY_IMPORTS": os.getenv("TBENCH_PY_IMPORTS", "0"),
            "MEOW_SYNTAX_RETRIES": os.getenv("TBENCH_SYNTAX_RETRIES", "1"),
            "MEOW_BRANCH": os.getenv("TBENCH_BRANCH", "0"),
            "MEOW_TOOL_MAX_CHARS": os.getenv("TBENCH_TOOL_MAX_CHARS", "0")}
@@ -145,6 +146,7 @@ def one(cond, rep, task):
                                 **{k: (r["response"].get("timings") or {}).get(k) for k in ("cache_n", "prompt_n", "predicted_n")}}
                                for r in compacts],
            "rejects": [r["response"]["rejected"] for r in allrecs if r.get("kind") == "tool-reject"],
+           "imports_added": [a for r in allrecs if r.get("kind") == "tool-imports" for a in r["response"]["added"]],
            "retries_ok": sum(1 for r in allrecs if r.get("kind") == "tool-retry"),
            "http_errors": sum(1 for r in recs if r.get("status") != 200),
            "compact_out_tokens": sum((r["response"].get("usage") or {}).get("completion_tokens", 0) for r in compacts),

@@ -545,7 +545,10 @@ class Meow:
                 
                 if len(tool_calls) == 1:
                     self._api.branch_start(params.get("command", ""), tool.output_so_far)
+                t0 = time.time()
                 result = tool.run(**params)
+                if getattr(tool, "added", None):
+                    self._api._log({"original": func}, t0, 0, {"added": tool.added}, "tool-imports")
                 self._api.observe(params.get("command", ""), result)
                 event = {
                     "role": "tool",
@@ -690,6 +693,15 @@ class PythonTool(BashTool):
         return why and why[why.find('File "<tool-call>"'):] if why and '"<tool-call>"' in why else why
 
     def run(self, code: str):
+        # MEOW_PY_IMPORTS=1: missing standard-library imports are added before the code runs (pyimports.py)
+        self.added = []
+        if os.getenv("MEOW_PY_IMPORTS") == "1":
+            import subprocess
+            helper = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pyimports.py")
+            p = subprocess.run([self._shell, helper], input=code.encode(errors="surrogatepass"), env=self.env(), capture_output=True, timeout=10)
+            if p.returncode == 0:
+                fixed = json.loads(p.stdout)
+                self.added, code = fixed["added"], fixed["source"]
         return super().run(code)
 
 

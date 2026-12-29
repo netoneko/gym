@@ -81,4 +81,18 @@ if not old:
     r, _ = run(m, "python", json.dumps({"code": "print('a\nb')"}), "check", "python"); expect("python syntax", "Not run" in r and "SyntaxError" in r, r)
     r, _ = run(m, "python", json.dumps({"code": "print(os.getcwd())"}), "check", "python"); expect("missing import", "NameError" in r and "Exit status: 1" in r, r)
     r, _ = run(m, "python", json.dumps({"code": "parse('x')"}), "check", "python"); expect("ambiguous name", "NameError" in r, r)
+if not old:
+    os.environ["MEOW_PY_IMPORTS"] = "1"
+    def py(code):
+        r, _ = run(m, "python", json.dumps({"code": code}), "", "python"); return r
+    for what, code, want in [
+        ("module", "print(os.path.basename('/a/b'))", "b\n"), ("two", "print(re.sub('a','b','a'), json.dumps(1))", "b 1\n"),
+        ("docstring and future", '"""doc"""\nfrom __future__ import annotations\nprint(__doc__, os.sep)', "doc /\n"),
+        ("name from a module", "print(Path('/a/b').name)", "b\n"), ("inside a function", "def f():\n    return math.floor(1.5)\nprint(f())", "1\n"),
+        ("nothing missing", "import os as o\nprint(o.sep)", "/\n"), ("shadowed", "for os in ['x']: pass\nprint(os.upper())", "X\n"),
+        ("text untouched", "print('import os\\\\n', os.sep)", "import os\\n /\n")]:
+        r = py(code); expect("import, " + what, r.startswith(want), r)
+    for what, code in {"unknown module": "np.zeros(1)", "ambiguous": "print(datetime.now())", "no such attribute": "os.nope()", "module called": "print(glob('*'))",
+                       "shadowed and unbound": "print(os.sep)\nos = 1", "one line": "'doc'; print(os.sep)", "star": "from re import *\nprint(os.sep)"}.items():
+        r = py(code); expect("no import, " + what, "Error" in r and "Exit status: 1" in r, r)
 print(f"{n - bad} of {n} as expected"); sys.exit(bool(bad) and not old)

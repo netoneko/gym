@@ -312,6 +312,13 @@ Longer-term: supervised fine-tuning or learned memory tokens/gates, training bas
 
 The proposed combination is inspired by these lines of work; it is not a reproduction of any one system and no novelty claim beyond the particular experimental design has been established through a comprehensive literature review. Results from the papers have not been reproduced in Gym.
 
+### Prior art, audio
+
+- And One, *Bodypop* (2006): "Military Fashion Show", "Enjoy the Unknown". Listened to while the held-out set was sealed.
+- Ashbury Heights, "Derrick Is a Strange Machine". Listened to while Sage v0 was being built.
+
+Not reproduced in Gym either.
+
 ## 10. Where to leave this
 
 The immediate priority is to finish the existing Bonsai mapping and independent memory study, report results, and reevaluate. No need to start a crate, rewrite Meow, or implement CacheBlend repair now.

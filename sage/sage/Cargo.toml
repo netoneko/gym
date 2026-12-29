@@ -1,0 +1,15 @@
+[package]
+name = "sage"
+version = "0.1.0"
+edition = "2021"
+license = "BSD-2-Clause"
+
+[features]
+default = ["cpu"]
+cpu = ["sage-sys/cpu"]
+vulkan = ["sage-sys/vulkan"]
+hip = ["sage-sys/hip"]
+
+[dependencies]
+sage-sys = { path = "../sage-sys", default-features = false }
+serde_json = "1"

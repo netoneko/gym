@@ -1,0 +1,15 @@
+[package]
+name = "sage-sys"
+version = "0.1.0"
+edition = "2021"
+license = "BSD-2-Clause"
+links = "sage_llama"
+
+[features]
+default = ["cpu"]
+cpu = []
+vulkan = []
+hip = []
+
+[build-dependencies]
+cc = "1"

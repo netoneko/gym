@@ -224,6 +224,11 @@ The name: Sage, in the spirit of Maven and the old Java ecosystem. The joke has 
 
 Sage would be a Rust wrapper over a deliberately bounded subset of llama.cpp, a coherent build system, and eventually an inference runtime SDK for Akuma. It is not another agent harness. It should not be built before the experiments tell us which capabilities deserve to survive.
 
+**Decided 29 December 2026:** Sage lives in this repository, as a workspace member beside the `gym` crate, and its Cargo build doubles as the
+build system of the repository. The executable is `sage`; Socrates is another name for the same project in conversation, not a second binary.
+Sage must not depend on `gym` or on anything in `experiments/`, so that it can be extracted later. Gym may depend on Sage. The order in section 10
+stands: nothing is built before the experiments are evaluated.
+
 Proposed layering (names and API provisional):
 
 ```text

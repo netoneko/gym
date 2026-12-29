@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 289" role="img">
+<title>Work needed across reasoning prefixes</title><rect width="100%" height="100%" fill="white"/>
+<g font-family="sans-serif" fill="#162235">
+<text x="56" y="24" font-size="16">Work needed across reasoning prefixes</text>
+<path d="M56 234h608" stroke="#e0e5ed"/>
+<text x="49" y="238" text-anchor="end" font-size="11">0.00</text>
+<path d="M56 186.0h608" stroke="#e0e5ed"/>
+<text x="49" y="190.0" text-anchor="end" font-size="11">0.25</text>
+<path d="M56 138.0h608" stroke="#e0e5ed"/>
+<text x="49" y="142.0" text-anchor="end" font-size="11">0.50</text>
+<path d="M56 90.0h608" stroke="#e0e5ed"/>
+<text x="49" y="94.0" text-anchor="end" font-size="11">0.75</text>
+<path d="M56 42h608" stroke="#e0e5ed"/>
+<text x="49" y="46" text-anchor="end" font-size="11">1.00</text>
+<text x="56.0" y="251" text-anchor="middle" font-size="11">Prompt</text>
+<text x="177.6" y="251" text-anchor="middle" font-size="11">4</text>
+<text x="299.2" y="251" text-anchor="middle" font-size="11">8</text>
+<text x="420.8" y="251" text-anchor="middle" font-size="11">16</text>
+<text x="542.4" y="251" text-anchor="middle" font-size="11">32</text>
+<text x="664.0" y="251" text-anchor="middle" font-size="11">Closed</text>
+<circle cx="56.00" cy="123.60" r="2.7" fill="#526683"/>
+<circle cx="177.60" cy="134.80" r="2.7" fill="#526683"/>
+<circle cx="299.20" cy="126.80" r="2.7" fill="#526683"/>
+<circle cx="420.80" cy="132.40" r="2.7" fill="#526683"/>
+<polyline points="56.00,123.60 177.60,134.80 299.20,126.80 420.80,132.40" fill="none" stroke="#526683" stroke-width="2"/>
+<circle cx="664.00" cy="115.60" r="2.7" fill="#526683"/>
+<polyline points="664.00,115.60" fill="none" stroke="#526683" stroke-width="2"/>
+<line x1="56" x2="75" y1="271" y2="271" stroke="#526683" stroke-width="2"/>
+<text x="80" y="275" font-size="12">Best observable</text>
+<circle cx="56.00" cy="94.80" r="2.7" fill="#b45309"/>
+<circle cx="177.60" cy="109.20" r="2.7" fill="#b45309"/>
+<circle cx="299.20" cy="104.40" r="2.7" fill="#b45309"/>
+<circle cx="420.80" cy="127.60" r="2.7" fill="#b45309"/>
+<polyline points="56.00,94.80 177.60,109.20 299.20,104.40 420.80,127.60" fill="none" stroke="#b45309" stroke-width="2"/>
+<circle cx="664.00" cy="110.80" r="2.7" fill="#b45309"/>
+<polyline points="664.00,110.80" fill="none" stroke="#b45309" stroke-width="2"/>
+<line x1="251" x2="270" y1="271" y2="271" stroke="#b45309" stroke-width="2"/>
+<text x="275" y="275" font-size="12">Activation alone</text>
+<circle cx="56.00" cy="80.40" r="2.7" fill="#076b64"/>
+<circle cx="177.60" cy="130.00" r="2.7" fill="#076b64"/>
+<circle cx="299.20" cy="126.80" r="2.7" fill="#076b64"/>
+<circle cx="420.80" cy="110.00" r="2.7" fill="#076b64"/>
+<polyline points="56.00,80.40 177.60,130.00 299.20,126.80 420.80,110.00" fill="none" stroke="#076b64" stroke-width="2"/>
+<circle cx="664.00" cy="110.80" r="2.7" fill="#076b64"/>
+<polyline points="664.00,110.80" fill="none" stroke="#076b64" stroke-width="2"/>
+<line x1="446" x2="465" y1="271" y2="271" stroke="#076b64" stroke-width="2"/>
+<text x="470" y="275" font-size="12">Observable + activation</text>
+</g>
+</svg>

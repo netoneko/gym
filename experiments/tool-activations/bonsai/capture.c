@@ -1,7 +1,9 @@
 // Last-row states of a llama.cpp model, and the effect of adding a vector to one of them.
 //   capture MODEL cap WATCH < prompts > states
 //   capture MODEL steer WATCH LAYER DELTAS GENERATE < prompts > results
-// prompts: records of `u32 length, bytes`. WATCH: comma-separated token ids whose logits are reported.
+//   capture MODEL points WATCH < sequences > states
+// sequences: records of `u32 n, n token ids, u32 m, m ascending lengths`: the states of the last token of each of these prefixes, as cap writes
+// them, from one pass over the ids. prompts: records of `u32 length, bytes`. WATCH: comma-separated token ids whose logits are reported.
 // The prompt runs without its last token first, so every hook of the second pass has one row.
 // steer: each prompt restarts from the saved state for every F32 row of DELTAS, which is added to l_out-LAYER of the last
 // token. GENERATE > 0: then at most so many greedy tokens, `</think>` forced after them, and the logits that follow it.
@@ -107,7 +109,26 @@ int main(int argc, char **argv) {
     int n_end = llama_tokenize(vocab, close_think, strlen(close_think), end, 16, false, true);
     put32(cap.width); put32(n_watch); put32(trials); put32(generate);
     uint32_t len;
-    for (int k = 0; fread(&len, 4, 1, stdin) == 1; ++k) {
+    for (int k = 0; !strcmp(argv[2], "points") && fread(&len, 4, 1, stdin) == 1; ++k) {
+        uint32_t m, at[64]; int done = 0;
+        if (len < 2 || len > 4096 || fread(ids, 4, len, stdin) != len || fread(&m, 4, 1, stdin) != 1 || m > 64 || fread(at, 4, m, stdin) != m) return 5;
+        for (uint32_t i = 0; i < len; ++i) if (ids[i] < 0 || ids[i] >= n_vocab) return 5;
+        llama_memory_clear(llama_get_memory(ctx), true);
+        for (uint32_t i = 0; i < m; ++i) {
+            int n = at[i];
+            if (n <= done || n > (int) len) return 5;
+            if (n - 1 > done) run(ids + done, n - 1 - done, done, false);
+            put32(n); put32(ids[n - 1]);
+            cap.count = 0;
+            const float *l = run(ids + n - 1, 1, n - 1, true);
+            put32(-cap.count);
+            report(l);
+            done = n;
+        }
+        fflush(stdout);
+        fprintf(stderr, "sequence %d: %u tokens, %u points\n", k, len, m);
+    }
+    for (int k = 0; strcmp(argv[2], "points") && fread(&len, 4, 1, stdin) == 1; ++k) {
         char *text = malloc(len);
         if (fread(text, 1, len, stdin) != len) return 5;
         int n = llama_tokenize(vocab, text, len, ids, 4000, false, true);

@@ -53,6 +53,12 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(memory.parts('Copy hazel.csv into grove.'), 'Copy hazel.csv into grove')
         self.assertIn('1. First.sh', memory.Memory('ask3', 'First.sh runs. Then stop.').stop())
 
+    def test_facts_come_with_a_repeat_or_a_stop(self):
+        m, added = feed('facts3', ('./n', 'skipped', 0), ('ls', 'a', 0), ('./n', 'skipped', 0), ('./n', '1 left', 0))
+        self.assertEqual([bool(x) for x in added], [False, False, True, False])
+        self.assertIn('./n | ran 3 times | exit 0 | 1 left', m.stop())
+        self.assertIsNone(m.stop('DONE'))
+
 
 if __name__ == '__main__':
     unittest.main()

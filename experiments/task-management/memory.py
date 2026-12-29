@@ -23,11 +23,13 @@ SERVER = os.environ.get('GYM_SERVER', 'http://192.168.1.183:8080')
 LIMIT = 20  # requests a task, as in tasks50; with the 8 of experiment 1 a stuck progress task cannot be finished
 CAP = 1024  # tokens a reply; the longest of 1159 ordinary ones has 160
 ARMS = ('stock', 'reminder', 'ledger', 'note', 'check', 'check+note', 'think64', 'think128')  # the last three were added after reading the first development runs; the others think 32 tokens
-ASKING = re.compile(r'ask([1-9])')  # askN: a stop needs a tool call or a verdict; after N answers in a row with neither, give up
+ASKING = re.compile(r'(?:ask|facts)([1-9])')  # factsN: askN with the ledger in the question, and after a repeat that changed nothing. askN: a stop needs a tool call or a verdict; after N answers in a row with neither, give up
 CHECK = ('Before you finish: run a command that shows the actual state of every part of the request, not only what an earlier message said. '
          'If something is still open, do it now. If something cannot be done, say plainly what is missing.')
 ASK = ('You ended without a tool call. This was asked:\n{tasks}\nIf any of it is still open, call the tool now. If all of it is done, answer DONE. '
        'If something cannot be done, answer BLOCKED: and what is missing.')
+FACTS = ('You ended without a tool call.\n{ledger}\nCompare the goal with what was observed. If any of it is still open, call the tool now. If the output shows all of it done, answer DONE. '
+         'If something cannot be done, answer BLOCKED: and what is missing.')
 VERDICT = re.compile(r'\W*(done|blocked)\b', re.I)
 NOTE = '\n[Same command, same output and same exit status as the last time it ran.]'
 PROSE = ('Remember what the user asked for: {request} Keep the whole request in mind while you work, and take it one step at a time. ', 'Every part of it matters. ',
@@ -81,7 +83,7 @@ class Memory:
         self.version += 1
         self.asked = 0  # it went back to work
         text = ''
-        if self.arm == 'ledger':
+        if self.arm == 'ledger' or self.arm.startswith('facts') and repeated:
             text = '\n\n' + self.ledger()
         elif self.arm == 'reminder':  # as long as the ledger would be, on the same schedule
             size, parts = len(self.ledger()), [PROSE[0].format(request=self.request)]
@@ -102,7 +104,7 @@ class Memory:
                 self.gave_up = True
                 return None
             self.asked += 1
-            text = ASK.format(tasks=parts(self.request))
+            text = FACTS.format(ledger=self.ledger()) if self.arm.startswith('facts') else ASK.format(tasks=parts(self.request))
             self.added += len(text)
             return text
         if self.arm not in ('check', 'check+note') or self.checked:
@@ -262,7 +264,7 @@ def main():
         return
     name, out, arms, seeds = sys.argv[2], Path(sys.argv[3]), sys.argv[4].split(','), [int(s) for s in sys.argv[5].split(',')]
     if [a for a in arms if a not in ARMS and not ASKING.fullmatch(a)]:
-        raise SystemExit(f'arms are {ARMS} and ask1 to ask9')
+        raise SystemExit(f'arms are {ARMS} and ask1 to ask9, facts1 to facts9')
     out.mkdir(parents=True, exist_ok=True)
     RUNS.mkdir(parents=True, exist_ok=True)
     system = (episode.HERE.parent / 'tbench' / 'system.txt').read_text()

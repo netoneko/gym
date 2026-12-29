@@ -4,6 +4,8 @@ See [native Akuma deployment and measurements](docs/akuma.md) for Bash boxes, mo
 
 See [tool combinations](docs/tool-combinations.md) for bash, Python and a file writer on four models, and for Ternary-Bonsai.
 
+See [Bonsai tool activations](docs/bonsai-tool-activations.md) for what the model knows before it calls a tool again, and [the same on Ministral](docs/ministral-tool-activations.md).
+
 See [one-retry experiment](docs/recovery.md) for the feedback comparison and reproduction steps.
 
 See the [local shell experiment](docs/experiment.md) and [results](docs/results.md) for the ASA-inspired comparison and Harbor task profile.

@@ -11,7 +11,10 @@ The audit fixed accidental equal values, weak content and permission predicates,
 Sol (gpt-6.2-sol) built and ran the experiment to episode 82 of the held-out 144, Claude resumed the unchanged runner and reviewed the result.
 
 1. **The unchanged 9B ends 206 of 288 development and 92 of 144 held-out episodes verified.** The first action is right in 87 % and 74 %.
-2. **It repeats without looking at the result.** All 72 progress episodes begin by running the same command again, whether it helps (36) or does nothing (36).
+2. **The repeats say nothing about the model. Corrected 29 December, after the first version of this page.** All 72 progress episodes begin by running the same
+   command again, whether it helps (36) or does nothing (36). But the scripted steps all carried one filler thought, "I will use the tool and review its
+   result.", and in all 72 the model's own first thought is a copy of it. It continued a pattern we wrote. The same copy opens 17 of 72 `parts`, 6 of 72 `failure`, 1 of 72
+   `goal` and no `state` or `receipt` episodes. Experiment 2 uses a different thought for each step.
 3. **It believes messages.** After a script that says OK and left a file out it always looks first in development, and still stops too early in 19 of 48.
 4. **It invents.** In the held-out `failure_key` a setting is missing. In 11 of 24 episodes it edited the source file, with made-up values such as
    `birch=1000`, or wrote them to `value.txt`, and reported success. It named the blocker once in 12. The request ("It should be in X.ini") can be misread as an order to put the value there, which
@@ -24,7 +27,8 @@ Sol (gpt-6.2-sol) built and ran the experiment to episode 82 of the held-out 144
 **Does the state know better than the model acts?** Looked at after the fact, on the 16 held-out first actions that stopped too early (8 variants): before thinking
 the combined head says "work remains" in 13, after thinking in 3. The state alone gives 6 and 2. The text head says it in 15 and 10, but it also says so for
 most finished tasks. It fits a model that starts out with the open work in view and talks itself out of it in 32 tokens. With 8 variants, and the
-state alone much weaker, that is a guess to test, not a result. On needless changes in `failure` the state was wrong every time.
+state alone much weaker, that is a guess to test, not a result. A second explanation: the limit of 32 thinking tokens cuts 374 of the 919 thoughts
+in all episodes in mid-sentence, 165 of them right before a stop. On needless changes in `failure` the state was wrong every time.
 
 <!-- begin generated results -->
 

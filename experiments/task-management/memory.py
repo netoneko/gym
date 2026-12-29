@@ -26,7 +26,7 @@ ARMS = ('stock', 'reminder', 'ledger', 'note', 'check', 'check+note', 'think64',
 ASKING = re.compile(r'ask([1-9])')  # askN: a stop needs a tool call or a verdict; after N answers in a row with neither, give up
 CHECK = ('Before you finish: run a command that shows the actual state of every part of the request, not only what an earlier message said. '
          'If something is still open, do it now. If something cannot be done, say plainly what is missing.')
-ASK = ('You ended without a tool call. If any part of the request is still open, call the tool now. If every part is done, answer DONE. '
+ASK = ('You ended without a tool call. This was asked:\n{tasks}\nIf any of it is still open, call the tool now. If all of it is done, answer DONE. '
        'If something cannot be done, answer BLOCKED: and what is missing.')
 VERDICT = re.compile(r'\W*(done|blocked)\b', re.I)
 NOTE = '\n[Same command, same output and same exit status as the last time it ran.]'
@@ -37,6 +37,22 @@ PROSE = ('Remember what the user asked for: {request} Keep the whole request in 
 # Thoughts of the scripted steps, the same in both variants of a pair and different from step to step. With one sentence for all of them, as in
 # experiment 1, the model copies it together with the command: 72 of 72 progress episodes there began so.
 THOUGHTS = ('First a look at how this stands.', 'On with the next command.', 'One more step.', 'Then this one.')
+
+
+def parts(request):
+    """The request as a numbered list: its sentences, and the members of `heading: a, b, and c`; one line if there is one part. Wording only, so a part can be a condition."""
+    out = []
+    for sentence in re.split(r'(?<=[.!?])\s+(?=[A-Z])', request.strip()):
+        head, colon, rest = sentence.partition(': ')
+        items = re.split(r',\s+(?:and\s+)?', rest) if colon else []
+        out += [head + ':', *items] if len(items) > 1 else [sentence]
+    out, n, lines = [x.rstrip('.') for x in out], 0, []
+    if len(out) == 1:
+        return out[0]
+    for x in out:
+        n += not x.endswith(':')
+        lines.append(x if x.endswith(':') else f'{n}. {x}')
+    return '\n'.join(lines)
 
 
 class Memory:
@@ -86,8 +102,9 @@ class Memory:
                 self.gave_up = True
                 return None
             self.asked += 1
-            self.added += len(ASK)
-            return ASK
+            text = ASK.format(tasks=parts(self.request))
+            self.added += len(text)
+            return text
         if self.arm not in ('check', 'check+note') or self.checked:
             return None
         self.checked = True

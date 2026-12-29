@@ -36,7 +36,7 @@ class MemoryTests(unittest.TestCase):
 
     def test_ask_wants_a_tool_call_or_a_verdict(self):
         m = memory.Memory('ask3', 'Do it.')
-        self.assertEqual([m.stop('Done, all good.'), m.stop('It is fine.'), m.stop('Yes.')], [memory.ASK] * 3)
+        self.assertEqual([m.stop('Done, all good.'), m.stop('It is fine.'), m.stop('Yes.')], [memory.ASK.format(tasks='Do it')] * 3)
         self.assertEqual((m.stop('Well.'), m.gave_up), (None, True))
         for answer in ('DONE', '**Blocked:** no key'):
             m = memory.Memory('ask3', 'Do it.')
@@ -45,7 +45,13 @@ class MemoryTests(unittest.TestCase):
         m = memory.Memory('ask1', 'Do it.')
         m.stop()
         m.after('ls', 'x', 0)
-        self.assertEqual((m.stop('DONE'), m.stop('Hm.'), m.gave_up), (memory.ASK, None, True))
+        self.assertEqual((m.stop('DONE'), m.stop('Hm.'), m.gave_up), (memory.ASK.format(tasks='Do it'), None, True))
+
+    def test_ask_lists_the_parts_of_the_request(self):
+        self.assertEqual(memory.parts('Two files: a.txt with x, and b.txt with y. Leave c.txt alone.'),
+                         'Two files:\n1. a.txt with x\n2. b.txt with y\n3. Leave c.txt alone')
+        self.assertEqual(memory.parts('Copy hazel.csv into grove.'), 'Copy hazel.csv into grove')
+        self.assertIn('1. First.sh', memory.Memory('ask3', 'First.sh runs. Then stop.').stop())
 
 
 if __name__ == '__main__':

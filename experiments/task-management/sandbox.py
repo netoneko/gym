@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import tempfile
 
@@ -10,23 +11,30 @@ class Box:
     def __init__(self, root=None, copy=None):
         self.dir = Path(tempfile.mkdtemp(prefix='tm-', dir=root))
         if copy:
-            shutil.rmtree(self.dir)
-            shutil.copytree(copy.dir, self.dir, symlinks=True)
+            shutil.copytree(copy.dir, self.dir, dirs_exist_ok=True, symlinks=True)
 
     def run(self, command, timeout=10, limit=5000):
         """The command's output as the agent sees it, and its exit status."""
-        args = ['bwrap', '--tmpfs', '/', '--ro-bind', '/usr', '/usr', '--symlink', 'usr/bin', '/bin', '--symlink', 'usr/lib', '/lib',
-                '--symlink', 'usr/lib64', '/lib64', '--symlink', 'usr/sbin', '/sbin', '--dir', '/home', '--dir', '/tmp', '--proc', '/proc', '--dev', '/dev',
-                '--bind', str(self.dir), '/testbed', '--unshare-all', '--die-with-parent', '--new-session', '--chdir', '/testbed', '--clearenv',
-                '--setenv', 'PATH', '/usr/bin:/bin', '--setenv', 'HOME', '/home', '--setenv', 'LANG', 'C.UTF-8', 'bash', '-c', command]
-        try:
-            p = subprocess.run(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
-            out, status = p.stdout.decode(errors='replace'), p.returncode
-        except subprocess.TimeoutExpired as e:
-            out, status = (e.stdout or b'').decode(errors='replace') + f'\nKilled after {timeout} s', 124
-        if out.startswith('bwrap: '):
+        args = ['prlimit', '--fsize=1048576', '--as=536870912', '--core=0', '--nofile=128',
+                'bwrap', '--tmpfs', '/', '--ro-bind', '/usr', '/usr', '--symlink', 'usr/bin', '/bin',
+                '--symlink', 'usr/lib', '/lib', '--symlink', 'usr/lib64', '/lib64',
+                '--symlink', 'usr/sbin', '/sbin', '--dir', '/home', '--dir', '/tmp', '--proc', '/proc', '--dev', '/dev',
+                '--bind', str(self.dir), '/testbed', '--unshare-all', '--die-with-parent', '--new-session',
+                '--chdir', '/testbed', '--clearenv', '--setenv', 'PATH', '/usr/bin:/bin',
+                '--setenv', 'HOME', '/home', '--setenv', 'LANG', 'C.UTF-8', 'bash', '-c', command]
+        # A capped file avoids buffering arbitrary output in the host process.
+        with tempfile.TemporaryFile(dir=self.dir.parent) as stream:
+            try:
+                status = subprocess.run(args, stdin=subprocess.DEVNULL, stdout=stream,
+                                        stderr=subprocess.STDOUT, timeout=timeout).returncode
+                suffix = ''
+            except subprocess.TimeoutExpired:
+                status, suffix = 124, f'\nKilled after {timeout} s'
+            stream.seek(0)
+            out = stream.read(limit).decode(errors='replace') + suffix
+        if out.startswith(('bwrap: ', 'prlimit: ')):
             raise RuntimeError(out)
-        return out[:limit].strip('\n'), status
+        return out.strip('\n'), status if status >= 0 else 128 - status
 
     def holds(self, predicate):
         return self.run(predicate)[1] == 0
@@ -36,8 +44,14 @@ class Box:
         found = {}
         for base, dirs, files in os.walk(self.dir):
             for name in dirs + files:
-                p = Path(base, name); mode = p.lstat().st_mode
-                data = os.readlink(p) if p.is_symlink() else p.read_bytes() if p.is_file() and os.access(p, os.R_OK) else None
+                p = Path(base, name)
+                mode = p.lstat().st_mode
+                if stat.S_ISLNK(mode):
+                    data = os.readlink(p)
+                elif stat.S_ISREG(mode) and os.access(p, os.R_OK):
+                    data = p.read_bytes()
+                else:
+                    data = None
                 found[str(p.relative_to(self.dir))] = (mode, data)
         return found
 

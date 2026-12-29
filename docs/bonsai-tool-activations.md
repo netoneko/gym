@@ -2,7 +2,8 @@
 
 29 December 2026. The protocol of [the Ministral study](ministral-tool-activations.md) on Ternary-Bonsai-2-9B Q2_0, as a reference for work on
 activations, task tracking and encoding. Transcripts: `evidence/tools-20261229` (`b9yoga`). Scores of every site:
-`evidence/bonsai-activations-20261229/scores.json`. **Steering has not been measured yet: nothing here shows that a direction causes a choice.**
+`evidence/bonsai-activations-20261229/scores.json`. **Steering at the planned site moves the margin and
+changes no choice beyond the controls (below): the state shows the decision, it has not been shown to make it.**
 
 ## Setup
 
@@ -95,10 +96,29 @@ Bonsai's calls carry arguments as raw text between `<parameter=text>` tags. Ther
 Its `<tool_call>` row has norm 0.739 (median 0.87), cosine 0.13 to 0.19 with the other tool and thinking tokens, 0.086 with `<|im_end|>`; 95 % of
 random tokens lie within -0.001 and 0.096. The name's first token includes the equals sign (`=b`, `ash`), so a name contrast must end at `<function`.
 
-## Running and open
+## Steering
 
-- **Steering**, in progress: the fitted direction at `l_out-15` and `l_out-20`, both signs, on every task in five folds, against two Gaussian directions
-  and two mean differences under shuffled labels. Before the thinking it also generates the thinking and looks at the choice that follows.
+At `l_out-15`, last token, 45 bash tasks. Five folds: the direction (mean of "again" minus mean of "stop") never saw the task it is tried on. Dose 1 is
+the whole distance between the means, about a third of the state's length after thinking and a fifth before. Controls of the same length: two Gaussian directions, two mean
+differences under shuffled labels. Margin: tool call against the best other token, mean change with a 95 % interval over tasks.
+
+| After thinking | dose +1 | dose -1 | up at +1, of 45 | choices changed |
+|---|---:|---:|---:|---:|
+| fitted | +0.92 +- 0.19 | -0.76 +- 0.14 | 45 | 0 |
+| shuffled 1 / 2 | +0.42 +- 0.22 / +0.41 +- 0.15 | -0.28 +- 0.19 / -0.33 +- 0.13 | 32 / 36 | 0 |
+| Gaussian 1 / 2 | -0.01 +- 0.08 / +0.01 +- 0.06 | +0.04 +- 0.09 / +0.05 +- 0.07 | 20 / 24 | 0 |
+
+The median margin is 6.8 and the smallest 0.9, so a push of 0.9 has little to flip. Dose 0.25 moves the margin by 0.2. The shuffled directions reach about 40 % of the
+effect, so part of it is not specific to the label.
+
+Before thinking the thinking was generated again and the choice behind it counted, doses 1 and 2. The fitted direction at +2 gives +0.35 +- 0.36 and
+turns 3 stops into calls; so does shuffled 1. At -1 and -2 it turns one call into a stop, as several controls do. No effect beyond the controls.
+
+Raw trials: `evidence/bonsai-activations-20261229/steer-{after,before}-15.jsonl.xz`.
+
+## Open
+
+- Steering at `l_out-20`, where the state turns into a tool call, and at several layers or tokens at once: not run.
 - One attempt a task: no estimate of how often the same prompt goes the other way.
 - Split "again" into check, repair and next step, and "stop" into right and wrong. Five wrong stops are too few; more attempts are needed.
 - Matched pairs: the same request and result length with a finished and an unfinished result.

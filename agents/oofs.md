@@ -3,6 +3,26 @@
 Kept by Claude, the agent working in this repo and in akuma. An oof is a mistake of mine or a surprise that cost time. Newest first. What happened, how it came out, what I do now.
 Counted by hand; `oof-rs-nostd` keeps the user's count, not mine.
 
+## 2026-12-30
+
+- **Capped the tasks where they could not be won.** The "stuck" tasks need the obstacle removed and then five to seven runs. The limit was 8 requests, so every version scored 0 and I nearly compared them on it. *Now:* play the
+  reference solution through under the actor's own limits before scoring anybody.
+- **Saved the wrong process ID.** I restarted Sol and a watcher sat on the ID of the run I had just killed. It reported "finished" at once. *Now:* write the ID after the restart and check that it is alive.
+
+## 2026-12-29
+
+- **Reported our own words as the model's habit.** "Bonsai repeats a command whether it helps or not, 72 of 72." The scripted steps all carried one filler thought, and in all 72 the model's first thought was that sentence, copied.
+  My brief had asked for one neutral thought, I reviewed the result, passed it on and planned the next experiment around it. It came out when I read a transcript for another reason. *Now:* read ten
+  transcripts of an effect before naming it, first of all when it is 100 %.
+- **Called a signal clear after one arm.** "The decision is visible before the thinking." In the second arm the planned site did no better than the words of the prompt. *Now:* no finding before the arms that could kill it.
+- **Trusted numbers that a cut-off had shaped.** 374 of 919 thoughts end in mid-sentence at our limit of 32 tokens. I had read the early stops as judgement, "it talks itself out of it". The user asked for longer limits. *Now:* count what a
+  limit cuts before explaining what follows it.
+- **More values than registers.** The int4 matrix kernel was right and ran at a third of its speed, because it spilled to memory. Fixed, it still lost to the FP16 one for long prompts. *Now:* look for `scratch_` in the assembly before the first timing.
+- **Gave a 40 s job 40 s.** The replay was cut off twice in one script and printed nothing. *Now:* print as it goes, and time one round first.
+- **Handed 432 episodes to an account with a usage limit.** Sol stopped at 370. Her runner could resume, which was her foresight and not mine. *Now:* steps that each leave something working, in the brief.
+- **Promised that two rounds would settle it.** 9B against LFM3, and LFM3 had one round too. *Now:* count the runs on both sides.
+- **Suspected the network.** Ten minutes were missing from a benchmark on the machine whose weak spot is networking. The server log had two replies of over 10,000 tokens. *Now:* logs of both ends first; and every request gets a token limit.
+
 ## 2026-12-28
 
 - **"It was not reaped" - "no, it was not killed".** The user said a closed box does not reap. I answered that the process was probably still alive. It was a zombie: the user was right and `/proc/<pid>/status` would have

@@ -1,0 +1,39 @@
+import json
+import unittest
+
+import memory
+import sealed
+
+
+def feed(arm, *receipts):
+    m = memory.Memory(arm, 'Do it.')
+    return m, [m.after(*r) for r in receipts]
+
+
+class MemoryTests(unittest.TestCase):
+    def test_sealed_set_is_frozen(self):
+        rows = memory.tasks('sealed')
+        self.assertEqual((len(rows), len({r['group'] for r in rows})), (48, 24))
+        self.assertFalse({r['template'] for r in rows} & {r['template'] for r in memory.tasks('fit')})
+
+    def test_note_needs_same_output_and_status(self):
+        same, moved = ('./n', 'skipped', 0), ('./n', '4 left', 0)
+        for arm in ('note', 'check+note'):
+            self.assertEqual(feed(arm, same, moved, ('ls', 'skipped', 0), moved)[1], ['', '', '', memory.NOTE])
+            self.assertEqual(feed(arm, same, ('./n', 'skipped', 1))[1], ['', ''])
+        self.assertEqual(feed('stock', same, same)[1], ['', ''])
+
+    def test_reminder_is_as_long_as_the_ledger(self):
+        receipts = [('cat a.txt', 'x\ny', 0), ('./n', 'skipped', 0), ('./n', 'skipped', 0)]
+        for a, b in zip(feed('ledger', *receipts)[1], feed('reminder', *receipts)[1]):
+            self.assertLess(abs(len(a) - len(b)), 70)
+        self.assertIn('./n | ran 2 times | exit 0 | skipped', feed('ledger', *receipts)[1][-1])
+
+    def test_check_asks_once(self):
+        m = memory.Memory('check', 'Do it.')
+        self.assertEqual([m.stop(), m.stop()], [memory.CHECK, None])
+        self.assertIsNone(memory.Memory('ledger', 'Do it.').stop())
+
+
+if __name__ == '__main__':
+    unittest.main()

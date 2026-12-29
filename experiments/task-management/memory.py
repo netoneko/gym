@@ -66,7 +66,8 @@ def parts(request):
 def intent(thought, command):
     """The last sentence of a thought that names something to do other than `command`, or None."""
     said = [x.strip() for x in re.split(r'(?<=[.!?])\s+|\n+', thought or '')]
-    said = [x for x in said if INTENT.search(x) and not AGAIN.search(x) and command not in x and command.removeprefix('./') not in x]
+    name = re.compile(r'\b' + re.escape(command.removeprefix('./')) + r'\b')
+    said = [x for x in said if x[-1:] in ('.', '!', '?') and INTENT.search(x) and not AGAIN.search(x) and not name.search(x)]  # a cut-off sentence says nothing
     return said[-1][:160] if said else None
 
 

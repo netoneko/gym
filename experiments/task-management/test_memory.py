@@ -75,6 +75,7 @@ class MemoryTests(unittest.TestCase):
         plan = 'The tray is full. I need to empty it first. Let me run ./n again.'
         self.assertEqual(memory.intent(plan, './n'), 'I need to empty it first.')
         self.assertIsNone(memory.intent('Still full. Let me try again.', './n'))
+        self.assertIsNone(memory.intent('It is full. Let me try to empty it by', './n'))
         same = ('./n', 'skipped', 0)
         self.assertIn('You wrote: "I need to empty it first."', feed('catch+quote', same, same)[0].catch('./n', plan))
         self.assertNotIn('You wrote', feed('catch', same, same)[0].catch('./n', plan))

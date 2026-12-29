@@ -21,7 +21,9 @@ instructions suffice offline. To refresh from those revisions run
 `sh experiments/import.sh` and review the diff.
 
 experiments/tasks-more holds 34 more prompts from the same two sources, chosen as import.sh says and scored apart
-from these. experiments/tasks-slow holds three of our own whose commands take seconds.
+from these. experiments/tasks-third holds 63 more: 34 NL2Bash prompts further along the same shuffle, 21 InterCode prompts from its
+/testbed set (`fs1-`) and 8 from its set without files (`fs4-`), whose IDs are zero-based entries of nl2bash_fs_1.json and nl2bash_fs_4.json.
+experiments/tasks-literal.py writes 16 of our own that ask for a file with an exact text, to test quoting. experiments/tasks-slow holds three of our own whose commands take seconds.
 
 Run `bash experiments/fixtures.sh` to materialize the [Harbor layout](https://docs.harborframework.com/tasks/overview)
 in experiments/tasks. Edit the generator, since generated files are ignored.

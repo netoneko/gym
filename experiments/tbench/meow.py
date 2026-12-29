@@ -42,11 +42,17 @@ class Tool:
     def name(self):
         return self._name
 
+    def check(self, params):
+        """Why these arguments cannot run, or None. Called with MEOW_TOOL_SYNTAX=check."""
+        return None
+
     def to_json(self):
+        about = {"description": self._about} if getattr(self, "_about", None) else {}
         return {
             "type": "function",
             "function": {
                 "name": self._name,
+                **about,
                 "parameters": {
                     "type": "object",
                     "properties": self._params,
@@ -104,6 +110,8 @@ class API:
         except ValueError:
             self._agree = []
         self._state, self._seen = "start", set()
+        # MEOW_TOOL_SYNTAX=check: a script is parsed first, and one that does not parse is not run (docs/archive/tools-syntax.md)
+        self._syntax = kwargs.get("MEOW_TOOL_SYNTAX") or ""
 
     def agreed(self, result, event):
         if not self._agree:
@@ -394,11 +402,50 @@ class API:
             raise
         if self._stop_on == "2" and self._state == "checked" and self._only_looks(last_message):
             last_message = {**last_message, "tool_calls": [], "content": last_message.get("content") or "Done."}
-        self._messages.append(last_message)
+        self._messages.append(sendable(last_message))
         if (self._compact_mode == "bg" and self._compact_at and self._last_total >= self._compact_at
                 and last_message.get("tool_calls")):
             self._bg_start()
         return last_message
+
+
+def sendable(message):
+    """The reply as it goes back to the server. llama-server answers 500 to a history holding a tool call whose arguments
+    are not JSON, on every retry, which ends the session; such a call goes back with empty arguments. The log keeps the original."""
+    def ok(call):
+        try:
+            return isinstance(json.loads(call["function"].get("arguments") or "{}"), dict)
+        except ValueError:
+            return False
+    if all(ok(c) for c in message.get("tool_calls") or []):
+        return message
+    return {**message, "tool_calls": [c if ok(c) else {**c, "function": {**c["function"], "arguments": "{}"}}
+                                      for c in message["tool_calls"]]}
+
+
+def decode_arguments(tool, text):
+    """(arguments, None), or (None, what is wrong with them). The decoded text is passed on exactly as it is."""
+    try:
+        params = json.loads(text or "{}")
+    except ValueError as e:
+        return None, f"the arguments are not valid JSON ({e})"
+    if not isinstance(params, dict):
+        return None, "the arguments must be a JSON object"
+    kinds = {"string": str, "integer": int}
+    for name in tool._required:
+        if name not in params:
+            return None, f"the argument {name} is missing"
+    for name, value in params.items():
+        if name not in tool._params:
+            return None, f"there is no argument {name}"
+        kind = tool._params[name]["type"]
+        if value is None and name not in tool._required:
+            continue
+        if not isinstance(value, kinds[kind]) or isinstance(value, bool):
+            return None, f"the argument {name} must be of type {kind}"
+        if kind == "string" and "\0" in value:
+            return None, f"the argument {name} contains a NUL character"
+    return params, None
 
 
 def connect(host):
@@ -446,6 +493,9 @@ class Meow:
         self._out =out
         self._done = False
         self._tools = tools
+        # MEOW_SYNTAX_RETRIES: corrected calls allowed after a rejected one, before the task ends
+        self._retries = int(os.getenv("MEOW_SYNTAX_RETRIES") or 1)
+        self._rejected = 0  # rejections in a row
 
     def done(self):
         return self._done
@@ -477,6 +527,8 @@ class Meow:
             self._done = True
 
         for tool_call in tool_calls:
+            if self.reject(tool_call):
+                continue
             event = None
             try:
 #                print(tool_call)
@@ -494,7 +546,10 @@ class Meow:
                 
                 if len(tool_calls) == 1:
                     self._api.branch_start(params.get("command", ""), tool.output_so_far)
+                t0 = time.time()
                 result = tool.run(**params)
+                if getattr(tool, "added", None):
+                    self._api._log({"original": func}, t0, 0, {"added": tool.added}, "tool-imports")
                 self._api.observe(params.get("command", ""), result)
                 event = {
                     "role": "tool",
@@ -504,6 +559,8 @@ class Meow:
                 if len(tool_calls) == 1 and self._api.agreed(result, event):
                     self._done = True
 
+            except RequestCap:
+                raise
             except Exception as e:
                 event = {
                     "role": "tool",
@@ -514,6 +571,33 @@ class Meow:
                 # print(event)
                 self._in.put(event)
                 # we are not putting it into self._out because it will be processed on the next tick
+
+    def reject(self, tool_call):
+        """Answers a call that cannot run with what is wrong with it, instead of running it. True if it did."""
+        func, t0 = tool_call["function"], time.time()
+        tool = self.find_tool(func["name"])
+        if not tool:
+            kind, why = "name", f"there is no tool {func['name']}"
+        else:
+            params, why = decode_arguments(tool, func.get("arguments"))
+            kind = "arguments"
+            if not why and self._api._syntax == "check":
+                kind, why = "syntax", tool.check(params)
+        again = self._rejected > 0
+        if not why:
+            if again:
+                self._api._log({"original": func}, t0, 0, {"corrected": True}, "tool-retry")
+            self._rejected = 0
+            return False
+        self._rejected += 1
+        last = self._rejected > self._retries
+        self._api._log({"original": func}, t0, 0, {"rejected": kind, "why": why, "in_a_row": self._rejected, "end": last}, "tool-reject")
+        self._in.put({"role": "tool", "tool_call_id": tool_call["id"],
+                      "content": f"Not run: {why}\nSend one corrected call.\nExit status: 2"})
+        if last:
+            print("no valid call after a rejected one, ending the session")
+            self._done = True
+        return True
 
     def find_tool(self, name):
         for tool in self._tools:
@@ -526,7 +610,7 @@ class BashTool(Tool):
         self._shell = shell
         # MEOW_TOOL_TIMEOUT: seconds a command may run (0 = no limit). What it started and left running dies with it.
         self._seconds = int(os.getenv("MEOW_TOOL_TIMEOUT") or 0)
-        self._limit = f"timeout -k 2 {self._seconds} " if self._seconds else ""
+        self._limit = ["timeout", "-k", "2", str(self._seconds)] if self._seconds else []
         self._params = {
                  "command": {
                     "type": "string",
@@ -537,11 +621,6 @@ class BashTool(Tool):
             }
         self._required = ["command"]
 
-    def wrap_command(self, command: str):
-        escaped = command.replace("'", "'\\''")
-        out_file = f"/tmp/meow.py-{time.time_ns()}.out"
-        return (out_file, f"env -i PATH=/usr/local/bin:/usr/bin:/bin HOME=$HOME {self._limit}{self._shell} -c '{escaped}' > {out_file} 2>&1")
-
     def output_so_far(self):
         try:
             with open(self._out_file, errors="replace") as f:
@@ -549,14 +628,37 @@ class BashTool(Tool):
         except Exception:
             return ""
 
+    def argv(self, script):
+        return [self._shell, "-c", script]
+
+    def env(self):
+        return {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": os.getenv("HOME", "/")}
+
+    def check(self, params):
+        """bash -n with the shell that will run the script."""
+        return self.parse([self._shell, "-n", "-c", params["command"]], None)
+
+    def parse(self, argv, text):
+        import subprocess
+        try:
+            p = subprocess.run(argv, input=text, stdin=subprocess.DEVNULL if text is None else None, env=self.env(),
+                               capture_output=True, timeout=10)
+        except (OSError, subprocess.SubprocessError) as e:
+            raise RequestCap(f"infrastructure failure, the syntax check could not run: {e}")
+        return p.stderr.decode(errors="replace").strip()[:600] or "syntax error" if p.returncode else None
+
+    def execute(self, script):
+        """(output file, exit code): the script is one argument, no other shell reads it."""
+        import subprocess
+        self._out_file = out_file = f"/tmp/meow.py-{time.time_ns()}.out"
+        with open(out_file, "wb") as f:
+            code = subprocess.run(self._limit + self.argv(script), env=self.env(), stdout=f, stderr=subprocess.STDOUT).returncode
+        return out_file, code if code >= 0 else 128 - code
+
     # timeout is ignored
     def run(self, command: str, timeout=None):
         # print(f"command={command} timeout={timeout}")
-        out_file, wrapped_command = self.wrap_command(command)
-        self._out_file = out_file
-        status = os.system(wrapped_command)
-        exit_code = status >> 8 # magic number
-        signal_num = status & 0x7f # non zero if killed
+        out_file, exit_code = self.execute(command)
 
         output = ""
         try:
@@ -574,10 +676,53 @@ class BashTool(Tool):
                       f"use grep, sed -n or head/tail to read the part you need ...]\n{output[-cap // 2:]}")
         if self._seconds and exit_code in (124, 137):
             output = f"{output}\n[stopped: the command was still running after {self._seconds} seconds]".strip()
-        result = f"{output}\nExit status: {exit_code}"
-        if not signal_num:
-            return result
-        return f"{result}\nKilled by signal {signal_num}"
+        return f"{output}\nExit status: {exit_code}"
+
+
+class PythonTool(BashTool):
+    """Every call is a fresh interpreter; the source is one argument."""
+    def __init__(self):
+        super().__init__("python", "/usr/bin/python3")
+        self._about = "Runs Python source in a fresh interpreter and returns what it prints. No shell reads the source."
+        self._params = {"code": {"type": "string"}}
+        self._required = ["code"]
+
+    def check(self, params):
+        # a traceback from compile() ends with the line, the caret and the message; its first lines are about this program
+        why = self.parse([self._shell, "-c", "import sys; compile(sys.stdin.buffer.read(), '<tool-call>', 'exec', dont_inherit=True)"],
+                         params["code"].encode(errors="surrogatepass"))
+        return why and why[why.find('File "<tool-call>"'):] if why and '"<tool-call>"' in why else why
+
+    def run(self, code: str):
+        # MEOW_PY_IMPORTS=1: missing standard-library imports are added before the code runs (pyimports.py)
+        self.added = []
+        if os.getenv("MEOW_PY_IMPORTS") == "1":
+            import subprocess
+            helper = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pyimports.py")
+            p = subprocess.run([self._shell, helper], input=code.encode(errors="surrogatepass"), env=self.env(), capture_output=True, timeout=10)
+            if p.returncode == 0:
+                fixed = json.loads(p.stdout)
+                self.added, code = fixed["added"], fixed["source"]
+        return super().run(code)
+
+
+class WriteTextTool(Tool):
+    def __init__(self):
+        self._name = "write_text"
+        self._about = "Writes text to a file, exactly as given: no quoting, no escapes of its own."
+        self._params = {"path": {"type": "string"}, "text": {"type": "string"}}
+        self._required = ["path", "text"]
+
+    def output_so_far(self):
+        return ""
+
+    def run(self, path: str, text: str):
+        try:
+            with open(path, "wb") as f:
+                n = f.write(text.encode())
+        except OSError as e:
+            return f"{e}\nExit status: 1"
+        return f"wrote {n} bytes to {path}\nExit status: 0"
 
 
 class RequestCap(Exception):
@@ -629,7 +774,9 @@ if __name__ == "__main__":
     shell_name, shell = find_shell(shell_env=os.getenv("SHELL", "/bin/sh"),
                                    path_env=os.getenv("PATH", "/usr/local/bin:/usr/bin:/bin"),
                                    shell_options=["bash", "zsh", "sh"])
-    tools = [BashTool(name=shell_name, shell=shell)]
+    # MEOW_TOOLS: any of bash, python and write joined with +, e.g. bash+write; bash alone by default
+    makers = {"bash": lambda: BashTool(name=shell_name, shell=shell), "python": PythonTool, "write": WriteTextTool}
+    tools = [makers[t]() for t in (os.getenv("MEOW_TOOLS") or "bash").split("+")]
     endpoint = {k: os.getenv(k) for k in ("OPENAI_HOST", "OPENAI_MODEL", "OPENAI_BASE_PATH") if os.getenv(k)}
     api = API(OPENAI_API_KEY=os.getenv("OPENAI_API_KEY"), MEOW_LOG=os.getenv("MEOW_LOG"),
               MEOW_MAX_REQUESTS=os.getenv("MEOW_MAX_REQUESTS"), MEOW_COMPACT_AT=os.getenv("MEOW_COMPACT_AT"),
@@ -639,6 +786,7 @@ if __name__ == "__main__":
               MEOW_VERIFY=os.getenv("MEOW_VERIFY"),
               MEOW_THINK=os.getenv("MEOW_THINK"),
               MEOW_AGREE=os.getenv("MEOW_AGREE"),
+              MEOW_TOOL_SYNTAX=os.getenv("MEOW_TOOL_SYNTAX"),
               tools=tools, **endpoint)
     # Optional system prompt, read from the file MEOW_SYSTEM names; none by default.
     system_path = os.getenv("MEOW_SYSTEM")

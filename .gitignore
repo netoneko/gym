@@ -14,3 +14,7 @@ experiments/tasks-more/*/tests/
 experiments/tasks-more/*/solution/
 experiments/tasks-more/*/task.toml
 experiments/tasks-literal/
+experiments/tasks-third/*/environment/
+experiments/tasks-third/*/tests/
+experiments/tasks-third/*/solution/
+experiments/tasks-third/*/task.toml

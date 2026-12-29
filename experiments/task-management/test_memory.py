@@ -59,6 +59,18 @@ class MemoryTests(unittest.TestCase):
         self.assertIn('./n | ran 3 times | exit 0 | 1 left', m.stop())
         self.assertIsNone(m.stop('DONE'))
 
+    def test_catch_only_fruitless_calls_in_a_row(self):
+        same, look = ('./n', 'skipped', 0), ('ls', 'a', 0)
+        self.assertIsNone(feed('catch', same)[0].catch('./n'))
+        m = feed('catch', same, same)[0]
+        self.assertIn('2 times in a row, and the result was the same each time: skipped', m.catch('./n'))
+        self.assertTrue(m.catch('./n'))
+        self.assertIsNone(m.catch('ls'))
+        self.assertEqual(m.caught, 2)
+        for receipts in ((same, look, same), (('./n', '3 left', 0), ('./n', '2 left', 0), ('./n', '1 left', 0)), (same, ('./n', 'skipped', 1))):
+            self.assertIsNone(feed('catch', *receipts)[0].catch('./n'))
+        self.assertIsNone(feed('stock', same, same)[0].catch('./n'))
+
 
 if __name__ == '__main__':
     unittest.main()

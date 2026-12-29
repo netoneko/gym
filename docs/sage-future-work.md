@@ -318,6 +318,7 @@ A client of llama-server can only approximate these; Sage owns the loop. All are
 
 - **No silent stop.** A reply without a tool call ends a task only with a verdict, done or blocked. Otherwise ask again with the open tasks listed, three times by default, then give up and say so. Tried first as `askN` in
   [the task memory experiment](task-memory.md).
+- **No third fruitless call.** The same call with the same result twice in a row is answered by the runtime, not run (`catch`). Later perhaps by steering the activations in place of a message.
 - **Thinking ends at a sentence.** A soft budget, then the end of the sentence, with a hard limit a little later. A fixed limit of 32 tokens cut 374 of 919 thoughts in the middle.
 - **A thinking budget for each decision**: more before a stop than before the next `ls`.
 - **A limit on every reply.** Two endless ones of over 10,000 tokens cost ten minutes in the fifty tasks.

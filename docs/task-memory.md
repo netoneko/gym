@@ -15,12 +15,13 @@ Ternary-Bonsai-2-9B Q2_0, unchanged weights, no steering. This part was written 
 | `check+note` | both |
 | `askN` (`ask3`) | a stop needs a tool call or a verdict: the model gets the parts of the request as a numbered list (its sentences and enumerations; one line if there is only one) and is told to call the tool if something is open, else to answer DONE, or BLOCKED and what is missing. Any other answer is asked again; after N in a row the runtime gives up. A tool call resets the count |
 | `factsN` (`facts3`) | `askN` with the ledger in the question in place of the request's parts, and the ledger after a command that repeated without a change; nothing at other times |
+| `catch` | a call that gave the same output and exit status twice in a row is not run a third time: the model is told so and to try another way. Any other command in between, or a changed result, resets it |
 | `think64`, `think128` | stock with 64 or 128 thinking tokens |
 
 All of it comes from the request, the commands and their outputs. Nothing looks at files, hidden predicates or labels. `check+note`, `think64` and
 `think128` were added after reading the first development transcripts. `askN` was added at Kirill's request while the first sealed round was running, before
-any of its scores were read; `factsN` came after a look at 37 of the 48
-cases, where the reminder did worst and the ledger alone got out of loops: its sealed result is exploratory. Both are tried on the development tasks first and are later additions, not part of the planned comparisons.
+any of its scores were read; `factsN` and `catch` came after a look at 37 of the 48
+cases, where the reminder did worst and the ledger alone got out of loops: their sealed results are exploratory. All three are tried on the development tasks first and are later additions, not part of the planned comparisons.
 
 ## Tasks and rules
 

@@ -223,3 +223,6 @@ Known limits: a failed assertion inside ggml calls `abort()` and ends the proces
 cannot be revived with a snapshot and must be made anew; snapshots live in memory only.
 The speed comparison was made while kernel builds ran on the same machine, so read it as "no slower", not as a gain.
 The prefill split matters for whoever compares later: other batch boundaries, same tokens, and the greedy text may differ.
+
+GLM reviewed the boundary on 2026-12-30 and passed it. From her list: a failure inside the bridge now has its own error (`Error::Bridge`), and a failed backend start is
+documented as final. Open, in this order: the 9B's snapshot bit for bit on the GPU, and a run on Akuma, the real target, whose C++ runtime differs from the one tested here.

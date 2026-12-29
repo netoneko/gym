@@ -80,6 +80,7 @@ pub enum Error {
     EmptyInput,
     Capacity,
     Decode(i32),
+    Bridge,
     InvalidSession,
     NoLogits,
     SnapshotSave,
@@ -102,6 +103,7 @@ impl fmt::Display for Error {
             Self::EmptyInput => f.write_str("provide at least one token"),
             Self::Capacity => f.write_str("input exceeds the configured context capacity"),
             Self::Decode(status) => write!(f, "llama.cpp decode failed ({status})"),
+            Self::Bridge => f.write_str("the C++ bridge caught an exception or a refused batch"),
             Self::InvalidSession => f.write_str("session is unusable after a native failure"),
             Self::NoLogits => f.write_str("no logits available"),
             Self::SnapshotSave => f.write_str("could not save the complete llama.cpp state"),
@@ -116,7 +118,8 @@ impl std::error::Error for Error {}
 pub type Result<T> = std::result::Result<T, Error>;
 
 fn initialize() -> Result<()> {
-    // Retain the process-wide registry for the lifetime of any native handles.
+    // Retain the process-wide registry for the lifetime of any native handles. A failure is
+    // final for the process: it means a wrong library, which a retry cannot mend.
     static READY: OnceLock<bool> = OnceLock::new();
     // SAFETY: the shim takes no pointers, catches exceptions, and runs once.
     if *READY.get_or_init(|| unsafe { sage_backend_init() == 0 }) {
@@ -395,8 +398,10 @@ impl<'m> Session<'m> {
                     self.model.vocab_size,
                 )
             };
-            if status != 0 {
-                return Err(Error::Decode(status));
+            match status {
+                0 => {}
+                i32::MIN => return Err(Error::Bridge), // `shim_error`
+                status => return Err(Error::Decode(status)),
             }
             self.position += chunk.len() as u32;
         }

@@ -57,6 +57,19 @@ int gym_probe(const char *path, const char *prompt, emit_fn emit) {
                 if (i == n && llama_batch_ext_set_output_logits(batch, n-1, true) &&
                     llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch) == 0) {
                     rc = cap.count;
+                    if (cap.tools) {
+                        const float *logits = llama_get_logits_ith(ctx, -1);
+                        int best = 0;
+                        rc = -5;
+                        const int vocab = llama_vocab_n_tokens(llama_model_get_vocab(m));
+                        if (logits && vocab > 9) {
+                            for (int j = 1; j < vocab; ++j)
+                                if (logits[j] > logits[best]) best = j;
+                            const float stats[] = {n, tokens[n-1], best, logits[9], logits[2]};
+                            emit("probe_stats", stats, sizeof(stats)/sizeof(stats[0]));
+                            rc = cap.count;
+                        }
+                    }
                 } else {
                     rc = -4;
                 }
@@ -111,7 +124,7 @@ void gym_close(struct session *s) {
     llama_backend_free();
 }
 
-struct session *gym_open(const char *path, int width, int threads, int batch_threads) {
+static struct session *open_session(const char *path, int width, int threads, int batch_threads, bool tools) {
     struct session *s = calloc(1, sizeof(*s));
     if (!s) return NULL;
     llama_backend_init();
@@ -126,6 +139,7 @@ struct session *gym_open(const char *path, int width, int threads, int batch_thr
     cp.n_ctx = cp.n_batch = cp.n_ubatch = 512;
     cp.n_threads = threads;
     cp.n_threads_batch = batch_threads;
+    if (tools) cp.flash_attn_type = LLAMA_FLASH_ATTN_TYPE_DISABLED;
     cp.cb_eval = steer;
     cp.cb_eval_user_data = s;
     s->ctx = llama_init_from_model(s->model, cp);
@@ -133,6 +147,10 @@ struct session *gym_open(const char *path, int width, int threads, int batch_thr
 fail:
     gym_close(s);
     return NULL;
+}
+
+struct session *gym_open(const char *path, int width, int threads, int batch_threads) {
+    return open_session(path, width, threads, batch_threads, false);
 }
 
 int gym_infer(struct session *s, const char *prompt, float *row,
@@ -183,6 +201,30 @@ done:
     s->user = NULL;
     s->row = NULL;
     return result;
+}
+
+// Replay the same prefix with each delta. gym_infer resets the KV cache
+// and clears its borrowed pointers on each invocation.
+int gym_probe_gaps(const char *path, const char *prompt, int width,
+                   const float *deltas, size_t trials, float *logits_out) {
+    struct session *s = open_session(path, width, 4, 4, true);
+    if (!s) return -1;
+    float *row = malloc((size_t)width * sizeof(float));
+    int rc = -2;
+    if (!row || llama_vocab_n_tokens(llama_model_get_vocab(s->model)) <= 9) goto done;
+    for (size_t i = 0; i < trials; ++i) {
+        if (gym_infer(s, prompt, row, deltas + i*(size_t)width, NULL, NULL, NULL, 0))
+            goto done;
+        const float *logits = llama_get_logits_ith(s->ctx, -1);
+        if (!logits) goto done;
+        logits_out[2*i] = logits[9];
+        logits_out[2*i+1] = logits[2];
+    }
+    rc = 0;
+done:
+    free(row);
+    gym_close(s);
+    return rc;
 }
 
 // Stock inference microbenchmark. No evaluation callback or steering.

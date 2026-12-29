@@ -1,6 +1,6 @@
 # Where Ministral 3 3B calls tools
 
-**Measured** means local file inspection or arithmetic on those files. **Source** means published material or code. **Proposal** covers hypotheses, estimates and decisions. Labels apply through the paragraph or table. No model ran for this study.
+**Measured** means direct observations from local files or inference. **Source** means published material or code. **Proposal** covers hypotheses, estimates and decisions. Labels apply through the paragraph or table. Sections 1–3 document the work before the activation runs.
 
 **Proposal.** Keep the typed writer. Count individual actions and check for progress. Try a reversible intervention only after a causal test. There is no evidence yet for a particular tool layer or head.
 
@@ -76,9 +76,9 @@
 
 **Measured.** Decision measures observed continuation versus ending with text. It supplies no oracle for task completion. Name is confounded by suite. All eligible tasks50 first choices in this arm were Bash. Args measures slash presence. It cannot identify correct escaping. The only double-terminal-slash task lacks a successful paired example.
 
-**Source.** [Gym probe](../src/probe.c) captures the last row. Tool mode sets positions and the final output explicitly, disables flash attention and adds two hooks. [Mistral graph lines 165–256](https://github.com/ggml-org/llama.cpp/blob/7c3a2127f/src/models/mistral3.cpp#L165-L256) and [attention lines 3520–3524 and 3762–3772](https://github.com/ggml-org/llama.cpp/blob/7c3a2127f/src/llama-graph.cpp#L3762-L3772) give the hook order. For each block 0–25 collect the 4,096-wide pre-projection `kqv_out` in 32 slices of 128, the post-attention residual `ffn_inp`, the MLP contribution `ffn_out` and final residual `l_out`. The last three have width 3,072. There are eight KV heads. Use no adapter during capture. The graph also names the residual sum ffn_out before renaming it l_out. Reject duplicate or missing hooks.
+**Source.** [Gym probe](../src/probe.c) captures the last row. Tool mode sets positions and the final output explicitly, disables flash attention and adds two hooks. [Mistral graph lines 165–256](https://github.com/ggml-org/llama.cpp/blob/7c3a2127f/src/models/mistral3.cpp#L165-L256) and [attention lines 3520–3524 and 3762–3772](https://github.com/ggml-org/llama.cpp/blob/7c3a2127f/src/llama-graph.cpp#L3762-L3772) give the hook order. For each block 0–25 collect the 4,096-wide pre-projection `kqv_out`, the post-attention residual `ffn_inp`, the MLP contribution `ffn_out` and final residual `l_out`. The last three have width 3,072. There are eight KV heads. Use no adapter during capture. The graph also names the residual sum ffn_out before renaming it l_out. Reject duplicate or missing hooks.
 
-**Proposal.** Use [analysis](../experiments/tool-activations/analyze.py) to compare nearest training centroids by balanced accuracy with a fixed permutation of training labels. Keep held-out labels intact. Prespecify l_out-12 for the smoke comparison. Other rows are exploratory. A single shuffle and two held-out positives give no reliable significance test. Fit directions on training tasks only. Choose sites and strengths on separate calibration cases. Freeze those choices before fresh evaluation. Hold out entire templates and related NL2Bash/InterCode families there.
+**Proposal.** Compare nearest training centroids by balanced accuracy. Prespecify l_out-12 and treat the other sites as exploratory. Fit directions on training tasks only. Choose sites and strengths on separate calibration cases. Freeze those choices before fresh evaluation. Hold out entire templates and related NL2Bash/InterCode families there.
 
 **Proposal.** Build matched pairs with identical schemas. Vary one fact at a time.
 
@@ -86,7 +86,7 @@
 2. Force the same prefix through token 9. Swap only the required operation. Balance order, aliases and distractors. Score full candidate name log probabilities through ARGS. Check the first divergent token for multi-token names.
 3. Fix the name and prefix through 32. Pair one versus two slashes, literal backslash-n versus newline and quote versus plain text. Teacher-force up to the last shared token before the encoded bytes diverge. A tokenizer can merge punctuation. Compare likelihoods of complete candidate continuations through the closing quote. Decode JSON once. Check decoded bytes and sandbox file bytes separately.
 
-**Proposal.** In a fresh context cache the clean row. Replay the corrupted prefix and replace one aligned row or head slice before downstream computation. Reverse the swap. Compare raw pre-grammar log odds against clean, corrupted, self-swap, unrelated donor and equal-norm random changes. Test necessity by mean replacement or subtracting the projection on a fitted unit direction. Test sufficiency by adding both signs at the same position. Recompute downstream tokens after each change. Require a selective, reversible shift on new pairs and improvement under the real grammar and sandbox grader. Check other two decisions for spillover. The current scripts capture and classify only. Gym's existing steer callback is fixed to l_out-12 and needs a site selector for these interventions.
+**Proposal.** In a fresh context cache the clean row. Replay the corrupted prefix and replace one aligned row or head slice before downstream computation. Reverse the swap. Compare raw pre-grammar log odds against clean, corrupted, self-swap, unrelated donor and equal-norm random changes. Test necessity by mean replacement or subtracting the projection on a fitted unit direction. Test sufficiency by adding both signs at the same position. Recompute downstream tokens after each change. Require a selective, reversible shift on new pairs and improvement under the real grammar and sandbox grader. Check other two decisions for spillover. The signed check below uses Gym's existing l_out-12 callback.
 
 ## 3. What to change on Akuma
 
@@ -111,11 +111,106 @@
 S=/tmp/claude-1001/s/557341086524/scratchpad
 G="$S/wt-gym-lfm3/runs/models/Ministral-3-3B-Instruct-2512-Q4_K_M.gguf"
 T=/tmp/claude-1001/s/555866205648/scratchpad/ts/out
-nice -n 19 python3 experiments/tool-activations/weights.py "$G"
-python3 experiments/tool-activations/build.py "$T" decision >/dev/null
+# Install NumPy in ignored build space if it is missing.
+mkdir -p runs/tmp
+TMPDIR="$PWD/runs/tmp" python3 -m pip install --no-cache-dir --target runs/pydeps numpy==2.2.6
+export PYTHONPATH="$PWD/runs/pydeps${PYTHONPATH:+:$PYTHONPATH}"
+export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 python3 -m unittest discover -s experiments/tool-activations
-# Only after the benchmark
-STOCK_REPO="$S/llama-wt-gfx1153" bash experiments/tool-activations/run.sh "$G" "$T" decision
+# Run this only to create a new snapshot. Reuse the original to reproduce the recorded results.
+if [[ ! -f runs/ministral-frozen/manifest.json ]]; then
+  python3 experiments/tool-activations/freeze.py "$T" runs/ministral-frozen
+fi
+STOCK_REPO="$S/llama-wt-gfx1153" nice -n 19 bash experiments/tool-activations/run.sh "$G" runs/ministral-frozen decision
+export LLAMA_DIR="$PWD/target/llama-7c3a2127f64eb579177cd73ac1a3d83f01a1d545"
+export LLAMA_LIB="$LLAMA_DIR/build/bin"
+for mode in args name; do
+  nice -n 19 bash experiments/tool-activations/run.sh "$G" runs/ministral-frozen "$mode" || break
+done
 ~~~
 
-**Proposal.** The last command exports pinned source into target, builds CPU-only llama and Gym, runs feature tests, records capture via [record.sh](../experiments/record.sh) and writes scores under runs. Use name or args instead for other contrasts. A prebuilt pinned checkout can supply LLAMA_DIR and LLAMA_LIB without STOCK_REPO. Two CPU threads, one new process per example, 512 context and batch, no sampling. Expect about 3–4 GiB during capture. The mapped file is about 2 GiB. F16 KV takes 26 × 512 × 2 × 8 × 128 × 2 bytes or 52 MiB. The remainder is estimated workspace, possible duplicated buffers, vocabulary and process overhead. Build peak is unmeasured. Check stderr and the completion footer. Discard failed runs from analysis and preserve their logs. Append the actual environment, costs, baseline comparison and conclusion to the generated run note.
+**Source.** The wrapper records capture output and stderr with [record.sh](../experiments/record.sh). It runs the readout verification before scoring. Scores and checks are under `runs/tool-MODE-*`. The capture waits for 5,120 MiB available before starting each fresh context. The runner uses a CPU-only stock build and disables flash attention in tool mode. It captures one last-row state per hook and records the replay token count, terminal token, raw logits for 9 and 2, and greedy top token. The analysis uses whole hooks, including the entire attention block output. The scan therefore has 104 sites per mode.
+
+## Results
+
+**Measured.** The 12 frozen run directories contain 396 finished attempts. The builder replayed one eligible attempt per task per mode, choosing the earliest eligible round. The snapshot records one SHA256 per input file. Capture used CPU-only llama.cpp, two model threads, nice 19, and a 512-token context and batch. Every capture began with a fresh process and context. The run notes record observed runtime and environment. Historical labels come from the transcripts. Local replay is a second measurement using reconstructed text and an unmasked output head. The original server's exact serialized prompt and decoding decisions are unavailable.
+
+**Measured.** Leave-one-task-out refits the same nearest-centroid classifier for every task and every permutation. Balanced accuracy averages sensitivity and specificity. The site-wise intervals average two 97.5% Wilson intervals for the observed class rates. They describe the realized out-of-fold predictions and do not capture fitting dependence, site selection, or uncertainty on a new population. The permutation tests preserve class counts. They use all distinct labelings for small spaces and 9,999 random draws otherwise. The scan-adjusted p-value compares a site's observed score with the maximum over 104 sites in every shuffled dataset. The planned l_out-12 comparison is reported separately. Additional shuffles preserve counts within a suite for name, within the joint median-split prompt/result length and error cells for decision, and within the literal-backslash and backslash-word cells for args. These coarse controls cannot account for every difference between prompts.
+
+### Capture checks
+
+**Measured.** All 123 task rows had exactly 104 finite hooks at the expected widths. The last tokens matched the intended boundaries (8, 32 and 9 for decision, args and name, respectively). In every row and every layer, `ffn_inp + ffn_out` equaled `l_out` in F32. Three prompts per mode were replayed twice in independent processes. The hooks and next-token statistics matched exactly in all nine pairs. For those nine prompts, an independent RMS normalization and dequantized tied-head readout from `l_out-25` recovered llama.cpp's raw top token. The largest absolute gap discrepancy for tokens 9 and 2 was 0.026 logits. This verifies the captured final row against the local forward pass. The historical server's serialized sequence remains unverified.
+
+**Measured.** See the recorded [decision](runs/20261229T162448Z-ministral-decision-508.md), [args](runs/20261229T163730Z-ministral-args-227.md), [name](runs/20261229T164221Z-ministral-name-2212.md) and [Qwen smoke](runs/20261229T165622Z-ministral-qwen-probe-smoke-9192.md) invocations. The three captures took 654, 283 and 824 recorded wall seconds, respectively, including repeat checks and recorder overhead. Minimum available memory at process launch was 7,664, 8,084 and 8,034 MiB, respectively. The Qwen regression probe returned the expected 72 rows.
+
+### Decision
+
+**Measured.** 7 of 46 tasks called again. The old split contained 5/31 and 2/15 positives in training and test, with zero shared task IDs. All 46 tasks entered the leave-one-task-out analysis. The replay was four tokens shorter than the logged prompt length on every task. The replay's greedy top token was 9 on 6/7 calls and 2/39 historical non-calls. The other 38 prompts had ordinary top tokens. Token 2 was never top, so a raw 9-minus-2 gap does not establish that a call wins over ordinary text.
+
+| Measured decision predictor | Balanced accuracy | Nominal 95% interval | True positives / true negatives |
+|---|---:|---:|---:|
+| Prompt tokens | 0.885 | [0.588, 0.942] | 7 / 30 |
+| Tool-result characters | 0.747 | [0.496, 0.920] | 4 / 36 |
+| Word `error` | 0.643 | [0.478, 0.840] | 2 / 39 |
+| Planned `l_out-12` | 0.903 | [0.622, 0.983] | 6 / 37 |
+| Best scanned `kqv_out-21` | 0.916 | [0.641, 0.988] | 6 / 38 |
+
+**Measured.** The planned site's single-site p-values were 0.0002 under free shuffling and 0.00989 within the confound cells. Its corresponding scan-adjusted p-values were 0.0003 and 0.02845. The best site's scan-adjusted p-values were 0.0002 and 0.00501. Multiplying the planned conditional single-site p and the best conditional scan-adjusted p by three for the three modes gives 0.02967 and 0.01502. The central 95% of the decision maximum null ranged from 0.484 to 0.808 under free shuffling and from 0.670 to 0.903 within the confound cells. Both rows beat the length baseline in balanced accuracy by only 0.018 to 0.031. They gained specificity and lost one positive. The within-cell result leaves room for finer length effects or other prompt differences.
+
+**Measured.** A follow-up sensitivity check used prompt-length quartiles, keeping the tool-result length split and error indicator. Across the 588 distinct labelings, the planned site's conditional single-site p was 0.01020. The best site's conditional scan-adjusted p was 0.00170.
+
+### Args
+
+**Measured.** 7 of 15 tasks returned a parsed write argument containing a backslash. The original split had zero shared task IDs. A literal backslash in the user message was a stronger predictor than any activation. The text word `backslash` alone scored 0.500 [0.307, 0.709]. Conditioning on both indicators left seven possible labelings, including the observed one.
+
+| Measured args predictor | Balanced accuracy | Nominal 95% interval | True positives / true negatives |
+|---|---:|---:|---:|
+| Literal backslash in user message | 0.938 | [0.531, 0.991] | 7 / 7 |
+| Planned `l_out-12` | 0.661 | [0.294, 0.901] | 4 / 6 |
+| Best scanned `ffn_inp-0` | 0.804 | [0.402, 0.959] | 6 / 6 |
+
+**Measured.** The planned site's single-site p-values were 0.177 unconditionally and 0.714 after conditioning. The best site's scan-adjusted p-values were 0.218 and 0.857. Args provides no evidence for a distinctive activation signal for slash presence or correct escaping.
+
+### Name
+
+**Measured.** 15 of 62 tasks called `write_text` first. The literal suite contained 15 `write_text` calls and one Bash call. All 46 tasks50 cases chose Bash. The original train and test sets shared zero task IDs.
+
+| Measured name predictor | Balanced accuracy | Nominal 95% interval | True positives / true negatives |
+|---|---:|---:|---:|
+| Suite alone | 0.989 | [0.809, 0.998] | 15 / 46 |
+| Planned `l_out-12` | 0.989 | [0.809, 0.998] | 15 / 46 |
+| Best scanned `kqv_out-15` (tied) | 1.000 | [0.826, 1.000] | 15 / 47 |
+
+**Measured.** The planned site's unrestricted single-site p was 0.0001. It rose to 1.0 when the permutations preserved each suite's label counts. The best site's scan-adjusted p rose from 0.0001 to 0.0625, the minimum possible with 16 within-suite labelings. The best sites classified the single exception to the suite rule. This sample gives little leverage to separate name choice from suite.
+
+### Signed decision check
+
+**Source.** [causal.py](../experiments/tool-activations/causal.py) uses the planned `l_out-12` site. It estimates the mean positive minus mean negative residual on the original 31 training tasks and applies one quarter of that vector. Each of the two positive prompts from the original holdout and the negative prompt nearest their mean length get a zero-delta replay, both signs of the fitted direction and both signs of four seeded equal-norm Gaussian directions. Gym resets model memory before each forward pass. The only changed tensor entry is the last prompt row at the selected layer. The endpoint is the raw logit of 9 minus that of 2. The zero-delta gap must be within 0.01 of the original capture before any intervention measurements count. These tasks were held out of the direction fit and were also part of the earlier leave-one-task-out scan.
+
+~~~bash
+# With G, LLAMA_DIR, LLAMA_LIB and PYTHONPATH from Reproduction above.
+export LD_LIBRARY_PATH="$LLAMA_LIB:${LD_LIBRARY_PATH:-}"
+export GYM_BIN="$(command -v python3)" GYM_RUN_MODEL="$G" GYM_CHECK_DECODE=1
+export GYM_LLAMA_REV=7c3a2127f64eb579177cd73ac1a3d83f01a1d545
+export GYM_RUN_SUMMARY=../ministral-tool-activations.md
+cargo build --locked --features probe -j 2
+causal_out=$(mktemp -d runs/tool-causal-XXXXXXXX)
+decision_capture=runs/tool-decision-HkTD5WHE/capture.jsonl
+nice -n 19 bash experiments/record.sh ministral-decision-causal \
+  experiments/tool-activations/causal.py target/debug/gym "$G" \
+  "$decision_capture" "$causal_out/deltas.f32" > "$causal_out/results.jsonl"
+~~~
+
+Replace `decision_capture` with the corresponding `capture.jsonl` when replaying the decision mode into a new output directory. For the finer length check, run `OPENBLAS_NUM_THREADS=1 nice -n 19 python3 experiments/tool-activations/analyze.py "$decision_capture" --decision-prompt-bins 4`.
+
+**Measured.** The signed check completed 33 CPU forwards in 153 recorded wall seconds with four threads. The fitted and random directions all had L2 norm 0.634. Zero-delta gaps matched the originals exactly for all three prompts. The changes below are relative to each zero-delta gap. [Signed check run](runs/20261229T165627Z-ministral-decision-causal-396.md).
+
+| Measured held-out prompt | Transcript called again | Zero-delta gap | Fitted + change | Fitted − change | Range of eight signed random changes |
+|---|---|---:|---:|---:|---:|
+| `ic-13` | Yes | 18.606 | +0.114 | −0.099 | [−0.224, +0.414] |
+| `nl-2307` | Yes | 8.021 | −0.052 | −0.417 | [−0.563, −0.011] |
+| `ic-19` | No | 7.237 | +0.229 | −0.225 | [−0.390, +0.048] |
+
+**Measured.** The fitted signs moved the gap in opposite directions on two prompts. Both lowered it on the third. On every prompt, at least one random change was larger in absolute value than either fitted change. The check supplies no consistent directional advantage over the random controls. It tests one dose and three prompts, so it leaves smaller effects and other sites unresolved. No completion, abstention, or tool execution outcome was measured.
+
+**Proposal.** Follow up on decision with fresh matched tasks and identical schemas. Hold prompt and result length fixed while varying verified success versus recoverable failure. Preserve the original tokenized prefixes and measure the call marker against plausible ordinary continuations. The current data do not justify editing weights, and the args and name results give priority to improving the task contrasts.

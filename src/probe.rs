@@ -40,6 +40,56 @@ pub fn run(model: &str, text: &str) -> Result<()> {
 }
 
 extern "C" {
+    fn gym_probe_gaps(
+        path: *const c_char,
+        prompt: *const c_char,
+        width: i32,
+        deltas: *const f32,
+        trials: usize,
+        logits: *mut f32,
+    ) -> i32;
+}
+
+pub fn gaps(path: &str, prompt: &str, delta_path: &str) -> Result<()> {
+    const WIDTH: usize = 3072;
+    let path = CString::new(path)?;
+    ensure!(prompt.len() < i32::MAX as usize, "prompt too long");
+    let prompt = CString::new(prompt)?;
+    let input = std::fs::read(delta_path)?;
+    let (words, tail) = input.as_chunks::<4>();
+    let deltas: Vec<_> = words.iter().copied().map(f32::from_le_bytes).collect();
+    let (_, extra) = deltas.as_chunks::<WIDTH>();
+    let trials = deltas.len() / WIDTH;
+    ensure!(
+        tail.is_empty()
+            && extra.is_empty()
+            && (1..=32).contains(&trials)
+            && deltas.iter().all(|x| x.is_finite()),
+        "expected one to 32 finite, 3072-wide F32 deltas"
+    );
+    let mut logits = vec![0f32; 2 * trials];
+    // Native replay borrows each buffer only until this call returns.
+    let rc = unsafe {
+        gym_probe_gaps(
+            path.as_ptr(),
+            prompt.as_ptr(),
+            WIDTH as i32,
+            deltas.as_ptr(),
+            trials,
+            logits.as_mut_ptr(),
+        )
+    };
+    ensure!(
+        rc == 0 && logits.iter().all(|x| x.is_finite()),
+        "probe-gaps failed ({rc})"
+    );
+    for [call, end] in logits.as_chunks::<2>().0 {
+        println!("{}", serde_json::json!({"call":call, "end":end}));
+    }
+    Ok(())
+}
+
+extern "C" {
     fn gym_backend(path: *const c_char) -> i32;
     fn gym_speed(path: *const c_char, threads: i32, batch_threads: i32, metrics: *mut f64) -> i32;
 }

@@ -26,14 +26,14 @@ os.makedirs(SCRATCH, exist_ok=True)
 TASK_TIMEOUT = int(os.getenv("TBENCH_TIMEOUT", "600"))
 
 
-def box(testbed, logs, task, extra, cmd, net=False, **kw):
+def box(testbed, logs, task, extra, cmd, net=False, grader=True, **kw):
     b = ["bwrap", "--tmpfs", "/", "--ro-bind", "/usr", "/usr", "--ro-bind", "/etc", "/etc",
          "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
          "--symlink", "usr/sbin", "/sbin", "--dir", "/home", "--dir", "/tmp", "--proc", "/proc",
          "--ro-bind-try", "/run/systemd/resolve", "/run/systemd/resolve",
          "--dev", "/dev", "--bind", testbed, "/testbed", "--bind", logs, "/logs",
-         "--ro-bind", os.path.join(os.path.abspath(taskdir), task), "/task", "--unshare-all", "--die-with-parent",
-         "--new-session", "--chdir", "/testbed"] + (["--share-net"] if net else []) + extra
+         "--unshare-all", "--die-with-parent", "--new-session", "--chdir", "/testbed"] + (
+         ["--ro-bind", os.path.join(os.path.abspath(taskdir), task), "/task"] if grader else []) + (["--share-net"] if net else []) + extra
     return subprocess.run(b + cmd, **kw)
 
 
@@ -98,6 +98,9 @@ def one(cond, rep, task):
            "MEOW_VERIFY": os.getenv("TBENCH_VERIFY", "0"),
            "MEOW_AGREE": f"/meow/{os.environ['TBENCH_AGREE']}/{task}.json" if os.getenv("TBENCH_AGREE") else "",
            "MEOW_THINK": os.getenv("TBENCH_THINK", ""),
+           "MEOW_TOOL_SYNTAX": os.getenv("TBENCH_TOOL_SYNTAX", ""),
+           "MEOW_TOOLS": os.getenv("TBENCH_TOOLS", ""),
+           "MEOW_SYNTAX_RETRIES": os.getenv("TBENCH_SYNTAX_RETRIES", "1"),
            "MEOW_BRANCH": os.getenv("TBENCH_BRANCH", "0"),
            "MEOW_TOOL_MAX_CHARS": os.getenv("TBENCH_TOOL_MAX_CHARS", "0")}
     # cond: none | system, optionally -sum<N> / -bg<N> (compaction mode and trigger in tokens)
@@ -110,12 +113,13 @@ def one(cond, rep, task):
         env["MEOW_COMPACT_AT"] = comp.lstrip("sumbg")
     t0 = time.time()
     try:
-        p = box(testbed, logs, task, ["--ro-bind", os.path.abspath(meowdir), "/meow"], ["python3", "/meow/meow.py"], net=True,
+        p = box(testbed, logs, task, ["--ro-bind", os.path.abspath(meowdir), "/meow"], ["python3", "/meow/meow.py"], net=True, grader=False,
                 input=instruction + "\n", text=True, capture_output=True, env=env, timeout=TASK_TIMEOUT)
         rc, transcript = p.returncode, p.stdout + p.stderr
     except subprocess.TimeoutExpired as e:
         rc, transcript = "timeout", (e.stdout or b"").decode(errors="replace") if isinstance(e.stdout, bytes) else (e.stdout or "")
     wall = time.time() - t0
+    allrecs = read_log(os.path.join(logs, "agent", "requests.jsonl"))
     recs, outs, compacts = outputs(os.path.join(logs, "agent", "requests.jsonl"))
     last = outs[-1] if outs else "SKIP"
     reward = score(testbed, logs, task, last)
@@ -140,6 +144,9 @@ def one(cond, rep, task):
                                 **{k: v for k, v in r["request"].items() if k in ("wait_s", "summary_s", "prefill_s", "error")},
                                 **{k: (r["response"].get("timings") or {}).get(k) for k in ("cache_n", "prompt_n", "predicted_n")}}
                                for r in compacts],
+           "rejects": [r["response"]["rejected"] for r in allrecs if r.get("kind") == "tool-reject"],
+           "retries_ok": sum(1 for r in allrecs if r.get("kind") == "tool-retry"),
+           "http_errors": sum(1 for r in recs if r.get("status") != 200),
            "compact_out_tokens": sum((r["response"].get("usage") or {}).get("completion_tokens", 0) for r in compacts),
            "max_context": max([(r["response"].get("usage") or {}).get("prompt_tokens", 0)
                                + (r["response"].get("usage") or {}).get("completion_tokens", 0) for r in recs] or [0]),

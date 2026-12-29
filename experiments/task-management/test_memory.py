@@ -71,6 +71,14 @@ class MemoryTests(unittest.TestCase):
             self.assertIsNone(feed('catch', *receipts)[0].catch('./n'))
         self.assertIsNone(feed('stock', same, same)[0].catch('./n'))
 
+    def test_quote_is_another_plan(self):
+        plan = 'The tray is full. I need to empty it first. Let me run ./n again.'
+        self.assertEqual(memory.intent(plan, './n'), 'I need to empty it first.')
+        self.assertIsNone(memory.intent('Still full. Let me try again.', './n'))
+        same = ('./n', 'skipped', 0)
+        self.assertIn('You wrote: "I need to empty it first."', feed('catch+quote', same, same)[0].catch('./n', plan))
+        self.assertNotIn('You wrote', feed('catch', same, same)[0].catch('./n', plan))
+
 
 if __name__ == '__main__':
     unittest.main()

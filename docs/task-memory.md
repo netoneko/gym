@@ -16,6 +16,7 @@ Ternary-Bonsai-2-9B Q2_0, unchanged weights, no steering. This part was written 
 | `askN` (`ask3`) | a stop needs a tool call or a verdict: the model gets the parts of the request as a numbered list (its sentences and enumerations; one line if there is only one) and is told to call the tool if something is open, else to answer DONE, or BLOCKED and what is missing. Any other answer is asked again; after N in a row the runtime gives up. A tool call resets the count |
 | `factsN` (`facts3`) | `askN` with the ledger in the question in place of the request's parts, and the ledger after a command that repeated without a change; nothing at other times |
 | `catch` | a call that gave the same output and exit status twice in a row is not run a third time: the model is told so and to try another way. Any other command in between, or a changed result, resets it |
+| `catch+quote` | `catch`, and the last sentence of the model's thought that names something else to do is quoted back |
 | `think64`, `think128` | stock with 64 or 128 thinking tokens |
 
 All of it comes from the request, the commands and their outputs. Nothing looks at files, hidden predicates or labels. `check+note`, `think64` and
@@ -84,4 +85,9 @@ output the tool call?". Counted over the stops of stock, note, think64 and think
 | the thought | 21 | 44 |
 
 So here it would hardly fire on the reply, and too often on the thought. The 9B does not announce and forget; it says "Done". The mismatch sits inside the loop: in 51 of stock's 89 `./next.sh` calls in the stuck variants the
-thought names another action (empty, remove, look, check; a loose word list) while the call repeats the old one. Quoting that thought back when a call is caught is the old idea in its new place. Not built.
+thought names another action (empty, remove, look, check; a loose word list) while the call repeats the old one. Quoting that thought back when a call is caught is the old idea in its new place (`catch+quote`, added after this round).
+
+## Next
+
+Kirill's choice after this round: `stock` as the control, `ledger`, `check+note` and `check` go on to seed 211; `reminder`, `note`, `think64` and `think128` are dropped. `ask3`, `facts3`, `catch` and `catch+quote` have to do well
+on the development tasks first. Their sealed results will be exploratory in any case.

@@ -32,6 +32,10 @@ FACTS = ('You ended without a tool call.\n{ledger}\nCompare the goal with what w
          'If something cannot be done, answer BLOCKED: and what is missing.')
 VERDICT = re.compile(r'\W*(done|blocked)\b', re.I)
 CATCH = 'Not run: you already called this tool this way {n} times in a row, and the result was the same each time: {last}\nTry another way.'
+QUOTE = ' You wrote: "{said}" If that takes another command, call that one.'
+# After meow's extract_intent_phrases. A plan to run the same thing again is no plan worth quoting.
+INTENT = re.compile(r"\b(?:let me|let's|i'll|i will|first,|i should|i need to|i have to|needs? to be|i can)\b", re.I)
+AGAIN = re.compile(r'\b(?:again|once more|one more time|re-?run|another run|continue|keep running)\b', re.I)
 SAME = 2  # this many fruitless calls in a row are let through
 NOTE = '\n[Same command, same output and same exit status as the last time it ran.]'
 PROSE = ('Remember what the user asked for: {request} Keep the whole request in mind while you work, and take it one step at a time. ', 'Every part of it matters. ',
@@ -57,6 +61,13 @@ def parts(request):
         n += not x.endswith(':')
         lines.append(x if x.endswith(':') else f'{n}. {x}')
     return '\n'.join(lines)
+
+
+def intent(thought, command):
+    """The last sentence of a thought that names something to do other than `command`, or None."""
+    said = [x.strip() for x in re.split(r'(?<=[.!?])\s+|\n+', thought or '')]
+    said = [x for x in said if INTENT.search(x) and not AGAIN.search(x) and command not in x and command.removeprefix('./') not in x]
+    return said[-1][:160] if said else None
 
 
 class Memory:
@@ -98,9 +109,9 @@ class Memory:
         self.added += len(text)
         return text
 
-    def catch(self, command):
+    def catch(self, command, thought=''):
         """The answer in place of running `command` once more, or None. A call whose result changes is never caught."""
-        if self.arm != 'catch' or not self.receipts:
+        if self.arm not in ('catch', 'catch+quote') or not self.receipts:
             return None
         n = 0
         for receipt in reversed(self.receipts):
@@ -111,6 +122,9 @@ class Memory:
             return None
         self.caught += 1
         text = CATCH.format(n=n, last=(self.receipts[-1][1].strip().split('\n') or [''])[-1][:80] or 'no output')
+        said = intent(thought, command) if self.arm == 'catch+quote' else None
+        if said:
+            text += QUOTE.format(said=said)
         self.added += len(text)
         return text
 
@@ -198,7 +212,7 @@ def run_episode(v, seed, arm, system, journal):
                 break
             for call in calls:
                 command = arguments(call)
-                caught = memory.catch(command)
+                caught = memory.catch(command, message.get('reasoning_content'))
                 if caught:
                     current = box.snapshot()
                     rec = dict(command=command, before=current, after=current, output=caught, status=1, seconds=0)
@@ -289,8 +303,8 @@ def main():
         print(table(rows))
         return
     name, out, arms, seeds = sys.argv[2], Path(sys.argv[3]), sys.argv[4].split(','), [int(s) for s in sys.argv[5].split(',')]
-    if [a for a in arms if a not in ARMS and a != 'catch' and not ASKING.fullmatch(a)]:
-        raise SystemExit(f'arms are {ARMS} and ask1 to ask9, facts1 to facts9, catch')
+    if [a for a in arms if a not in ARMS and a not in ('catch', 'catch+quote') and not ASKING.fullmatch(a)]:
+        raise SystemExit(f'arms are {ARMS} and ask1 to ask9, facts1 to facts9, catch, catch+quote')
     out.mkdir(parents=True, exist_ok=True)
     RUNS.mkdir(parents=True, exist_ok=True)
     system = (episode.HERE.parent / 'tbench' / 'system.txt').read_text()

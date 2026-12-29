@@ -1,0 +1,6 @@
+# The review round: meow.py on RustPython, beside the code and the toolchain. Build it from a directory that holds this file,
+# agent/ and copies of experiments/tbench/{meow,automaton}.py in agent/. The answer key must not be in that directory.
+FROM oofbox:rustpython
+COPY agent /opt/agent
+RUN cp /work/oof-rs-nostd/target/x86_64-alpine-linux-musl/release/oof-rs-nostd /usr/bin/oof && rm -f /root/.oofs && cd /opt/agent && python3 -c "import meow, automaton, requests"
+WORKDIR /work

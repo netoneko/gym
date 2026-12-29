@@ -1,0 +1,10 @@
+# oofbox:rustpython - oofbox:rust plus RustPython as python3. No ssl module: curl does https.
+FROM oofbox:rust AS build
+WORKDIR /src
+RUN curl -fsSL https://github.com/RustPython/RustPython/archive/d0276b0.tar.gz | tar xz --strip-components=1
+ENV CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_STRIP=true CARGO_NET_GIT_FETCH_WITH_CLI=true
+RUN cargo build --release --no-default-features --features threading,stdlib,stdio,importlib,host_env,freeze-stdlib
+
+FROM oofbox:rust
+COPY --from=build /src/target/x86_64-alpine-linux-musl/release/rustpython /usr/bin/rustpython
+RUN ln -s rustpython /usr/bin/python3 && ln -s rustpython /usr/bin/python && python3 -c 'import sys, json, re, subprocess; print(sys.version)'

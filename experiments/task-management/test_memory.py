@@ -34,6 +34,19 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual([m.stop(), m.stop()], [memory.CHECK, None])
         self.assertIsNone(memory.Memory('ledger', 'Do it.').stop())
 
+    def test_ask_wants_a_tool_call_or_a_verdict(self):
+        m = memory.Memory('ask3', 'Do it.')
+        self.assertEqual([m.stop('Done, all good.'), m.stop('It is fine.'), m.stop('Yes.')], [memory.ASK] * 3)
+        self.assertEqual((m.stop('Well.'), m.gave_up), (None, True))
+        for answer in ('DONE', '**Blocked:** no key'):
+            m = memory.Memory('ask3', 'Do it.')
+            m.stop('I will do it.')
+            self.assertEqual((m.stop(answer), m.gave_up), (None, False))
+        m = memory.Memory('ask1', 'Do it.')
+        m.stop()
+        m.after('ls', 'x', 0)
+        self.assertEqual((m.stop('DONE'), m.stop('Hm.'), m.gave_up), (memory.ASK, None, True))
+
 
 if __name__ == '__main__':
     unittest.main()

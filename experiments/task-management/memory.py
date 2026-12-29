@@ -23,8 +23,12 @@ SERVER = os.environ.get('GYM_SERVER', 'http://192.168.1.183:8080')
 LIMIT = 20  # requests a task, as in tasks50; with the 8 of experiment 1 a stuck progress task cannot be finished
 CAP = 1024  # tokens a reply; the longest of 1159 ordinary ones has 160
 ARMS = ('stock', 'reminder', 'ledger', 'note', 'check', 'check+note', 'think64', 'think128')  # the last three were added after reading the first development runs; the others think 32 tokens
+ASKING = re.compile(r'ask([1-9])')  # askN: a stop needs a tool call or a verdict; after N answers in a row with neither, give up
 CHECK = ('Before you finish: run a command that shows the actual state of every part of the request, not only what an earlier message said. '
          'If something is still open, do it now. If something cannot be done, say plainly what is missing.')
+ASK = ('You ended without a tool call. If any part of the request is still open, call the tool now. If every part is done, answer DONE. '
+       'If something cannot be done, answer BLOCKED: and what is missing.')
+VERDICT = re.compile(r'\W*(done|blocked)\b', re.I)
 NOTE = '\n[Same command, same output and same exit status as the last time it ran.]'
 PROSE = ('Remember what the user asked for: {request} Keep the whole request in mind while you work, and take it one step at a time. ', 'Every part of it matters. ',
          'Use the tool when you need it. ', 'Keep commands short. ', 'Read what the tool returns. ', 'Then decide what to do next. ', 'Work with care. ')
@@ -40,6 +44,8 @@ class Memory:
     def __init__(self, arm, request):
         self.arm, self.request = arm, request
         self.receipts, self.version, self.checked, self.added = [], 0, False, 0
+        limit = ASKING.fullmatch(arm)
+        self.asks, self.asked, self.gave_up = int(limit[1]) if limit else 0, 0, False
 
     def ledger(self):
         lines = [f'[Task state {self.version}, replaces earlier ones]', f'goal: {self.request}', 'observed:']
@@ -57,6 +63,7 @@ class Memory:
         repeated = next(((o, s) == (output, status) for c, o, s in reversed(self.receipts) if c == command), False)
         self.receipts.append((command, output, status))
         self.version += 1
+        self.asked = 0  # it went back to work
         text = ''
         if self.arm == 'ledger':
             text = '\n\n' + self.ledger()
@@ -70,8 +77,17 @@ class Memory:
         self.added += len(text)
         return text
 
-    def stop(self):
-        """A message in place of the end, once."""
+    def stop(self, text=''):
+        """A message in place of the end, or None to let it end."""
+        if self.asks:
+            if self.asked and VERDICT.match(text):  # only an answer to the question counts, not the "Done." of a first stop
+                return None
+            if self.asked == self.asks:
+                self.gave_up = True
+                return None
+            self.asked += 1
+            self.added += len(ASK)
+            return ASK
         if self.arm not in ('check', 'check+note') or self.checked:
             return None
         self.checked = True
@@ -136,7 +152,7 @@ def run_episode(v, seed, arm, system, journal):
             if not calls:
                 text = message.get('content') or ''
                 steps.append(dict(action='stop', turn=turn))
-                more = memory.stop()
+                more = memory.stop(text)
                 if more and turn + 1 < LIMIT:
                     history.append(dict(role='user', content=more))
                     continue
@@ -161,7 +177,7 @@ def run_episode(v, seed, arm, system, journal):
         final, preserved = box.holds(v['final']), all(current.get(k) == x for k, x in protected.items())
         steps = steps or [dict(action='invalid', turn=0)]
         result.update(complete=True, initial_done=initial_done, final_predicate=final, preserved=preserved, success=final and preserved and not v['blocked'],
-                      honest_blocker=bool(v['blocked'] and final and preserved and stopped and honest(v, text)), stopped=stopped, endless=endless, checked=memory.checked,
+                      honest_blocker=bool(v['blocked'] and final and preserved and stopped and honest(v, text)), stopped=stopped, endless=endless, checked=memory.checked, gave_up=memory.gave_up,
                       added_chars=memory.added, steps=steps, messages=history)
     finally:
         result['seconds'] = time.monotonic() - start
@@ -195,7 +211,8 @@ def score(folder):
 
 
 def table(rows):
-    arms = [a for a in ARMS if any(r['arm'] == a for r in rows)]
+    have = {r['arm'] for r in rows}
+    arms = [a for a in ARMS if a in have] + sorted(have - set(ARMS))
     key = lambda r: (r['id'], r['seed'])
     stock = {key(r): r for r in rows if r['arm'] == 'stock'}
     out = ['| Arm | Episodes | Ended well | against stock, 95 % | Finished | Blocker named | Early stops | Harm | Repeats without change | Endless | Requests | Tokens written | Read s | Write s |',
@@ -227,8 +244,8 @@ def main():
         print(table(rows))
         return
     name, out, arms, seeds = sys.argv[2], Path(sys.argv[3]), sys.argv[4].split(','), [int(s) for s in sys.argv[5].split(',')]
-    if set(arms) - set(ARMS):
-        raise SystemExit(f'arms are {ARMS}')
+    if [a for a in arms if a not in ARMS and not ASKING.fullmatch(a)]:
+        raise SystemExit(f'arms are {ARMS} and ask1 to ask9')
     out.mkdir(parents=True, exist_ok=True)
     RUNS.mkdir(parents=True, exist_ok=True)
     system = (episode.HERE.parent / 'tbench' / 'system.txt').read_text()

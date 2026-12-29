@@ -2,6 +2,8 @@
 
 See [native Akuma deployment and measurements](docs/akuma.md) for Bash boxes, model throughput and run logging.
 
+See [tool combinations](docs/tool-combinations.md) for bash, Python and a file writer on four models, and for Ternary-Bonsai.
+
 See [one-retry experiment](docs/recovery.md) for the feedback comparison and reproduction steps.
 
 See the [local shell experiment](docs/experiment.md) and [results](docs/results.md) for the ASA-inspired comparison and Harbor task profile.

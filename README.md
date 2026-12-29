@@ -122,3 +122,10 @@ file lookup. The box command included -i and the script writer dropped
 the echo inside the script. No generated command ran in these measurements.
 Before autonomous use, test real postconditions in disposable boxes, including
 container cleanup, expected stdout and running generated code with fresh inputs.
+
+## License
+
+BSD 2-Clause (see `LICENSE`). The task prompts taken from InterCode and NL2Bash
+stay under the MIT license; their notices are in `experiments/licenses/`.
+Forks and models used by the experiments, and patches to other projects, keep
+those projects' licenses.

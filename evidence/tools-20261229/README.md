@@ -10,3 +10,5 @@ conditions: `docs/tool-combinations.md`.
 | `b9yoga` | Ternary-Bonsai-2-9B Q2_0 | yoga, Radeon 840M, Akuma |
 
 `tasks50-bonsai`: eight more tasks were lost to GPU errors when the desktop crashed and are left out, so its 5 tasks say little.
+
+`transcripts-b9yoga-r23.tar.xz`: rounds 2 and 3 of the 9B on tasks50.

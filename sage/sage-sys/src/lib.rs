@@ -52,6 +52,8 @@ unsafe extern "C" {
         threads: i32,
         batch_threads: i32,
         flash: i32,
+        blocks: *const u32,
+        n_blocks: usize,
     ) -> *mut NativeSession;
     fn sage_session_free(session: *mut NativeSession);
     fn sage_batch_size(session: *const NativeSession) -> u32;
@@ -62,7 +64,10 @@ unsafe extern "C" {
         position: i32,
         logits: *mut f32,
         vocab_size: i32,
+        capture: bool,
     ) -> i32;
+    fn sage_residual(session: *const NativeSession, index: usize, width: *mut usize) -> *const f32;
+    fn sage_reset(session: *mut NativeSession) -> bool;
     fn sage_state_size(session: *mut NativeSession) -> usize;
     fn sage_state_save(session: *mut NativeSession, bytes: *mut u8, size: usize) -> usize;
     fn sage_state_restore(session: *mut NativeSession, bytes: *const u8, size: usize) -> usize;
@@ -83,6 +88,7 @@ pub enum Error {
     Bridge,
     InvalidSession,
     NoLogits,
+    NoResidual,
     SnapshotSave,
     IncompatibleSnapshot,
     SnapshotRestore,
@@ -105,6 +111,7 @@ impl fmt::Display for Error {
             Self::Decode(status) => write!(f, "llama.cpp decode failed ({status})"),
             Self::Bridge => f.write_str("the C++ bridge caught an exception or a refused batch"),
             Self::InvalidSession => f.write_str("session is unusable after a native failure"),
+            Self::NoResidual => f.write_str("residual tensor missing or incompatible"),
             Self::NoLogits => f.write_str("no logits available"),
             Self::SnapshotSave => f.write_str("could not save the complete llama.cpp state"),
             Self::IncompatibleSnapshot => f.write_str("snapshot model, context, or size mismatch"),
@@ -290,6 +297,7 @@ pub struct Session<'m> {
     position: u32,
     logits: Vec<f32>,
     poisoned: bool,
+    captured: bool,
 }
 
 /// An in-process checkpoint of one model handle and one context configuration.
@@ -314,11 +322,21 @@ impl Snapshot<'_> {
 
 impl<'m> Session<'m> {
     pub fn new(model: &'m Model, config: Config) -> Result<Self> {
+        Self::with_residuals(model, config, &[])
+    }
+
+    /// Select up to eight zero-based residual blocks. An empty list installs no callback.
+    pub fn with_residuals(model: &'m Model, config: Config, blocks: &[u32]) -> Result<Self> {
         if !(1..=i32::MAX as u32 - 256).contains(&config.context)
             || !(1..=config.context).contains(&config.batch)
             || !(1..=config.batch).contains(&config.micro_batch)
             || config.threads <= 0
             || config.batch_threads <= 0
+            || blocks.len() > 8
+            || blocks
+                .iter()
+                .enumerate()
+                .any(|(i, b)| blocks[..i].contains(b))
         {
             return Err(Error::Config);
         }
@@ -337,6 +355,8 @@ impl<'m> Session<'m> {
                 config.threads,
                 config.batch_threads,
                 flash,
+                blocks.as_ptr(),
+                blocks.len(),
             )
         })
         .ok_or(Error::Context)?;
@@ -350,6 +370,7 @@ impl<'m> Session<'m> {
             position: 0,
             logits: vec![0.0; model.vocab_size()],
             poisoned: false,
+            captured: false,
         };
         if batch == 0 {
             return Err(Error::Context);
@@ -364,6 +385,15 @@ impl<'m> Session<'m> {
 
     /// Append batches with explicit boundaries and request only the final logit row.
     pub fn advance_batches(&mut self, batches: &[&[i32]]) -> Result<()> {
+        self.decode(batches, false)
+    }
+
+    /// Append batches unchanged and also read the residuals at the final token.
+    pub fn advance_captured(&mut self, batches: &[&[i32]]) -> Result<()> {
+        self.decode(batches, true)
+    }
+
+    fn decode(&mut self, batches: &[&[i32]], capture: bool) -> Result<()> {
         self.check_live()?;
         let capacity = (self.config.context - self.position) as usize;
         let mut count = 0usize;
@@ -396,6 +426,7 @@ impl<'m> Session<'m> {
                     self.position as i32,
                     logits,
                     self.model.vocab_size,
+                    capture && !logits.is_null(),
                 )
             };
             match status {
@@ -406,6 +437,34 @@ impl<'m> Session<'m> {
             self.position += chunk.len() as u32;
         }
         self.poisoned = false;
+        self.captured = capture;
+        Ok(())
+    }
+
+    /// Borrow a captured row by index in the configured block list.
+    pub fn residual(&self, index: usize) -> Result<&[f32]> {
+        self.check_live()?;
+        if !self.captured {
+            return Err(Error::NoResidual);
+        }
+        let mut width = 0;
+        // SAFETY: the live session owns the row. Mutating or dropping the
+        // session, which could overwrite or free it, requires an exclusive borrow.
+        let row = unsafe { sage_residual(self.raw.as_ptr(), index, &mut width) };
+        let row = NonNull::new(row.cast_mut()).ok_or(Error::NoResidual)?;
+        Ok(unsafe { std::slice::from_raw_parts(row.as_ptr(), width) })
+    }
+
+    /// Reset attention and recurrent memory before replaying an independent prefix.
+    pub fn reset(&mut self) -> Result<()> {
+        self.check_live()?;
+        // SAFETY: the session is live and exclusively borrowed.
+        if !unsafe { sage_reset(self.raw.as_ptr()) } {
+            self.poisoned = true;
+            return Err(Error::Bridge);
+        }
+        self.position = 0;
+        self.captured = false;
         Ok(())
     }
 
@@ -480,6 +539,7 @@ impl<'m> Session<'m> {
             return Err(Error::SnapshotRestore);
         }
         self.position = snapshot.position;
+        self.captured = false;
         self.logits.copy_from_slice(&snapshot.logits);
         self.poisoned = false;
         Ok(())

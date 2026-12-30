@@ -4,6 +4,8 @@
 
 pub use sage_sys::{Config, Error, FlashAttention, Model, Result, Snapshot};
 
+pub mod stats;
+
 pub type Token = i32;
 
 /// One mutable sequence. The model must outlive all of its sessions.
@@ -25,6 +27,22 @@ pub struct Session<'m>(sage_sys::Session<'m>);
 impl<'m> Session<'m> {
     pub fn new(model: &'m Model, config: Config) -> Result<Self> {
         sage_sys::Session::new(model, config).map(Self)
+    }
+
+    pub fn with_residuals(model: &'m Model, config: Config, blocks: &[u32]) -> Result<Self> {
+        sage_sys::Session::with_residuals(model, config, blocks).map(Self)
+    }
+
+    pub fn advance_captured(&mut self, batches: &[&[Token]]) -> Result<()> {
+        self.0.advance_captured(batches)
+    }
+
+    pub fn residual(&self, index: usize) -> Result<&[f32]> {
+        self.0.residual(index)
+    }
+
+    pub fn reset(&mut self) -> Result<()> {
+        self.0.reset()
     }
 
     /// Append token IDs and make the final logit row available for sampling.

@@ -4,6 +4,10 @@
 #include "revision.h"
 
 #include <algorithm>
+#include <array>
+#include <cstdio>
+#include <cstring>
+#include <vector>
 #include <limits>
 #include <memory>
 
@@ -22,13 +26,46 @@ constexpr int32_t shim_error = std::numeric_limits<int32_t>::min();
 
 using pool_ptr = std::unique_ptr<ggml_threadpool, decltype(&ggml_threadpool_free)>;
 
+struct residual {
+    char name[32]{};
+    std::vector<float> row;
+    bool seen = false;
+};
+
 struct session {
+    bool capture = false;
+    size_t blocks = 0;
+    std::array<residual, 8> states;
+
     // Members are destroyed in reverse order. The context borrows both pools.
     pool_ptr pool{nullptr, nullptr};
     pool_ptr batch_pool{nullptr, nullptr};
     std::unique_ptr<llama_context, decltype(&llama_free)> ctx{nullptr, llama_free};
     std::unique_ptr<llama_batch_ext, decltype(&llama_batch_ext_free)> batch{nullptr, llama_batch_ext_free};
 };
+
+bool read_residual(ggml_tensor * tensor, bool ask, void * data) noexcept {
+    auto & s = *static_cast<session *>(data);
+    if (!s.capture || std::strncmp(tensor->name, "l_out-", 6) != 0) return false;
+    for (size_t i = 0; i < s.blocks; ++i) {
+        auto & state = s.states[i];
+        if (std::strcmp(tensor->name, state.name) != 0) continue;
+        if (ask) return true;
+        state.seen = false;
+        if (tensor->type == GGML_TYPE_F32 && ggml_is_contiguous(tensor) &&
+            tensor->ne[0] == static_cast<int64_t>(state.row.size()) &&
+            tensor->ne[1] > 0 && tensor->ne[2] == 1 && tensor->ne[3] == 1) {
+            // Single sequence, in token order. If there are several microbatches
+            // in this decode, each overwrites the row left by the previous one.
+            ggml_backend_tensor_get(tensor, state.row.data(),
+                                    (tensor->ne[1] - 1) * tensor->nb[1],
+                                    state.row.size() * sizeof(float));
+            state.seen = true;
+        }
+        return true;
+    }
+    return false;
+}
 }
 
 extern "C" llama_model * sage_model_load(const char * path, int32_t gpu_layers) noexcept {
@@ -86,7 +123,8 @@ extern "C" int32_t sage_is_eog(const llama_model * model, int32_t token) noexcep
 }
 
 extern "C" session * sage_session_new(llama_model * model, uint32_t ctx, uint32_t batch, uint32_t ubatch,
-                                      int32_t threads, int32_t batch_threads, int32_t flash) noexcept {
+                                      int32_t threads, int32_t batch_threads, int32_t flash,
+                                      const uint32_t * blocks, size_t n_blocks) noexcept {
     try {
         auto result = std::make_unique<session>();
         auto params = llama_context_default_params();
@@ -98,6 +136,20 @@ extern "C" session * sage_session_new(llama_model * model, uint32_t ctx, uint32_
         params.n_outputs_max = params.n_outputs_max_per_seq = 1;
         params.swa_full = false;
         params.flash_attn_type = static_cast<llama_flash_attn_type>(flash);
+        if (n_blocks > result->states.size()) return nullptr;
+        if (n_blocks) {
+            const auto width = llama_model_n_embd(model);
+            if (width <= 0) return nullptr;
+            for (size_t i = 0; i < n_blocks; ++i) {
+                if (blocks[i] >= static_cast<uint32_t>(llama_model_n_layer(model))) return nullptr;
+                auto & state = result->states[i];
+                std::snprintf(state.name, sizeof(state.name), "l_out-%u", blocks[i]);
+                state.row.resize(width);
+            }
+            result->blocks = n_blocks;
+            params.cb_eval = read_residual;
+            params.cb_eval_user_data = result.get();
+        }
         result->ctx.reset(llama_init_from_model(model, params));
         if (!result->ctx || !llama_get_memory(result->ctx.get())) return nullptr;
         result->batch.reset(llama_batch_ext_init(result->ctx.get()));
@@ -139,7 +191,7 @@ extern "C" uint32_t sage_batch_size(const session * s) noexcept {
 }
 
 extern "C" int32_t sage_decode(session * s, const int32_t * tokens, int32_t len,
-                               int32_t position, float * logits, int32_t vocab_size) noexcept {
+                               int32_t position, float * logits, int32_t vocab_size, bool capture) noexcept {
     try {
         auto * batch = s->batch.get();
         auto * ctx = s->ctx.get();
@@ -150,7 +202,12 @@ extern "C" int32_t sage_decode(session * s, const int32_t * tokens, int32_t len,
                 !llama_batch_ext_set_pos(batch, i, &pos)) return shim_error;
         }
         if (logits && !llama_batch_ext_set_output_logits(batch, len - 1, true)) return shim_error;
+        s->capture = capture && s->blocks;
+        if (s->capture) {
+            for (size_t i = 0; i < s->blocks; ++i) s->states[i].seen = false;
+        }
         const int32_t status = llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch);
+        s->capture = false;
         if (status != 0) return status;
         if (logits) {
             const auto * row = llama_get_logits_ith(ctx, -1);
@@ -178,4 +235,21 @@ extern "C" size_t sage_state_save(session * s, uint8_t * bytes, size_t size) noe
 
 extern "C" size_t sage_state_restore(session * s, const uint8_t * bytes, size_t size) noexcept {
     try { return llama_state_set_data(s->ctx.get(), bytes, size); } catch (...) { return 0; }
+}
+
+extern "C" const float * sage_residual(const session * s, size_t index, size_t * width) noexcept {
+    if (index >= s->blocks || !s->states[index].seen) return nullptr;
+    const auto & row = s->states[index].row;
+    *width = row.size();
+    return row.data();
+}
+
+extern "C" bool sage_reset(session * s) noexcept {
+    try {
+        llama_synchronize(s->ctx.get());
+        llama_memory_clear(llama_get_memory(s->ctx.get()), true);
+        return true;
+    } catch (...) {
+        return false;
+    }
 }

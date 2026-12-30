@@ -125,3 +125,68 @@ fn snapshots_replay_bits() {
         restore.as_secs_f64() * 1000.0, prefix.len()
     );
 }
+
+#[test]
+#[ignore = "requires SAGE_TEST_MODEL"]
+fn captured_turns_keep_greedy_tokens() {
+    use sage::stats::{Point, Reporter, TurnStats};
+    let gpu_layers = std::env::var("SAGE_TEST_GPU_LAYERS")
+        .ok()
+        .map(|value| value.parse().unwrap())
+        .unwrap_or(0);
+    let model = Model::load(&model_path(), gpu_layers).unwrap();
+    let config = Config {
+        batch: 64,
+        micro_batch: 32,
+        ..Config::default()
+    };
+    let prompt = model
+        .tokenize(&"List active boxes. ".repeat(18), false, false)
+        .unwrap();
+    let blocks = vec![0, 15];
+    let mut reporter = Reporter::new(blocks.clone(), Default::default()).unwrap();
+    let mut baseline = Session::new(&model, config).unwrap();
+    let mut observed = Session::with_residuals(&model, config, &blocks).unwrap();
+    let mut last = None;
+    for _ in 0..2 {
+        let mut turn = TurnStats::default();
+        baseline.advance(&prompt).unwrap();
+        observed.advance_captured(&[&prompt]).unwrap();
+        turn.capture(&observed, &reporter, Point::Prompt).unwrap();
+        assert!(observed.residual(1).unwrap().iter().any(|&v| v != 0.0));
+        for i in 0..16 {
+            let token = baseline.greedy(true).unwrap();
+            assert_eq!(observed.greedy(true).unwrap(), token);
+            turn.observe_token(observed.logits().unwrap(), token)
+                .unwrap();
+            baseline.advance(&[token]).unwrap();
+            if i == 4 || i == 15 {
+                observed.advance_captured(&[&[token]]).unwrap();
+                let point = if i == 4 { Point::Thinking } else { Point::End };
+                turn.capture(&observed, &reporter, point).unwrap();
+            } else {
+                observed.advance(&[token]).unwrap();
+                assert_eq!(observed.residual(0), Err(Error::NoResidual));
+            }
+        }
+        let row = reporter
+            .finish(
+                turn,
+                prompt.len(),
+                Default::default(),
+                Default::default(),
+                "test",
+                None,
+            )
+            .unwrap();
+        let prompt_state = &row["states"]["prompt"][0];
+        if let Some(previous) = &last {
+            assert_eq!(&prompt_state["l2"], previous);
+            assert!(prompt_state["cosine_previous"].as_f64().unwrap() > 0.999999);
+        }
+        last = Some(prompt_state["l2"].clone());
+        baseline.reset().unwrap();
+        observed.reset().unwrap();
+        assert_eq!(observed.residual(0), Err(Error::NoResidual));
+    }
+}

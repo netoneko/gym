@@ -10,7 +10,8 @@ def tool(name, about, required, **params):
 
 TEXT, ID = dict(type='string'), dict(type='integer')
 STATES = ('open', 'done', 'blocked')
-GUIDANCE = 'Use the task tools to track the parts of a request with several parts and update the list as work progresses.'
+GUIDANCE = ('For a request with several parts, use the task tools, which are separate from Bash, '
+            'to make a checklist before starting the work and update it as you finish each part.')
 
 
 class List:

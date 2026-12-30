@@ -1,0 +1,72 @@
+# Bonsai task atlas
+
+Thirty-six independently authored templates, three in each of twelve families.
+Twelve more templates are held out by whole job. Four additional fixture states
+share a request with a main template for matched comparisons. Templates and
+checks are original Gym material under the repository license. No imported data.
+The parent benchmark revision is `d56798f`.
+
+## Protocol before the full runs
+
+Use stock Ternary-Bonsai-2-9B Q2_0 on the Radeon 780M with Prism `9d50d17f7`.
+One slot, 12,288 context, no context shifting, temperature 0.7, top-p 0.8,
+top-k 20, min-p 0. Cap thinking at 256 tokens per response and generation at
+512 tokens, including thinking. Cap episodes at 12 responses. The first turn
+disables prompt caching. Within an episode the server may reuse a matching
+prefix. Both arms use the same system text and controlled shell. The change of
+request is sent after the first Bash round, before the next model response.
+If the server emits multiple Bash calls in that round, record the episode as
+a correction protocol failure. Grade from the terminal files and the recorded
+actions. Keep all stops and incomplete infrastructure attempts.
+
+The six-case smoke checks syntax, timing, corrections and replay logs. Freeze
+the tools and fixtures after it. Run paired List and Typed on all 36 templates
+with seed 101. Run the separate Typed stock invocation with seeds 101 and 307.
+Use seed 101 for the 12 held-out templates and for the four matched alternate
+states. If the six-hour estimate is exceeded, cut seed 307 before any case.
+
+Measure verified file work, text-only answers and supported blocker reports
+separately. Inspect per-call validity, whether a multitask case starts a list,
+list calls on simple jobs, lower-bound list/update counts, read-only list calls
+that repeated unchanged state, and unsupported done claims where the named
+file is identifiable. Leave ambiguous claims unassigned. Numeric tool IDs,
+command counts and task descriptions are evidence, never proof of completion.
+Audit final reports and sampled transcripts before drawing conclusions.
+Use percentile intervals from paired resampling of whole templates.
+
+The neural profile uses the stock Typed episodes only. Fit on the 36 main
+templates with both seeds together and evaluate once on the 12 held-out jobs.
+Use grouped development folds for comparisons and all main data for the
+exported readouts. Matched states use the same fold as their main template
+and are descriptive. Begin with prompt states, then offsets 4, 8, 16 and 32,
+other available reasoning checkpoints, closure, tool and argument boundaries,
+end and post-tool/next prompt. Keep raw IDs and evidence under the local
+scratch root. Keep layers 15, 19, 23 and 31. Use a small transition sample
+for dense checkpoints. Separate observed actions, syntax/claim validity and
+objective work remaining. Compare visible counts, words and previous tool
+receipts, then add causal logit features. Choose visible baseline on grouped
+main data, fit neural direction on the same rows, and shuffle whole-template
+label trajectories as a control. Resample whole held-out templates for
+intervals. Decision lead is the number of remaining emitted tokens to the
+action marker and an estimate in milliseconds from the measured actor rate.
+
+## Runs
+
+- [Fixture check](runs/20261230T142013Z-atlas-fixture-check-82886.md) passed
+  for 36 main, 12 held-out and two matched alternate states. Rust format,
+  five locked tests and Clippy passed.
+- [First smoke launch](runs/20261230T142149Z-atlas-paired-smoke-84152.md)
+  reached health in about two seconds. The GPU name was missing at default
+  log verbosity and the run stopped before any model request. The retry
+  explicitly selects Vulkan0 after verifying that it is the Radeon 780M.
+- [Six-case paired smoke](runs/20261230T142216Z-atlas-paired-smoke-84381.md)
+  ran in about 4.6 minutes. Both arms succeeded on five of six, including
+  the direct answer and the correction, and made zero task calls. Both
+  found the missing CSV and stopped without copying it. The typed arm
+  accurately reported that the script's success receipt was false.
+  The shared prompt now explicitly asks for the checklist before Bash
+  on multipart jobs. The two arms retain the same instruction.
+- [Frozen fixture check](runs/20261230T142647Z-atlas-frozen-fixture-check-86076.md)
+  passed all 36 main, 12 held-out and four contrast fixtures. The typed
+  API contract check covered stable IDs, repeated completion, unknown
+  arguments, rejection of a Boolean ID, and the blocked transition.

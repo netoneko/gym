@@ -135,12 +135,14 @@ def inputs(paths):
                 yield row, path
 
 
-def plan(paths, output, limit=None):
+def plan(paths, output, limit=None, cases=(), seed=None):
     known = {c['id']: c for split in ('main', 'heldout', 'contrast') for c in build(split)}
     run_keys = set()
     count = 0
     with (output / 'replay-input.jsonl').open('x') as requests, (output / 'replay-index.jsonl').open('x') as index:
         for row, path in inputs(paths):
+            if (cases and row['case'] not in cases) or (seed is not None and row['seed'] != seed):
+                continue
             if limit is not None and count >= limit:
                 break
             case = known[row['case']]
@@ -216,9 +218,11 @@ def main():
     ap.add_argument('output', type=Path)
     ap.add_argument('actor_runs', nargs='+', type=Path)
     ap.add_argument('--limit', type=int)
+    ap.add_argument('--case', action='append', default=[])
+    ap.add_argument('--seed', type=int)
     args = ap.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    plan(args.actor_runs, args.output, args.limit)
+    plan(args.actor_runs, args.output, args.limit, args.case, args.seed)
 
 
 if __name__ == '__main__':

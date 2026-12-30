@@ -1,0 +1,6 @@
+session ::= turn* finish;
+turn ::= think? act+;
+act ::= work | bookkeeping;
+work ::= invoke (success | failure);
+bookkeeping ::= propose (add | update | done | blocked | reopen | list | refused);
+finish ::= think? reply;

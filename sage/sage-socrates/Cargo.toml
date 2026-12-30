@@ -15,6 +15,7 @@ path = "src/main.rs"
 
 [dependencies]
 sage = { path = "../sage", default-features = false }
+sage-observer = { path = "../sage-observer" }
 sage-specter = { path = "../sage-specter", features = ["engine"] }
 # Numbers in a journal must be read back exactly.
 serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }

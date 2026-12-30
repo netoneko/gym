@@ -7,6 +7,7 @@ use sage::{
     debug::{self, Checkpoint, Port},
     Change, Config, Model, Session, Token,
 };
+use sage_observer::{Event, Grammar, Step, Watch};
 use sage_specter::{
     engine::{pick, Sampling},
     format::{parse, Reply},
@@ -55,6 +56,7 @@ struct Branch<'m> {
     turns: usize,
     store: Store,
     before: Vec<Value>,
+    events: Vec<Happened>,
     rules: Rules,
     seconds: f64,
 }
@@ -164,9 +166,10 @@ impl<'m> Socrates<'m> {
             Command::Load { trace, turn } => {
                 let trace = self.open(trace, *turn)?;
                 let checked = self.model_sha.is_some() && self.manifest()?.is_some();
+                let again = replayed(&trace.run)?;
                 let out = json!({"trace": trace.name, "case": trace.run["case"], "asked": trace.run["intent"], "words": trace.output.len(),
                     "prompt_words": trace.prompt.len(), "state": trace.store.show(), "points": points(&trace.points),
-                    "recorded": {"first": trace.run["first"], "right": trace.run["grade"]["right"]}, "calls_again": replayed(&trace.run)?,
+                    "recorded": {"first": trace.run["first"], "right": trace.run["grade"]["right"]}, "calls_again": {"calls": again["calls"], "same": again["same"]},
                     "model": if checked { "the recorded one" } else { "not checked" }});
                 self.here = None;
                 self.trace = Some(trace);
@@ -490,6 +493,7 @@ impl<'m> Socrates<'m> {
             turns: 0,
             store: self.trace()?.store.clone(),
             before: Vec::new(),
+            events: Vec::new(),
             rules: Rules {
                 seed: self.seed,
                 random: self.seed.unwrap_or(0),
@@ -510,7 +514,7 @@ impl<'m> Socrates<'m> {
         if b.ended != Some("action") {
             return Err("there is no finished action to answer".into());
         }
-        let (calls, store, _) = self.calls(b)?;
+        let (calls, store, _, events) = self.calls(b)?;
         let receipts: Vec<&str> = calls.iter().filter_map(|c| c["receipt"].as_str()).collect();
         if receipts.is_empty() {
             return Err("the call could not be read, so there is no answer to it".into());
@@ -526,6 +530,7 @@ impl<'m> Socrates<'m> {
         }
         self.port.append(&mut b.model, &words)?;
         b.before.extend(calls);
+        b.events.extend(events);
         b.store = store;
         b.start = b.model.words.len();
         b.turns += 1;
@@ -671,8 +676,9 @@ impl<'m> Socrates<'m> {
 
     /// What a branch wrote and did, on its own copy of the tasks.
     fn told(&self, b: &Branch<'m>) -> Result<Value> {
-        let (calls, store, reply) = self.calls(b)?;
+        let (calls, store, reply, events) = self.calls(b)?;
         let all = [&b.before[..], &calls[..]].concat();
+        let path = self.path(&b.events, &events)?;
         let action = match (b.ended, calls.first()) {
             (None, _) => "unfinished".into(),
             (Some("too long"), _) => "too long".into(),
@@ -681,13 +687,47 @@ impl<'m> Socrates<'m> {
             _ => json!("reply"),
         };
         Ok(
-            json!({"action": action, "calls": all, "text": reply.text, "written": self.text(&b.model.words[b.start..])?, "words": b.model.words, "read": b.model.read,
+            json!({"action": action, "calls": all, "path": path, "text": reply.text, "written": self.text(&b.model.words[b.start..])?, "words": b.model.words, "read": b.model.read,
             "applied": b.applied(), "state": store.show(), "stopped": b.ended.unwrap_or(if b.paused.is_some() { "breakpoint" } else if b.start > 0 && b.start == b.model.words.len() { "the tool has answered" } else { "limit" }), "paused": b.paused, "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds}),
         )
     }
 
+    /// The run so far as a sentence of the grammar: from the first word of the job if its first turn is loaded, else from this turn.
+    fn path(&self, before: &[Happened], now: &[Happened]) -> Result<Value> {
+        let (session, task) = (
+            Grammar::read(sage_observer::SESSION)?,
+            Grammar::read(sage_observer::TASK)?,
+        );
+        let there: Vec<(u32, bool)> = (1..)
+            .zip(self.trace()?.store.tasks.iter().map(|t| t.1 != "done"))
+            .collect();
+        let mut watch = Watch::new(&session, &task, &there);
+        let mut steps = Vec::new();
+        for &(event, id) in before.iter().chain(now) {
+            let Some(event) = event else {
+                steps.push(json!({"event": "malformed", "step": "foreign"}));
+                continue;
+            };
+            let note = watch.advance(event, id);
+            let mut step = json!({"event": event.name()});
+            if let Some(id) = id {
+                step["task"] = id.into();
+            }
+            if note.run != Step::Follows || note.task.is_some_and(|t| t != Step::Follows) {
+                step["step"] = "strays".into();
+            }
+            if let Some(flag) = note.flag {
+                step["flag"] = flag.name().into();
+            }
+            steps.push(step);
+        }
+        Ok(
+            json!({"steps": steps, "next": watch.expected().map(Event::name).collect::<Vec<_>>(), "may_end": watch.may_end().0}),
+        )
+    }
+
     /// The calls of this turn, played on the tasks as they stood before it.
-    fn calls(&self, b: &Branch<'m>) -> Result<(Vec<Value>, Store, Reply)> {
+    fn calls(&self, b: &Branch<'m>) -> Result<(Vec<Value>, Store, Reply, Vec<Happened>)> {
         let t = self.trace()?;
         let whole = self.text(&self.turn(b)?)?;
         let reply = parse(
@@ -698,6 +738,7 @@ impl<'m> Socrates<'m> {
         );
         let mut store = b.store.clone();
         let mut calls = Vec::new();
+        let mut events = vec![(Some(Event::Think), None)];
         if b.ended == Some("action") || b.ended == Some("answer") {
             for call in reply.calls.iter().filter(|_| !reply.malformed) {
                 let op = t
@@ -705,12 +746,18 @@ impl<'m> Socrates<'m> {
                     .iter()
                     .position(|n| *n == call.name)
                     .map_or("unknown", |i| store::OPS[i]);
-                let before = store.show();
+                let before = store.clone();
                 let (receipt, ok) = store.call(op, &call.arguments);
-                calls.push(json!({"op": op, "args": call.arguments, "receipt": receipt, "ok": ok, "changed": store.show() != before}));
+                calls.push(json!({"op": op, "args": call.arguments, "receipt": receipt, "ok": ok, "changed": store != before}));
+                events.extend(done(op, ok, &before, &store, &call.arguments));
+            }
+            if reply.malformed {
+                events.push((None, None));
+            } else if calls.is_empty() {
+                events.push((Some(Event::Reply), None));
             }
         }
-        Ok((calls, store, reply))
+        Ok((calls, store, reply, events))
     }
 
     fn compare(&mut self) -> Result<Value> {
@@ -907,6 +954,7 @@ pub fn replayed(run: &Value) -> Result<Value> {
         .and_then(|t| Store::read(&t["before"]))
         .ok_or("no state of the tasks")?;
     let mut calls = 0;
+    let mut events = Vec::new();
     for (n, turn) in turns.iter().enumerate() {
         if Store::read(&turn["before"]).as_ref() != Some(&store) {
             return Err(format!(
@@ -919,7 +967,12 @@ pub fn replayed(run: &Value) -> Result<Value> {
             let Some(args) = e["args"].as_object() else {
                 continue;
             };
-            let (receipt, ok) = store.call(e["op"].as_str().unwrap_or_default(), args);
+            let op = e["op"].as_str().unwrap_or_default();
+            let before = store.clone();
+            let (receipt, ok) = store.call(op, args);
+            for (event, id) in done(op, ok, &before, &store, args) {
+                events.push(json!([event.map(Event::name), id]));
+            }
             if e["receipt"] != receipt
                 || e["ok"] != ok
                 || Store::read(&e["after"]).as_ref() != Some(&store)
@@ -930,7 +983,26 @@ pub fn replayed(run: &Value) -> Result<Value> {
             }
         }
     }
-    Ok(json!({"calls": calls, "same": true}))
+    Ok(json!({"calls": calls, "same": true, "events": events}))
+}
+
+/// What happened, and with which task. No event: a call that could not be read.
+type Happened = (Option<Event>, Option<u32>);
+
+fn done(
+    op: &str,
+    ok: bool,
+    before: &Store,
+    after: &Store,
+    args: &Map<String, Value>,
+) -> Vec<Happened> {
+    let id = args
+        .get("id")
+        .and_then(Value::as_u64)
+        .and_then(|n| u32::try_from(n).ok());
+    let status = args.get("status").and_then(Value::as_str);
+    let all = sage_observer::happened(op, ok, &before.tasks, &after.tasks, (id, status));
+    all.into_iter().map(|(e, id)| (Some(e), id)).collect()
 }
 
 #[cfg(test)]

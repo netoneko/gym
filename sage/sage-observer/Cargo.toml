@@ -1,0 +1,16 @@
+[package]
+name = "sage-observer"
+version = "0.1.0"
+edition = "2021"
+license = "BSD-2-Clause"
+description = "Reads what a run did as a grammar. Watches only: it changes nothing and holds nothing back."
+
+[dependencies]
+# MIT. Reads the grammar file; what it understood is checked against the file (grammar.rs).
+ebnf = "=0.1.4"
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"

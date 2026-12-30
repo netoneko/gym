@@ -16,13 +16,14 @@ use std::{
 const USAGE: &str = "Usage: socrates MODEL TRACES [--journal FILE] [--json] [--again JOURNAL] [--gpu-layers N] [--threads N] [--ctx N] [--no-hash] [--no-mmap]\n\
 Commands come from the terminal or standard input. --again repeats a journal's commands and compares every result.";
 
-/// Results without times, which differ from run to run.
+/// Results without times, which differ from run to run, and without the path, which follows from the calls and is not in older journals.
 fn plain(mut v: Value) -> Value {
     fn strip(v: &mut Value) {
         match v {
             Value::Object(m) => {
                 m.remove("seconds");
                 m.remove("listing");
+                m.remove("path");
                 m.values_mut().for_each(strip);
             }
             Value::Array(a) => a.iter_mut().for_each(strip),
@@ -78,6 +79,23 @@ fn branch(v: &Value, mark: &str) -> String {
             );
         }
     }
+    let steps = v["path"]["steps"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|s| {
+            let mut one = short(&s["event"]);
+            if let Some(id) = s["task"].as_u64() {
+                one += &format!(" {id}");
+            }
+            for odd in ["step", "flag"] {
+                if let Some(odd) = s[odd].as_str() {
+                    one += &format!(" ({odd})");
+                }
+            }
+            one
+        });
+    out += &format!("\n{mark}  path: {}", steps.collect::<Vec<_>>().join(", "));
     out + &format!(
         "\n{mark}  {} words, {:.1} s, {}, stopped at: {}",
         v["words"].as_array().map_or(0, Vec::len),

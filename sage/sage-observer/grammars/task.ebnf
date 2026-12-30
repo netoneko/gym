@@ -1,0 +1,2 @@
+task ::= add update* (close reopen update*)* close;
+close ::= blocked | (blocked? done);

@@ -1,0 +1,33 @@
+
+long: 84 runs, 1280 events, steps {'follows': 1280}, task steps {'follows': 45, 'strays': 1}, flags {'done twice': 1}
+  think     -> invoke 321, reply 82, propose 51
+  invoke    -> success 306, failure 15   (told by the tool)
+  success   -> think 306
+  start     -> think 84
+  reply     -> END 82
+  propose   -> add 24, done 22, list 5   (told by the tool)
+  add       -> think 24
+  done      -> think 20, END 2
+  failure   -> think 15
+  list      -> think 5
+  right: 62 runs, 1 leave a grammar or end in the middle
+  wrong: 22 runs, 2 leave a grammar or end in the middle
+  after a failed call: {'invoke': 15} runs right 10 of 12
+
+short: 432 runs, 2148 events, steps {'follows': 2148}, task steps {'follows': 236, 'strays': 4}, flags {'open at reply': 424}
+  think     -> reply 432, propose 346, invoke 82
+  start     -> think 432
+  reply     -> END 432
+  propose   -> list 98, done 81, add 79, update 70, refused 8, blocked 6, reopen 4   (told by the tool)
+  list      -> think 98
+  invoke    -> success 82   (told by the tool)
+  success   -> think 82
+  done      -> think 81
+  add       -> think 79
+  update    -> think 70
+  refused   -> think 8
+  blocked   -> think 6
+  reopen    -> think 4
+  right: 421 runs, 4 leave a grammar or end in the middle
+  wrong: 11 runs, 0 leave a grammar or end in the middle
+  after a failed call: {} runs right 0 of 0

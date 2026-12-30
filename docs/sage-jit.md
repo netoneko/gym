@@ -5,25 +5,10 @@
 **In one paragraph.** What Bonsai writes is a guess until Sage commits it. Sage saves the model's state, lets it write its next step, and a small state machine looks at that step before anything runs. A good step is committed: the command runs, or the answer goes out. A bad one is rewound, and the model never knew. Neurons may say *where to look*. The state machine and the files decide.
 
 ```
-        client (meow)                          Sage
- ┌──────────────────────┐     ┌────────────────────────────────────────┐
- │ request, tools ──────┼────>│ GRAPH: tasks, evidence, findings       │
- │                      │     │   │ builds the prompt for each step    │
- │                      │     │   v                                    │
- │                      │     │ SAVE the model's state                 │
- │                      │     │   │<──────────────────────────┐        │
- │                      │     │   v                           │        │
- │                      │     │ GUESS: the model writes       │ REWIND │
- │                      │     │   │    (neurons: a hint)      │ + why  │
- │                      │     │   v                           │        │
- │                      │     │ STATE MACHINE looks at it ─no─┘        │
- │                      │     │   │ yes          (at most 3 times)     │
- │                      │     │   v                                    │
- │ runs the call <──────┼─────┤ COMMIT                                 │
- │   │                  │     │                                        │
- │ output ──────────────┼────>│ EVIDENCE: what really happened         │
- └──────────────────────┘     └────────────────────────────────────────┘
+
 ```
+
+State of 30 December 2026, evening. The driver is what turns the parts into a runtime: Sage as it is generates greedily from token ids and has no server, no chat template, no sampling and no reader for tool calls.
 
 ## Rules of the design
 

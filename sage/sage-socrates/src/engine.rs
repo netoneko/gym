@@ -61,11 +61,11 @@ struct Branch<'m> {
 
 /// Chooses as the recorded runs did, with random numbers of its own.
 #[derive(Clone)]
-struct Rules {
+pub(crate) struct Rules {
     seed: Option<u64>,
     random: u64,
-    thinking: bool,
-    thought: usize,
+    pub(crate) thinking: bool,
+    pub(crate) thought: usize,
     closing: Vec<Token>,
 }
 
@@ -820,7 +820,18 @@ impl Branch<'_> {
 }
 
 impl Rules {
-    fn choose(&mut self, session: &Session<'_>, close_all: &[Token]) -> Result<Token> {
+    /// Random choices from a seed, in the middle of a thought of so many words.
+    pub(crate) fn seeded(seed: u64, thought: usize) -> Self {
+        Self {
+            seed: Some(seed),
+            random: seed,
+            thinking: true,
+            thought,
+            closing: Vec::new(),
+        }
+    }
+
+    pub(crate) fn choose(&mut self, session: &Session<'_>, close_all: &[Token]) -> Result<Token> {
         // A thought that is too long is closed for the model, as in the recorded runs.
         if self.thinking && self.thought >= THOUGHT && self.closing.is_empty() {
             self.closing = close_all.iter().rev().copied().collect();

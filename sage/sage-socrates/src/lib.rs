@@ -7,6 +7,7 @@
 pub mod command;
 pub mod engine;
 pub mod listing;
+pub mod rewind;
 pub mod store;
 
 pub use command::Command;

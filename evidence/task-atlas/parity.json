@@ -1,0 +1,11 @@
+{
+  "tokenizer_checks": 95,
+  "compared": 5009,
+  "argmax_matches": 5003,
+  "emitted_equals_sage_argmax": 4794,
+  "prompt_compared": 471,
+  "prompt_argmax_matches": 470,
+  "prompt_median_relative_logit_error": 0.035153419710695744,
+  "median_relative_logit_error": 0.035019052687857766,
+  "p95_relative_logit_error": 0.1319009140134284
+}

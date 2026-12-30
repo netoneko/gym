@@ -1,5 +1,7 @@
 # Bonsai task atlas
 
+**Results and where to start: [activation-paths](activation-paths.md).** This page is the plan and the log of the runs.
+
 Thirty-six independently authored templates, three in each of twelve families.
 Twelve more templates are held out by whole job. Four additional fixture states
 share a request with a main template for matched comparisons. Templates and

@@ -1,0 +1,20 @@
+{
+  "points": 147,
+  "sites": {
+    "attn-15": 147,
+    "l_out-15": 147,
+    "l_out-19": 147,
+    "attn-20": 147,
+    "ffn-20": 147,
+    "l_out-23": 147,
+    "l_out-31": 147
+  },
+  "shared_rows": 588,
+  "min_cosine": 0.9990752295029741,
+  "median_cosine": 0.9999338570450348,
+  "median_relative_l2": 0.011540934559308748,
+  "max_relative_l2": 0.04303029817355281,
+  "prism_sage_argmax": 147,
+  "actor_rows": 140,
+  "prism_actor_argmax": 140
+}

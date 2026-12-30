@@ -8,7 +8,7 @@
 |---|---|---|
 | **"I am about to stop"** | **found** | 20 neurons, layers 19 to 31, order unseen jobs 1.00; random neurons 0.70, turn number 0.71 |
 | **"Work is left"** | **a hint** | whole layers 15 to 23 beat what is visible, but at the end of the prompt shuffled labels reach 0.82 against 0.89 |
-| **"I will add / tick off a task"** | **a hint, from few examples** | high scores, 5 held-out examples each |
+| **"I will add / tick off a task"** | **a hint, from few examples** | high scores, but 5 held-out examples each, from the same number of jobs: 2 |
 | **"This stop is right"** | **open** | 11 wrong stops to learn from. Neither found nor ruled out |
 | **What causes any of them** | **not tried** | everything here is reading. Nothing was switched on or off |
 
@@ -62,7 +62,7 @@ How many examples there are, at the end of the prompt, with kinds of job in brac
 
 ## What asking again did
 
-Not finished when this was written. Bonsai was asked to check itself at 28 wrong stops, in three ways, and none was saved; one right job was spoiled. **This says that asking in words does not help. It says nothing about reaching the paths directly.** Numbers follow in [sage-jit](sage-jit.md).
+Not finished when this was written. At 19:22 Bonsai had been asked to check itself at 18 wrong stops: 8 with one wording, 10 with two others each. None was saved; one right job was spoiled. **This says that asking in words does not help. It says nothing about reaching the paths directly.** Numbers follow in [sage-jit](sage-jit.md).
 
 ## Questions for Sol
 

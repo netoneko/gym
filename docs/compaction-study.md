@@ -22,3 +22,11 @@ Six scripted stories, 8 questions each, about 5,000 tokens of new work before ev
 - meow's summaries are stacked, not replaced, and 21 of 48 were broken (all cut at 400 tokens). Stacking hides the damage, at the price of growing: 9,100 characters after 8.
 
 Limits: stories by script, one sampling run per story, questions in the same style as the stories; `plain` was written by the author of the stories. Whether any of this changes finished work is not shown here.
+
+## Dask 2023.6.0 to 2023.6.1: too hard for this model
+
+CompactionBench has a [paper](https://www.microsoft.com/en-us/research/wp-content/uploads/2026/10/CompactionBench_preprint.pdf) and, as far as we could find, no released code. This is a workload **derived** from its description and from SWE-EVO's public data (MIT), not the benchmark.
+93 of the 105 target tests fail before the release and pass in it here; the other 12 have truncated names in the data. About 70 of the 93 need one added function, so requirements are counted, not tests.
+
+**0 of 8 requirements solved** (2023.6.0 as the start of each, 32k context, no compaction, 80 requests or 15 minutes, one attempt, Q2_0 on the Radeon 780M). For two of them the tests need names the changelog does not give. In five runs the model never tried to change a file: it read until the requests or the context ran out. One of these sent 47 of its 80 commands
+a second time. Two of the three that did try broke tests or changed the wrong place. So this workload would measure coding and not memory, and it is not used for the comparison. Runner: `experiments/compaction/dask`, logs: `evidence/compaction/dask-feasible`.

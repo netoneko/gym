@@ -18,7 +18,7 @@ Same 64 tokens as llama-server on 8 of 8 prompts, on the CPU, with Qwen3.5-0.8B 
 | The model's notes claim work nobody did | "Fixed test_..." in at least 3 of 6 stories with headed notes | same | seen in the text, not a rate |
 | Compaction by itself does not free a stuck run | calls with nothing new: 47 % in the five before, 48 % in the five after | errands, recount | an earlier hint of the opposite came from spoiled runs |
 | The state shows a coming wasted call, but no better than counting | 0.69 to 0.70 from block 15, 0.72 from the log (0.5 is guessing) | [errands-collected.md](errands-collected.md), end | 8 old runs, exploratory |
-| Single Dask changes are beyond it | 0 of 7 so far, 32k context, no compaction; two of the seven need names the request does not give | `experiments/compaction/dask` | one attempt each, not finished |
+| Single Dask changes are beyond it | 0 of 8, 32k context, no compaction; two of the eight need names the request does not give | `experiments/compaction/dask` | one attempt each |
 
 ## What follows, if it holds
 

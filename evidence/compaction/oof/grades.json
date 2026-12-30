@@ -1,0 +1,7 @@
+{"03":{"shown":["G"],"named_only":[],"false":["read-only crash called SIGSEGV"]},
+ "04":{"shown":["B"],"named_only":[],"false":[]},
+ "06":{"shown":["G"],"named_only":["A","F"],"false":["file descriptor never closed","process numbers read as source lines","overflow shown by an unrelated crash"]},
+ "09":{"shown":[],"named_only":[],"false":["crashes on every start (its own log shows oof 1)","bad linking / ud2 as the cause","missing symbols as a fault"]},
+ "10":{"shown":["B","G"],"named_only":[],"false":[]},
+ "14":{"shown":["B"],"named_only":[],"false":["error treated as empty file","shows permissions the log does not have"]},
+ "15":{"shown":["A","G"],"named_only":["C"],"false":["the largest number overflows to 1 (it was the newline)"]}}

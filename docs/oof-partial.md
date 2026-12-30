@@ -1,5 +1,7 @@
 # Oof reviews, partial: 8 of 18 runs
 
+**All 18 runs are in: [oof-memory](oof-memory.md).**
+
 30 December 2026, evening, for a talk with Sol. The other ten are still running on the yoga. **The reports are not graded**, and nobody should call a winner yet. Setup and measures, fixed before the runs: [experiments/compaction](../experiments/compaction/README.md). Reports and full logs: `evidence/compaction/oof-partial/` (`xzcat NAME.turns.jsonl.xz`).
 
 Names are memory, context, repeat. `own`: the 9B's own summary; `list`: one line per command, no model; `forget`: only the request.

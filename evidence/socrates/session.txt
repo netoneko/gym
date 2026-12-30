@@ -1,0 +1,14 @@
+load bakery-write-plain-1
+run
+patch layer23.l_out[*] bakery-add-plain-1 prompt_end
+run
+compare
+reset
+run 5
+inspect layer20.final_output.head3
+scale layer20.final_output.head3 0 for 3
+run
+compare
+seed 7
+run
+quit

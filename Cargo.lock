@@ -271,6 +271,15 @@ name = "sage-machine"
 version = "0.1.0"
 
 [[package]]
+name = "sage-socrates"
+version = "0.1.0"
+dependencies = [
+ "sage",
+ "sage-specter",
+ "serde_json",
+]
+
+[[package]]
 name = "sage-specter"
 version = "0.1.0"
 dependencies = [

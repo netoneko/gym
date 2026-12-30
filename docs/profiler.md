@@ -9,7 +9,8 @@
 - [x] 3. The test: 144 cases without shell and files, frozen before the first run
 - [ ] 3b. Natural runs on ryzen
 - [ ] 4. The atlas of the six operations, with controls
-- [ ] 5. The simulator: exact replay, and branches from a saved point
+- [x] 5a. Exact replay of recorded calls, and branches from a saved point with changed values: [Socrates](socrates.md)
+- [ ] 5b. Bad inputs and the rules of `sage-machine` on these paths
 - [ ] 6. Report to Kirill, with a proposal for a test of cause. **Stop there.**
 
 ## 1. The old hook

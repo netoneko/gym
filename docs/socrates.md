@@ -1,0 +1,69 @@
+# Socrates, the debugger
+
+30 December 2026. Brief: [socrates-brief](socrates-brief.md). He is to Sage what jdb was to the JVM: he opens one recorded decision, looks inside, changes a value, lets the model go on, and compares.
+
+    socrates> load bakery-add-plain-1
+    socrates> seek thinking_close
+    socrates> set layer23.l_out[*] 0
+    socrates> run
+    socrates> compare
+
+`help` lists the rest.
+
+## Who does what
+
+| | Owns | Knows nothing of |
+|---|---|---|
+| `sage::debug::Port` | the model's parts, checkpoints, changes, branches | tasks, tools, thoughts, which word is chosen |
+| `sage-socrates`, `Socrates::ask(Command) -> JSON` | recorded runs, the task world, how words are chosen, comparing | terminals |
+| `socrates` | the prompt, the journal | |
+
+The port is an interface inside the program, no network. Specter can use the same port later, and another program can use `ask`.
+
+## What a change is
+
+**The value is changed in the model, not in a copy.** The graph is computed up to the chosen part, the values are read, the new ones are written over them on the GPU, and then the rest is computed.
+
+- A point lies after a word. That word is kept unread, so **a change at a point is made while the word before it is read**, and the next word is the first that can differ.
+- It lasts one word, or `for N` words, at most 768. After a `run 5` it counts from where the branch stands. `reset` drops all.
+- `inspect` shows the values without planned changes.
+- Refused: parts and places that are not there, parts that are not one row a word (such as `new_state`, the running memory), numbers that are not finite.
+- A branch has its own copy of the tasks and gets its own receipts. No shell, no files.
+- Runs of the sealed test cases are not opened.
+
+## What is exact, and what is not
+
+| | |
+|---|---|
+| `times 1`, for all 12,288 neurons of layer 23, 20 words | same words, odds 0.0000 bits apart |
+| A session of 14 commands, repeated from its journal | 14 of 14 the same, bit for bit |
+| All recorded calls again in Socrates' task world | 274 runs, 274 calls, all the same |
+| `verify` on one recorded run: odds of 65 words | median difference 0.000005, largest 0.016 (natural logarithm) |
+
+**A branch is not the recorded run.** That was chosen at random by llama-server, whose random numbers cannot be continued. A branch is greedy, or uses `seed N` with the same settings and other random numbers. So always `compare` with the branch without changes, not with the recording. `verify` tells whether the model gives the recorded words the recorded odds.
+
+A thought is closed after 256 words, as in the recordings, but the words that close it may differ slightly.
+
+## Start
+
+    cargo build --release -p sage-socrates --features vulkan
+    socrates MODEL TRACES --gpu-layers 99 --journal my.jsonl
+    socrates MODEL TRACES --gpu-layers 99 --again my.jsonl     # repeats it and compares every result
+
+`TRACES` is a folder of runs made by `experiments/intent/run.py`, with `manifest.json` for the model's hash. `--json` gives a JSON object for each command. The environment for building is that of Sage. An example to repeat: `evidence/socrates/`.
+
+Starting takes 7.5 s on ryzen, 4 s with `--no-hash`, which then does not check the model; a decision of 60 words 4 to 5 s. The context is 4,096 words.
+
+## Two first looks, no findings
+
+- Everything that layer 23 passes on set to 0 for the word `</think>`: the odds of the next word moved by 5.6 bits, Bonsai wrote `</think>` once more, then made the right call.
+- Layer 23 of an "add" request put into a "write" request at the end of the prompt: nothing changed (0.0001 bits). At that place both runs are about to begin with the same words.
+
+One run each, greedy. They show that the tool works, and nothing about tasks.
+
+## Not there yet
+
+- The running memory of the 24 memory layers (`new_state`) cannot be read or changed.
+- Only the word being read can be changed, not one further back.
+- The rules of `sage-machine` are not shown in the listing.
+- One action at a time: a branch ends with its first call or answer.

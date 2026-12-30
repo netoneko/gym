@@ -101,7 +101,9 @@ impl<'m> Runtime<'m> {
 }
 
 /// The best `top_k`, of these the first that make up `top_p`, then the temperature, in llama-server's order.
-fn pick(logits: &[f32], s: &Sampling, u: f32) -> Option<Token> {
+/// With `u` from 0 to 1 the choice is fixed.
+#[must_use]
+pub fn pick(logits: &[f32], s: &Sampling, u: f32) -> Option<Token> {
     let mut best: Vec<(f32, usize)> = logits
         .iter()
         .copied()

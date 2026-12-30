@@ -1,0 +1,1 @@
+{"model_sha256": "1f884aa56aacd2bbbb2e4b7abaead2b1102b74a9c75a23fc33dab916813a384d", "model": "Ternary-Bonsai-2-9B-Q2_0", "server": "llama.cpp a5c906e23, Vulkan, Radeon 780M", "settings": {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "min_p": 0, "thought": 256, "answer": 512}}

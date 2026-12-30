@@ -1,0 +1,220 @@
+#![forbid(unsafe_code)]
+//! The prompt `socrates>`: reads commands, prints what comes back, and keeps a journal of everything.
+
+use sage::{Config, Model};
+use sage_socrates::{listing, Command, Socrates};
+use serde_json::{json, Value};
+use std::{
+    env,
+    error::Error,
+    fs,
+    io::{self, BufRead, IsTerminal, Write},
+    process,
+    time::{Instant, SystemTime, UNIX_EPOCH},
+};
+
+const USAGE: &str = "Usage: socrates MODEL TRACES [--journal FILE] [--json] [--again JOURNAL] [--gpu-layers N] [--threads N] [--ctx N] [--no-hash]\n\
+Commands come from the terminal or standard input. --again repeats a journal's commands and compares every result.";
+
+/// Results without times, which differ from run to run.
+fn plain(mut v: Value) -> Value {
+    fn strip(v: &mut Value) {
+        match v {
+            Value::Object(m) => {
+                m.remove("seconds");
+                m.remove("listing");
+                m.values_mut().for_each(strip);
+            }
+            Value::Array(a) => a.iter_mut().for_each(strip),
+            _ => {}
+        }
+    }
+    strip(&mut v);
+    v
+}
+
+fn short(v: &Value) -> String {
+    let s = v.as_str().map_or_else(|| v.to_string(), str::to_owned);
+    if s.chars().count() > 900 {
+        format!("{} ...", s.chars().take(900).collect::<String>())
+    } else {
+        s
+    }
+}
+
+fn branch(v: &Value, mark: &str) -> String {
+    let mut out = format!("{mark}action: {}", short(&v["action"]));
+    for c in v["calls"].as_array().into_iter().flatten() {
+        out += &format!(
+            "\n{mark}  {} {} -> {}",
+            short(&c["op"]),
+            c["args"],
+            short(&c["receipt"])
+        );
+    }
+    if v["action"] == "reply" {
+        out += &format!("\n{mark}  {}", short(&v["text"]));
+    }
+    for a in v["applied"].as_array().into_iter().flatten() {
+        out += &format!("\n{mark}  changed {}", listing::change(a));
+    }
+    out + &format!(
+        "\n{mark}  {} words, {:.1} s, {}, stopped at: {}",
+        v["words"].as_array().map_or(0, Vec::len),
+        v["seconds"].as_f64().unwrap_or(0.),
+        v["choice"],
+        short(&v["stopped"])
+    )
+}
+
+fn print(command: &Command, v: &Value) -> String {
+    match command {
+        Command::Help => short(&v["help"]),
+        Command::Show => v["listing"].as_str().unwrap_or_default().to_owned(),
+        Command::Run(_) => format!("written: {}\n{}", short(&v["written"]), branch(v, "")),
+        Command::Compare => format!(
+            "{}\n{}\nsame words: {}{}, same calls: {}, same tasks: {}, first word's odds {:.4} bits apart",
+            branch(&v["branch"], "branch  "), branch(&v["stock"], "stock   "), v["same_words"],
+            v["first_difference"].as_u64().map_or(String::new(), |n| format!(" (differ from word {n})")), v["same_calls"], v["same_state"], v["distance_bits"].as_f64().unwrap_or(0.)
+        ),
+        _ => v.as_object().map_or_else(String::new, |m| m.iter().filter(|(_, v)| !v.is_null()).map(|(k, v)| format!("{k}: {}", short(v))).collect::<Vec<_>>().join("\n")),
+    }
+}
+
+fn sha(path: &str) -> Option<String> {
+    let out = process::Command::new("sha256sum")
+        .arg("--")
+        .arg(path)
+        .output()
+        .ok()?;
+    String::from_utf8(out.stdout)
+        .ok()?
+        .split_whitespace()
+        .next()
+        .map(str::to_owned)
+}
+
+fn main() -> Result<(), Box<dyn Error>> {
+    let mut args = env::args().skip(1);
+    let (Some(path), Some(traces)) = (args.next(), args.next()) else {
+        return Err(USAGE.into());
+    };
+    let (mut journal, mut again, mut as_json, mut hash, mut layers) = (None, None, false, true, 0);
+    let mut config = Config {
+        context: 4096,
+        ..Config::default()
+    };
+    while let Some(flag) = args.next() {
+        let mut value = || args.next().ok_or_else(|| format!("{flag} needs a value"));
+        match flag.as_str() {
+            "--json" => as_json = true,
+            "--no-hash" => hash = false,
+            "--journal" => journal = Some(value()?),
+            "--again" => again = Some(value()?),
+            "--gpu-layers" => layers = value()?.parse()?,
+            "--ctx" => config.context = value()?.parse()?,
+            "--threads" => {
+                config.threads = value()?.parse()?;
+                config.batch_threads = config.threads;
+            }
+            _ => return Err(format!("unknown option {flag}\n{USAGE}").into()),
+        }
+    }
+    // Read before the new journal is opened: it may be the same file.
+    let old: Vec<Value> = match &again {
+        Some(p) => fs::read_to_string(p)?
+            .lines()
+            .map(serde_json::from_str)
+            .collect::<Result<_, _>>()?,
+        None => Vec::new(),
+    };
+    let model_sha = if hash { sha(&path) } else { None };
+    let mut journal = journal
+        .map(|p| fs::OpenOptions::new().create(true).append(true).open(p))
+        .transpose()?;
+    let mut keep = |v: Value| -> io::Result<()> {
+        if let Some(j) = journal.as_mut() {
+            writeln!(j, "{v}")?;
+            j.flush()?;
+        }
+        Ok(())
+    };
+    let model = Model::load(path.as_ref(), layers)?;
+    let mut socrates = Socrates::new(&model, config, traces.into(), model_sha.clone())?;
+    let time = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
+    keep(
+        json!({"socrates": 1, "started": time, "model_sha256": model_sha, "version": env!("CARGO_PKG_VERSION"),
+        "context": config.context, "micro_batch": config.micro_batch, "threads": config.threads, "gpu_layers": layers}),
+    )?;
+
+    let asked = old.iter().filter(|r| r["command"].is_string()).count();
+    let (mut same, mut n) = (0, 0);
+    let terminal = io::stdin().is_terminal() && again.is_none();
+    let mut lines: Box<dyn Iterator<Item = io::Result<String>>> = if again.is_some() {
+        Box::new(
+            old.iter()
+                .filter_map(|r| r["command"].as_str())
+                .map(|s| Ok(s.to_owned()))
+                .collect::<Vec<_>>()
+                .into_iter(),
+        )
+    } else {
+        Box::new(io::stdin().lock().lines())
+    };
+    loop {
+        if terminal {
+            print!("socrates> ");
+            io::stdout().flush()?;
+        }
+        let Some(line) = lines.next().transpose()? else {
+            break;
+        };
+        if line.trim().is_empty() || line.trim_start().starts_with('#') {
+            continue;
+        }
+        let start = Instant::now();
+        let read = Command::read(&line);
+        let result = match &read {
+            Ok(c) => socrates.ask(c).map_err(|e| e.to_string()),
+            Err(e) => Err(e.clone()),
+        };
+        let row = match &result {
+            Ok(v) => {
+                json!({"n": n, "command": line.trim(), "result": v, "took": start.elapsed().as_secs_f64()})
+            }
+            Err(e) => {
+                json!({"n": n, "command": line.trim(), "refused": e, "took": start.elapsed().as_secs_f64()})
+            }
+        };
+        keep(row.clone())?;
+        if let Some(before) = old.iter().filter(|r| r["command"].is_string()).nth(n) {
+            let equal = plain(before["result"].clone()) == plain(row["result"].clone())
+                && before["refused"] == row["refused"];
+            same += usize::from(equal);
+            println!("{} {line}", if equal { "same     " } else { "DIFFERENT" });
+        } else if as_json {
+            println!("{row}");
+        } else {
+            if !terminal {
+                println!("socrates> {}", line.trim());
+            }
+            match (&read, &result) {
+                (Ok(c), Ok(v)) => println!("{}", print(c, v)),
+                (_, Err(e)) => println!("no: {e}"),
+                _ => {}
+            }
+        }
+        n += 1;
+        if read == Ok(Command::Quit) {
+            break;
+        }
+    }
+    keep(json!({"ended": n}))?;
+    if again.is_some() {
+        println!("{same} of {asked} the same");
+        if same != asked {
+            process::exit(1);
+        }
+    }
+    Ok(())
+}

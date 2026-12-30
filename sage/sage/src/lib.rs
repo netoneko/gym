@@ -4,6 +4,7 @@
 
 pub use sage_sys::{Change, Config, Edit, Error, FlashAttention, Model, Result, Snapshot};
 
+pub mod debug;
 pub mod stats;
 
 pub type Token = i32;

@@ -302,3 +302,63 @@ fn edits_reach_the_model_once_and_an_empty_one_changes_nothing() {
         )
         .is_err());
 }
+
+#[test]
+#[ignore = "requires SAGE_TEST_MODEL"]
+fn branches_go_on_alike_and_only_changes_part_them() {
+    use sage::{debug::Port, debug::Refused, Change, Error};
+    let path = std::env::var_os("SAGE_TEST_MODEL").expect("set SAGE_TEST_MODEL");
+    let model = Model::load(std::path::Path::new(&path), 0).unwrap();
+    let text = model
+        .tokenize("Count: one, two, three,", true, false)
+        .unwrap();
+    let mut probe = Port::new(&model, Config::default()).unwrap();
+    let at = probe.checkpoint(&text).unwrap();
+    let greedy = |s: &Session<'_>, _: &[i32]| Ok::<_, Refused>((s.greedy(false)?, false));
+    let mut stock = probe.branch(&at);
+    probe.go(&mut stock, 12, greedy).unwrap();
+    // In two halves, and with a change that changes nothing.
+    let mut same = probe.branch(&at);
+    let place = probe.place("l_out-5", 0, 9).unwrap();
+    same.plan(place.clone(), Change::Scale(9, 1.), 12).unwrap();
+    probe.go(&mut same, 5, greedy).unwrap();
+    probe.row(&at, "l_out-3").unwrap();
+    probe.go(&mut same, 7, greedy).unwrap();
+    assert_eq!((&same.words, &same.first), (&stock.words, &stock.first));
+    assert_eq!(same.made.len(), 12);
+    // One real change, for two words.
+    let mut other = probe.branch(&at);
+    other
+        .plan(place.clone(), Change::Set(vec![40.; 9]), 2)
+        .unwrap();
+    probe.go(&mut other, 12, greedy).unwrap();
+    assert_ne!(other.first, stock.first);
+    assert_eq!(
+        other.made.iter().map(|m| m.word).collect::<Vec<_>>(),
+        [0, 1]
+    );
+    assert_eq!(
+        other.made[0].before,
+        probe.row(&at, "l_out-5").unwrap()[..9]
+    );
+    let mut again = probe.branch(&at);
+    probe.go(&mut again, 12, greedy).unwrap();
+    assert_eq!(again.words, stock.words);
+    // Refused.
+    assert!(matches!(
+        probe.place("l_out-5", 1 << 20, 1),
+        Err(Refused::Outside(..))
+    ));
+    assert!(matches!(
+        probe.place("l_out-99", 0, 1),
+        Err(Refused::NoPart(_))
+    ));
+    assert!(matches!(
+        probe.place("new_state-0", 0, 1),
+        Err(Refused::Unsupported(..))
+    ));
+    assert_eq!(
+        again.plan(place, Change::Set(vec![1.]), 1),
+        Err(Refused::Sage(Error::Edit))
+    );
+}

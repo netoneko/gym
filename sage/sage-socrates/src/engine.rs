@@ -1,0 +1,679 @@
+use crate::{
+    command::{Command, Place, Point, Selector, HELP, MOST},
+    listing,
+    store::{self, Store},
+};
+use sage::{
+    debug::{self, Checkpoint, Port},
+    Change, Config, Model, Session, Token,
+};
+use sage_specter::{
+    engine::{pick, Sampling},
+    format::parse,
+};
+use serde_json::{json, Map, Value};
+use std::{fs, path::PathBuf, time::Instant};
+
+type Error = Box<dyn std::error::Error>;
+type Result<T> = std::result::Result<T, Error>;
+
+/// The words a thought may take before it is closed, as in the recorded runs.
+const THOUGHT: usize = 256;
+
+/// One turn of a recorded run.
+struct Trace {
+    name: String,
+    turn: usize,
+    run: Value,
+    prompt: Vec<Token>,
+    output: Vec<Token>,
+    logprobs: Vec<f64>,
+    store: Store,
+    names: [&'static str; 5],
+    points: Vec<(&'static str, usize)>,
+}
+
+#[derive(Clone)]
+struct Planned {
+    /// As it was asked for.
+    name: String,
+    place: debug::Place,
+    change: Change,
+    span: usize,
+}
+
+/// A branch of the model, and what Socrates adds: how words are chosen and when it is over.
+struct Branch<'m> {
+    model: debug::Branch<'m>,
+    names: Vec<String>,
+    ended: Option<&'static str>,
+    rules: Rules,
+    seconds: f64,
+}
+
+/// Chooses as the recorded runs did, with random numbers of its own.
+#[derive(Clone)]
+struct Rules {
+    seed: Option<u64>,
+    random: u64,
+    thinking: bool,
+    thought: usize,
+    closing: Vec<Token>,
+}
+
+struct Here<'m> {
+    offset: usize,
+    point: Checkpoint<'m>,
+}
+
+pub struct Socrates<'m> {
+    port: Port<'m>,
+    context: usize,
+    traces: PathBuf,
+    model_sha: Option<String>,
+    close: Token,
+    call: Token,
+    close_all: Vec<Token>,
+    trace: Option<Trace>,
+    here: Option<Here<'m>>,
+    changes: Vec<Planned>,
+    branch: Option<Branch<'m>>,
+    /// The branch without changes, and the limit it was run with.
+    stock: Option<(usize, Branch<'m>)>,
+    seed: Option<u64>,
+}
+
+fn softmax(logits: &[f32]) -> Vec<f64> {
+    let top = logits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+    let e: Vec<f64> = logits.iter().map(|l| f64::from(l - top).exp()).collect();
+    let sum: f64 = e.iter().sum();
+    e.into_iter().map(|v| v / sum).collect()
+}
+
+/// How far apart two sets of odds are, in bits; 0 is the same.
+fn distance(a: &[f32], b: &[f32]) -> f64 {
+    softmax(a)
+        .iter()
+        .zip(softmax(b))
+        .filter(|(p, _)| **p > 0.)
+        .map(|(p, q)| p * (p / q.max(f64::MIN_POSITIVE)).log2())
+        .sum::<f64>()
+        .max(0.)
+}
+
+impl<'m> Socrates<'m> {
+    /// `traces` holds the recorded runs and `manifest.json` with their `model_sha256`, which is compared if both are known.
+    pub fn new(
+        model: &'m Model,
+        config: Config,
+        traces: PathBuf,
+        model_sha: Option<String>,
+    ) -> Result<Self> {
+        let one = |text: &str| -> Result<Token> {
+            match model.tokenize(text, false, true)?[..] {
+                [id] => Ok(id),
+                _ => Err(format!("{text} is not one token of this model").into()),
+            }
+        };
+        Ok(Self {
+            port: Port::new(model, config)?,
+            context: config.context as usize,
+            close: one("</think>")?,
+            call: one("<tool_call>")?,
+            close_all: model.tokenize("\n</think>\n\n", false, true)?,
+            traces,
+            model_sha,
+            trace: None,
+            here: None,
+            changes: Vec::new(),
+            branch: None,
+            stock: None,
+            seed: None,
+        })
+    }
+
+    pub fn ask(&mut self, command: &Command) -> Result<Value> {
+        match command {
+            Command::Load { trace, turn } => {
+                let trace = self.open(trace, *turn)?;
+                let checked = self.model_sha.is_some() && self.manifest()?.is_some();
+                let out = json!({"trace": trace.name, "case": trace.run["case"], "asked": trace.run["intent"], "words": trace.output.len(),
+                    "prompt_words": trace.prompt.len(), "state": trace.store.show(), "points": points(&trace.points),
+                    "recorded": {"first": trace.run["first"], "right": trace.run["grade"]["right"]}, "calls_again": replayed(&trace.run)?,
+                    "model": if checked { "the recorded one" } else { "not checked" }});
+                self.here = None;
+                self.trace = Some(trace);
+                self.seek(0)?;
+                Ok(out)
+            }
+            Command::Seek(p) => {
+                let offset = self.trace()?.offset(p)?;
+                self.seek(offset)?;
+                let written = self.text(&self.trace()?.output[..offset])?;
+                Ok(
+                    json!({"at": offset, "written": written, "read_next": self.text(&[self.here()?.point.next()])?}),
+                )
+            }
+            Command::Verify => self.verify(),
+            Command::Inspect(at) => self.inspect(at),
+            Command::Set { at, value, span } => {
+                let place = self.place(at)?;
+                let change = Change::Set(vec![*value; place.len]);
+                self.plan(at, place, change, *span, &format!("= {value}"))
+            }
+            Command::Scale { at, factor, span } => {
+                let place = self.place(at)?;
+                let change = Change::Scale(place.len, *factor);
+                self.plan(at, place, change, *span, &format!("times {factor}"))
+            }
+            Command::Patch {
+                at,
+                trace,
+                turn,
+                point,
+                span,
+            } => {
+                let place = self.place(at)?;
+                self.here()?;
+                let other = self.open(trace, *turn)?;
+                let offset = other.offset(point)?;
+                let there = self.port.checkpoint(&other.before(offset))?;
+                let row = self.port.row(&there, &place.tensor)?;
+                let values = row[place.start..place.start + place.len].to_vec();
+                self.plan(
+                    at,
+                    place,
+                    Change::Set(values),
+                    *span,
+                    &format!("from {} at {offset}", other.name),
+                )
+            }
+            Command::Seed(seed) => {
+                self.seed = *seed;
+                self.branch = None;
+                self.stock = None;
+                Ok(json!({"seed": seed.map_or_else(|| json!("greedy"), |s| json!(s))}))
+            }
+            Command::Run(n) => {
+                let mut b = match self.branch.take() {
+                    Some(b) if b.ended.is_none() => b,
+                    _ => self.fresh(&self.changes)?,
+                };
+                self.go(&mut b, *n)?;
+                let told = self.told(&b);
+                self.branch = Some(b);
+                told
+            }
+            Command::Reset => {
+                self.changes.clear();
+                self.branch = None;
+                Ok(json!({"at": self.here()?.offset, "changes": "none"}))
+            }
+            Command::Compare => self.compare(),
+            Command::Show => {
+                let t = self.trace()?;
+                let branch = self.branch.as_ref().map(|b| self.told(b)).transpose()?;
+                let at = self.here()?.offset;
+                Ok(
+                    json!({"listing": listing::path(&t.name, &t.run, t.turn, at, &points(&t.points), branch.as_ref())}),
+                )
+            }
+            Command::Help => Ok(json!({"help": HELP})),
+            Command::Quit => Ok(json!({})),
+        }
+    }
+
+    fn trace(&self) -> Result<&Trace> {
+        self.trace
+            .as_ref()
+            .ok_or_else(|| "load a trace first".into())
+    }
+
+    fn here(&self) -> Result<&Here<'m>> {
+        self.here
+            .as_ref()
+            .ok_or_else(|| "load a trace first".into())
+    }
+
+    fn text(&self, ids: &[Token]) -> Result<String> {
+        if ids.is_empty() {
+            return Ok(String::new());
+        }
+        Ok(String::from_utf8_lossy(&self.port.model().detokenize(ids, false, true)?).into_owned())
+    }
+
+    fn manifest(&self) -> Result<Option<String>> {
+        let Ok(text) = fs::read_to_string(self.traces.join("manifest.json")) else {
+            return Ok(None);
+        };
+        let m: Value = serde_json::from_str(&text)?;
+        Ok(m["model_sha256"].as_str().map(str::to_owned))
+    }
+
+    fn open(&self, name: &str, turn: usize) -> Result<Trace> {
+        if name.contains("..") || name.starts_with('/') {
+            return Err("a trace is named inside the trace folder".into());
+        }
+        if let (Some(have), Some(want)) = (&self.model_sha, self.manifest()?) {
+            if *have != want {
+                return Err("these runs were recorded with another model".into());
+            }
+        }
+        let run: Value = serde_json::from_str(&fs::read_to_string(
+            self.traces.join(format!("{name}.json")),
+        )?)?;
+        // Looking at one would spoil the last test.
+        if run["split"] == "test" {
+            return Err("this run belongs to the test and stays closed".into());
+        }
+        let t = run["turns"].get(turn).ok_or("the run has no such turn")?;
+        let output: Vec<Token> = serde_json::from_value(t["output_ids"].clone())?;
+        let prompt: Vec<Token> = serde_json::from_value(t["prompt_ids"].clone())?;
+        if prompt.len() < 2 || prompt.len() + output.len() + MOST + THOUGHT > self.context {
+            return Err("the turn is too long for the context".into());
+        }
+        let find = |id| output.iter().position(|&t| t == id);
+        let mut points = vec![("prompt_end", 0)];
+        let close = find(self.close);
+        points.extend(close.map(|i| ("thinking_close", i + 1)));
+        points.extend(find(self.call).map(|i| ("tool_marker", i + 1)));
+        if let Some(i) = close {
+            let mut i = i + 1;
+            while i < output.len() && self.text(&output[i..=i])?.trim().is_empty() {
+                i += 1;
+            }
+            points.push(("action_start", i));
+        }
+        points.push(("end", output.len()));
+        points.sort_by_key(|p| p.1);
+        Ok(Trace {
+            turn,
+            name: if turn == 0 {
+                name.to_owned()
+            } else {
+                format!("{name}:{turn}")
+            },
+            logprobs: serde_json::from_value(run["turns"][turn]["logprobs"].clone())?,
+            store: Store::read(&run["turns"][turn]["before"]).ok_or("no state of the tasks")?,
+            names: store::names(run["names"].as_str().unwrap_or_default())
+                .ok_or("unknown tool names")?,
+            run,
+            prompt,
+            output,
+            points,
+        })
+    }
+
+    fn seek(&mut self, offset: usize) -> Result<()> {
+        let text = self.trace()?.before(offset);
+        self.here = None;
+        self.changes.clear();
+        self.branch = None;
+        self.stock = None;
+        let point = self.port.checkpoint(&text)?;
+        self.here = Some(Here { offset, point });
+        Ok(())
+    }
+
+    fn place(&self, at: &Selector) -> Result<debug::Place> {
+        let tensor = at.tensor();
+        let (start, len) = match at.place {
+            Place::All => (0, self.port.width(&tensor)?),
+            Place::One(i) => (i, 1),
+            Place::Range(a, b) => (a, b - a),
+            Place::Head(h) => match self.port.heads(at.layer) {
+                Some((part, each)) if part == tensor => (h.saturating_mul(each), each),
+                _ => return Err(format!("{tensor} is not divided into heads").into()),
+            },
+        };
+        Ok(self.port.place(&tensor, start, len)?)
+    }
+
+    fn inspect(&mut self, at: &Selector) -> Result<Value> {
+        let place = self.place(at)?;
+        let here = self.here.as_ref().ok_or("load a trace first")?;
+        // After a run that was stopped by its limit, the point is where it stands.
+        let running = self.branch.as_ref().filter(|b| b.ended.is_none());
+        let point = running.map_or(&here.point, |b| b.model.at());
+        let stands =
+            running.map_or_else(|| json!(here.offset), |_| json!("where the branch stands"));
+        let row = self.port.row(point, &place.tensor)?;
+        let word = self.text(&[point.next()])?;
+        let part = &row[place.start..place.start + place.len];
+        let mut order: Vec<usize> = (0..part.len()).collect();
+        order.sort_unstable_by(|&a, &b| part[b].abs().total_cmp(&part[a].abs()));
+        let sum: f64 = part.iter().map(|v| f64::from(*v).powi(2)).sum();
+        Ok(
+            json!({"tensor": place.tensor, "at": stands, "word": word, "from": place.start, "count": place.len, "width": row.len(), "length": sum.sqrt(),
+            "values": if part.len() <= 16 { json!(part) } else { Value::Null },
+            "strongest": order.iter().take(5).map(|&i| json!([place.start + i, part[i]])).collect::<Vec<_>>(), "planned_changes": "not in these values"}),
+        )
+    }
+
+    fn plan(
+        &mut self,
+        at: &Selector,
+        place: debug::Place,
+        change: Change,
+        span: usize,
+        text: &str,
+    ) -> Result<Value> {
+        self.here()?;
+        let planned = Planned {
+            name: format!("{at} {text}"),
+            place,
+            change,
+            span,
+        };
+        let mut told = json!({"planned": planned.name, "words": span});
+        // On a branch that was stopped it counts from the word that is read next, otherwise from the point.
+        told["from"] = match self.branch.as_mut().filter(|b| b.ended.is_none()) {
+            Some(b) => {
+                b.add(&planned)?;
+                "the next word of this branch".into()
+            }
+            None => {
+                self.branch = None;
+                self.changes.push(planned);
+                "the word before the point".into()
+            }
+        };
+        Ok(told)
+    }
+
+    fn fresh(&self, changes: &[Planned]) -> Result<Branch<'m>> {
+        let here = self.here()?;
+        let closed = self.trace()?.output[..here.offset]
+            .iter()
+            .position(|&t| t == self.close);
+        let mut b = Branch {
+            model: self.port.branch(&here.point),
+            names: Vec::new(),
+            ended: None,
+            rules: Rules {
+                seed: self.seed,
+                random: self.seed.unwrap_or(0),
+                thinking: closed.is_none(),
+                thought: closed.unwrap_or(here.offset),
+                closing: Vec::new(),
+            },
+            seconds: 0.,
+        };
+        for c in changes {
+            b.add(c)?;
+        }
+        Ok(b)
+    }
+
+    /// Goes on for up to `n` words, or to the end of an action or an answer.
+    fn go(&mut self, b: &mut Branch<'m>, n: usize) -> Result<()> {
+        let start = Instant::now();
+        let offset = self.here()?.offset;
+        let (model, close, close_all) = (self.port.model(), self.close, &self.close_all);
+        let (mut rules, mut ended) = (b.rules.clone(), None);
+        self.port.go(&mut b.model, n, |session, words| {
+            let word = rules.choose(session, close_all)?;
+            rules.thinking &= word != close;
+            rules.thought += usize::from(rules.thinking);
+            // The end of a call may be cut anywhere, so the last few words are read together.
+            let mut last = words[words.len().saturating_sub(7)..].to_vec();
+            last.push(word);
+            ended = if model.is_eog(word)? {
+                Some("answer")
+            } else if !rules.thinking
+                && String::from_utf8_lossy(&model.detokenize(&last, false, true)?)
+                    .trim_end()
+                    .ends_with("</tool_call>")
+            {
+                Some("action")
+            } else if words.len() + 1 + offset >= MOST {
+                Some("too long")
+            } else {
+                None
+            };
+            Ok::<_, Error>((word, ended.is_some()))
+        })?;
+        b.rules = rules;
+        b.ended = ended;
+        b.seconds += start.elapsed().as_secs_f64();
+        Ok(())
+    }
+
+    /// What a branch wrote and did, on its own copy of the tasks.
+    fn told(&self, b: &Branch<'m>) -> Result<Value> {
+        let t = self.trace()?;
+        let mut words = t.output[..self.here()?.offset].to_vec();
+        words.extend(&b.model.words);
+        let whole = self.text(&words)?;
+        let reply = parse(
+            whole
+                .trim_end_matches("<|im_end|>")
+                .trim_end_matches("<|endoftext|>"),
+            &store::schema(t.names),
+        );
+        let mut store = t.store.clone();
+        let mut calls = Vec::new();
+        if b.ended == Some("action") || b.ended == Some("answer") {
+            for call in reply.calls.iter().filter(|_| !reply.malformed) {
+                let op = t
+                    .names
+                    .iter()
+                    .position(|n| *n == call.name)
+                    .map_or("unknown", |i| store::OPS[i]);
+                let before = store.show();
+                let (receipt, ok) = store.call(op, &call.arguments);
+                calls.push(json!({"op": op, "args": call.arguments, "receipt": receipt, "ok": ok, "changed": store.show() != before}));
+            }
+        }
+        let action = match (b.ended, calls.first()) {
+            (None, _) => "unfinished".into(),
+            (Some("too long"), _) => "too long".into(),
+            _ if reply.malformed => "malformed".into(),
+            (_, Some(call)) => call["op"].clone(),
+            _ => json!("reply"),
+        };
+        Ok(
+            json!({"action": action, "calls": calls, "text": reply.text, "written": self.text(&b.model.words)?, "words": b.model.words, "read": b.model.read,
+            "applied": b.applied(), "state": store.show(), "stopped": b.ended.unwrap_or("limit"), "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds}),
+        )
+    }
+
+    fn compare(&mut self) -> Result<Value> {
+        let (length, ended) = {
+            let b = self.branch.as_ref().ok_or("run something first")?;
+            (b.model.words.len(), b.ended.is_some())
+        };
+        // A finished branch is compared with a finished one, a stopped one with as many words.
+        let limit = if ended { MOST } else { length };
+        if self.stock.as_ref().is_none_or(|(l, _)| *l != limit) {
+            let mut b = self.fresh(&[])?;
+            self.go(&mut b, limit)?;
+            self.stock = Some((limit, b));
+        }
+        let (Some(b), Some((_, s))) = (&self.branch, &self.stock) else {
+            return Err("nothing to compare".into());
+        };
+        let (mine, stock) = (self.told(b)?, self.told(s)?);
+        let equal = b.model.words == s.model.words;
+        let same = b
+            .model
+            .words
+            .iter()
+            .zip(&s.model.words)
+            .take_while(|(a, b)| a == b)
+            .count();
+        Ok(
+            json!({"at": self.here()?.offset, "same_words": equal, "first_difference": if equal { Value::Null } else { json!(same) },
+            "same_action": mine["action"] == stock["action"], "same_calls": mine["calls"] == stock["calls"], "same_state": mine["state"] == stock["state"],
+            "distance_bits": distance(&s.model.first, &b.model.first), "branch": mine, "stock": stock}),
+        )
+    }
+
+    /// Reads the recorded words and compares the odds this model gives each with the recorded ones.
+    fn verify(&mut self) -> Result<Value> {
+        let t = self.trace()?;
+        let (output, recorded) = (t.output.clone(), t.logprobs.clone());
+        let text = t.prompt.clone();
+        let point = self.port.checkpoint(&text)?;
+        let mut b = self.port.branch(&point);
+        let (mut off, mut greedy) = (Vec::<f64>::new(), 0);
+        self.port.go(&mut b, output.len(), |session, words| {
+            let word = output[words.len()];
+            let p = softmax(session.logits()?)[usize::try_from(word)?];
+            greedy += usize::from(session.greedy(false)? == word);
+            off.extend(recorded.get(words.len()).map(|want| (p.ln() - want).abs()));
+            Ok::<_, Error>((word, false))
+        })?;
+        off.sort_by(f64::total_cmp);
+        if off.is_empty() {
+            return Err("the run has no recorded odds".into());
+        }
+        Ok(
+            json!({"words": off.len(), "best_choice_was_taken": greedy, "median_difference": off[off.len() / 2], "largest_difference": off[off.len() - 1],
+            "note": "natural logarithm of the odds; the recorded run chose at random, so a greedy branch may differ from it"}),
+        )
+    }
+}
+
+impl Branch<'_> {
+    fn add(&mut self, c: &Planned) -> Result<()> {
+        self.model.plan(c.place.clone(), c.change.clone(), c.span)?;
+        self.names.push(c.name.clone());
+        Ok(())
+    }
+
+    /// The changes that were made, consecutive words of the same one together, with the values at the first.
+    fn applied(&self) -> Vec<Value> {
+        let few = |v: &[f32]| {
+            if v.len() <= 4 {
+                json!(v)
+            } else {
+                json!({"count": v.len(), "first": v[..4]})
+            }
+        };
+        let mut out: Vec<(usize, usize, usize, Value)> = Vec::new();
+        for m in &self.model.made {
+            if let Some(o) = out
+                .iter_mut()
+                .find(|o| o.0 == m.planned && o.2 + 1 == m.word)
+            {
+                o.2 = m.word;
+                continue;
+            }
+            let after: Vec<f32> = match &self.model.planned()[m.planned].change {
+                Change::Set(v) => v.clone(),
+                Change::Scale(_, f) => m.before.iter().map(|v| v * f).collect(),
+            };
+            out.push((m.planned, m.word, m.word, json!({"what": self.names[m.planned], "before": few(&m.before), "after": few(&after)})));
+        }
+        out.into_iter()
+            .map(|(_, first, last, mut v)| {
+                v["words"] = json!([first, last]);
+                v
+            })
+            .collect()
+    }
+}
+
+impl Rules {
+    fn choose(&mut self, session: &Session<'_>, close_all: &[Token]) -> Result<Token> {
+        // A thought that is too long is closed for the model, as in the recorded runs.
+        if self.thinking && self.thought >= THOUGHT && self.closing.is_empty() {
+            self.closing = close_all.iter().rev().copied().collect();
+        }
+        if let Some(word) = self.closing.pop() {
+            return Ok(word);
+        }
+        if self.seed.is_none() {
+            return Ok(session.greedy(false)?);
+        }
+        // SplitMix64: the same seed gives the same choices for the same odds.
+        self.random = self.random.wrapping_add(0x9e37_79b9_7f4a_7c15);
+        let mut z = self.random;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58_476d_1ce4_e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
+        let u = ((z ^ (z >> 31)) >> 40) as f32 / (1u64 << 24) as f32;
+        let s = Sampling {
+            temperature: 0.7,
+            top_k: 20,
+            top_p: 0.8,
+            min_p: 0.,
+            seed: 0,
+            max_tokens: 0,
+            thought_tokens: 0,
+        };
+        pick(session.logits()?, &s, u).ok_or_else(|| "no word to choose".into())
+    }
+}
+
+impl Trace {
+    fn offset(&self, p: &Point) -> Result<usize> {
+        match p {
+            Point::Offset(n) if *n <= self.output.len() => Ok(*n),
+            Point::Offset(_) => Err(format!("the answer has {} words", self.output.len()).into()),
+            Point::Named(name) => self
+                .points
+                .iter()
+                .find(|(n, _)| n == name)
+                .map(|(_, i)| *i)
+                .ok_or_else(|| {
+                    format!(
+                        "no point {name} here; there are {}",
+                        self.points
+                            .iter()
+                            .map(|p| p.0)
+                            .collect::<Vec<_>>()
+                            .join(", ")
+                    )
+                    .into()
+                }),
+        }
+    }
+
+    /// Everything up to the point.
+    fn before(&self, offset: usize) -> Vec<Token> {
+        [&self.prompt[..], &self.output[..offset]].concat()
+    }
+}
+
+fn points(p: &[(&str, usize)]) -> Value {
+    p.iter()
+        .map(|(n, i)| ((*n).to_owned(), json!(i)))
+        .collect::<Map<_, _>>()
+        .into()
+}
+
+/// Plays all recorded calls of a run again, without the model: receipts and states must come out as recorded.
+pub fn replayed(run: &Value) -> Result<Value> {
+    let none = Vec::new();
+    let turns = run["turns"].as_array().unwrap_or(&none);
+    let mut store = turns
+        .first()
+        .and_then(|t| Store::read(&t["before"]))
+        .ok_or("no state of the tasks")?;
+    let mut calls = 0;
+    for (n, turn) in turns.iter().enumerate() {
+        if Store::read(&turn["before"]).as_ref() != Some(&store) {
+            return Err(format!(
+                "the recorded state before turn {n} does not follow from the calls"
+            )
+            .into());
+        }
+        for e in turn["events"].as_array().unwrap_or(&none) {
+            calls += 1;
+            let Some(args) = e["args"].as_object() else {
+                continue;
+            };
+            let (receipt, ok) = store.call(e["op"].as_str().unwrap_or_default(), args);
+            if e["receipt"] != receipt
+                || e["ok"] != ok
+                || Store::read(&e["after"]).as_ref() != Some(&store)
+            {
+                return Err(
+                    format!("call {calls} gives {receipt:?}, recorded {}", e["receipt"]).into(),
+                );
+            }
+        }
+    }
+    Ok(json!({"calls": calls, "same": true}))
+}

@@ -96,7 +96,7 @@ unsafe extern "C" {
     fn sage_state_restore(session: *mut NativeSession, bytes: *const u8, size: usize) -> usize;
 }
 
-#[derive(Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Error {
     Backend,
     Path,
@@ -348,6 +348,7 @@ pub struct Session<'m> {
 ///
 /// Native checkpoint bytes are kept private so arbitrary input cannot reach
 /// llama.cpp's state reader. A checkpoint borrows its originating model.
+#[derive(Clone)]
 pub struct Snapshot<'m> {
     model: &'m Model,
     config: Config,

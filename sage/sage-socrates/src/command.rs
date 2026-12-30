@@ -1,0 +1,274 @@
+//! What Socrates can be told. A program can build these itself; the prompt reads them from text.
+
+#[derive(Clone, Debug, PartialEq)]
+pub enum Command {
+    Load {
+        trace: String,
+        turn: usize,
+    },
+    Seek(Point),
+    Verify,
+    Inspect(Selector),
+    Set {
+        at: Selector,
+        value: f32,
+        span: usize,
+    },
+    Scale {
+        at: Selector,
+        factor: f32,
+        span: usize,
+    },
+    Patch {
+        at: Selector,
+        trace: String,
+        turn: usize,
+        point: Point,
+        span: usize,
+    },
+    /// None is greedy.
+    Seed(Option<u64>),
+    Run(usize),
+    Reset,
+    Compare,
+    Show,
+    Help,
+    Quit,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Point {
+    /// So many words of the recorded answer have been read.
+    Offset(usize),
+    Named(String),
+}
+
+/// `layer23.ffn_swiglu[9261]`, `[0..256]`, `[*]`, or `layer3.attn_gated.head5`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Selector {
+    pub layer: u32,
+    pub part: String,
+    pub place: Place,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Place {
+    One(usize),
+    Range(usize, usize),
+    Head(usize),
+    All,
+}
+
+impl std::fmt::Display for Selector {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "layer{}.{}", self.layer, self.part)?;
+        match self.place {
+            Place::One(i) => write!(f, "[{i}]"),
+            Place::Range(a, b) => write!(f, "[{a}..{b}]"),
+            Place::Head(h) => write!(f, ".head{h}"),
+            Place::All => f.write_str("[*]"),
+        }
+    }
+}
+
+impl Selector {
+    pub fn tensor(&self) -> String {
+        format!("{}-{}", self.part, self.layer)
+    }
+
+    pub fn read(text: &str) -> Result<Self, String> {
+        let bad = || {
+            format!("{text}: expected something like layer23.ffn_swiglu[9261], [0..256], [*] or layer3.attn_gated.head5")
+        };
+        let (layer, rest) = text
+            .strip_prefix("layer")
+            .and_then(|t| t.split_once('.'))
+            .ok_or_else(bad)?;
+        let layer = layer.parse().map_err(|_| bad())?;
+        let (part, place) = if let Some((part, head)) = rest.split_once(".head") {
+            (part, Place::Head(head.parse().map_err(|_| bad())?))
+        } else if let Some((part, inner)) = rest.split_once('[') {
+            let inner = inner.strip_suffix(']').ok_or_else(bad)?;
+            let place = if inner == "*" {
+                Place::All
+            } else if let Some((a, b)) = inner.split_once("..") {
+                let (a, b) = (a.parse().map_err(|_| bad())?, b.parse().map_err(|_| bad())?);
+                if a >= b {
+                    return Err(format!("{text}: the range is empty"));
+                }
+                Place::Range(a, b)
+            } else {
+                Place::One(inner.parse().map_err(|_| bad())?)
+            };
+            (part, place)
+        } else {
+            (rest, Place::All)
+        };
+        if part.is_empty() || !part.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_') {
+            return Err(bad());
+        }
+        Ok(Self {
+            layer,
+            part: part.into(),
+            place,
+        })
+    }
+}
+
+pub const HELP: &str = "\
+load TRACE [TURN]              open a recorded run; TURN counts from 0
+seek POINT                     prompt_end, thinking_close, tool_marker, action_start, end, or a number of words
+verify                         does this model give the recorded words the recorded odds?
+inspect SELECTOR               the values at this point, before any change
+set SELECTOR VALUE [for N]     change it when the next word is read; `for N`: the next N words
+scale SELECTOR FACTOR [for N]
+patch SELECTOR TRACE[:TURN] POINT [for N]    take the values from another run
+seed N | seed greedy           how to choose words; greedy at the start
+run [N]                        go on to the first complete action, or N words; again to continue
+reset                          drop all changes, back to the point
+compare                        this branch against the same one without changes
+show                           the path as a listing
+quit
+SELECTOR: layer23.ffn_swiglu[9261], [0..256], [*], layer3.attn_gated.head5";
+
+/// The most words one `run`, and one change, may last.
+pub const MOST: usize = 768;
+
+impl Command {
+    pub fn read(line: &str) -> Result<Self, String> {
+        let mut words: Vec<&str> = line.split_whitespace().collect();
+        let name = words.first().copied().ok_or("nothing to do")?;
+        let mut span = 1;
+        if ["set", "scale", "patch"].contains(&name)
+            && words.len() > 2
+            && words[words.len() - 2] == "for"
+        {
+            span = number(words[words.len() - 1])?;
+            if !(1..=MOST).contains(&span) {
+                return Err(format!("a change lasts 1 to {MOST} words"));
+            }
+            words.truncate(words.len() - 2);
+        }
+        let float = |s: &str| {
+            s.parse::<f32>()
+                .ok()
+                .filter(|v| v.is_finite())
+                .ok_or_else(|| format!("{s} is no finite number"))
+        };
+        Ok(match (name, &words[1..]) {
+            ("load", [t]) => Self::Load {
+                trace: (*t).into(),
+                turn: 0,
+            },
+            ("load", [t, n]) => Self::Load {
+                trace: (*t).into(),
+                turn: number(n)?,
+            },
+            ("seek", [p]) => Self::Seek(point(p)),
+            ("verify", []) => Self::Verify,
+            ("inspect", [s]) => Self::Inspect(Selector::read(s)?),
+            ("set", [s, v]) => Self::Set {
+                at: Selector::read(s)?,
+                value: float(v)?,
+                span,
+            },
+            ("scale", [s, v]) => Self::Scale {
+                at: Selector::read(s)?,
+                factor: float(v)?,
+                span,
+            },
+            ("patch", [s, t, p]) => {
+                let (trace, turn) = match t.rsplit_once(':') {
+                    Some((t, n)) => (t, number(n)?),
+                    None => (*t, 0),
+                };
+                Self::Patch {
+                    at: Selector::read(s)?,
+                    trace: trace.into(),
+                    turn,
+                    point: point(p),
+                    span,
+                }
+            }
+            ("seed", ["greedy"]) => Self::Seed(None),
+            ("seed", [n]) => Self::Seed(Some(n.parse().map_err(|_| format!("{n} is no seed"))?)),
+            ("run", []) => Self::Run(MOST),
+            ("run", [n]) => {
+                let n = number(n)?;
+                if !(1..=MOST).contains(&n) {
+                    return Err(format!("run takes 1 to {MOST} words"));
+                }
+                Self::Run(n)
+            }
+            ("reset", []) => Self::Reset,
+            ("compare", []) => Self::Compare,
+            ("show", []) => Self::Show,
+            ("help", []) => Self::Help,
+            ("quit" | "exit", []) => Self::Quit,
+            _ => return Err(format!("not understood: {line}. Try help")),
+        })
+    }
+}
+
+fn number(s: &str) -> Result<usize, String> {
+    s.parse().map_err(|_| format!("{s} is no whole number"))
+}
+
+fn point(s: &str) -> Point {
+    s.parse()
+        .map_or_else(|_| Point::Named(s.into()), Point::Offset)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reads_selectors_and_spans() {
+        let at = Selector::read("layer23.ffn_swiglu[9261]").unwrap();
+        assert_eq!(
+            (at.tensor().as_str(), &at.place),
+            ("ffn_swiglu-23", &Place::One(9261))
+        );
+        assert_eq!(
+            Selector::read("layer3.attn_gated.head5").unwrap().place,
+            Place::Head(5)
+        );
+        assert_eq!(
+            Selector::read("layer0.l_out[2..4]").unwrap().place,
+            Place::Range(2, 4)
+        );
+        assert_eq!(
+            Command::read("set layer23.ffn_swiglu[9261] 0 for 4"),
+            Ok(Command::Set {
+                at,
+                value: 0.,
+                span: 4
+            })
+        );
+        assert_eq!(Command::read("run"), Ok(Command::Run(MOST)));
+    }
+
+    #[test]
+    fn refuses_what_makes_no_sense() {
+        for line in [
+            "",
+            "jump",
+            "run 0",
+            "run 100000",
+            "set layer1.l_out[3] NaN",
+            "set layer1.l_out[3] inf",
+            "set layer1.l_out[4..4] 0",
+            "set l_out[3] 0",
+            "set layer1.l_out[-1] 0",
+            "scale layer1.l_out[3] 2 for 0",
+            "set layer1.l_out[3 0",
+            "set layer1.l-out[3] 0",
+            "load",
+            "seed x",
+            "inspect layerx.l_out[0]",
+        ] {
+            assert!(Command::read(line).is_err(), "{line}");
+        }
+    }
+}

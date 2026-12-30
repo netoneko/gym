@@ -1,0 +1,20 @@
+[package]
+name = "sage-socrates"
+version = "0.1.0"
+edition = "2021"
+license = "BSD-2-Clause"
+description = "Socrates: a debugger for a model's decisions. Load a recorded path, look inside, change a value, compare."
+
+[features]
+default = []
+vulkan = ["sage/vulkan", "sage-specter/vulkan"]
+
+[[bin]]
+name = "socrates"
+path = "src/main.rs"
+
+[dependencies]
+sage = { path = "../sage", default-features = false }
+sage-specter = { path = "../sage-specter", features = ["engine"] }
+# Numbers in a journal must be read back exactly.
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }

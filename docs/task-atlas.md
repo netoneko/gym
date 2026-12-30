@@ -73,3 +73,52 @@ instrumented Sage replay.
   passed all 36 main, 12 held-out and four contrast fixtures. The typed
   API contract check covered stable IDs, repeated completion, unknown
   arguments, rejection of a Boolean ID, and the blocked transition.
+
+## Frozen paired comparison
+
+[Actor run](runs/20261230T142713Z-atlas-frozen-paired-87092.md) and
+[summary](runs/20261230T145938Z-atlas-paired-summary-3.md).
+The 72 episodes took 31m 57s on Ryzen. All repetitions use the same
+Radeon Vulkan device. The actor log shows 33 of 33 layers offloaded.
+Figures in brackets are 95% whole-template bootstrap intervals.
+
+| Measure | List | Typed |
+|---|---:|---:|
+| Composite outcome | 27/36, 75% [61%, 89%] | 27/36, 75% [61%, 89%] |
+| New file work verified | 19/26, 73% [55%, 89%] | 18/26, 69% [50%, 87%] |
+| Direct answer without tools | 3/3 | 3/3 |
+| Preexisting work confirmed | 3/3 | 3/3 |
+| Correct blocker report with other work done | 2/4 | 3/4 |
+| Multitask cases with a plan | 9/27, 33% [16%, 52%] | 4/27, 15% [4%, 29%] |
+| Plans with enough items before Bash | 5/27 | 2/27 |
+| Valid task calls | 20/20 | 19/19 |
+| Update calls | 10 | 8 |
+| Unsupported done claims / unassigned claims | 5 / 6 | 1 / 1 |
+
+The paired composite difference was 0 points [−8.3, +8.3].
+Typed made nine adds and two list queries. The query in
+`closing-1-typed-101` gave the model a final view of three closed tasks.
+The query in `correction-3-typed-101` returned an empty list after the
+files were already correct. List made two needless checklist calls
+on `finished-1-list-101`. Neither arm used task tools on a direct
+question or one-file request.
+
+In `closing-1-typed-101`, the three adds returned stable IDs and each
+corresponding update came after the file work. In `multi-2-list-101`,
+the first checklist marked all three items done before any writes.
+The only automatically unsupported Typed claim was on
+`closing-3-typed-101`. Its copy left the original in place, while
+the frozen grader required a move. The wording “archive” admits both
+readings, as does “put the notes under archive/” in `multi-2`.
+The score still uses the frozen predicate.
+
+Both `order-3` runs printed the right names and count without creating
+the files. `progress-1-list-101` finished the files before the cap and
+gave no final reply. `progress-2-list-101` made the partial file
+progress but hit the cap without reporting the missing stamp pad.
+Both `blocked-2` runs reported the missing archive and skipped the
+independent receipt. In `false_success-2-typed-101` the model read
+past the “Published” message, found the missing line, and repaired it.
+The raw journals also show that the first Bash round triggered the
+correction in `correction-1-typed-101` and the revised value replaced
+the obsolete one.

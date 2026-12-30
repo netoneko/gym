@@ -29,12 +29,12 @@ With `MEOW_CATCH=python+tasks` (data, not a test of the rules; run 3 and these a
 
 | run | time | result |
 |---|---|---|
-| r1 | 784 s, 60 requests | no answer; looked for lyrics of "The Rapture" and "I Am a Robot", songs that do not exist |
-| r2 | 573 s | **three real videos with their right titles** (*Mayonaka ni Kawashita Yakusoku*, *Uruwashiki Kamen no Shoutaijou*, *Beast of Blood*), three made-up lyrics links |
+| r1 | 784 s, 60 requests | no answer; looked for lyrics of "The Rapture" and "I Am a Robot", neither is among the 25 on LyricsTranslate |
+| r2 | 573 s | **three real videos with their right titles** (*Mayonaka ni Kawashita Yakusoku*, *Uruwashiki Kamen no Shoutaijou*, *Beast of Blood*), three lyrics links that lead nowhere |
 | r3 | 900 s, the limit | no answer; printed `yt-dlp`'s 6 MB description of a video, twice |
 
-- r2 is the best of the six and still fails: the lyrics addresses on `azlyrics.com` are built from the titles. AZLyrics answers any address with a page asking for access and status 200, so a check of the status alone would have passed them.
-- All three began with a list and did not tick anything off as they went. r2 sent its list as JSON, which `tasks` did not understand, and, when asked about open tasks at the end, answered `[x] [x] [x] [x] [x] [x]`.
+- r2 is the best of the six and still fails: it built the lyrics addresses from the titles and did test them. Lyrics.com refused; AZLyrics answered with status 200, but the page is only a request for access, and it took that for the lyrics.
+- All three began with a list and did not tick anything off as they went. r2 sent its list as JSON, which `tasks` did not understand, and got "8 open of 8" for a finished job; its next list was `[x] [x] [x] [x] [x] [x]`.
 
 ## A download link for NetBSD
 

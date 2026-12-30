@@ -47,3 +47,7 @@ Kirill's idea: not only ", then", but "also", "now", "therefore", and after that
 **D. The dictionary:** the words Bonsai itself finds likely at such a place, each forced, with the same count. Then each word has a place on three axes: tool, more thinking, end.
 
 **E. Other models:** each one with its own prompt format, its own thoughts and its own places; the comparison is of *what a word does* (the order of the words on the three axes), not of vectors. Vectors of two models can only be compared through a map that is fitted on other text, against shuffled pairs and an untrained model. Words with the same effect in two models would also follow from the same training text; that alone is not a Platonic form.
+
+## Outcome of the condition, 23:30
+
+Neither `independent-1` (p = 0.08) nor `order-1` (p = 0.36) turns on a single word. **Part B is not run as written.** Part A stays. C was started before this was known and is finished as an exploration; a new test on new jobs would need its own plan.

@@ -184,4 +184,9 @@ This is an exploratory look at old jobs, chosen because one of two seeds made a 
 - **`multi-2`, seed 101 (no list made): lost at one full stop.** "... to understand what we're working with" is followed by a full stop. Before it 26 of 48 tries come to a list, after it 1 of 48 (p = 5e-9). Of the 28 tries that went on with a comma there, 26 came to a list ("..., then I'll use the task tools to create a checklist"); of the 20 with a full stop none did. From the first word it was 10 of 16.
 - **`order-3`, seed 101 (no list made): nothing to lose.** No try speaks of a list, from any of 14 places (0 of 224), the first word included.
 
-What this does not show: nearly all of the tries in `multi-2` promise a list for later and open with bash. Whether they keep the promise was not tried. Two jobs are two jobs.
+- **`independent-1`, seed 307 (no list made): no single word.** A list comes in 2 to 6 of 16 tries from nearly every place. The largest step, word 50 to 60, did not hold: 6 of 48 against 14 of 48, p = 0.08.
+- **`order-1`, seed 307 (no list made): no single word.** 5 to 8 of 16 tries in the first 45 words, 0 to 2 of 16 after word 90. The step the search picked did not hold: 4 of 48 against 8 of 48, p = 0.36, and the other way round. It seems to fade, but that was seen afterwards and only in the search tries.
+
+So **one job of four lost its list at one word.** By the [plan](plan-finish-the-sentence.md), written before these two were read, the comma is `multi-2`'s own story and part B is not run as it stands. In three of the four jobs the list was still possible at the first word. Part of any fall toward the end is plain arithmetic: with less thought left there is less room to bring up a list.
+
+What this does not show: nearly all of the tries in `multi-2` promise a list for later and open with bash. Whether they keep the promise was not tried. Four jobs are four jobs.

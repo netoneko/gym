@@ -9,7 +9,7 @@ use sage::{
 };
 use sage_specter::{
     engine::{pick, Sampling},
-    format::parse,
+    format::{parse, Reply},
 };
 use serde_json::{json, Map, Value};
 use std::{fs, path::PathBuf, time::Instant};
@@ -49,6 +49,12 @@ struct Branch<'m> {
     ended: Option<&'static str>,
     /// The breakpoint it stands at.
     paused: Option<Value>,
+    /// Where the words of this turn begin, the tasks before it, and what came of the turns before.
+    start: usize,
+    /// Turns before this one.
+    turns: usize,
+    store: Store,
+    before: Vec<Value>,
     rules: Rules,
     seconds: f64,
 }
@@ -84,6 +90,18 @@ pub struct Socrates<'m> {
     stock: Option<(usize, Branch<'m>)>,
     breaks: Vec<Break>,
     seed: Option<u64>,
+}
+
+/// Turns in one `run all`, as in the recorded runs.
+const TURNS: usize = 12;
+
+/// What the server puts between a call and the next thought.
+fn answer(receipts: &[&str]) -> String {
+    let all: String = receipts
+        .iter()
+        .map(|r| format!("\n<tool_response>\n{r}\n</tool_response>"))
+        .collect();
+    format!("<|im_end|>\n<|im_start|>user{all}<|im_end|>\n<|im_start|>assistant\n<think>\n")
 }
 
 fn softmax(logits: &[f32]) -> Vec<f64> {
@@ -233,6 +251,24 @@ impl<'m> Socrates<'m> {
                 let breaks = self.breaks.clone();
                 self.go(&mut b, *n, &breaks)?;
                 let told = self.told(&b);
+                self.branch = Some(b);
+                told
+            }
+            Command::Next => {
+                let mut b = self.branch.take().ok_or("run something first")?;
+                let done = self.next(&mut b);
+                let told = done.and_then(|()| self.told(&b));
+                self.branch = Some(b);
+                told
+            }
+            Command::RunAll => {
+                let mut b = match self.branch.take() {
+                    Some(b) if b.ended.is_none() || b.ended == Some("action") => b,
+                    _ => self.fresh(&self.changes)?,
+                };
+                let breaks = self.breaks.clone();
+                let done = self.all(&mut b, TURNS, &breaks);
+                let told = done.and_then(|()| self.told(&b));
                 self.branch = Some(b);
                 told
             }
@@ -450,6 +486,10 @@ impl<'m> Socrates<'m> {
             names: Vec::new(),
             ended: None,
             paused: None,
+            start: 0,
+            turns: 0,
+            store: self.trace()?.store.clone(),
+            before: Vec::new(),
             rules: Rules {
                 seed: self.seed,
                 random: self.seed.unwrap_or(0),
@@ -465,10 +505,66 @@ impl<'m> Socrates<'m> {
         Ok(b)
     }
 
+    /// Hands over what the tools answered, in the words the server uses, and begins a turn.
+    fn next(&mut self, b: &mut Branch<'m>) -> Result<()> {
+        if b.ended != Some("action") {
+            return Err("there is no finished action to answer".into());
+        }
+        let (calls, store, _) = self.calls(b)?;
+        let receipts: Vec<&str> = calls.iter().filter_map(|c| c["receipt"].as_str()).collect();
+        if receipts.is_empty() {
+            return Err("the call could not be read, so there is no answer to it".into());
+        }
+        let words = self
+            .port
+            .model()
+            .tokenize(&answer(&receipts), false, true)?;
+        let used =
+            self.trace()?.prompt.len() + self.here()?.offset + b.model.words.len() + words.len();
+        if used + MOST + THOUGHT > self.context {
+            return Err("the context is full".into());
+        }
+        self.port.append(&mut b.model, &words)?;
+        b.before.extend(calls);
+        b.store = store;
+        b.start = b.model.words.len();
+        b.turns += 1;
+        (b.ended, b.paused) = (None, None);
+        (b.rules.thinking, b.rules.thought) = (true, 0);
+        b.rules.closing.clear();
+        Ok(())
+    }
+
+    /// Up to `turns` turns, to an answer or a breakpoint.
+    fn all(&mut self, b: &mut Branch<'m>, turns: usize, breaks: &[Break]) -> Result<()> {
+        for _ in 0..turns {
+            if b.ended == Some("action") {
+                self.next(b)?;
+            }
+            self.go(b, MOST, breaks)?;
+            if b.ended != Some("action") {
+                break;
+            }
+        }
+        Ok(())
+    }
+
+    /// The words of this turn, with those before the point if it is the first.
+    fn turn(&self, b: &Branch<'m>) -> Result<Vec<Token>> {
+        let mut words = if b.start == 0 {
+            self.trace()?.output[..self.here()?.offset].to_vec()
+        } else {
+            Vec::new()
+        };
+        words.extend(&b.model.words[b.start..]);
+        Ok(words)
+    }
+
     /// Goes on for up to `n` words, or to the end of an action or an answer.
     fn go(&mut self, b: &mut Branch<'m>, n: usize, breaks: &[Break]) -> Result<()> {
         let start = Instant::now();
-        let offset = self.here()?.offset;
+        // Words of this turn that are not among the branch's, and those of earlier turns that are.
+        let (offset, first) = (if b.start == 0 { self.here()?.offset } else { 0 }, b.start);
         // The place in the list, for the stops that Sage watches.
         let (mut numbers, mut stops) = (Vec::new(), Vec::new());
         for (i, one) in breaks.iter().enumerate() {
@@ -499,7 +595,7 @@ impl<'m> Socrates<'m> {
                     .ends_with("</tool_call>")
             {
                 Some("action")
-            } else if words.len() + 1 + offset >= MOST {
+            } else if words.len() - first + 1 + offset >= MOST {
                 Some("too long")
             } else {
                 None
@@ -511,7 +607,7 @@ impl<'m> Socrates<'m> {
                         Break::Call if word == call => Value::Null,
                         Break::Text(text) => {
                             // Only when this word completes it, so that going on gets past it.
-                            let mut all = words.to_vec();
+                            let mut all = words[first..].to_vec();
                             let before =
                                 String::from_utf8_lossy(&model.detokenize(&all, false, true)?)
                                     .matches(text.as_str())
@@ -575,17 +671,32 @@ impl<'m> Socrates<'m> {
 
     /// What a branch wrote and did, on its own copy of the tasks.
     fn told(&self, b: &Branch<'m>) -> Result<Value> {
+        let (calls, store, reply) = self.calls(b)?;
+        let all = [&b.before[..], &calls[..]].concat();
+        let action = match (b.ended, calls.first()) {
+            (None, _) => "unfinished".into(),
+            (Some("too long"), _) => "too long".into(),
+            _ if reply.malformed => "malformed".into(),
+            (_, Some(call)) => call["op"].clone(),
+            _ => json!("reply"),
+        };
+        Ok(
+            json!({"action": action, "calls": all, "text": reply.text, "written": self.text(&b.model.words[b.start..])?, "words": b.model.words, "read": b.model.read,
+            "applied": b.applied(), "state": store.show(), "stopped": b.ended.unwrap_or(if b.paused.is_some() { "breakpoint" } else if b.start > 0 && b.start == b.model.words.len() { "the tool has answered" } else { "limit" }), "paused": b.paused, "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds}),
+        )
+    }
+
+    /// The calls of this turn, played on the tasks as they stood before it.
+    fn calls(&self, b: &Branch<'m>) -> Result<(Vec<Value>, Store, Reply)> {
         let t = self.trace()?;
-        let mut words = t.output[..self.here()?.offset].to_vec();
-        words.extend(&b.model.words);
-        let whole = self.text(&words)?;
+        let whole = self.text(&self.turn(b)?)?;
         let reply = parse(
             whole
                 .trim_end_matches("<|im_end|>")
                 .trim_end_matches("<|endoftext|>"),
             &store::schema(t.names),
         );
-        let mut store = t.store.clone();
+        let mut store = b.store.clone();
         let mut calls = Vec::new();
         if b.ended == Some("action") || b.ended == Some("answer") {
             for call in reply.calls.iter().filter(|_| !reply.malformed) {
@@ -599,29 +710,28 @@ impl<'m> Socrates<'m> {
                 calls.push(json!({"op": op, "args": call.arguments, "receipt": receipt, "ok": ok, "changed": store.show() != before}));
             }
         }
-        let action = match (b.ended, calls.first()) {
-            (None, _) => "unfinished".into(),
-            (Some("too long"), _) => "too long".into(),
-            _ if reply.malformed => "malformed".into(),
-            (_, Some(call)) => call["op"].clone(),
-            _ => json!("reply"),
-        };
-        Ok(
-            json!({"action": action, "calls": calls, "text": reply.text, "written": self.text(&b.model.words)?, "words": b.model.words, "read": b.model.read,
-            "applied": b.applied(), "state": store.show(), "stopped": b.ended.unwrap_or(if b.paused.is_some() { "breakpoint" } else { "limit" }), "paused": b.paused, "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds}),
-        )
+        Ok((calls, store, reply))
     }
 
     fn compare(&mut self) -> Result<Value> {
+        let turns;
         let (length, ended) = {
             let b = self.branch.as_ref().ok_or("run something first")?;
+            if b.start > 0 && b.ended.is_none() {
+                return Err("after the first action only finished turns can be compared".into());
+            }
+            turns = b.turns;
             (b.model.words.len(), b.ended.is_some())
         };
         // A finished branch is compared with a finished one, a stopped one with as many words.
-        let limit = if ended { MOST } else { length };
+        let limit = if ended { MOST + turns } else { length };
         if self.stock.as_ref().is_none_or(|(l, _)| *l != limit) {
             let mut b = self.fresh(&[])?;
-            self.go(&mut b, limit, &[])?;
+            if ended {
+                self.all(&mut b, turns + 1, &[])?;
+            } else {
+                self.go(&mut b, limit, &[])?;
+            }
             self.stock = Some((limit, b));
         }
         let (Some(b), Some((_, s))) = (&self.branch, &self.stock) else {
@@ -810,4 +920,54 @@ pub fn replayed(run: &Value) -> Result<Value> {
         }
     }
     Ok(json!({"calls": calls, "same": true}))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{answer, Value};
+    use sage::{Model, Token};
+
+    /// The next turn of a recorded run must begin with the words that are made here.
+    #[test]
+    #[ignore = "requires SAGE_TEST_MODEL (only its words) and SOCRATES_TRACES"]
+    fn a_tools_answer_is_given_as_the_server_gave_it() {
+        let var = |k: &str| std::env::var(k).unwrap();
+        let model = Model::load(var("SAGE_TEST_MODEL").as_ref(), 0).unwrap();
+        let (mut same, mut other) = (0, 0);
+        for entry in std::fs::read_dir(var("SOCRATES_TRACES")).unwrap() {
+            let run: Value =
+                serde_json::from_str(&std::fs::read_to_string(entry.unwrap().path()).unwrap())
+                    .unwrap();
+            for pair in run["turns"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .collect::<Vec<_>>()
+                .windows(2)
+            {
+                let ids = |t: &Value, k: &str| {
+                    serde_json::from_value::<Vec<Token>>(t[k].clone()).unwrap()
+                };
+                let receipts: Vec<&str> = pair[0]["events"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .filter_map(|e| e["receipt"].as_str())
+                    .collect();
+                let want = ids(pair[1], "prompt_ids");
+                let made = model.tokenize(&answer(&receipts), false, true).unwrap();
+                assert!(want.ends_with(&made), "{} {receipts:?}", run["case"]);
+                let mut all = [ids(pair[0], "prompt_ids"), ids(pair[0], "output_ids")].concat();
+                all.pop();
+                all.extend(made);
+                if all == want {
+                    same += 1
+                } else {
+                    other += 1
+                }
+            }
+        }
+        println!("{same} turns the same, {other} with other words before the end of the call");
+        assert!(same > 20 * other);
+    }
 }

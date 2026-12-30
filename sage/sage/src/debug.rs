@@ -299,6 +299,29 @@ impl<'m> Port<'m> {
         Ok(hit)
     }
 
+    /// Words from outside, such as a tool's answer, read at once and without changes. The last stays unread, as at a checkpoint.
+    /// A change that was planned for more words goes on after them.
+    pub fn append(&mut self, b: &mut Branch<'m>, words: &[Token]) -> Result<()> {
+        let Some((&last, rest)) = words.split_last() else {
+            return Ok(());
+        };
+        self.session.restore(&b.at.save)?;
+        self.session.advance(&[&[b.at.next], rest].concat())?;
+        b.at = Checkpoint {
+            save: self.session.snapshot()?,
+            next: last,
+        };
+        for p in b.planned.iter_mut().filter(|p| p.until > b.read) {
+            (p.from, p.until) = (
+                p.from.max(b.read) + words.len(),
+                p.until.saturating_add(words.len()),
+            );
+        }
+        b.read += words.len();
+        b.words.extend(words);
+        Ok(())
+    }
+
     /// Reads one word with the changes that are due.
     fn step(
         &mut self,

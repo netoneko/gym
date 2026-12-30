@@ -347,6 +347,27 @@ fn branches_go_on_alike_and_only_changes_part_them() {
     let mut again = probe.branch(&at);
     probe.go(&mut again, 12, greedy).unwrap();
     assert_eq!(again.words, stock.words);
+    // Words from outside: the same as if they had been in the text, and a change goes on after them.
+    let given = model.tokenize(" and then", false, false).unwrap();
+    let whole = [&text[..], &stock.words[..3], &given[..]].concat();
+    let there = probe.checkpoint(&whole).unwrap();
+    let mut told = probe.branch(&there);
+    probe.go(&mut told, 5, greedy).unwrap();
+    let mut b = probe.branch(&at);
+    b.plan(place.clone(), Change::Scale(9, 1.), 5).unwrap();
+    probe.go(&mut b, 3, greedy).unwrap();
+    probe.append(&mut b, &given).unwrap();
+    assert_eq!(b.at().next(), given[given.len() - 1]);
+    probe.go(&mut b, 5, greedy).unwrap();
+    assert_eq!(
+        b.words,
+        [&stock.words[..3], &given[..], &told.words[..]].concat()
+    );
+    let n = given.len();
+    assert_eq!(
+        b.made.iter().map(|m| m.word).collect::<Vec<_>>(),
+        [0, 1, 2, 3 + n, 4 + n]
+    );
     // A stop: before the word that makes the value, once, and nothing is lost by it.
     let one = probe.place("l_out-5", 7, 1).unwrap();
     let mut slow = probe.branch(&at);

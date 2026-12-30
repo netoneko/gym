@@ -36,6 +36,10 @@ pub enum Command {
     /// One by its number, or all.
     Unbreak(Option<usize>),
     Run(usize),
+    /// Through all actions, to an answer.
+    RunAll,
+    /// Hands the tool's answer over; the branch then stands at the end of the new prompt.
+    Next,
     Reset,
     Compare,
     Show,
@@ -168,6 +172,8 @@ break odds < 0.6               stop where the best next word has less chance tha
 break text TEXT                stop as soon as this is written
 break thinking_close           or tool_marker
 run [N]                        go on to the first complete action, or N words; again to continue
+next                           after an action: give the tool's answer; then inspect, set or run
+run all                        through all actions to the final answer, at most 12
 reset                          drop all changes, back to the point
 compare                        this branch against the same one without changes
 show                           the path as a listing
@@ -268,6 +274,8 @@ impl Command {
             ("seed", ["greedy"]) => Self::Seed(None),
             ("seed", [n]) => Self::Seed(Some(n.parse().map_err(|_| format!("{n} is no seed"))?)),
             ("run", []) => Self::Run(MOST),
+            ("run", ["all"]) => Self::RunAll,
+            ("next", []) => Self::Next,
             ("run", [n]) => {
                 let n = number(n)?;
                 if !(1..=MOST).contains(&n) {

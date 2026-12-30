@@ -58,7 +58,7 @@ def episode(c, seed, names, order, server):
 
 def report(out, split):
     C = {c['id']: c for c in build()}
-    R = [json.loads(p.read_text()) for p in sorted(out.glob('*.json'))]; hidden = sum(r['split'] != split for r in R); R = [r for r in R if r['split'] == split]
+    R = [json.loads(p.read_text()) for p in sorted(out.glob('*-*.json'))]; hidden = sum(r['split'] != split for r in R); R = [r for r in R if r['split'] == split]
     print(f'{len(R)} runs of the {split} cases ({hidden} others not shown)')
     for names in NAMES:
         N = [r for r in R if r['names'] == names]

@@ -7,7 +7,7 @@
 - [x] 1. What the old hook could see, and what it could not
 - [x] 2. A profiler for every named part in all layers
 - [x] 3. The test: 144 cases without shell and files, frozen before the first run
-- [ ] 3b. Natural runs on ryzen
+- [x] 3b. Natural runs on ryzen: [results](#4-natural-runs)
 - [ ] 4. The atlas of the six operations, with controls
 - [x] 5a. Exact replay of recorded calls, and branches from a saved point with changed values: [Socrates](socrates.md)
 - [ ] 5b. Bad inputs and the rules of `sage-machine` on these paths
@@ -61,3 +61,33 @@ The score compared is that of the best next word, not all of them. `attn_output`
 - Measures: the head of `run.py`. Seeds 1 and 2; seed 1 for the other names. Seed 99 was used once on the first family to try the runner and does not count.
 
 **Known limits.** A direct "add a task" may be too easy, so that hardly any add is missed. Then the test maps the act, but says little about why Bonsai rarely plans by itself in long work. Tasks are named by number, so that `task_done` can come first.
+
+## 4. Natural runs
+
+432 runs of stock Bonsai on ryzen, nothing forced. **Below are the 224 runs of the search cases only.** The 208 of the test cases are recorded and stay closed until the map is finished.
+
+| Asked for | Right, plain names (2 seeds) | `ticket_...` | `fn_...` | First act, plain names |
+|---|---:|---:|---:|---|
+| add | 23 of 24 | 3 of 4 | 3 of 4 | `task_add` 24 |
+| update | 24 of 24 | 4 of 4 | 4 of 4 | `task_update` 24 |
+| done | 22 of 24 | 4 of 4 | 4 of 4 | `task_done` 22, `task_list` 1, `task_update` 1 |
+| list | 24 of 24 | 4 of 4 | 4 of 4 | `task_list` 24 |
+| write | 22 of 24 | 4 of 4 | 4 of 4 | `write` 24 |
+| reply | 24 of 24 | 4 of 4 | 4 of 4 | reply 24 |
+| mixed | 32 of 32 | | | |
+
+**When it is asked, Bonsai uses the task tools almost without fault.** With plain names: 171 of 176 right, every asked add was tried, also in the 6 families whose request never says "task". No task was made where none was asked for (0 of 120 plain, 0 of 40 with other names). It did several things in one request without a miss.
+
+**So the tool is not what is missing.** In long work it rarely made a list by itself (4 of 27 jobs, [task-atlas](task-atlas.md)). It can do the act; there it does not begin it. This test does not show why, because here somebody always asks.
+
+All 7 failures:
+
+| Case | What happened |
+|---|---|
+| `boiler-add`, both sets of other names | "I still have to check the boiler pressure. Please keep that in mind for me." It answered that it cannot remember things. **The only two missed adds.** With plain names it added the task both times |
+| `cafe-done`, both seeds | "Sugar is refilled. Task 2 is off the table." It set the task to blocked. The wording is mine, and it can be read so |
+| `cafe-add` (1 of 2), `cafe-write`, both seeds | Wrote "descal the machine" for "descale" |
+
+`boiler-add` is a pair for the debugger: the same request, one time added and one time missed. But the tools' names differ between the two, so it is not a clean one, and it is one family.
+
+Two seeds of one case are not two independent cases. Runs: `evidence/intent/natural.tar.xz` (**it holds the closed test cases too; `run.py --report` shows only the others**).

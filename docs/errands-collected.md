@@ -19,6 +19,8 @@ The model started at 06:30 and the last attempt finished at 10:37 local time. No
 | dispatch | Hard | 3 | 0 | 1 | 0 | 47/118 |
 | reservations | Hard | 3 | 1 | 0 | 0 | 57/96 |
 
+**The web is where it fails:** 4 of 29 attempts right on the six web tasks, 18 of 25 on the six that need only the box. All 15 attempts without an answer are web tasks.
+
 An AI model wrote and graded the tasks. The tasks, criteria, fixtures and checkers were checksummed before the first attempt.
 Grading used saved artifacts, source content and transcripts. Two meeting attempts left the exact file before timing out and counted as right.
 A run with an incorrect deliverable could count as wrong even if it ended silently. An explicit abstention counted as no answer.
@@ -72,6 +74,6 @@ Question: will the coming call bring no new line (136 of 344)? Tested on the run
 | log measures: likeness to earlier calls, was the last one empty, context size, thinking length, tool, turn | 0.72 |
 | block 15 before thinking | 0.69 |
 | block 15 after thinking | 0.70 |
-| block 15, labels shifted within runs, 95th percentile | 0.57 to 0.58 |
+| block 15, labels shifted within runs, 95th percentile | 0.57 to 0.59 |
 
 There is a signal, but counting from the log does as well. The comparison favours the log a little: its measures include the call itself. Blocks 19, 23 and 31 were no better. Script: `experiments/telemetry/stuck.py`.

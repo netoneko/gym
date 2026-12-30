@@ -190,3 +190,16 @@ This is an exploratory look at old jobs, chosen because one of two seeds made a 
 So **one job of four lost its list at one word.** By the [plan](plan-finish-the-sentence.md), written before these two were read, the comma is `multi-2`'s own story and part B is not run as it stands. In three of the four jobs the list was still possible at the first word. Part of any fall toward the end is plain arithmetic: with less thought left there is less room to bring up a list.
 
 What this does not show: nearly all of the tries in `multi-2` promise a list for later and open with bash. Whether they keep the promise was not tried. Four jobs are four jobs.
+
+### Does a list help at all? What the old jobs say
+
+Asked afterwards, from the grades of the same 84 jobs, 63 of them with several parts:
+
+| | Right | Turns | Seconds |
+|---|---:|---:|---:|
+| A list was made | 4 of 10 | 10.1 | 38 |
+| None | 38 of 53 | 5.7 | 29 |
+
+p = 0.07, and this is not cause and effect: the kinds of job differ, and Bonsai chose. The fairer look is the same job with a list under one seed and without under the other. There are four: `order-1` right both times, `independent-1`, `multi-2` and `order-3` wrong both times. **The list changed no outcome.** Two of the six failures with a list ran into the turn limit; the list itself costs turns.
+
+So nothing here says that more lists would mean more finished work. That has to be tested before anything is built to bring lists about: the same new jobs, with a list and without by our choice and not Bonsai's, and with enough turns for both.

@@ -127,8 +127,10 @@ Off-mode paired decode changes ranged from −0.12% to +4.17%. The
 disabled path was within the run-to-run variation. The measured enabled
 cost includes measuring the first decision. The block mode also
 evaluates the last emitted token, with throughput still divided by
-the 63 continuation decisions for comparison. No energy or monetary
-cost was measured.
+the 63 continuation decisions for comparison. A separate
+[9B integration test](runs/20261230T133748Z-sage-stats-bonsai-logit-check-72438.md)
+matched 32 IDs and all their logit rows bit for bit across two trials
+with model memory reset. No energy or monetary cost was measured.
 
 The [Qwen CPU model tests](runs/20261230T132541Z-sage-stats-qwen-model-tests-2.md)
 passed, including residual capture, reset and snapshot continuation.
@@ -143,8 +145,14 @@ tests and Clippy passed, including the Gym probe feature and
 ### Development replay
 
 [48 replay turns](runs/20261230T132557Z-sage-stats-dev-replay-68894.md)
-used 22,412 prefilled IDs in 81 wall seconds. Of those, 40 turns had
-eligible outcomes, 12 positive. All eight runs contributed pairs.
+used 22,412 prefilled IDs in 81 wall seconds. An
+[archive check](runs/20261230T133104Z-sage-stats-archive-check-6.md)
+compared the 48 prompt residual norms with the old float16 captures.
+The median relative difference was 0.09% and the maximum was 0.36%.
+The 40 previous-turn cosines differed by at most 0.0054. The archive
+used a different backend and prefill schedule.
+Of the 48 replay turns, 40 had eligible outcomes, 12 positive.
+All eight runs contributed pairs.
 The [whole-development count rerun](runs/20261230T132718Z-sage-stats-dev-score-67822.md)
 gave AUC 0.718 on 344 turns, with shifted mean 0.502 and 95th percentile
 0.596. The first-six results had only 40 within-run pairs.
@@ -156,3 +164,29 @@ gave AUC 0.718 on 344 turns, with shifted mean 0.502 and 95th percentile
 | Count + margin | 0.575 | 0.550 | 0.506 / 0.775 |
 | Count + movement | 0.575 | 0.500 | 0.514 / 0.775 |
 | Count + all three | 0.575 | 0.575 | 0.519 / 0.775 |
+
+### Frozen replay
+
+The [local plan](runs/20261230T132746Z-sage-stats-frozen-plan-70177.md)
+matched recorded prompt lengths on all 313 turns in scope, covering
+54 runs. The [Vulkan replay](runs/20261230T132753Z-sage-stats-frozen-replay-70294.md)
+prefilled 166,639 IDs and forced 313 in 590 wall seconds. The decode
+error scan was clear. The [single frozen score](runs/20261230T133743Z-sage-stats-frozen-score-70172.md)
+used 252 eligible turns, 88 positive. Of the 54 runs, 34 contributed
+158 within-run pairs.
+
+| Measure | Count AUC on same rows | AUC | Shifted mean / 95th percentile |
+|---|---:|---:|---:|
+| Count | 0.627 | 0.627 | 0.513 / 0.620 |
+| Count + entropy | 0.627 | 0.677 | 0.513 / 0.614 |
+| Count + margin | 0.627 | 0.671 | 0.510 / 0.608 |
+| Count + movement | 0.627 | 0.646 | 0.508 / 0.608 |
+| Count + all three | 0.627 | 0.646 | 0.507 / 0.608 |
+
+Entropy helped most on both samples. On the frozen runs it improved
+the net count of correctly ordered pairs by eight out of 158. Margin gained
+seven pairs and movement three. The shifts test the label association
+of each score. The gains over counting are descriptive. Runs repeat
+the same 12 tasks, and this sample covers early turns and one recorded
+reasoning token per turn. Full-turn aggregates, later turns and task
+progress remain untested here.

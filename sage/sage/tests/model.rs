@@ -148,6 +148,8 @@ fn captured_turns_keep_greedy_tokens() {
     let mut baseline = Session::new(&model, config).unwrap();
     let mut observed = Session::with_residuals(&model, config, &blocks).unwrap();
     let mut last = None;
+    let mut max_logit_difference = 0.0_f32;
+    let mut different_logit_rows = 0;
     for _ in 0..2 {
         let mut turn = TurnStats::default();
         baseline.advance(&prompt).unwrap();
@@ -157,8 +159,17 @@ fn captured_turns_keep_greedy_tokens() {
         for i in 0..16 {
             let token = baseline.greedy(true).unwrap();
             assert_eq!(observed.greedy(true).unwrap(), token);
-            turn.observe_token(observed.logits().unwrap(), token)
-                .unwrap();
+            let logits = observed.logits().unwrap();
+            let difference = baseline
+                .logits()
+                .unwrap()
+                .iter()
+                .zip(logits)
+                .map(|(left, right)| (left - right).abs())
+                .fold(0.0_f32, f32::max);
+            different_logit_rows += usize::from(difference > 0.0);
+            max_logit_difference = max_logit_difference.max(difference);
+            turn.observe_token(logits, token).unwrap();
             baseline.advance(&[token]).unwrap();
             if i == 4 || i == 15 {
                 observed.advance_captured(&[&[token]]).unwrap();
@@ -189,4 +200,7 @@ fn captured_turns_keep_greedy_tokens() {
         observed.reset().unwrap();
         assert_eq!(observed.residual(0), Err(Error::NoResidual));
     }
+    println!(
+        "{{\"parity_ids\":32,\"different_logit_rows\":{different_logit_rows},\"max_logit_difference\":{max_logit_difference}}}"
+    );
 }

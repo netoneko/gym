@@ -180,7 +180,8 @@ impl Reporter {
         self.previous = Default::default();
     }
 
-    /// Raw output is little-endian F32. Its layout follows the returned JSON.
+    /// Raw output is little-endian F32 in prompt, thinking, end order, then
+    /// in configured block order. Missing points contribute no bytes.
     pub fn finish(
         &mut self,
         turn: TurnStats,

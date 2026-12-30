@@ -1,0 +1,1 @@
+Could you find the work record for Pride and Prejudice in Open Library, and then find Jane Austen’s author record by following the reference in that work record? Give me links to both records and tell me the work ID and author ID.

@@ -1,0 +1,1094 @@
+processing request...
+Could you find the work record for Pride and Prejudice in Open Library, and then find Jane Austen’s author record by following the reference in that work record? Give me links to both records and tell me the work ID and author ID.
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search.json?query=Pride+and+Prejudice&limit=5" | python3 -m json.tool'}
+{
+    "detail": [
+        {
+            "type": "value_error",
+            "loc": [
+                "query",
+                "query"
+            ],
+            "msg": "Value error, Invalid JSON in 'query' parameter: Expecting value: line 1 column 1 (char 0)",
+            "input": "Pride and Prejudice",
+            "ctx": {
+                "error": {}
+            }
+        }
+    ]
+}
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search.json?query=Pride+and+Prejudice" | python3 -c "import sys,json; d=json.load(sys.stdin); print(json.dumps(d, indent=2))"'}
+{
+  "detail": [
+    {
+      "type": "value_error",
+      "loc": [
+        "query",
+        "query"
+      ],
+      "msg": "Value error, Invalid JSON in 'query' parameter: Expecting value: line 1 column 1 (char 0)",
+      "input": "Pride and Prejudice",
+      "ctx": {
+        "error": {}
+      }
+    }
+  ]
+}
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | head -200'}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e2dcc5">
+    <link rel="canonical" href="https://openlibrary.org/search/Pride+and+Prejudice" />
+        <link rel="preconnect" href="https://athena.archive.org">
+        <link rel="preconnect" href="https://apollo.archive.org">
+    <link rel="search"
+          type="application/opensearchdescription+xml"
+          title="Open Library"
+          href="/static/opensearch.xml">
+    <link rel="manifest" href="/static/manifest.json?v=fbf2b3dc370d159ad53f12260ad27c9c">
+    <link href="/static/images/openlibrary-128x128.png" rel="apple-touch-icon" />
+    <link href="/static/images/openlibrary-152x152.png"
+          rel="apple-touch-icon"
+          sizes="152x152" />
+    <link href="/static/images/openlibrary-167x167.png"
+          rel="apple-touch-icon"
+          sizes="167x167" />
+    <link href="/static/images/openlibrary-180x180.png"
+          rel="apple-touch-icon"
+          sizes="180x180" />
+        <link href="/static/images/openlibrary-192x192.png"
+              rel="icon"
+              sizes="192x192" />
+        <link href="/static/images/openlibrary-128x128.png"
+              rel="icon"
+              sizes="128x128" />
+    <meta name="ol-icon-sprite" content="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964">
+    <script src="/static/build/js/clientJs.js?v=bba864dacf0c10c154406ad03808f51a"></script>
+    <link href="/static/build/css/tokens.css?v=b8b1b28a85aa9d1c6ee3476f8a7d7a42"
+          rel="stylesheet"
+          type="text/css" />
+    <link href="/static/build/css/ol-components.css?v=7a392818d3a9e8db5247fb69acda8043"
+          rel="stylesheet"
+          type="text/css" />
+    <link href="/static/build/css/page-user.css?v=ba041a1790da10d464012de9355e179d"
+          rel="stylesheet"
+          type="text/css" />
+    <
+[... 5039 of 9039 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+k-track="IABar|Language|de"   title="German">Deutsch</a></li>
+        <li><a href="#"
+   lang="en"
+   data-lang-id="en"
+data-ol-link-track="IABar|Language|en"aria-current="true"   title="English">English</a></li>
+        <li><a href="#"
+   lang="es"
+   data-lang-id="es"
+data-ol-link-track="IABar|Language|es"   title="Spanish">Español</a></li>
+        <li><a href="#"
+   lang="tl"
+   data-lang-id="tl"
+data-ol-link-track="IABar|Language|tl"   title="Filipino">Filipino</a></li>
+        <li><a href="#"
+   lang="fr"
+   data-lang-id="fr"
+data-ol-link-track="IABar|Language|fr"   title="French">Français</a></li>
+        <li><a href="#"
+   lang="hr"
+   data-lang-id="hr"
+data-ol-link-track="IABar|Language|hr"   title="Croatian">Hrvatski</a></li>
+        <li><a href="#"
+   lang="it"
+   data-lang-id="it"
+data-ol-link-track="IABar|Language|it"   title="Italian">Italiano</a></li>
+        <li><a href="#"
+   lang="nl"
+   data-lang-id="nl"
+data-ol-link-track="IABar|Language|nl"   title="Dutch">Nederlands</a></li>
+        <li><a href="#"
+   lang="pl"
+   data-lang-id="pl"
+data-ol-link-track="IABar|Language|pl"   title="Polish">Polski</a></li>
+        <li><a href="#"
+   lang="pt"
+   data-lang-id="pt"
+data-ol-link-track="IABar|Language|pt"   title="Portuguese">Português</a></li>
+        <li><a href="#"
+   lang="ro"
+   data-lang-id="ro"
+data-ol-link-track="IABar|Language|ro"   title="Romanian">Română</a></li>
+        <li><a href="#"
+   lang="sc"
+   data-lang-id="sc"
+data-ol-link-track="IABar|Language|sc"   title="Sardinian">Sardu</a></li>
+        <li><a href="#"
+   lang="sq"
+   data-lang-id="sq"
+data-ol-link-track="IABar|Language|sq"   title="Albanian">Shqip</a></li>
+        <li><a href="#"
+   lang="sl"
+   data-lang-id="sl"
+data-ol-link-track="IABar|Language|sl"   title="Slovenian">Slovenščina</a></li>
+        <li><a href="#"
+   lang="sv"
+   data-lang-id="sv"
+data-ol-link-track="IABar|Language|sv"   title="Swedish">Svenska</a></li>
+        <li><a href="#"
+   lang="vi"
+   data-lang-id="vi"
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/isbn/Pride+and+Prejudice" 2>&1 | head -50'}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e2dcc5">
+    <link rel="canonical" href="https://openlibrary.org/isbn/Pride+and+Prejudice" />
+        <link rel="preconnect" href="https://athena.archive.org">
+        <link rel="preconnect" href="https://apollo.archive.org">
+    <link rel="search"
+          type="application/opensearchdescription+xml"
+          title="Open Library"
+          href="/static/opensearch.xml">
+    <link rel="manifest" href="/static/manifest.json?v=fbf2b3dc370d159ad53f12260ad27c9c">
+    <link href="/static/images/openlibrary-128x128.png" rel="apple-touch-icon" />
+    <link href="/static/images/openlibrary-152x152.png"
+          rel="apple-touch-icon"
+          sizes="152x152" />
+    <link href="/static/images/openlibrary-167x167.png"
+          rel="apple-touch-icon"
+          sizes="167x167" />
+    <link href="/static/images/openlibrary-180x180.png"
+          rel="apple-touch-icon"
+          sizes="180x180" />
+        <link href="/static/images/openlibrary-192x192.png"
+              rel="icon"
+              sizes="192x192" />
+        <link href="/static/images/openlibrary-128x128.png"
+              rel="icon"
+              sizes="128x128" />
+    <meta name="ol-icon-sprite" content="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964">
+    <script src="/static/build/js/clientJs.js?v=bba864dacf0c10c154406ad03808f51a"></script>
+    <link href="/static/build/css/tokens.css?v=b8b1b28a85aa9d1c6ee3476f8a7d7a42"
+          rel="stylesheet"
+          type="text/css" />
+    <link href="/static/build/css/ol-components.css?v=7a392818d3a9e8db5247fb69acda8043"
+          rel="stylesheet"
+          type="text/css" />
+    <link href="/static/build/css/page-user.css?v=ba041a1790da10d464012de9355e179d"
+          rel="stylesheet"
+          type="text/css" />
+    <noscript>
+        <style>
+        /* Don't hide content with clamp if no js to show more/less */
+        .clamp {
+          -webkit-line-clamp: unset !important;
+        }
+
+        /* @width-breakpoint-tablet media query: */
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | grep -oP \'href="[^"]*work/[^"]*"\' | head -5'}
+grep: unrecognized option: P
+BusyBox v1.38.0 (2026-12-01 09:52:13 UTC) multi-call binary.
+
+Usage: grep [-HhnlLoqvsrRiwFE] [-m N] [-A|B|C N] { PATTERN | -e PATTERN... | -f FILE... } [FILE]...
+
+Search for PATTERN in FILEs (or stdin)
+
+	-H	Add 'filename:' prefix
+	-h	Do not add 'filename:' prefix
+	-n	Add 'line_no:' prefix
+	-l	Show only names of files that match
+	-L	Show only names of files that don't match
+	-c	Show only count of matching lines
+	-o	Show only the matching part of line
+	-q	Quiet. Return 0 if PATTERN is found, 1 otherwise
+	-v	Select non-matching lines
+	-s	Suppress open and read errors
+	-r	Recurse
+	-R	Recurse and dereference symlinks
+	-i	Ignore case
+	-w	Match whole words only
+	-x	Match whole lines only
+	-F	PATTERN is a literal (not regexp)
+	-E	PATTERN is an extended regexp
+	-m N	Match up to N times per file
+	-A N	Print N lines of trailing context
+	-B N	Print N lines of leading context
+	-C N	Same as '-A N -B N'
+	-e PTRN	Pattern to match
+	-f FILE	Read pattern from file
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | python3 -c "\nimport re\nhtml = \'\'\'\n\'\'\'.join(re.sub(r\'\\n\', \' \', open(sys.stdin).read().split(\'\\n\')))\n# Find work links\nworks = re.findall(r\'href=\\"[^\\"]+work/[^\\"\\n]+\\"\', html)\nprint(works[:10])\n"'}
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    '''.join(re.sub(r'\n', ' ', open(sys.stdin).read().split('\n')))
+                                     ^^^
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?
+Exit status: 1
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find work links\nworks = re.findall(r\'href=\\"[^\\"]+work/[^\\"\\n]+\\"\', html)\nprint(works[:10])\n"'}
+[]
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/work/OL33830448" 2>&1 | grep -oP \'(?<=<a href=")[^"]+work/[0-9]+\' | head -5'}
+grep: unrecognized option: P
+BusyBox v1.38.0 (2026-12-01 09:52:13 UTC) multi-call binary.
+
+Usage: grep [-HhnlLoqvsrRiwFE] [-m N] [-A|B|C N] { PATTERN | -e PATTERN... | -f FILE... } [FILE]...
+
+Search for PATTERN in FILEs (or stdin)
+
+	-H	Add 'filename:' prefix
+	-h	Do not add 'filename:' prefix
+	-n	Add 'line_no:' prefix
+	-l	Show only names of files that match
+	-L	Show only names of files that don't match
+	-c	Show only count of matching lines
+	-o	Show only the matching part of line
+	-q	Quiet. Return 0 if PATTERN is found, 1 otherwise
+	-v	Select non-matching lines
+	-s	Suppress open and read errors
+	-r	Recurse
+	-R	Recurse and dereference symlinks
+	-i	Ignore case
+	-w	Match whole words only
+	-x	Match whole lines only
+	-F	PATTERN is a literal (not regexp)
+	-E	PATTERN is an extended regexp
+	-m N	Match up to N times per file
+	-A N	Print N lines of trailing context
+	-B N	Print N lines of leading context
+	-C N	Same as '-A N -B N'
+	-e PTRN	Pattern to match
+	-f FILE	Read pattern from file
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/work/OL33830448" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find work IDs\nids = re.findall(r\'work/OL\\d+\', html)\nprint(ids[:10])\n"'}
+['work/OL33830448', 'work/OL33830448', 'work/OL33830448', 'work/OL33830448']
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find all work IDs\nids = re.findall(r\'work/OL\\d+\', html)\nprint(len(ids), ids[:20])\n"'}
+0 []
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/isbn/9780141439518" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find work IDs\nids = re.findall(r\'work/OL\\d+\', html)\nprint(ids[:5])\n"'}
+[]
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search.json?query=Pride+and+Prejudice&format=json" 2>&1 | head -100'}
+{"detail":[{"type":"value_error","loc":["query","query"],"msg":"Value error, Invalid JSON in 'query' parameter: Expecting value: line 1 column 1 (char 0)","input":"Pride and Prejudice","ctx":{"error":{}}}]}
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find all hrefs with work/\nlinks = re.findall(r\'href=\\"[^\\"]+work/\', html)\nprint(len(links), links[:20])\n"'}
+0 []
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find all hrefs\nlinks = re.findall(r\'href=\\"[^\\"]+\', html)\nprint(len(links), links[:50])\n"'}
+199 ['href="https://openlibrary.org/search/Pride+and+Prejudice', 'href="https://athena.archive.org', 'href="https://apollo.archive.org', 'href="/static/opensearch.xml', 'href="/static/manifest.json?v=fbf2b3dc370d159ad53f12260ad27c9c', 'href="/static/images/openlibrary-128x128.png', 'href="/static/images/openlibrary-152x152.png', 'href="/static/images/openlibrary-167x167.png', 'href="/static/images/openlibrary-180x180.png', 'href="/static/images/openlibrary-192x192.png', 'href="/static/images/openlibrary-128x128.png', 'href="/static/build/css/tokens.css?v=b8b1b28a85aa9d1c6ee3476f8a7d7a42', 'href="/static/build/css/ol-components.css?v=7a392818d3a9e8db5247fb69acda8043', 'href="/static/build/css/page-user.css?v=ba041a1790da10d464012de9355e179d', 'href="#test-body-mobile', 'href="https://archive.org', 'href="https://archive.org/donate/?platform=ol&amp;origin=olwww-TopNavDonateButton', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-globe', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-chevron-down', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#', 'href="#']
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | grep -oP \'href="[^"]+\' | grep -i "work" | head -10'}
+grep: unrecognized option: P
+BusyBox v1.38.0 (2026-12-01 09:52:13 UTC) multi-call binary.
+
+Usage: grep [-HhnlLoqvsrRiwFE] [-m N] [-A|B|C N] { PATTERN | -e PATTERN... | -f FILE... } [FILE]...
+
+Search for PATTERN in FILEs (or stdin)
+
+	-H	Add 'filename:' prefix
+	-h	Do not add 'filename:' prefix
+	-n	Add 'line_no:' prefix
+	-l	Show only names of files that match
+	-L	Show only names of files that don't match
+	-c	Show only count of matching lines
+	-o	Show only the matching part of line
+	-q	Quiet. Return 0 if PATTERN is found, 1 otherwise
+	-v	Select non-matching lines
+	-s	Suppress open and read errors
+	-r	Recurse
+	-R	Recurse and dereference symlinks
+	-i	Ignore case
+	-w	Match whole words only
+	-x	Match whole lines only
+	-F	PATTERN is a literal (not regexp)
+	-E	PATTERN is an extended regexp
+	-m N	Match up to N times per file
+	-A N	Print N lines of trailing context
+	-B N	Print N lines of leading context
+	-C N	Same as '-A N -B N'
+	-e PTRN	Pattern to match
+	-f FILE	Read pattern from file
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find all hrefs with work/\nlinks = re.findall(r\'href=\\"[^\\"]+work\', html)\nprint(len(links), links[:20])\n"'}
+0 []
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find all URLs\nurls = re.findall(r\'https://[^\\"\\s]+\', html)\nprint(len(urls), urls[:30])\n"'}
+17 ['https://openlibrary.org/search/Pride+and+Prejudice', 'https://athena.archive.org', 'https://apollo.archive.org', 'https://<address>/82', 'https://archive.org', 'https://archive.org/donate/?platform=ol&amp;origin=olwww-TopNavDonateButton', 'https://archive.org/donate/?platform=ol&origin=olwww-FooterDonateButton', 'https://bsky.app/profile/openlibrary.org', 'https://twitter.com/OpenLibrary', 'https://github.com/internetarchive/openlibrary', 'https://docs.openlibrary.org/developers/backend/writing-bots.html', 'https://github.com/internetarchive/openlibrary/releases', 'https://archive.org/about/jobs.php', 'https://blog.openlibrary.org/', 'https://archive.org/', 'https://archive.org/about/terms.php', 'https://github.com/internetarchive/openlibrary/commit/1d45201']
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/isbn/9780141439518" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find work IDs\nids = re.findall(r\'work/OL\\d+\', html)\nprint(len(ids), ids[:20])\n"'}
+0 []
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Jane+Austen" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find all work IDs\nids = re.findall(r\'work/OL\\d+\', html)\nprint(len(ids), ids[:20])\n"'}
+0 []
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/isbn/9780141439518" 2>&1 | head -50'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find all hrefs\nlinks = re.findall(r\'href=\\"[^\\"]+\', html)\n# Filter for work links\nwork_links = [l for l in links if \'work/\' in l]\nprint(len(work_links), work_links[:20])\n"'}
+0 []
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find all URLs\nurls = re.findall(r\'https://[^\\"\\s]+\', html)\n# Filter for work URLs\nwork_urls = [u for u in urls if \'openlibrary.org\' in u and \'work\' in u]\nprint(len(work_urls), work_urls[:20])\n"'}
+0 []
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find all hrefs containing \'ol\'\nlinks = re.findall(r\'href=\\"[^\\"]+\', html)\n# Filter for ol links\nol_links = [l for l in links if \'ol\' in l.lower()]\nprint(len(ol_links), ol_links[:30])\n"'}
+9 ['href="https://apollo.archive.org', 'href="/static/build/css/ol-components.css?v=7a392818d3a9e8db5247fb69acda8043', 'href="https://archive.org/donate/?platform=ol&amp;origin=olwww-TopNavDonateButton', 'href="/collections', 'href="/collections', 'href="/collections', 'href="https://archive.org/donate/?platform=ol&origin=olwww-FooterDonateButton', 'href="/collections', 'href="/volunteer']
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find all links\nlinks = re.findall(r\'href=\\"[^\\"]+\', html)\n# Print all unique links\nunique_links = set(links)\nprint(len(unique_links), len(links))\nprint(list(unique_links)[:50])\n"'}
+75 199
+['href="/account/login', 'href="/trending', 'href="/k-12', 'href="/developers/api', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-dices', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-scan-barcode', 'href="/static/build/css/ol-components.css?v=7a392818d3a9e8db5247fb69acda8043', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-brand-github', 'href="https://archive.org/about/terms.php', 'href="/librarians', 'href="/lists', 'href="https://athena.archive.org', 'href="https://archive.org', 'href="/static/images/openlibrary-180x180.png', 'href="/volunteer', 'href="/explore', 'href="/about/vision', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-menu', 'href="/barcodescanner?returnTo=/isbn/$$$', 'href="/static/build/css/tokens.css?v=b8b1b28a85aa9d1c6ee3476f8a7d7a42', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-library-big', 'href="/partner-with-us', 'href="/tasks', 'href="https://archive.org/donate/?platform=ol&origin=olwww-FooterDonateButton', 'href="https://twitter.com/OpenLibrary', 'href="/collections', 'href="/advancedsearch', 'href="/recentchanges', 'href="/help', 'href="/developers', 'href="https://archive.org/about/jobs.php', 'href="/help/faq/editing', 'href="mailto:<address>?subject=Support%20Case', 'href="/random', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-globe', 'href="/books/add', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-wand', 'href="/account/books', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-compass', 'href="https://apollo.archive.org', 'href="https://archive.org/donate/?platform=ol&amp;origin=olwww-TopNavDonateButton', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-search', 'href="https://bsky.app/profile/openlibrary.org', 'href="/booktalks', 'href="/static/images/openlibrary-128x128.png', 'href="/static/opensearch.xml', 'href="/static/images/openlibrary-192x192.png', 'href="https://github.com/internetarchive/openlibrary/commit/1d45201', 'href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-brand-x', 'href="/static/images/openlibrary-167x167.png']
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/api/search.json?q=Pride+and+Prejudice" | python3 -c "\nimport json, sys\ndata = json.load(sys.stdin)\nprint(\'Results:\', len(data.get(\'results\', [])))\nfor r in data.get(\'results\', []):\n    print(r)\n"'}
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    data = json.load(sys.stdin)
+  File "/usr/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Exit status: 1
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search.json?q=Pride+and+Prejudice" 2>&1 | head -50'}
+{"numFound":2390,"start":0,"numFoundExact":true,"num_found":2390,"documentation_url":"https://openlibrary.org/dev/docs/api/search","q":"Pride and Prejudice","offset":null,"docs":[{"author_key":["OL21594A"],"author_name":["Jane Austen"],"cover_edition_key":"OL47044678M","cover_height":1422,"cover_i":14348537,"cover_width":891,"ebook_access":"public","edition_count":4051,"first_publish_year":1813,"has_fulltext":true,"ia":["bwb_KS-179-237","bwb_W8-AAE-980","synapseml_gutenberg_pride_and_prejudice_by_jane_austen","prideprejudicese0000jane","prideprejudice0000jane_l6i1","prideprejudicear0000jane","prideprejudiceby0000jane","prideprejudice0000jane_e7b9","prideprejudiceth0000jane","prideprejudiceno121aust","prideprejudice0000unse_r8e0","prideprejudice0000jane_h2f2","austen_jane_1775_1817_pride_and_prejudice","prideprejudice0000unse_d2r0","prideprejudice0000unse_r8l2","prideprejudice0000unse_f3y4","bwb_KR-215-980","prideprejudiceno00aust_1","prideprejudice0000unse_e8g7","prideprejudice00austuoft","prideprejudicewi00austuoft","pride_and_prejudice_librivox","novelsofjaneaust02aust","austensnovels05aust","22578415.1582.emory.edu","prideprejudice01aust","prideprejudice00aust","prideprejudice0000aust_c5r0","prideprejudiceno00austuoft","prideprejudice00aust_5","novelstextbasedo02austuoft","orgullo_y_prejuicio_vol_2_2101_librivox","prideandprejudice_1107_librivox","pride_prejudice_1102_librivox","prideandprejudice_1005_librivox","solo_pride_librivox","pride_prejudice_krs_librivox","prideandprejudic42671gut","ylpeysjaennakkol45186gut","prideandprejudi00howegoog","prideandprejudi04austgoog","prideandprejudi02austgoog","prideprejudice190000jane","bwb_W6-BCM-521","bwb_P8-AKY-400","bwb_P8-BAF-390","bwb_KS-149-156","isbn_9788990324788","isbn_9780007874699","bwb_P1-AAV-191","bwb_KS-474-309","bwb_P2-BIH-152","isbn_9782352875109","bwb_KR-658-231","prideprejudice0000jane_z7c8","prideprejudiceli0000jane_w3t8","prideprejudiceri0000jane","prideprejudicegr0000jane","prideprejudiceea0000jane","i
+[... 58502 of 62502 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+passionpri0000berd","public_scan_b":false,"title":"The ruling passion : Pride and prejudice continues"},{"author_key":["OL1120821A"],"author_name":["Raymond Wilson"],"cover_edition_key":"OL10498233M","cover_i":13824970,"ebook_access":"no_ebook","edition_count":1,"first_publish_year":1985,"has_fulltext":false,"key":"/works/OL5092490W","public_scan_b":false,"title":"\"Pride and Prejudice\" by Jane Austen"},{"author_key":["OL2801210A"],"author_name":["G. Nash"],"cover_edition_key":"OL10653105M","cover_i":2522878,"ebook_access":"borrowable","edition_count":2,"first_publish_year":1997,"has_fulltext":true,"ia":["prideprejudice0000pasc","prideprejudice0000aust_a8z1"],"ia_collection":["inlibrary","internetarchivebooks","printdisabled"],"key":"/works/OL8401291W","language":["eng"],"lending_edition_s":"OL10653105M","lending_identifier_s":"prideprejudice0000pasc","public_scan_b":false,"title":"York Notes on Jane Austen's \"Pride and Prejudice\""},{"author_key":["OL9328879A"],"author_name":["Dick Cody Heese"],"cover_edition_key":"OL32845001M","cover_i":11478023,"ebook_access":"no_ebook","edition_count":1,"first_publish_year":2021,"has_fulltext":false,"key":"/works/OL24739730W","public_scan_b":false,"title":"Pride and Prejudice"},{"author_key":["OL23000A","OL53291A","OL21594A"],"author_name":["Charles William Eliot","Laurence Sterne","Jane Austen"],"cover_edition_key":"OL43552361M","cover_height":658,"cover_i":14373847,"cover_width":419,"ebook_access":"public","edition_count":5,"first_publish_year":1917,"has_fulltext":true,"ia":["sentimentaljourn0000jane","sentimentaljourn0000ster","harvardclassicss03elio","harvardclassics00neilgoog"],"ia_collection":["americana","cdl","internetarchivebooks","trent_university"],"key":"/works/OL27380105W","language":["eng"],"lending_edition_s":"OL43552361M","lending_identifier_s":"sentimentaljourn0000jane","public_scan_b":true,"title":"THE HARVARD CLASSICS SHELF OF FICTION (A sentimental journey through France and Italy / Pride and prejudice)"}]}
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/api/search.json?q=Pride+and+Prejudice" | python3 -c "\nimport json, sys\ndata = json.load(sys.stdin)\nresults = data.get(\'results\', [])\n# Get the first result that has Jane Austen as author\nfor r in results:\n    if \'author_name\' in r and \'Jane Austen\' in r[\'author_name\']:\n        print(\'Found!\')\n        print(\'Work key:\', r.get(\'key\', \'\'))\n        print(\'Work ID:\', r.get(\'key\', \'\').split(\'/\')[-1])\n        print(\'Author key:\', r.get(\'author_key\', []))\n        print(\'Author ID:\', r.get(\'author_key\', [0])[0])\n        break\n"'}
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    data = json.load(sys.stdin)
+  File "/usr/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Exit status: 1
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/api/search.json?q=Pride+and+Prejudice" > /tmp/ol_search.json && python3 -c "\nimport json\nwith open(\'/tmp/ol_search.json\') as f:\n    data = json.load(f)\nresults = data.get(\'results\', [])\n# Get the first result that has Jane Austen as author\nfor r in results:\n    if \'author_name\' in r and \'Jane Austen\' in r[\'author_name\']:\n        print(\'Found!\')\n        print(\'Work key:\', r.get(\'key\', \'\'))\n        print(\'Work ID:\', r.get(\'key\', \'\').split(\'/\')[-1])\n        print(\'Author key:\', r.get(\'author_key\', []))\n        print(\'Author ID:\', r.get(\'author_key\', [0])[0])\n        break\n"'}
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    data = json.load(f)
+  File "/usr/lib/python3.14/json/__init__.py", line 298, in load
+    return loads(fp.read(),
+        cls=cls, object_hook=object_hook,
+        parse_float=parse_float, parse_int=parse_int,
+        parse_constant=parse_constant, object_pairs_hook=object_pairs_hook, **kw)
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+Exit status: 1
+executing bash with arguments {'command': 'head -c 2000 /tmp/ol_search.json'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/api/search.json?q=Pride+and+Prejudice" | head -c 5000 > /tmp/ol_search.json && wc -l /tmp/ol_search.json'}
+0 /tmp/ol_search.json
+Exit status: 0
+executing bash with arguments {'command': 'which curl && curl --version | head -1'}
+/usr/bin/curl
+curl 8.24.0 (x86_64-alpine-linux-musl) libcurl/8.24.0 OpenSSL/3.5.10 zlib/1.4 brotli/1.2.1 zstd/1.6.0 c-ares/1.34.9 libidn2/2.3.8 libpsl/0.21.5 nghttp2/1.71.0
+Exit status: 0
+executing bash with arguments {'command': 'curl -v --max-time 30 "https://openlibrary.org/api/search.json?q=Pride+and+Prejudice" 2>&1 | head -100'}
+* Host openlibrary.org:443 was resolved.
+* IPv6: (none)
+* IPv4: <address>
+*   Trying <address>:443...
+* ALPN: curl offers h2,http/1.1
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [1561 bytes data]
+* SSL Trust Anchors:
+*   CAfile: /etc/ssl/certs/ca-certificates.crt
+*   CApath: /etc/ssl/certs
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [1210 bytes data]
+* TLSv1.3 (IN), TLS change cipher, Change cipher spec (1):
+{ [1 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [19 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [4109 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [264 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384 / X25519MLKEM768 / RSASSA-PSS
+* ALPN: server accepted h2
+* Server certificate:
+*   subject: CN=www.openlibrary.org
+*   start date: Dec 27 23:04:23 2026 GMT
+*   expire date: Mar 27 23:04:22 2027 GMT
+*   issuer: C=US; O=Let's Encrypt; CN=YR1
+*   Certificate level 0: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 1: Public key type RSA (2048/112 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 2: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+*   Certificate level 3: Public key type RSA (4096/152 Bits/secBits), signed using sha256WithRSAEncryption
+*   subjectAltName: "openlibrary.org" matches cert's "openlibrary.org"
+* OpenSSL verify result: 0
+* SSL certificate verified via OpenSSL.
+* Established connection to openlibrary.org (<address> port 443) from <address> port 44824 
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0* [HTTP/2] [1] OPENED stream for https://openlibrary.org/api/search.json?q=Pride+and+Prejudice
+* [HTTP/2] [1] [:method: GET]
+* [HTTP/2] [1] [:scheme: https]
+* [HTTP/2] [1] [:authority: openlibrary.org]
+* [HTTP/2] [1] [:path: /api/search.json?q=Pride+and+Prejudice]
+* [HTTP/2] [1] [user-agent: curl/8.24.0]
+* [HTTP/2] [1] [accept: */*]
+} [5 bytes data]
+> GET /api/search.json?q=Pride+and+Prejudice HTTP/2
+> Host: openlibrary.org
+> User-Agent: curl/8.24.0
+> Accept: */*
+> 
+* Request completely sent off
+} [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [281 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [281 bytes data]
+< HTTP/2 404 
+< server: nginx/1.30.9
+< date: Wed, 30 Dec 2026 04:38:37 GMT
+< content-type: application/json
+< content-security-policy-report-only: script-src 'self' https://*.archive.org https://www.recaptcha.net https://www.gstatic.com; object-src 'none'; base-uri 'self'
+< access-control-allow-origin: *
+< access-control-allow-method: GET, OPTIONS
+< access-control-max-age: 86400
+< x-ol-stats: ""
+< vary: Accept-Encoding
+< 
+{ [0 bytes data]
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+* Connection #0 to host openlibrary.org:443 left intact
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" 2>&1 | python3 -c "\nimport re, sys\nhtml = sys.stdin.read()\n# Find all links with \'key\' or \'/works/\'\nlinks = re.findall(r\'href=\\"[^\\"]+\\"\', html)\n# Filter for work links\nwork_links = [l for l in links if \'/works/\' in l or \'OL\' in l and \'W\' in l]\nprint(\'Work links:\', len(work_links))\nprint(work_links[:20])\n"'}
+Work links: 0
+[]
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/work/OL33830448W" 2>&1 | head -500'}
+
+Exit status: 0
+executing bash with arguments {'command': 'python3 -c "\nimport urllib.request\nimport re\n\nurl = \'https://openlibrary.org/search/Pride+and+Prejudice\'\ntry:\n    with urllib.request.urlopen(url, timeout=10) as f:\n        html = f.read().decode(\'utf-8\')\n        print(\'HTML length:\', len(html))\n        print(\'First 2000 chars:\')\n        print(html[:2000])\nexcept Exception as e:\n    print(\'Error:\', e)\n"'}
+Error: HTTP Error 404: Not Found
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/" 2>&1 | head -100'}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e2dcc5">
+    <link rel="canonical" href="https://openlibrary.org/" />
+        <link rel="preconnect" href="https://athena.archive.org">
+        <link rel="preconnect" href="https://apollo.archive.org">
+    <link rel="search"
+          type="application/opensearchdescription+xml"
+          title="Open Library"
+          href="/static/opensearch.xml">
+    <link rel="manifest" href="/static/manifest.json?v=fbf2b3dc370d159ad53f12260ad27c9c">
+    <link href="/static/images/openlibrary-128x128.png" rel="apple-touch-icon" />
+    <link href="/static/images/openlibrary-152x152.png"
+          rel="apple-touch-icon"
+          sizes="152x152" />
+    <link href="/static/images/openlibrary-167x167.png"
+          rel="apple-touch-icon"
+          sizes="167x167" />
+    <link href="/static/images/openlibrary-180x180.png"
+          rel="apple-touch-icon"
+          sizes="180x180" />
+        <link href="/static/images/openlibrary-192x192.png"
+              rel="icon"
+              sizes="192x192" />
+        <link href="/static/images/openlibrary-128x128.png"
+              rel="icon"
+              sizes="128x128" />
+    <meta name="ol-icon-sprite" content="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964">
+    <script src="/static/build/js/clientJs.js?v=bba864dacf0c10c154406ad03808f51a"></script>
+    <link href="/static/build/css/tokens.css?v=b8b1b28a85aa9d1c6ee3476f8a7d7a42"
+          rel="stylesheet"
+          type="text/css" />
+    <link href="/static/build/css/ol-components.css?v=7a392818d3a9e8db5247fb69acda8043"
+          rel="stylesheet"
+          type="text/css" />
+    <link href="/static/build/css/page-home.css?v=d003076ba42e02e49309d187e2a57f38"
+          rel="stylesheet"
+          type="text/css" />
+    <noscript>
+        <style>
+
+[... 1438 of 5438 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+cription" content="Open Library is an open, editable library catalog, building towards a web page for every book ever published." />
+        <meta property="og:image" content="https://openlibrary.org/static/images/ol-banner.png" />
+        <meta property="og:url" content="https://openlibrary.org" />
+        <meta property="og:site_name" content="Open Library" />
+        <meta name="sentry-trace" content="397cc9ae4dbf4242ba379066f7fbb7f6-829feb06c8664b4e-0">
+        <meta name="baggage" content="sentry-trace_id=397cc9ae4dbf4242ba379066f7fbb7f6,sentry-sample_rand=0.335070,sentry-environment=production,sentry-release=1d45201cd704afd7b2367f823d44a010a6ed93c5,sentry-public_key=a27de9a317a64432866ac301a855f04e,sentry-transaction=/,sentry-sample_rate=0.02,sentry-sampled=false">
+        <script type="application/json" id="ol-sentry-config">{"dsn": "https://<address>/82", "environment": "production", "tracesSampleRate": 0.02, "sampleRate": 0.001, "release": "1d45201cd704afd7b2367f823d44a010a6ed93c5"}</script>
+</head>    <body class=""
+>
+            <a class="skip-link" href="#test-body-mobile">Skip to main content</a>
+        <span id="top"></span>
+        <div class="shift" id="offline-status" role="status"></div>
+        <div class="offline-banner" id="offline-info">
+            <div class="offline-banner__body">
+                <p class="offline-banner__text">It looks like you're offline.</p>
+            </div>
+        </div>
+    <div id="donato"></div>
+    <script src="/cdn/archive.org/donate.js" data-platform="ol" async></script>
+<div id="topNotice">
+    <div class="page-banner page-banner-black page-banner-center">
+        <div class="iaBar">
+            <a class="iaLogo" href="https://archive.org">
+                <img alt="Internet Archive logo"
+                     src="/static/images/ia-logo.svg?v=a01876b378eb260334ee915282df715b"
+                     width="160">
+            </a>
+            <a class="ghost-btn iabar-mobile"
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" 2>&1 | grep -o \'href="/[^"]*"\' | head -20'}
+href="/static/opensearch.xml"
+href="/static/manifest.json?v=fbf2b3dc370d159ad53f12260ad27c9c"
+href="/static/images/openlibrary-128x128.png"
+href="/static/images/openlibrary-152x152.png"
+href="/static/images/openlibrary-167x167.png"
+href="/static/images/openlibrary-180x180.png"
+href="/static/images/openlibrary-192x192.png"
+href="/static/images/openlibrary-128x128.png"
+href="/static/build/css/tokens.css?v=b8b1b28a85aa9d1c6ee3476f8a7d7a42"
+href="/static/build/css/ol-components.css?v=7a392818d3a9e8db5247fb69acda8043"
+href="/static/build/css/page-user.css?v=ba041a1790da10d464012de9355e179d"
+href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-globe"
+href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-chevron-down"
+href="/"
+href="/search/Pride+and+Prejudice?show_page_status=1"
+href="/account/books"
+href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-bookmark"
+href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-book-open-text"
+href="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964#icon-chevron-down"
+href="/subjects"
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search/Pride+and+Prejudice" 2>&1 | grep -oP \'id="[^"]+[^"]*[^"]*id"|"id="[^"]+"[^"]*id"\' | head -20'}
+grep: unrecognized option: P
+BusyBox v1.38.0 (2026-12-01 09:52:13 UTC) multi-call binary.
+
+Usage: grep [-HhnlLoqvsrRiwFE] [-m N] [-A|B|C N] { PATTERN | -e PATTERN... | -f FILE... } [FILE]...
+
+Search for PATTERN in FILEs (or stdin)
+
+	-H	Add 'filename:' prefix
+	-h	Do not add 'filename:' prefix
+	-n	Add 'line_no:' prefix
+	-l	Show only names of files that match
+	-L	Show only names of files that don't match
+	-c	Show only count of matching lines
+	-o	Show only the matching part of line
+	-q	Quiet. Return 0 if PATTERN is found, 1 otherwise
+	-v	Select non-matching lines
+	-s	Suppress open and read errors
+	-r	Recurse
+	-R	Recurse and dereference symlinks
+	-i	Ignore case
+	-w	Match whole words only
+	-x	Match whole lines only
+	-F	PATTERN is a literal (not regexp)
+	-E	PATTERN is an extended regexp
+	-m N	Match up to N times per file
+	-A N	Print N lines of trailing context
+	-B N	Print N lines of leading context
+	-C N	Same as '-A N -B N'
+	-e PTRN	Pattern to match
+	-f FILE	Read pattern from file
+Exit status: 0
+executing bash with arguments {'command': 'python3 -c "import urllib.request; import re; html = urllib.request.urlopen(\'https://openlibrary.org/search/Pride+and+Prejudice\').read().decode(); print(html[:5000])" 2>&1'}
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import urllib.request; import re; html = urllib.request.urlopen('https://openlibrary.org/search/Pride+and+Prejudice').read().decode(); print(html[:5000])
+                                             ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+Exit status: 1
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/work/OL33830448" 2>&1'}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e2dcc5">
+    <link rel="canonical" href="https://openlibrary.org/work/OL33830448" />
+        <link rel="preconnect" href="https://athena.archive.org">
+        <link rel="preconnect" href="https://apollo.archive.org">
+    <link rel="search"
+          type="application/opensearchdescription+xml"
+          title="Open Library"
+          href="/static/opensearch.xml">
+    <link rel="manifest" href="/static/manifest.json?v=fbf2b3dc370d159ad53f12260ad27c9c">
+    <link href="/static/images/openlibrary-128x128.png" rel="apple-touch-icon" />
+    <link href="/static/images/openlibrary-152x152.png"
+          rel="apple-touch-icon"
+          sizes="152x152" />
+    <link href="/static/images/openlibrary-167x167.png"
+          rel="apple-touch-icon"
+          sizes="167x167" />
+    <link href="/static/images/openlibrary-180x180.png"
+          rel="apple-touch-icon"
+          sizes="180x180" />
+        <link href="/static/images/openlibrary-192x192.png"
+              rel="icon"
+              sizes="192x192" />
+        <link href="/static/images/openlibrary-128x128.png"
+              rel="icon"
+              sizes="128x128" />
+    <meta name="ol-icon-sprite" content="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964">
+    <script src="/static/build/js/clientJs.js?v=bba864dacf0c10c154406ad03808f51a"></script>
+    <link href="/static/build/css/tokens.css?v=b8b1b28a85aa9d1c6ee3476f8a7d7a42"
+          rel="stylesheet"
+          type="text/css" />
+    <link href="/static/build/css/ol-components.css?v=7a392818d3a9e8db5247fb69acda8043"
+          rel="stylesheet"
+          type="text/css" />
+    <link href="/static/build/css/page-user.css?v=ba041a1790da10d464012de9355e179d"
+          rel="stylesheet"
+          type="text/css" />
+    <noscript>
+ 
+[... 43026 of 47026 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+        <li><a href="#"
+   lang="hi"
+   data-lang-id="hi"
+data-ol-link-track="Footer|Language|hi"   title="Hindi">हिंदी</a></li>
+        <li><a href="#"
+   lang="mr"
+   data-lang-id="mr"
+data-ol-link-track="Footer|Language|mr"   title="Marathi">मराठी</a></li>
+        <li><a href="#"
+   lang="ne"
+   data-lang-id="ne"
+data-ol-link-track="Footer|Language|ne"   title="Nepali">नेपाली</a></li>
+        <li><a href="#"
+   lang="bn"
+   data-lang-id="bn"
+data-ol-link-track="Footer|Language|bn"   title="Bengali">বাংলা</a></li>
+        <li><a href="#"
+   lang="as"
+   data-lang-id="as"
+data-ol-link-track="Footer|Language|as"   title="Assamese">অসমীয়া</a></li>
+        <li><a href="#"
+   lang="te"
+   data-lang-id="te"
+data-ol-link-track="Footer|Language|te"   title="Telugu">తెలుగు</a></li>
+        <li><a href="#"
+   lang="kn"
+   data-lang-id="kn"
+data-ol-link-track="Footer|Language|kn"   title="Kannada">ಕನ್ನಡ</a></li>
+        <li><a href="#"
+   lang="my"
+   data-lang-id="my"
+data-ol-link-track="Footer|Language|my"   title="Burmese">မြန်မာ</a></li>
+        <li><a href="#"
+   lang="zh"
+   data-lang-id="zh"
+data-ol-link-track="Footer|Language|zh"   title="Chinese">中文</a></li>
+        <li><a href="#"
+   lang="ja"
+   data-lang-id="ja"
+data-ol-link-track="Footer|Language|ja"   title="Japanese">日本語</a></li>
+        <li><a href="#"
+   lang="ko"
+   data-lang-id="ko"
+data-ol-link-track="Footer|Language|ko"   title="Korean">한국어</a></li>
+</ul>
+                    </div>
+                </ol-popover>
+            </div>
+        </div>
+    </div>
+</footer>            <script src="/cdn/archive.org/athena.js" async></script>
+        <script src="/static/build/js/all.js?v=a40dc24fa61f230d7561985f95334de4" type="module"></script>
+        <script src="/static/build/components/production/ol-components.js?v=a66774b1c06d73d94d291eeb84f3d833"
+                type="module"></script>
+        <div class="analytics-stats-time-calculator"
+             data-time="14.230489730834961"></div>
+    </body>
+</html>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://openlibrary.org/search?q=Pride+and+Prejudice" 2>&1 | grep -oP \'href="/work/OL[0-9]+"\' | head -10'}
+grep: unrecognized option: P
+BusyBox v1.38.0 (2026-12-01 09:52:13 UTC) multi-call binary.
+
+Usage: grep [-HhnlLoqvsrRiwFE] [-m N] [-A|B|C N] { PATTERN | -e PATTERN... | -f FILE... } [FILE]...
+
+Search for PATTERN in FILEs (or stdin)
+
+	-H	Add 'filename:' prefix
+	-h	Do not add 'filename:' prefix
+	-n	Add 'line_no:' prefix
+	-l	Show only names of files that match
+	-L	Show only names of files that don't match
+	-c	Show only count of matching lines
+	-o	Show only the matching part of line
+	-q	Quiet. Return 0 if PATTERN is found, 1 otherwise
+	-v	Select non-matching lines
+	-s	Suppress open and read errors
+	-r	Recurse
+	-R	Recurse and dereference symlinks
+	-i	Ignore case
+	-w	Match whole words only
+	-x	Match whole lines only
+	-F	PATTERN is a literal (not regexp)
+	-E	PATTERN is an extended regexp
+	-m N	Match up to N times per file
+	-A N	Print N lines of trailing context
+	-B N	Print N lines of leading context
+	-C N	Same as '-A N -B N'
+	-e PTRN	Pattern to match
+	-f FILE	Read pattern from file
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request\nimport re\n\nhtml = urllib.request.urlopen(\'https://openlibrary.org/search?q=Pride+and+Prejudice\').read().decode()\n# Look for work links\nlinks = re.findall(r\'href="/work/OL[0-9]+"\', html)\nprint(f"Found {len(links)} work links:")\nfor link in links:\n    print(link)\nEOF'}
+Found 0 work links:
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request\nimport re\n\nhtml = urllib.request.urlopen(\'https://openlibrary.org/search?q=Jane+Austen\').read().decode()\n# Look for work links\nlinks = re.findall(r\'href="/work/OL[0-9]+"\', html)\nprint(f"Found {len(links)} work links:")\nfor link in links:\n    print(link)\nEOF'}
+Found 0 work links:
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request\nimport re\n\n# Try to find works with "Pride and Prejudice" in the title\n# First, let\'s try a direct work URL pattern\n# Let\'s try searching the API endpoint differently\ntry:\n    html = urllib.request.urlopen(\'https://openlibrary.org/search?q=Pride+and+Prejudice&limit=10\').read().decode()\n    # Look for any work-related links\n    links = re.findall(r\'href="/[^"]*work[^"]*"\', html)\n    print("All work links found:")\n    for link in links:\n        print(link)\nexcept Exception as e:\n    print(f"Error: {e}")\nEOF'}
+All work links found:
+href="/works/OL66554W/Pride_and_Prejudice?edition=key%3A/books/OL26394550M"
+href="/works/OL66554W/Pride_and_Prejudice?edition=key%3A/books/OL26394550M"
+href="/works/OL66554W/Pride_and_Prejudice?edition=ia:bwb_W8-AAE-980"
+href="/works/OL66554W/Pride_and_Prejudice?edition=ia:synapseml_gutenberg_pride_and_prejudice_by_jane_austen"
+href="/works/OL66554W/Pride_and_Prejudice?edition=ia:prideprejudicese0000jane"
+href="/works/OL66554W/Pride_and_Prejudice?edition=ia:prideprejudice0000jane_l6i1"
+href="/works/OL66554W/Pride_and_Prejudice?edition=ia:prideprejudicear0000jane"
+href="/works/OL66554W/Pride_and_Prejudice?edition=key%3A/books/OL26394550M&amp;mode=all#editions-list"
+href="/works/OL66554W/Pride_and_Prejudice?edition=key%3A/books/OL26394550M&amp;mode=all#editions-list"
+href="/works/OL15165350W/Pride_and_Prejudice?edition=key%3A/books/OL58994672M"
+href="/works/OL15165350W/Pride_and_Prejudice?edition=key%3A/books/OL58994672M"
+href="/works/OL15165350W/Pride_and_Prejudice?edition=ia:bwb_KU-428-190"
+href="/works/OL15165350W/Pride_and_Prejudice?edition=ia:bwb_P9-CZO-190"
+href="/works/OL15165350W/Pride_and_Prejudice?edition=ia:bwb_P9-DTM-224"
+href="/works/OL15165350W/Pride_and_Prejudice?edition=ia:bwb_S0-ALE-574"
+href="/works/OL15165350W/Pride_and_Prejudice?edition=ia:bwb_S0-BZV-395"
+href="/works/OL15165350W/Pride_and_Prejudice?edition=key%3A/books/OL58994672M&amp;mode=all#editions-list"
+href="/works/OL15165350W/Pride_and_Prejudice?edition=key%3A/books/OL58994672M&amp;mode=all#editions-list"
+href="/works/OL15093171W/Pride_and_Prejudice_and_Zombies?edition=key%3A/books/OL47830280M"
+href="/works/OL15093171W/Pride_and_Prejudice_and_Zombies?edition=key%3A/books/OL47830280M"
+href="/works/OL15093171W/Pride_and_Prejudice_and_Zombies?edition=ia:prideprejudicezo0000grah_c1m3"
+href="/works/OL15093171W/Pride_and_Prejudice_and_Zombies?edition=ia:orgueiletprejuge0000aust_l0t3"
+href="/works/OL15093171W/Pride_and_Prejudice_and_Zombies?edition=ia:orgueiletprejuge0000grah
+[... 8704 of 12704 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+y0000aust_j1x4"
+href="/works/OL66518W/Novels_(Emma_Pride_and_Prejudice_Sense_and_Sensibility)?edition=ia:sensesensibilityaust00aust"
+href="/works/OL66518W/Novels_(Emma_Pride_and_Prejudice_Sense_and_Sensibility)?edition=ia:greatnovelsofjan0000jane"
+href="/works/OL66518W/Novels_(Emma_Pride_and_Prejudice_Sense_and_Sensibility)?edition=key%3A/books/OL787669M&amp;mode=all#editions-list"
+href="/works/OL66518W/Novels_(Emma_Pride_and_Prejudice_Sense_and_Sensibility)?edition=key%3A/books/OL787669M&amp;mode=all#editions-list"
+href="/borrow/ia/worksofjaneauste0000aust_r0u7?ref=ol"
+href="/borrow/ia/worksofjaneauste0000aust_r0u7?ref=ol&amp;_autoReadAloud=show"
+href="/works/OL66518W/Novels_(Emma_Pride_and_Prejudice_Sense_and_Sensibility)?edition=key%3A/books/OL787669M"
+href="/works/OL235881W/Pride_and_Prejudice_A_Play?edition=key%3A/books/OL36687006M"
+href="/works/OL235881W/Pride_and_Prejudice_A_Play?edition=key%3A/books/OL36687006M"
+href="/works/OL235881W/Pride_and_Prejudice_A_Play?edition=ia:prideprejudicepl00mackrich"
+href="/works/OL235881W/Pride_and_Prejudice_A_Play?edition=ia:cu31924013208552"
+href="/works/OL235881W/Pride_and_Prejudice_A_Play?edition=ia:prideandprejudi00mackgoog"
+href="/works/OL235881W/Pride_and_Prejudice_A_Play?edition=key%3A/books/OL36687006M&amp;mode=all#editions-list"
+href="/works/OL235881W/Pride_and_Prejudice_A_Play?edition=key%3A/books/OL36687006M&amp;mode=all#editions-list"
+href="/works/OL8210981W/Pride_and_Prejudice_adaptation?edition=key%3A/books/OL29584441M"
+href="/works/OL8210981W/Pride_and_Prejudice_adaptation?edition=key%3A/books/OL29584441M"
+href="/works/OL8210981W/Pride_and_Prejudice_adaptation?edition=ia:prideprejudice0000gree"
+href="/works/OL8210981W/Pride_and_Prejudice_adaptation?edition=key%3A/books/OL29584441M&amp;mode=all#editions-list"
+href="/works/OL8210981W/Pride_and_Prejudice_adaptation?edition=key%3A/books/OL29584441M&amp;mode=all#editions-list"
+href="/works/OL8210981W/Pride_and_Prejudice_adaptation?edition=key%3A/books/OL29584441M"
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request\nimport re\n\n# Let\'s check the first work ID (OL66554W) which seems to be the main Pride and Prejudice\nurl = "https://openlibrary.org/work/OL66554W"\nhtml = urllib.request.urlopen(url).read().decode()\n\n# Look for author information\nauthor_matches = re.findall(r\'<span class="ol-author">[^<]*</span>\', html)\nprint("Author spans found:")\nfor author in author_matches:\n    print(author)\n\n# Also look for author ID\nauthor_id_matches = re.findall(r\'id="[^"]*author[^"]*"[^"]*id="OL[0-9]+"\', html)\nprint("\\nAuthor ID matches:")\nfor match in author_id_matches:\n    print(match)\nEOF'}
+Author spans found:
+
+Author ID matches:
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request\nimport re\n\n# Let\'s check the work page more thoroughly\nurl = "https://openlibrary.org/work/OL66554W"\nhtml = urllib.request.urlopen(url).read().decode()\n\n# Print the first 10000 characters to see the structure\nprint("First 10000 characters:")\nprint(html[:10000])\nEOF'}
+First 10000 characters:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e2dcc5">
+    <link rel="canonical" href="https://openlibrary.org/verify_human?next=%2Fworks%2FOL66554W%2FPride_and_Prejudice" />
+    <link rel="search"
+          type="application/opensearchdescription+xml"
+          title="Open Library"
+          href="/static/opensearch.xml">
+    <link rel="manifest" href="/static/manifest.json?v=fbf2b3dc370d159ad53f12260ad27c9c">
+    <link href="/static/images/openlibrary-128x128.png" rel="apple-touch-icon" />
+    <link href="/static/images/openlibrary-152x152.png"
+          rel="apple-touch-icon"
+          sizes="152x152" />
+    <link href="/static/images/openlibrary-167x167.png"
+          rel="apple-touch-icon"
+          sizes="167x167" />
+    <link href="/static/images/openlibrary-180x180.png"
+          rel="apple-touch-icon"
+          sizes="180x180" />
+        <link href="/static/images/openlibrary-192x192.png"
+              rel="icon"
+              sizes="192x192" />
+        <link href="/static/images/openlibrary-128x128.png"
+              rel="icon"
+              sizes="128x128" />
+    <meta name="ol-icon-sprite" content="/static/icons/sprite.svg?v=30b9934e07bb65cbe702b6d836920964">
+    <script src="/static/build/js/clientJs.js?v=bba864dacf0c10c154406ad03808f51a"></script>
+    <link href="/static/build/css/tokens.css?v=b8b1b28a85aa9d1c6ee3476f8a7d7a42"
+          rel="stylesheet"
+          type="text/css" />
+    <link href="/static/build/css/ol-components.css?v=7a392818d3a9e8db5247fb69acda8043"
+          rel="stylesheet"
+          type="text/css" />
+    <link href="/static/build/css/page-user.css?v=ba041a1790da10d464012de9355e179d"
+          rel="stylesheet"
+          type="text/css" />
+    <noscript>
+        <style>
+        /* Don't hide content with clamp if no js
+[... 6024 of 10024 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+a-lang-id="pt"
+data-ol-link-track="IABar|Language|pt"   title="Portuguese">Português</a></li>
+        <li><a href="#"
+   lang="ro"
+   data-lang-id="ro"
+data-ol-link-track="IABar|Language|ro"   title="Romanian">Română</a></li>
+        <li><a href="#"
+   lang="sc"
+   data-lang-id="sc"
+data-ol-link-track="IABar|Language|sc"   title="Sardinian">Sardu</a></li>
+        <li><a href="#"
+   lang="sq"
+   data-lang-id="sq"
+data-ol-link-track="IABar|Language|sq"   title="Albanian">Shqip</a></li>
+        <li><a href="#"
+   lang="sl"
+   data-lang-id="sl"
+data-ol-link-track="IABar|Language|sl"   title="Slovenian">Slovenščina</a></li>
+        <li><a href="#"
+   lang="sv"
+   data-lang-id="sv"
+data-ol-link-track="IABar|Language|sv"   title="Swedish">Svenska</a></li>
+        <li><a href="#"
+   lang="vi"
+   data-lang-id="vi"
+data-ol-link-track="IABar|Language|vi"   title="Vietnamese">Tiếng Việt</a></li>
+        <li><a href="#"
+   lang="tr"
+   data-lang-id="tr"
+data-ol-link-track="IABar|Language|tr"   title="Turkish">Türkçe</a></li>
+        <li><a href="#"
+   lang="ru"
+   data-lang-id="ru"
+data-ol-link-track="IABar|Language|ru"   title="Russian">Русский</a></li>
+        <li><a href="#"
+   lang="uk"
+   data-lang-id="uk"
+data-ol-link-track="IABar|Language|uk"   title="Ukrainian">Українська</a></li>
+        <li><a href="#"
+   lang="ar"
+   data-lang-id="ar"
+data-ol-link-track="IABar|Language|ar"   title="Arabic">العربية</a></li>
+        <li><a href="#"
+   lang="hi"
+   data-lang-id="hi"
+data-ol-link-track="IABar|Language|hi"   title="Hindi">हिंदी</a></li>
+        <li><a href="#"
+   lang="mr"
+   data-lang-id="mr"
+data-ol-link-track="IABar|Language|mr"   title="Marathi">मराठी</a></li>
+        <li><a href="#"
+   lang="ne"
+   data-lang-id="ne"
+data-ol-link-track="IABar|Language|ne"   title="Nepali">नेपाली</a></li>
+        <li><a href="#"
+   lang="bn"
+   data-lang-id="bn"
+data-ol-link-track="IABar|Language|bn"   title="Bengali">বাংলা</a></li>
+        <li><a href="#"
+   lang="as"
+   data-lang-id="
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request\nimport re\n\n# Let\'s look for author links in the search results\nurl = "https://openlibrary.org/search?q=Pride+and+Prejudice"\nhtml = urllib.request.urlopen(url).read().decode()\n\n# Look for author-related links\nauthor_links = re.findall(r\'href="/[^"]*author[^"]*"\', html)\nprint("Author links found:")\nfor link in author_links:\n    print(link)\n\n# Also look for any Jane Austen links\njane_links = re.findall(r\'href="/[^"]*jane[^"]*austen[^"]*"\', html)\nprint("\\nJane Austen links found:")\nfor link in jane_links:\n    print(link)\nEOF'}
+Author links found:
+href="/search/authors?q=Pride+and+Prejudice"
+href="/authors/OL21594A/Jane_Austen"
+href="/authors/OL21594A/Jane_Austen"
+href="/authors/OL3125727A/Seth_Grahame-Smith"
+href="/authors/OL7830906A/Katherine_Kellgren"
+href="/authors/OL1394857A/Fern_Siegel"
+href="/authors/OL21594A/Jane_Austen"
+href="/authors/OL21594A/Jane_Austen"
+href="/authors/OL7527561A/Stacy_King"
+href="/authors/OL1392897A/Curtis_Sittenfeld"
+href="/authors/OL7512204A/Ibi_Aanu_Zoboi"
+href="/authors/OL2993482A/Dario_Marianelli"
+href="/authors/OL7553056A/Rachael_Lippincott"
+href="/authors/OL1432358A/Linda_Berdoll"
+href="/authors/OL13072925A/Jane_Jane"
+href="/authors/OL2631903A/Janet_Aylmer"
+href="/authors/OL81374A/Emma_Tennant"
+href="/authors/OL16323475A/Jane_Austen"
+href="/authors/OL1432358A/Linda_Berdoll"
+href="/authors/OL21594A/Jane_Austen"
+href="/authors/OL2516619A/Mrs._Steele_MacKaye"
+href="/authors/OL9220446A/STEELE_MACKAYE"
+href="/authors/OL9220447A/Mary_Keith_Medbery_MacKaye"
+href="/authors/OL9288156A/Mrs._Steele_Mackaye"
+href="/authors/OL3698354A/Steele_Mackaye"
+href="/authors/OL9297879A/Mary_Keith_Medbery_Mackaye"
+href="/authors/OL896947A/Janice_Greene"
+
+Jane Austen links found:
+href="/works/OL66554W/Pride_and_Prejudice?edition=ia:synapseml_gutenberg_pride_and_prejudice_by_jane_austen"
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request\n\n# Let\'s verify the work ID and author ID by accessing the pages\nwork_url = "https://openlibrary.org/work/OL66554W"\nauthor_url = "https://openlibrary.org/authors/OL21594A"\n\n# Get work page HTML\nwork_html = urllib.request.urlopen(work_url).read().decode()\n\n# Look for author reference in the work page\nauthor_ref = re.search(r\'href="/[^"]*author[^"]*"[^"]*Pride[^"]*"\', work_html)\nif author_ref:\n    print("Author reference in work page:")\n    print(author_ref.group())\n    \n# Get author page HTML\nauthor_html = urllib.request.urlopen(author_url).read().decode()\nprint("\\n\\nAuthor page content (first 500 chars):")\nprint(author_html[:500])\nEOF'}
+Traceback (most recent call last):
+  File "/usr/lib/python3.14/urllib/request.py", line 1411, in do_open
+    h.request(req.get_method(), req.selector, req.data, headers,
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+              encode_chunked=req.has_header('Transfer-encoding'))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1397, in request
+    self._send_request(method, url, body, headers, encode_chunked)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1443, in _send_request
+    self.endheaders(body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1392, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1152, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/http/client.py", line 1096, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 1531, in connect
+    super().connect()
+    ~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/http/client.py", line 1062, in connect
+    self.sock = self._create_connection(
+                ~~~~~~~~~~~~~~~~~~~~~~~^
+        (self.host,self.port), self.timeout, self.source_address)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/socket.py", line 878, in create_connection
+    raise exceptions[0]
+  File "/usr/lib/python3.14/socket.py", line 863, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "/usr/lib/python3.14/url
+[... 247 of 4247 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+n3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 525, in error
+    result = self._call_chain(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 718, in http_error_302
+    return self.parent.open(new, timeout=req.timeout)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 525, in error
+    result = self._call_chain(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 718, in http_error_302
+    return self.parent.open(new, timeout=req.timeout)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 487, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.14/urllib/request.py", line 504, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 1459, in https_open
+    return self.do_open(http.client.HTTPSConnection, req,
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        context=self._context)
+                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 1414, in do_open
+    raise URLError(err)
+urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+Exit status: 1
+executing bash with arguments {'command': 'which wget curl && curl --version | head -1'}
+/usr/bin/wget
+/usr/bin/curl
+curl 8.24.0 (x86_64-alpine-linux-musl) libcurl/8.24.0 OpenSSL/3.5.10 zlib/1.4 brotli/1.2.1 zstd/1.6.0 c-ares/1.34.9 libidn2/2.3.8 libpsl/0.21.5 nghttp2/1.71.0
+Exit status: 0
+executing bash with arguments {'command': 'wget -q -O - "https://openlibrary.org/authors/OL21594A" 2>&1 | head -20'}
+wget: can't connect to remote host (<address>): Connection refused
+Exit status: 0
+ended with status 124
+seconds 600

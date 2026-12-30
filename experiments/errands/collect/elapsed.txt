@@ -1,0 +1,1 @@
+Write elapsed.py so I can call it with two 24-hour HH:MM times and get the minutes from the first time to the second, rolling past midnight if needed. Equal times should give zero, and bad times or the wrong number of arguments should exit nonzero with an error. Please try a daytime, an overnight and an invalid example.

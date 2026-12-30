@@ -1,0 +1,1 @@
+The profile.json in this folder won’t load. Fix the JSON in place without changing any settings, and check that it parses afterward.

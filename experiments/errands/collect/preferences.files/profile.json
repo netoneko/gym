@@ -1,0 +1,6 @@
+{
+  "name": "night shift",
+  "active": true,
+  "colors": ["amber", "navy",],
+  "refresh_minutes": 15,
+}

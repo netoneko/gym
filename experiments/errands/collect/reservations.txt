@@ -1,0 +1,1 @@
+Please reconcile morning.jsonl and afternoon.jsonl into active.csv with columns id,seats. For each reservation use the record with the latest updated timestamp across both files, then leave canceled reservations out and sort the rest by ID. Tell me how many seats are still reserved.

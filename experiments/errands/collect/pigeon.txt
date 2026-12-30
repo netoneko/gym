@@ -1,0 +1,1 @@
+I heard there’s a real internet standard about sending packets by pigeon. Find the original RFC, give me a link to the full text, and quote the sentence that says where the datagram is attached to the bird.

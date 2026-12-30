@@ -1,0 +1,1 @@
+Fix dispatch.py so it totals shipped units per warehouse, accepting any capitalization and surrounding spaces in the state column. Keep the two filename arguments, sort the warehouses alphabetically, and run it on orders.csv to produce shipped.csv.

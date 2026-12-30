@@ -1,0 +1,1 @@
+Using the World Bank’s total population series, make population.csv for Iceland and Malta for 2018 through 2020. Use columns country,year,population,change_from_previous_year with country names, sort by country then year, and leave the first change for each country blank. Include your two source links in the reply.

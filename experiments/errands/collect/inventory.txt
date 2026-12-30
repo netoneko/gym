@@ -1,0 +1,1 @@
+Can you combine front.csv and back.csv with items.csv and save inventory.csv with columns sku,name,quantity? There can be multiple stock lines for a SKU, and I want every item in the catalog, including items with no stock. Sort by SKU.

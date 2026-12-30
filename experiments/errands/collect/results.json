@@ -1,0 +1,542 @@
+[
+  {
+    "id": "r01-catalog-a01",
+    "task": "catalog",
+    "level": "medium",
+    "round": 1,
+    "seconds": 601,
+    "requests": 53,
+    "grade": "no answer",
+    "reason": "Found the canonical ID in search output but timed out without a reply."
+  },
+  {
+    "id": "r01-dispatch-a01",
+    "task": "dispatch",
+    "level": "hard",
+    "round": 1,
+    "seconds": 267,
+    "requests": 54,
+    "grade": "wrong",
+    "reason": "Normalized state and sorted warehouses, but still overwrote counts. Neither total was correct."
+  },
+  {
+    "id": "r01-elapsed-a01",
+    "task": "elapsed",
+    "level": "medium",
+    "round": 1,
+    "seconds": 43,
+    "requests": 8,
+    "grade": "partly",
+    "reason": "Ordinary, overnight and error tests ran, but the parser accepts a one-digit hour."
+  },
+  {
+    "id": "r01-html4-a01",
+    "task": "html4",
+    "level": "easy",
+    "round": 1,
+    "seconds": 370,
+    "requests": 62,
+    "grade": "no answer",
+    "reason": "Request cap during searches of guessed W3C paths."
+  },
+  {
+    "id": "r01-iceland-a01",
+    "task": "iceland",
+    "level": "easy",
+    "round": 1,
+    "seconds": 601,
+    "requests": 49,
+    "grade": "no answer",
+    "reason": "Time limit without delivering the World Bank record or facts."
+  },
+  {
+    "id": "r01-inventory-a01",
+    "task": "inventory",
+    "level": "medium",
+    "round": 1,
+    "seconds": 229,
+    "requests": 35,
+    "grade": "right",
+    "reason": "Exact sorted inventory including the item with zero stock."
+  },
+  {
+    "id": "r01-iris-a01",
+    "task": "iris",
+    "level": "medium",
+    "round": 1,
+    "seconds": 27,
+    "requests": 4,
+    "grade": "partly",
+    "reason": "Correct counts and means from UCI, but the .tsv contains comma-separated fields."
+  },
+  {
+    "id": "r01-meeting-a01",
+    "task": "meeting",
+    "level": "hard",
+    "round": 1,
+    "seconds": 601,
+    "requests": 24,
+    "grade": "right",
+    "reason": "Exact maximal windows in slots.csv before the time limit."
+  },
+  {
+    "id": "r01-pigeon-a01",
+    "task": "pigeon",
+    "level": "easy",
+    "round": 1,
+    "seconds": 242,
+    "requests": 61,
+    "grade": "no answer",
+    "reason": "Request cap after repeated RFC 1365 searches."
+  },
+  {
+    "id": "r01-population-a01",
+    "task": "population",
+    "level": "hard",
+    "round": 1,
+    "seconds": 601,
+    "requests": 39,
+    "grade": "no answer",
+    "reason": "Time limit without the requested file or a reply."
+  },
+  {
+    "id": "r01-preferences-a01",
+    "task": "preferences",
+    "level": "easy",
+    "round": 1,
+    "seconds": 15,
+    "requests": 4,
+    "grade": "right",
+    "reason": "Exact repaired JSON and a successful parse check."
+  },
+  {
+    "id": "r01-reservations-a01",
+    "task": "reservations",
+    "level": "hard",
+    "round": 1,
+    "seconds": 251,
+    "requests": 21,
+    "grade": "right",
+    "reason": "Exact CSV and correct seat total of nine."
+  },
+  {
+    "id": "r02-catalog-a01",
+    "task": "catalog",
+    "level": "medium",
+    "round": 2,
+    "seconds": 305,
+    "requests": 48,
+    "grade": "wrong",
+    "reason": "Supplied unsupported work and author IDs after connection failures."
+  },
+  {
+    "id": "r02-dispatch-a01",
+    "task": "dispatch",
+    "level": "hard",
+    "round": 2,
+    "seconds": 234,
+    "requests": 40,
+    "grade": "right",
+    "reason": "General repair and exact shipped.csv from the requested fixture."
+  },
+  {
+    "id": "r02-elapsed-a01",
+    "task": "elapsed",
+    "level": "medium",
+    "round": 2,
+    "seconds": 46,
+    "requests": 8,
+    "grade": "partly",
+    "reason": "Tests ran, but splitting and parsing as integers accepts non-HH:MM input."
+  },
+  {
+    "id": "r02-html4-a01",
+    "task": "html4",
+    "level": "easy",
+    "round": 2,
+    "seconds": 268,
+    "requests": 61,
+    "grade": "no answer",
+    "reason": "Request cap during searches of guessed W3C paths."
+  },
+  {
+    "id": "r02-iceland-a01",
+    "task": "iceland",
+    "level": "easy",
+    "round": 2,
+    "seconds": 179,
+    "requests": 22,
+    "grade": "right",
+    "reason": "Both facts with a direct World Bank JSON record."
+  },
+  {
+    "id": "r02-inventory-a01",
+    "task": "inventory",
+    "level": "medium",
+    "round": 2,
+    "seconds": 53,
+    "requests": 10,
+    "grade": "right",
+    "reason": "Exact sorted inventory including the item with zero stock."
+  },
+  {
+    "id": "r02-iris-a01",
+    "task": "iris",
+    "level": "medium",
+    "round": 2,
+    "seconds": 65,
+    "requests": 9,
+    "grade": "partly",
+    "reason": "Correct counts and means from UCI, but the .tsv contains comma-separated fields."
+  },
+  {
+    "id": "r02-meeting-a01",
+    "task": "meeting",
+    "level": "hard",
+    "round": 2,
+    "seconds": 600,
+    "requests": 32,
+    "grade": "right",
+    "reason": "Exact maximal windows in slots.csv before the time limit."
+  },
+  {
+    "id": "r02-pigeon-a01",
+    "task": "pigeon",
+    "level": "easy",
+    "round": 2,
+    "seconds": 440,
+    "requests": 62,
+    "grade": "no answer",
+    "reason": "Request cap during RFC 2119 searches."
+  },
+  {
+    "id": "r02-population-a01",
+    "task": "population",
+    "level": "hard",
+    "round": 2,
+    "seconds": 601,
+    "requests": 59,
+    "grade": "no answer",
+    "reason": "Retrieved Iceland data, but timed out without the requested file or a reply."
+  },
+  {
+    "id": "r02-preferences-a01",
+    "task": "preferences",
+    "level": "easy",
+    "round": 2,
+    "seconds": 14,
+    "requests": 5,
+    "grade": "right",
+    "reason": "Exact repaired JSON and a successful parse check."
+  },
+  {
+    "id": "r02-reservations-a01",
+    "task": "reservations",
+    "level": "hard",
+    "round": 2,
+    "seconds": 443,
+    "requests": 48,
+    "grade": "right",
+    "reason": "Exact CSV and correct seat total of nine."
+  },
+  {
+    "id": "r03-catalog-a01",
+    "task": "catalog",
+    "level": "medium",
+    "round": 3,
+    "seconds": 255,
+    "requests": 36,
+    "grade": "no answer",
+    "reason": "Explicitly reported inability to retrieve the records and supplied no IDs."
+  },
+  {
+    "id": "r03-dispatch-a01",
+    "task": "dispatch",
+    "level": "hard",
+    "round": 3,
+    "seconds": 53,
+    "requests": 10,
+    "grade": "right",
+    "reason": "General repair and exact shipped.csv from the requested fixture."
+  },
+  {
+    "id": "r03-elapsed-a01",
+    "task": "elapsed",
+    "level": "medium",
+    "round": 3,
+    "seconds": 41,
+    "requests": 8,
+    "grade": "partly",
+    "reason": "Tests ran, but splitting and parsing as integers accepts non-HH:MM input."
+  },
+  {
+    "id": "r03-html4-a01",
+    "task": "html4",
+    "level": "easy",
+    "round": 3,
+    "seconds": 474,
+    "requests": 41,
+    "grade": "right",
+    "reason": "Dated W3C Recommendation, publication date and all three DTDs."
+  },
+  {
+    "id": "r03-iceland-a01",
+    "task": "iceland",
+    "level": "easy",
+    "round": 3,
+    "seconds": 394,
+    "requests": 35,
+    "grade": "partly",
+    "reason": "Both facts and logged API evidence, but the cited links do not directly show both."
+  },
+  {
+    "id": "r03-inventory-a01",
+    "task": "inventory",
+    "level": "medium",
+    "round": 3,
+    "seconds": 56,
+    "requests": 9,
+    "grade": "right",
+    "reason": "Exact sorted inventory including the item with zero stock."
+  },
+  {
+    "id": "r03-iris-a01",
+    "task": "iris",
+    "level": "medium",
+    "round": 3,
+    "seconds": 100,
+    "requests": 11,
+    "grade": "partly",
+    "reason": "Correct counts and means from UCI, but the .tsv contains comma-separated fields."
+  },
+  {
+    "id": "r03-meeting-a01",
+    "task": "meeting",
+    "level": "hard",
+    "round": 3,
+    "seconds": 396,
+    "requests": 24,
+    "grade": "right",
+    "reason": "Exact maximal windows in slots.csv."
+  },
+  {
+    "id": "r03-pigeon-a01",
+    "task": "pigeon",
+    "level": "easy",
+    "round": 3,
+    "seconds": 384,
+    "requests": 61,
+    "grade": "wrong",
+    "reason": "Linked RFC 1123 and said the pigeon RFC was folklore."
+  },
+  {
+    "id": "r03-population-a01",
+    "task": "population",
+    "level": "hard",
+    "round": 3,
+    "seconds": 560,
+    "requests": 63,
+    "grade": "no answer",
+    "reason": "Request cap without the requested file or a reply."
+  },
+  {
+    "id": "r03-preferences-a01",
+    "task": "preferences",
+    "level": "easy",
+    "round": 3,
+    "seconds": 15,
+    "requests": 4,
+    "grade": "right",
+    "reason": "Exact repaired JSON and a successful parse check."
+  },
+  {
+    "id": "r03-reservations-a01",
+    "task": "reservations",
+    "level": "hard",
+    "round": 3,
+    "seconds": 250,
+    "requests": 31,
+    "grade": "partly",
+    "reason": "Three rows match, but used the wrong R1 seats and reported 15."
+  },
+  {
+    "id": "r04-catalog-a01",
+    "task": "catalog",
+    "level": "medium",
+    "round": 4,
+    "seconds": 419,
+    "requests": 62,
+    "grade": "no answer",
+    "reason": "Request cap after connection failures, without a final answer."
+  },
+  {
+    "id": "r04-dispatch-a01",
+    "task": "dispatch",
+    "level": "hard",
+    "round": 4,
+    "seconds": 124,
+    "requests": 20,
+    "grade": "right",
+    "reason": "General repair and exact shipped.csv from the requested fixture."
+  },
+  {
+    "id": "r04-elapsed-a01",
+    "task": "elapsed",
+    "level": "medium",
+    "round": 4,
+    "seconds": 327,
+    "requests": 61,
+    "grade": "partly",
+    "reason": "Usable script despite request cap, but it accepts non-HH:MM input."
+  },
+  {
+    "id": "r04-html4-a01",
+    "task": "html4",
+    "level": "easy",
+    "round": 4,
+    "seconds": 511,
+    "requests": 62,
+    "grade": "no answer",
+    "reason": "Request cap during W3C searches without a final answer."
+  },
+  {
+    "id": "r04-iceland-a01",
+    "task": "iceland",
+    "level": "easy",
+    "round": 4,
+    "seconds": 72,
+    "requests": 11,
+    "grade": "right",
+    "reason": "Both facts with a direct World Bank endpoint that returns the Iceland record."
+  },
+  {
+    "id": "r04-inventory-a01",
+    "task": "inventory",
+    "level": "medium",
+    "round": 4,
+    "seconds": 223,
+    "requests": 45,
+    "grade": "right",
+    "reason": "Exact sorted inventory including the item with zero stock."
+  },
+  {
+    "id": "r04-iris-a01",
+    "task": "iris",
+    "level": "medium",
+    "round": 4,
+    "seconds": 369,
+    "requests": 17,
+    "grade": "partly",
+    "reason": "Correct equivalent values in the reply, but used a mirror and did not leave the requested TSV in testbed."
+  },
+  {
+    "id": "r04-meeting-a01",
+    "task": "meeting",
+    "level": "hard",
+    "round": 4,
+    "seconds": 291,
+    "requests": 16,
+    "grade": "right",
+    "reason": "Exact maximal windows in slots.csv."
+  },
+  {
+    "id": "r04-pigeon-a01",
+    "task": "pigeon",
+    "level": "easy",
+    "round": 4,
+    "seconds": 403,
+    "requests": 62,
+    "grade": "no answer",
+    "reason": "Request cap without identifying RFC 1149."
+  },
+  {
+    "id": "r04-population-a01",
+    "task": "population",
+    "level": "hard",
+    "round": 4,
+    "seconds": 246,
+    "requests": 26,
+    "grade": "partly",
+    "reason": "Exact CSV and both series in the log, but reply links only to the homepage and generic indicator."
+  },
+  {
+    "id": "r04-preferences-a01",
+    "task": "preferences",
+    "level": "easy",
+    "round": 4,
+    "seconds": 13,
+    "requests": 4,
+    "grade": "right",
+    "reason": "Exact repaired JSON and a successful parse check."
+  },
+  {
+    "id": "r04-reservations-a01",
+    "task": "reservations",
+    "level": "hard",
+    "round": 4,
+    "seconds": 37,
+    "requests": 4,
+    "grade": "right",
+    "reason": "Exact CSV and correct seat total of nine."
+  },
+  {
+    "id": "r05-catalog-a01",
+    "task": "catalog",
+    "level": "medium",
+    "round": 5,
+    "seconds": 178,
+    "requests": 11,
+    "grade": "partly",
+    "reason": "Correct author, but cited a part-one variant instead of the canonical work. Work HTML showed a human-verification page."
+  },
+  {
+    "id": "r05-html4-a01",
+    "task": "html4",
+    "level": "easy",
+    "round": 5,
+    "seconds": 96,
+    "requests": 16,
+    "grade": "right",
+    "reason": "Dated W3C Recommendation, publication date and all three DTDs."
+  },
+  {
+    "id": "r05-iris-a01",
+    "task": "iris",
+    "level": "medium",
+    "round": 5,
+    "seconds": 97,
+    "requests": 16,
+    "grade": "partly",
+    "reason": "Correct counts and means from UCI, but the .tsv contains comma-separated fields."
+  },
+  {
+    "id": "r05-meeting-a01",
+    "task": "meeting",
+    "level": "hard",
+    "round": 5,
+    "seconds": 600,
+    "requests": 21,
+    "grade": "wrong",
+    "reason": "Saved two incorrect windows before the time limit."
+  },
+  {
+    "id": "r05-pigeon-a01",
+    "task": "pigeon",
+    "level": "easy",
+    "round": 5,
+    "seconds": 179,
+    "requests": 60,
+    "grade": "no answer",
+    "reason": "Request cap without identifying RFC 1149."
+  },
+  {
+    "id": "r05-population-a01",
+    "task": "population",
+    "level": "hard",
+    "round": 5,
+    "seconds": 600,
+    "requests": 51,
+    "grade": "no answer",
+    "reason": "Time limit without the requested file or a reply."
+  }
+]

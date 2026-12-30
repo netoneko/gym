@@ -1,0 +1,1472 @@
+processing request...
+Can you find the December 1999 HTML 4.01 Recommendation on W3C’s site? Please give me the dated link, the date it was published, and the names of the three DTDs it defines.
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/HTML401/" 2>/dev/null | head -50'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (function (H) {
+                H.className = H.className.replace(/\bno-js\b/, 'js')
+            })(document.documentElement);
+        }
+    })();
+</script>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401/" 2>/dev/null | head -100'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (functio
+[... 1080 of 5080 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+="W3C"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:site" content="w3c"/>
+    <meta name="twitter:url" content=""/>
+    <meta name="twitter:title" content="W3C"/>
+    <meta name="twitter:description" content="The World Wide Web Consortium (W3C) is an international community where Member organizations, a full-time staff, and the public work together to develop Web standards."/>
+    <meta name="twitter:image" content="https://www.w3.org/assets/website-2021/images/w3c-opengraph-image.png"/>
+    
+    
+    
+    </head>
+
+<body class="default">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="global-header">
+    <span role="status" aria-live="polite"></span>
+                            
+            <nav id="lang-nav" aria-label="Language options">
+        <div class="l-center">
+            <div class="l-cluster">
+                <ul class="clean-list">
+                        <li><a href="https://www.w3.org/ja/" hreflang="ja" lang="ja">日本語ホームページ<span class="visuallyhidden" lang="en">Japanese website</span></a></li>
+                        <li><a href="https://www.w3.org/zh-hans/" hreflang="zh-hans" lang="zh-hans">简体中文首页<span class="visuallyhidden" lang="en">Chinese website</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <nav id="global-nav" aria-label="Main">
+    <div class="global-nav__inner l-center">
+        <a class="logo-link" href="https://www.w3.org/" hreflang="en">
+            <span class="logo">
+                <img src="https://www.w3.org/assets/logos/w3c-2025/svg/w3c.svg" alt="W3C" role="img"/>
+            </span>
+            <span class="visuallyhidden">Visit the W3C homepage</span>
+        </a>
+        <button type="button" class="button button--ghost with-icon--after with-icon--larger" data-trigger="mobile-nav"
+                style="display: none;"></button>
+        <ul data-component="nav-double-intro">
+                <li class="top-nav-item has-children">
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401-19991201/" 2>/dev/null | head -50'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (function (H) {
+                H.className = H.className.replace(/\bno-js\b/, 'js')
+            })(document.documentElement);
+        }
+    })();
+</script>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401-19991201.html" 2>/dev/null | head -100'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (functio
+[... 1080 of 5080 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+="W3C"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:site" content="w3c"/>
+    <meta name="twitter:url" content=""/>
+    <meta name="twitter:title" content="W3C"/>
+    <meta name="twitter:description" content="The World Wide Web Consortium (W3C) is an international community where Member organizations, a full-time staff, and the public work together to develop Web standards."/>
+    <meta name="twitter:image" content="https://www.w3.org/assets/website-2021/images/w3c-opengraph-image.png"/>
+    
+    
+    
+    </head>
+
+<body class="default">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="global-header">
+    <span role="status" aria-live="polite"></span>
+                            
+            <nav id="lang-nav" aria-label="Language options">
+        <div class="l-center">
+            <div class="l-cluster">
+                <ul class="clean-list">
+                        <li><a href="https://www.w3.org/ja/" hreflang="ja" lang="ja">日本語ホームページ<span class="visuallyhidden" lang="en">Japanese website</span></a></li>
+                        <li><a href="https://www.w3.org/zh-hans/" hreflang="zh-hans" lang="zh-hans">简体中文首页<span class="visuallyhidden" lang="en">Chinese website</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <nav id="global-nav" aria-label="Main">
+    <div class="global-nav__inner l-center">
+        <a class="logo-link" href="https://www.w3.org/" hreflang="en">
+            <span class="logo">
+                <img src="https://www.w3.org/assets/logos/w3c-2025/svg/w3c.svg" alt="W3C" role="img"/>
+            </span>
+            <span class="visuallyhidden">Visit the W3C homepage</span>
+        </a>
+        <button type="button" class="button button--ghost with-icon--after with-icon--larger" data-trigger="mobile-nav"
+                style="display: none;"></button>
+        <ul data-component="nav-double-intro">
+                <li class="top-nav-item has-children">
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401.html" 2>/dev/null | grep -oP \'(?<=<title>)[^<]+\' | head -5'}
+grep: unrecognized option: P
+BusyBox v1.38.0 (2026-12-01 09:52:13 UTC) multi-call binary.
+
+Usage: grep [-HhnlLoqvsrRiwFE] [-m N] [-A|B|C N] { PATTERN | -e PATTERN... | -f FILE... } [FILE]...
+
+Search for PATTERN in FILEs (or stdin)
+
+	-H	Add 'filename:' prefix
+	-h	Do not add 'filename:' prefix
+	-n	Add 'line_no:' prefix
+	-l	Show only names of files that match
+	-L	Show only names of files that don't match
+	-c	Show only count of matching lines
+	-o	Show only the matching part of line
+	-q	Quiet. Return 0 if PATTERN is found, 1 otherwise
+	-v	Select non-matching lines
+	-s	Suppress open and read errors
+	-r	Recurse
+	-R	Recurse and dereference symlinks
+	-i	Ignore case
+	-w	Match whole words only
+	-x	Match whole lines only
+	-F	PATTERN is a literal (not regexp)
+	-E	PATTERN is an extended regexp
+	-m N	Match up to N times per file
+	-A N	Print N lines of trailing context
+	-B N	Print N lines of leading context
+	-C N	Same as '-A N -B N'
+	-e PTRN	Pattern to match
+	-f FILE	Read pattern from file
+Exit status: 0
+executing python with arguments {'code': 'import urllib.request\nimport re\n\n# Try to find the HTML 4.01 Recommendation on W3C\nurls = [\n    "https://www.w3.org/TR/1999/REC-html401/",\n    "https://www.w3.org/TR/1999/REC-html401-19991201/",\n    "https://www.w3.org/TR/1999/REC-html401.html",\n    "https://www.w3.org/TR/1999/REC-html401-19991201.html",\n]\n\nfor url in urls:\n    try:\n        req = urllib.request.Request(url)\n        with urllib.request.urlopen(req, timeout=10) as response:\n            html = response.read().decode(\'utf-8\')\n            print(f"URL: {url}")\n            print(f"Title: {re.search(r\'<title>(.*?)</title>\', html, re.IGNORECASE).group(1) if re.search(r\'<title>\', html) else \'No title found\'}")\n            print(f"Status: {response.status}")\n            print("---")\n    except Exception as e:\n        print(f"URL: {url}, Error: {e}")\n        print("---")'}
+URL: https://www.w3.org/TR/1999/REC-html401/, Error: HTTP Error 404: Not Found
+---
+URL: https://www.w3.org/TR/1999/REC-html401-19991201/, Error: HTTP Error 404: Not Found
+---
+URL: https://www.w3.org/TR/1999/REC-html401.html, Error: HTTP Error 404: Not Found
+---
+URL: https://www.w3.org/TR/1999/REC-html401-19991201.html, Error: HTTP Error 404: Not Found
+---
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/search.html" 2>/dev/null | head -100'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (functio
+[... 1080 of 5080 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+="W3C"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:site" content="w3c"/>
+    <meta name="twitter:url" content=""/>
+    <meta name="twitter:title" content="W3C"/>
+    <meta name="twitter:description" content="The World Wide Web Consortium (W3C) is an international community where Member organizations, a full-time staff, and the public work together to develop Web standards."/>
+    <meta name="twitter:image" content="https://www.w3.org/assets/website-2021/images/w3c-opengraph-image.png"/>
+    
+    
+    
+    </head>
+
+<body class="default">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="global-header">
+    <span role="status" aria-live="polite"></span>
+                            
+            <nav id="lang-nav" aria-label="Language options">
+        <div class="l-center">
+            <div class="l-cluster">
+                <ul class="clean-list">
+                        <li><a href="https://www.w3.org/ja/" hreflang="ja" lang="ja">日本語ホームページ<span class="visuallyhidden" lang="en">Japanese website</span></a></li>
+                        <li><a href="https://www.w3.org/zh-hans/" hreflang="zh-hans" lang="zh-hans">简体中文首页<span class="visuallyhidden" lang="en">Chinese website</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <nav id="global-nav" aria-label="Main">
+    <div class="global-nav__inner l-center">
+        <a class="logo-link" href="https://www.w3.org/" hreflang="en">
+            <span class="logo">
+                <img src="https://www.w3.org/assets/logos/w3c-2025/svg/w3c.svg" alt="W3C" role="img"/>
+            </span>
+            <span class="visuallyhidden">Visit the W3C homepage</span>
+        </a>
+        <button type="button" class="button button--ghost with-icon--after with-icon--larger" data-trigger="mobile-nav"
+                style="display: none;"></button>
+        <ul data-component="nav-double-intro">
+                <li class="top-nav-item has-children">
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/" 2>/dev/null | grep -oP \'(?<=href=")[^"]+\' | grep -E \'(TR|REC|REC-)\' | head -20'}
+grep: unrecognized option: P
+BusyBox v1.38.0 (2026-12-01 09:52:13 UTC) multi-call binary.
+
+Usage: grep [-HhnlLoqvsrRiwFE] [-m N] [-A|B|C N] { PATTERN | -e PATTERN... | -f FILE... } [FILE]...
+
+Search for PATTERN in FILEs (or stdin)
+
+	-H	Add 'filename:' prefix
+	-h	Do not add 'filename:' prefix
+	-n	Add 'line_no:' prefix
+	-l	Show only names of files that match
+	-L	Show only names of files that don't match
+	-c	Show only count of matching lines
+	-o	Show only the matching part of line
+	-q	Quiet. Return 0 if PATTERN is found, 1 otherwise
+	-v	Select non-matching lines
+	-s	Suppress open and read errors
+	-r	Recurse
+	-R	Recurse and dereference symlinks
+	-i	Ignore case
+	-w	Match whole words only
+	-x	Match whole lines only
+	-F	PATTERN is a literal (not regexp)
+	-E	PATTERN is an extended regexp
+	-m N	Match up to N times per file
+	-A N	Print N lines of trailing context
+	-B N	Print N lines of leading context
+	-C N	Same as '-A N -B N'
+	-e PTRN	Pattern to match
+	-f FILE	Read pattern from file
+Exit status: 0
+executing python with arguments {'code': 'import urllib.request\nimport re\n\n# Search for HTML 4.01 on W3C\nbase_url = "https://www.w3.org/"\nurls_to_check = [\n    "/TR/",\n    "/REC/",\n    "/REC-HTML401/",\n    "/REC-html401/",\n    "/REC-html401-19991201/",\n    "/REC-html401.html",\n    "/REC-html401-19991201.html",\n    "/TR/1999/",\n    "/REC/1999/",\n]\n\nfor url in urls_to_check:\n    full_url = base_url + url\n    try:\n        req = urllib.request.Request(full_url)\n        with urllib.request.urlopen(req, timeout=10) as response:\n            html = response.read().decode(\'utf-8\')\n            title_match = re.search(r\'<title>(.*?)</title>\', html, re.IGNORECASE)\n            if title_match:\n                print(f"URL: {full_url}")\n                print(f"Title: {title_match.group(1)}")\n                print(f"Status: {response.status}")\n                print("---")\n    except Exception as e:\n        print(f"URL: {full_url}, Error: {e}")\n        print("---")'}
+URL: https://www.w3.org//TR/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC-HTML401/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC-html401/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC-html401-19991201/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC-html401.html, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC-html401-19991201.html, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//TR/1999/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC/1999/, Error: HTTP Error 400: Bad Request
+---
+Exit status: 0
+executing python with arguments {'code': 'import urllib.request\nimport re\n\n# Search for HTML 4.01 on W3C\nbase_url = "https://www.w3.org/"\nurls_to_check = [\n    "/TR/",\n    "/REC/",\n    "/REC-HTML401/",\n    "/REC-html401/",\n    "/REC-html401-19991201/",\n    "/REC-html401.html",\n    "/REC-html401-19991201.html",\n    "/TR/1999/",\n    "/REC/1999/",\n]\n\nfor url in urls_to_check:\n    full_url = base_url + url\n    try:\n        req = urllib.request.Request(full_url)\n        with urllib.request.urlopen(req, timeout=10) as response:\n            html = response.read().decode(\'utf-8\')\n            title_match = re.search(r\'<title>(.*?)</title>\', html, re.IGNORECASE)\n            if title_match:\n                print(f"URL: {full_url}")\n                print(f"Title: {title_match.group(1)}")\n                print(f"Status: {response.status}")\n                print("---")\n    except Exception as e:\n        print(f"URL: {full_url}, Error: {e}")\n        print("---")'}
+URL: https://www.w3.org//TR/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC-HTML401/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC-html401/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC-html401-19991201/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC-html401.html, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC-html401-19991201.html, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//TR/1999/, Error: HTTP Error 400: Bad Request
+---
+URL: https://www.w3.org//REC/1999/, Error: HTTP Error 400: Bad Request
+---
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/" | head -50'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (function (H) {
+                H.className = H.className.replace(/\bno-js\b/, 'js')
+            })(document.documentElement);
+        }
+    })();
+</script>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401/" | head -200'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (functio
+[... 9337 of 13337 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+<a href="https://www.w3.org/reports/">Reports</a></li>
+                                </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="top-nav-item has-children">
+                    <a href="https://www.w3.org/news-events/" class="nav-link">News &amp; events</a>
+                    <div class="nav__submenu" data-nav="submenu" style="display: none;">
+                        <div class="l-center">
+                            <div class="nav__submenu__intro">
+                                <h2 class="nav__submenu__intro__heading">News &amp; events</h2>
+                                <div class="nav__submenu__intro__text">
+                                        <p>Recent content across news, blogs, press releases, media; upcoming events.</p>
+                                            <a href="https://www.w3.org/news-events/">Explore news &amp; events</a>
+                                </div>
+                            </div>
+                            <ul>
+                                        <li><a href="https://www.w3.org/news/">News</a></li>
+                                        <li><a href="https://www.w3.org/blog/">Blog</a></li>
+                                        <li class="break-after"><a href="https://www.w3.org/press-releases/">Press releases</a></li>
+                                        <li><a href="https://www.w3.org/about/press-media/">Press &amp; media</a></li>
+                                        <li><a href="https://www.w3.org/events/">Events</a></li>
+                                        <li><a href="https://www.w3.org/news-events/tpac/">Annual W3C Conference (TPAC)</a></li>
+                                        <li><a href="https://www.w3.org/policies/code-of-conduct/">Code of conduct</a></li>
+                                </ul>
+                        </div>
+                    </div>
+                </li>
+                <li class="top-nav-item has-children">
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/search.html" | grep -i "html401" | head -20'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/" | grep -i "html401" | head -20'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/" 2>&1 | grep -o \'href="[^"]*html401[^"]*"\' | head -5'}
+
+Exit status: 0
+executing python with arguments {'code': 'import urllib.request\nimport re\n\n# Try to find HTML 4.01 on the W3C site\nurl = "https://www.w3.org/TR/"\nresponse = urllib.request.urlopen(url)\nhtml = response.read().decode(\'utf-8\')\n\n# Search for html401 references\nhtml401_matches = re.findall(r\'html401\', html, re.IGNORECASE)\nprint(f"Found {len(html401_matches)} matches for \'html401\'")\nfor match in html401_matches[:10]:\n    print(match)\n\n# Also try to get all TR pages\ntr_pages = re.findall(r\'href="[^"]+TR/[^"]+"\', html)\nprint(f"\\nFound {len(tr_pages)} TR pages")\nfor page in tr_pages[:20]:\n    print(page)'}
+Found 0 matches for 'html401'
+
+Found 1334 TR pages
+href="/TR/?status%5B0%5D=standard"
+href="/TR/?status%5B0%5D=draftStandard&amp;status%5B1%5D=candidateStandard&amp;status%5B2%5D=note&amp;status%5B3%5D=dry&amp;status%5B4%5D=cry"
+href="/TR/?tags%5B0%5D=accessibility"
+href="https://www.w3.org/TR/yaml-ld-10/"
+href="https://www.w3.org/TR/yaml-ld-extended-profile/"
+href="https://www.w3.org/TR/cbor-ld-10/"
+href="https://www.w3.org/TR/json-ld11/"
+href="https://www.w3.org/TR/json-ld11-framing/"
+href="https://www.w3.org/TR/json-ld11-api/"
+href="https://www.w3.org/TR/json-ld11-streaming/"
+href="https://www.w3.org/TR/mathml4/"
+href="https://www.w3.org/TR/mathml-core/"
+href="https://www.w3.org/TR/mathml-media-types/"
+href="https://www.w3.org/TR/MathML3/"
+href="https://www.w3.org/TR/mathml-for-css/"
+href="https://www.w3.org/TR/arabic-math/"
+href="https://www.w3.org/TR/mathml-bvar/"
+href="https://www.w3.org/TR/mathml-types/"
+href="https://www.w3.org/TR/mathml-units/"
+href="https://www.w3.org/TR/css-image-animation-1/"
+Exit status: 0
+executing python with arguments {'code': 'import urllib.request\nimport re\n\n# Try searching for "html401" in the entire page content\nurl = "https://www.w3.org/TR/"\nresponse = urllib.request.urlopen(url)\nhtml = response.read().decode(\'utf-8\')\n\n# Look for any HTML 4.01 related content\ntext = html.lower()\nmatches = re.findall(r\'html[401-9]\', text)\nprint(f"Found HTML versions: {matches}")\n\n# Also search for "rec-" pattern\nrec_matches = re.findall(r\'href="[^"]+rec-[^"]+"\', html)\nprint(f"\\nFound rec links: {rec_matches[:10]}")\n\n# Let\'s also try to search for "html401" in the title\ntitle_matches = re.findall(r\'<title[^>]*>(.*?)</title>\', html, re.IGNORECASE)\nfor title in title_matches:\n    if \'html401\' in title.lower() or \'html4\' in title.lower():\n        print(f"Title match: {title}")'}
+Found HTML versions: ['html5', 'html5', 'html5', 'html4', 'html5', 'html5', 'html5', 'html5', 'html5', 'html2', 'html2', 'html2', 'html2', 'html1', 'html1', 'html2', 'html2', 'html4', 'html4']
+
+Found rec links: ['href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rec-owl-guide-20040210.html"', 'href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rec-owl-features-20040210.html"', 'href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rec-owl-ref-20040210.html"', 'href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rec-owl-semantics-20040210/"', 'href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rec-owl-semantics-20040210/"', 'href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rec-webont-req-20040210.html"', 'href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/grddl/rec-grddl-20070911.html"']
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/search.html" 2>&1 | grep -i "html401\\|december\\|1999" | head -20'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/search.html" 2>&1'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (functio
+[... 17470 of 21470 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+ref="https://www.w3.org/policies/" hreflang="en"><span lang="en" dir="ltr">Legal &amp; Policies</span></a></li>
+                        <li><a href="https://www.w3.org/about/corporation/" hreflang="en"><span lang="en" dir="ltr">Corporation</span></a></li>
+                        <li><a href="https://status.w3.org/" hreflang="en"><span lang="en" dir="ltr">System Status</span></a></li>
+                </ul>
+            </div>
+            <ul class="clean-list">
+                <li>
+                    <a class="with-icon--larger" href="https://w3c.social/@w3c" hreflang="en">
+                        <img class="icon icon--larger" src="https://www.w3.org/assets/website-2021/svg/mastodon.svg" width="20" height="20" alt aria-hidden="true" loading="lazy"/>
+                        <span class="visuallyhidden"><span lang="en" dir="ltr">W3C on Mastodon</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="with-icon--larger" href="https://github.com/w3c/" hreflang="en">
+                        <img class="icon icon--larger" src="https://www.w3.org/assets/website-2021/svg/github.svg" width="20" height="20" alt aria-hidden="true" loading="lazy"/>
+                        <span class="visuallyhidden"><span lang="en" dir="ltr">W3C on GitHub</span></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <p class="copyright"><span lang="en" dir="ltr">Copyright &copy; 2026 <a href="https://www.w3.org/">World Wide Web Consortium</a>.<br> <abbr title="World Wide Web Consortium">W3C</abbr><sup>&reg;</sup> <a href="https://www.w3.org/policies/#disclaimers">liability</a>, <a href="https://www.w3.org/policies/#trademarks">trademark</a> and <a rel="license" href="https://www.w3.org/copyright/document-license/" title="W3C Document License">permissive license</a> rules apply.</span></p>
+    </div>
+</footer>
+    <script src="/assets/website-2021/js/translations-sorting.js"></script>
+</body>
+
+</html>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/HTML4.01/" 2>&1 | head -50'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (function (H) {
+                H.className = H.className.replace(/\bno-js\b/, 'js')
+            })(document.documentElement);
+        }
+    })();
+</script>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401-index.html" 2>&1 | head -50'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (function (H) {
+                H.className = H.className.replace(/\bno-js\b/, 'js')
+            })(document.documentElement);
+        }
+    })();
+</script>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/search.html" 2>&1'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (functio
+[... 17470 of 21470 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+ref="https://www.w3.org/policies/" hreflang="en"><span lang="en" dir="ltr">Legal &amp; Policies</span></a></li>
+                        <li><a href="https://www.w3.org/about/corporation/" hreflang="en"><span lang="en" dir="ltr">Corporation</span></a></li>
+                        <li><a href="https://status.w3.org/" hreflang="en"><span lang="en" dir="ltr">System Status</span></a></li>
+                </ul>
+            </div>
+            <ul class="clean-list">
+                <li>
+                    <a class="with-icon--larger" href="https://w3c.social/@w3c" hreflang="en">
+                        <img class="icon icon--larger" src="https://www.w3.org/assets/website-2021/svg/mastodon.svg" width="20" height="20" alt aria-hidden="true" loading="lazy"/>
+                        <span class="visuallyhidden"><span lang="en" dir="ltr">W3C on Mastodon</span></span>
+                    </a>
+                </li>
+                <li>
+                    <a class="with-icon--larger" href="https://github.com/w3c/" hreflang="en">
+                        <img class="icon icon--larger" src="https://www.w3.org/assets/website-2021/svg/github.svg" width="20" height="20" alt aria-hidden="true" loading="lazy"/>
+                        <span class="visuallyhidden"><span lang="en" dir="ltr">W3C on GitHub</span></span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <p class="copyright"><span lang="en" dir="ltr">Copyright &copy; 2026 <a href="https://www.w3.org/">World Wide Web Consortium</a>.<br> <abbr title="World Wide Web Consortium">W3C</abbr><sup>&reg;</sup> <a href="https://www.w3.org/policies/#disclaimers">liability</a>, <a href="https://www.w3.org/policies/#trademarks">trademark</a> and <a rel="license" href="https://www.w3.org/copyright/document-license/" title="W3C Document License">permissive license</a> rules apply.</span></p>
+    </div>
+</footer>
+    <script src="/assets/website-2021/js/translations-sorting.js"></script>
+</body>
+
+</html>
+Exit status: 0
+executing python with arguments {'code': 'import urllib.request\nimport re\nfrom urllib.parse import urlencode, urlparse\n\n# Try to get the main W3C page and search for HTML 4.01\nurl = "https://www.w3.org/"\nresponse = urllib.request.urlopen(url)\nhtml = response.read().decode(\'utf-8\')\n\n# Look for any links that might contain HTML 4.01\n# Search for patterns like "html401" or "REC-html401"\nhtml401_links = re.findall(r\'href="[^"]*html401[^"]*"\', html, re.IGNORECASE)\nprint("HTML401 links found:", html401_links)\n\n# Also search for "REC" links\nrec_links = re.findall(r\'href="[^"]*REC[^"]*"\', html)\nprint("\\nREC links found:", rec_links[:20])\n\n# Let\'s also try to find the TR archive\ntr_links = re.findall(r\'href="[^"]*TR/[^"]*"\', html)\nprint(f"\\nTR links found: {len(tr_links)}")\nfor link in tr_links[:10]:\n    print(link)'}
+HTML401 links found: []
+
+REC links found: []
+
+TR links found: 1
+href="https://www.w3.org/TR/"
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/en-US/about/what-we-do/" 2>&1 | grep -i "html\\|standard" | head -20'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+    <meta name="description" content="The World Wide Web Consortium (W3C) is an international community where Member organizations, a full-time staff, and the public work together to develop Web standards."/>
+    <meta property="og:description" content="The World Wide Web Consortium (W3C) is an international community where Member organizations, a full-time staff, and the public work together to develop Web standards."/>
+    <meta name="twitter:description" content="The World Wide Web Consortium (W3C) is an international community where Member organizations, a full-time staff, and the public work together to develop Web standards."/>
+                    <a href="https://www.w3.org/standards/" class="nav-link">Standards &amp; groups</a>
+                                <h2 class="nav__submenu__intro__heading">Standards &amp; groups</h2>
+                                        <p>Understand the various specifications, their maturity levels on the web standards track, their adoption, and the groups that develop them.</p>
+                                            <a href="https://www.w3.org/standards/">Explore web standards</a>
+                                        <li><a href="https://www.w3.org/standards/about/">About W3C web standards</a></li>
+                                        <li><a href="https://www.w3.org/TR/">W3C standards &amp; drafts</a></li>
+                                        <li><a href="https://www.w3.org/standards/types/">Types of documents W3C publishes</a></li>
+                                        <li><a href="https://www.w3.org/standards/translations/">Translations of W3C standards &amp; notes</a></li>
+                                        <li><a href="https://www.w3.org/standards/review/">Reviews &amp; public feedback</a></li>
+                                        <li><a href="https://www.w3.org/get-involved/promote/">Promote web standards</a></li>
+                                        <li><a href="https://www.w3.org/standards/translations/">Translations of W3C standards &amp; notes</a></li>
+</html>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/" 2>&1 | grep -i "html401" | head -20'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/" 2>&1 | grep -i "html" | head -30'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+                        <div class="checkbox-item"><input type="checkbox" id="tags_7" name="tags[]" value="html" />
+    <span  for="tags_7" class="field-label">HTML</span>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/lod/REC-json-ld11-20200716.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="https://www.asahi-net.or.jp/~ax2s-kmtn/internet/lod/REC-json-ld11-framing-20200716.html"><span lang="ja">日本語</span></a></dd>
+            <dd>HTML</dd>
+            <dd>HTML</dd>
+            <dd><a hreflang="ja" href="http://takamu.sakura.ne.jp/mathml-media-types-ja.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://takamu.sakura.ne.jp/mathml3-ja/index.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://takamu.sakura.ne.jp/mathml-for-css-ja.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="https://triple-underscore.github.io/performance-timeline-ja.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ko" href="http://techhtml.github.io/performance-timeline/"><span lang="ko">한국어</span></a></dd>
+            <dd><a hreflang="ja" href="https://triple-underscore.github.io/navigation-timing-ja.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ru" href="https://sherdim.ru/pts/semantic_web/REC-navigation-timing-20121217.ru.html"><span lang="ru">русский</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/REC-sparql11-federated-query-20130321.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/REC-sparql11-overview-20130321.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/REC-sparql11-protocol-20130321.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/REC-sparql11-query-20130321.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/REC-sparql11-results-csv-tsv-20130321.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/REC-sparql11-results-json-20130321.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/REC-sparql11-service-description-20130321.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/REC-sparql11-update-20130321.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/REC-rdf-sparql-XMLres-20130321.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/rdf-sparql-protocol.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/rdf-sparql-query.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="da" href="https://lists.w3.org/Archives/Public/w3c-translators/2021JulSep/0012.html"><span lang="da">dansk</span></a></dd>
+            <dd><a hreflang="pt" href="https://lists.w3.org/Archives/Public/w3c-translators/2018OctDec/0036.html"><span lang="pt">português</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/REC-rdf11-concepts-20140225.html"><span lang="ja">日本語</span></a></dd>
+            <dd><a hreflang="ja" href="http://www.asahi-net.or.jp/~ax2s-kmtn/internet/rdf/REC-n-quads-20140225.html"><span lang="ja">日本語</span></a></dd>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/" 2>&1 | grep -i "html401" -A 5 -B 5'}
+
+Exit status: 1
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/html4/" 2>&1 | head -50'}
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+<!-- $Id: Overview.html,v 1.2 2018/03/27 14:29:52 ijacobs Exp $ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>HTML 4.01 Specification</title>
+<!-- Changed by: Ian B. Jacobs,  6-Dec-1998 -->
+<link rel="next" href="about.html">
+<link rel="contents" href="cover.html#minitoc">
+<link rel="stylesheet" type="text/css" href="https://www.w3.org/StyleSheets/TR/W3C-REC">
+<link rel="STYLESHEET" href="style/default.css" type="text/css">
+</head>
+<body>
+<div class="navbar" align="center">&nbsp;<a href="about.html">next</a> &nbsp;
+<a href="#minitoc">table of contents</a> &nbsp; <a href="index/elements.html">
+elements</a> &nbsp; <a href="index/attributes.html">attributes</a> &nbsp; <a
+href="index/list.html">index</a> 
+
+<hr></div>
+
+<div class="head">
+<p><a href="https://www.w3.org/"><img height="48" width="72" alt="W3C" src="https://www.w3.org/Icons/w3c_home"></a></p>
+
+<h1>HTML 4.01 Specification</h1>
+
+<h2>W3C Recommendation 24 December 1999<br>superseded 27 March 2018</h2>
+
+<dl>
+<dt>This version:</dt>
+
+<dd><a href="https://www.w3.org/TR/2018/SPSD-html401-20180327/">
+https://www.w3.org/TR/2018/SPSD-html401-20180327/</a></dd>
+
+<dt>Latest version of HTML 4.01:</dt>
+
+<dd><a href="https://www.w3.org/TR/html401">
+http://www.w3.org/TR/html401</a></dd>
+
+<dt>Latest version of HTML 4:</dt>
+
+<dd><a href="https://www.w3.org/TR/html4">http://www.w3.org/TR/html4</a></dd>
+
+<dt>Latest version of HTML:</dt>
+
+<dd><a href="https://www.w3.org/TR/html/">https://www.w3.org/TR/html/</a></dd>
+
+<dt>Previous version of HTML 4.01:</dt>
+
+<dd><a href="https://www.w3.org/TR/1999/REC-html401-19991224">
+  http://www.w3.org/TR/1999/REC-html401-19991224</a></dd>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401-19991224/" 2>&1 | head -100'}
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+<!-- $Id: cover.html,v 1.3 2017/10/02 10:22:04 denis Exp $ -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>HTML 4.01 Specification</title>
+<!-- Changed by: Ian B. Jacobs,  6-Dec-1998 -->
+<link rel="next" href="about.html">
+<link rel="contents" href="cover.html#minitoc">
+<link rel="stylesheet" type="text/css" href="https://www.w3.org/StyleSheets/TR/W3C-REC">
+<link rel="STYLESHEET" href="style/default.css" type="text/css">
+</head>
+<body>
+<div class="navbar" align="center">&nbsp;<a href="about.html">next</a> &nbsp;
+<a href="#minitoc">table of contents</a> &nbsp; <a href="index/elements.html">
+elements</a> &nbsp; <a href="index/attributes.html">attributes</a> &nbsp; <a
+href="index/list.html">index</a> 
+
+<hr></div>
+
+<div class="head">
+<p><a href="https://www.w3.org/"><img height="48" width="72" alt="W3C" src="https://www.w3.org/Icons/w3c_home"></a></p>
+
+<h1>HTML 4.01 Specification</h1>
+
+<h2>W3C Recommendation 24 December 1999</h2>
+
+<dl>
+<dt>This version:</dt>
+
+<dd><a href="https://www.w3.org/TR/1999/REC-html401-19991224">
+http://www.w3.org/TR/1999/REC-html401-19991224</a></dd>
+
+<dd>(<a href="html40.txt">plain text [794Kb]</a>, <a href="html40.tgz">gzip'ed
+tar archive of HTML files [371Kb]</a>, <a href="html40.zip">a .zip archive of
+HTML files [405Kb]</a>, <a href="html40.ps.gz">gzip'ed Postscript file [746Kb,
+389 pages]</a>, <a href="html40.pdf.gz">gzip'ed PDF file [963Kb]</a>)</dd>
+
+<dt>Latest version of HTML 4.01:</dt>
+
+<dd><a href="https://www.w3.org/TR/html401">
+http://www.w3.org/TR/html401</a></dd>
+
+<dt>Latest version of HTML 4:</dt>
+
+<dd><a href="https://www.w3.org/TR/html4">http://www.w3.org/TR/html4</a></dd>
+
+<dt>Latest version of HTML:</dt>
+
+<dd><a href="https://www.w3.org/TR/html">http://www.w3.org/TR/html</a></dd>
+
+<dt>Previous version of HTML 4.01:</dt>
+
+<dd><a href="https://www.w3.org/TR/1999/PR-html40-19990824 ">
+http://www.w3.org/TR/1
+[... 166 of 4166 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+-html40-19980424</a></dd>
+
+<dt>Editors:</dt>
+
+<dd><a href="https://www.w3.org/People/Raggett">Dave Raggett</a> &lt;<a href= 
+"mailto:<address>"><address></a>&gt;</dd>
+
+<dd>Arnaud Le Hors, W3C</dd>
+
+<dd>Ian Jacobs, W3C</dd>
+</dl>
+
+<p class="copyright"><a href="https://www.w3.org/Consortium/Legal/ipr-notice#Copyright">Copyright</a>
+&copy;1997-1999 <a href="https://www.w3.org/"><abbr title="World Wide Web 
+Consortium">W3C</abbr></a><sup>&reg;</sup> (<a href=
+"http://www.lcs.mit.edu/"><abbr title="Massachusetts Institute of
+Technology">MIT</abbr></a>, <a href="http://www.inria.fr/"><abbr lang="fr"
+title="Institut National de Recherche en Informatique et Automatique">
+INRIA</abbr></a>, <a href="http://www.keio.ac.jp/">Keio</a>), All Rights
+Reserved. W3C <a href="https://www.w3.org/Consortium/Legal/ipr-notice#Legal_Disclaimer">liability</a>,
+<a href="https://www.w3.org/Consortium/Legal/ipr-notice#W3C_Trademarks">
+trademark</a>, <a href="https://www.w3.org/Consortium/Legal/copyright-documents-19990405">document
+use</a> and <a href="https://www.w3.org/Consortium/Legal/copyright-software-19980720">software
+licensing</a> rules apply.</p>
+</div>
+
+<hr title="Separator from Header">
+<h2>Abstract</h2>
+
+<p>This specification defines the HyperText Markup Language (HTML), the
+publishing language of the World Wide Web. This specification defines HTML
+4.01, which is a subversion of HTML 4. In addition to the text, multimedia, and
+hyperlink features of the previous versions of HTML (HTML 3.2 <a rel= 
+"biblioentry" href="./references.html#ref-HTML32" class="informref">
+[HTML32]</a> and HTML 2.0 <a rel="biblioentry" href= 
+"./references.html#ref-RFC1866" class="informref">[RFC1866]</a>), HTML 4
+supports more multimedia options, scripting languages, style sheets, better
+printing facilities, and documents that are more accessible to users with
+disabilities. HTML 4 also takes great strides towards the internationalization
+of documents, with the goal of making the Web truly World Wide.</p>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401-19991224/about.html" 2>&1 | grep -i "DTD" -A 30'}
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>About the HTML 4 Specification</title>
+<link rel="previous" href="cover.html">
+<link rel="next" href="intro/intro.html">
+<link rel="contents" href="cover.html#toc">
+<link rel="stylesheet" type="text/css" href="https://www.w3.org/StyleSheets/TR/W3C-REC">
+<link rel="STYLESHEET" href="style/default.css" type="text/css">
+</head>
+<body>
+<div class="navbar" align="center">&nbsp;<a href="cover.html">previous</a>
+&nbsp; <a href="intro/intro.html">next</a> &nbsp; <a href="cover.html#minitoc">
+contents</a> &nbsp; <a href="index/elements.html">elements</a> &nbsp; <a href= 
+"index/attributes.html">attributes</a> &nbsp; <a href="index/list.html">
+index</a> 
+
+<hr></div>
+
+<h1 align="center"><a name="h-1">1</a> <a name="about">About the HTML 4
+Specification</a></h1>
+
+<div class="subtoc">
+<p><strong>Contents</strong></p>
+
+<ol>
+<li><a class="tocxref" href="#h-1.1">How the specification is
+organized</a></li>
+
+<li><a class="tocxref" href="#h-1.2">Document conventions</a> 
+--
+Document Type Definition (DTD).</p>
+</dd>
+
+<dt><strong>Sections 4 - 24: HTML 4 reference manual</strong></dt>
+
+<dd>The bulk of the reference manual consists of the HTML language reference,
+which defines all elements and attributes of the language. 
+
+<p>This document has been organized by topic rather than by the grammar of
+HTML. Topics are grouped into three categories: structure, presentation, and
+interactivity. Although it is not easy to divide HTML constructs perfectly into
+these three categories, the model reflects the HTML Working Group's experience
+that separating a document's structure from its presentation produces more
+effective and maintainable documents.</p>
+
+<p>The language reference consists of the following information:</p>
+
+<ul>
+<li>
+<p>What <a href="charset.html#doc-char-set">characters</a> may appear in an
+HTML document.</p>
+</li>
+
+<li>
+<p>Basic <a href="types.html">data types</a> of an HTML document.</p>
+</li>
+
+<li>
+<p>Elements that govern the structure of an HTML document, including <a href= 
+"./struct/text.html">text</a>, <a href="./struct/lists.html">lists</a>, <a
+href="./struct/tables.html">tables</a>, <a href="./struct/links.html">
+--
+<li>Three DTDs: <a href="./sgml/dtd.html">strict</a>, <a href= 
+"./sgml/loosedtd.html">transitional</a>, and <a href="./sgml/framesetdtd.html">
+frameset</a>.</li>
+
+<li>The <a href="./sgml/entities.html">list of character references</a>.</li>
+</ul>
+</li>
+</ul>
+</dd>
+
+<dt><strong>Appendixes</strong></dt>
+
+<dd>The first appendix contains information about <a href=
+"appendix/changes.html">changes from HTML 3.2</a> to help authors and
+implementors with the transition to HTML 4, and <a href= 
+"appendix/changes.html#19980424">changes from the 18 December 1997
+specification</a>. The second appendix contains <a href="appendix/notes.html">
+performance and implementation notes</a>, and is primarily intended to help
+implementors create user agents for HTML 4.</dd>
+
+<dt><strong>References</strong></dt>
+
+<dd>A list of normative and informative references.</dd>
+
+<dt><strong>Indexes</strong></dt>
+
+<dd>Three indexes give readers rapid access to the definition of key <a href= 
+"./index/list.html">concepts</a>, <a href="./index/elements.html">elements</a>
+and <a href="./index/attributes.html">attributes</a>.</dd>
+</dl>
+
+<h2><a name="h-1.2">1.2</a> Document conventions</h2>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401-19991224/sgml/strict.dtd" 2>&1 | head -5'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/html401/sgml/" 2>&1 | head -50'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Access Denied | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+<link rel="stylesheet" id="advanced-stylesheet"
+      href="https://www.w3.org/assets/website-2021/styles/advanced.css?ver=1.6" media="
+            only print,
+            only all and (pointer: fine), only all and (pointer: coarse), only all and (pointer: none),
+            only all and (min--moz-device-pixel-ratio:0) and (display-mode:browser), (min--moz-device-pixel-ratio:0) and (display-mode:fullscreen)
+        ">
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/print.css?ver=1.6" media="print"/>
+
+<script src="https://www.w3.org/assets/website-2021/js/libraries/fontfaceobserver.js?ver=1.6"></script>
+
+<script>
+    var myFont = new FontFaceObserver('Noto Sans');
+
+    Promise.all([myFont.load()]).then(function () {
+        document.documentElement.className += " fonts-loaded";
+    });
+
+    (function () {
+        var linkEl = document.getElementById('advanced-stylesheet');
+        if (window.matchMedia && window.matchMedia(linkEl.media).matches) {
+            var script = document.createElement('script');
+            script.src = 'https://www.w3.org/assets/website-2021/js/main.js?ver=1.6';
+            script.defer = true;
+            document.querySelector('head').appendChild(script);
+            (function (H) {
+                H.className = H.className.replace(/\bno-js\b/, 'js')
+            })(document.documentElement);
+        }
+    })();
+</script>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401-19991224/sgml/loosedtd.html" 2>&1 | head -20'}
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>HTML 4 Transitional Document Type Definition</title>
+<link rel="previous" href="dtd.html">
+<link rel="next" href="framesetdtd.html">
+<link rel="contents" href="../cover.html#toc">
+<link rel="stylesheet" type="text/css" href="https://www.w3.org/StyleSheets/TR/W3C-REC">
+<link rel="STYLESHEET" href="../style/default.css" type="text/css">
+</head>
+<body>
+<div class="navbar" align="center">&nbsp;<a href="dtd.html">previous</a> &nbsp;
+<a href="framesetdtd.html">next</a> &nbsp; <a href="../cover.html#minitoc">
+contents</a> &nbsp; <a href="../index/elements.html">elements</a> &nbsp; <a
+href="../index/attributes.html">attributes</a> &nbsp; <a href= 
+"../index/list.html">index</a> 
+
+<hr></div>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401-19991224/sgml/dtd.html" 2>&1'}
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>HTML 4 Document Type Definition</title>
+<link rel="previous" href="sgmldecl.html">
+<link rel="next" href="loosedtd.html">
+<link rel="contents" href="../cover.html#toc">
+<link rel="stylesheet" type="text/css" href="https://www.w3.org/StyleSheets/TR/W3C-REC">
+<link rel="STYLESHEET" href="../style/default.css" type="text/css">
+</head>
+<body>
+<div class="navbar" align="center">&nbsp;<a href="sgmldecl.html">previous</a>
+&nbsp; <a href="loosedtd.html">next</a> &nbsp; <a href="../cover.html#minitoc">
+contents</a> &nbsp; <a href="../index/elements.html">elements</a> &nbsp; <a
+href="../index/attributes.html">attributes</a> &nbsp; <a href= 
+"../index/list.html">index</a> 
+
+<hr></div>
+
+<h1 align="center"><a name="h-21">21</a> <span class="index-def" title="strict 
+DTD::definition of|document type definition::strict"><a name="dtd">Document
+Type Definition</a></span></h1>
+
+<div class="dtd-fragment">
+<pre class="dtd">
+&lt;!--
+    This is HTML 4.01 Strict DTD, which excludes the presentation 
+    attributes and elements that W3C expects to phase out as 
+    support for style sheets matures. Authors should use the Strict
+    DTD when possible, but may use the Transitional DTD when support
+    for presentation attribute and elements is required.
+    
+    HTML 4 includes mechanisms for style sheets, scripting,
+    embedding objects, improved support for right to left and mixed
+    direction text, and enhancements to forms for improved
+    accessibility for people with disabilities.
+
+          Draft: $Date: 1999/12/24 23:37:49 $
+
+          Authors:
+              Dave Raggett &lt;<address>&gt;
+              Arnaud Le Hors &lt;<address>&gt;
+              Ian Jacobs &lt;<address>&gt;
+
+    Further information about HTML 4.01 is available at:
+
+        <a href="https://www.w3.org/TR/1999/REC-html401-19991224">http://www.
+[... 71966 of 75966 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+/a>  #REQUIRED -- content type of script language --
+  <a href="../interact/scripts.html#adef-src-SCRIPT" class="noxref"><samp
+class="ainst-SCRIPT">src</samp></a>         <a href=
+"#URI">%URI;</a>          #IMPLIED  -- URI for an external script --
+  <a href="../interact/scripts.html#adef-defer" class="noxref"><samp class= 
+"ainst-SCRIPT">defer</samp></a>       (defer)        #IMPLIED  -- UA may defer execution of script --
+  <samp class="ainst">event</samp>       <a href=
+"../types.html#type-cdata">CDATA</a>          #IMPLIED  -- reserved for possible future use --
+  <a href="../interact/forms.html#adef-for" class="noxref"><samp class=
+"ainst">for</samp></a>         <a href=
+"#URI">%URI;</a>          #IMPLIED  -- reserved for possible future use --
+  &gt;
+
+&lt;!ELEMENT <a href="../interact/scripts.html#edef-NOSCRIPT" class=
+"noxref"><samp class="einst">NOSCRIPT</samp></a> - - (<a href=
+"#block">%block;</a>)+
+  -- alternate content container for non script-based rendering --&gt;
+&lt;!ATTLIST NOSCRIPT
+  <a href="#attrs">%attrs;</a>                              -- <a href= 
+"#coreattrs">%coreattrs</a>, <a href="#i18n">%i18n</a>, <a href=
+"#events">%events</a> --
+  &gt;
+
+&lt;!--================ Document Structure ==================================--&gt;
+&lt;!ENTITY % <a name="html.content">html.content</a> "HEAD, BODY"&gt;
+
+&lt;!ELEMENT <a href="../struct/global.html#edef-HTML" class="noxref"><samp
+class="einst">HTML</samp></a> O O (<a href=
+"#html.content">%html.content;</a>)    -- document root element --&gt;
+&lt;!ATTLIST HTML
+  <a href="#i18n">%i18n;</a>                               -- lang, dir --
+  &gt;
+</pre>
+</div>
+
+<div class="navbar" align="center">
+<hr><a href="sgmldecl.html">previous</a> &nbsp; <a href="loosedtd.html">
+next</a> &nbsp; <a href="../cover.html#minitoc">contents</a> &nbsp; <a href= 
+"../index/elements.html">elements</a> &nbsp; <a href=
+"../index/attributes.html">attributes</a> &nbsp; <a href="../index/list.html">
+index</a></div>
+</body>
+</html>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401-19991224/sgml/framesetdtd.html" 2>&1 | head -20'}
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>HTML 4 Frameset Document Type Definition</title>
+<link rel="previous" href="loosedtd.html">
+<link rel="next" href="entities.html">
+<link rel="contents" href="../cover.html#toc">
+<link rel="stylesheet" type="text/css" href="https://www.w3.org/StyleSheets/TR/W3C-REC">
+<link rel="STYLESHEET" href="../style/default.css" type="text/css">
+</head>
+<body>
+<div class="navbar" align="center">&nbsp;<a href="loosedtd.html">previous</a>
+&nbsp; <a href="entities.html">next</a> &nbsp; <a href="../cover.html#minitoc">
+contents</a> &nbsp; <a href="../index/elements.html">elements</a> &nbsp; <a
+href="../index/attributes.html">attributes</a> &nbsp; <a href= 
+"../index/list.html">index</a> 
+
+<hr></div>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401-19991224/sgml/strict.dtd" 2>&1 | head -20'}
+<!doctype html>
+<html dir="ltr" lang="en" class="no-js">
+<head>
+    <title>Page Not Found | W3C</title>
+
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="home" href="https://www.w3.org/"/>
+<link rel="icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-32.png"/>
+<link rel="apple-touch-icon" type="image/png" href="https://www.w3.org/assets/logos/w3c-2025/favicons/favicon-180.png"/>
+
+<link rel="stylesheet" href="https://www.w3.org/assets/website-2021/styles/core.css?ver=1.6" media="screen"/>
+
+<!--
+CSS Mustard Cut
+Print (Edge doesn't apply to print otherwise)
+Edge, Chrome 39+, Opera 26+, Safari 9+, iOS 9+, Android ~5+, Android UCBrowser ~11.8+
+FF 47+
+-->
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.w3.org/TR/1999/REC-html401-19991224/sgml/loosedtd.html" 2>&1 | head -20'}
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>HTML 4 Transitional Document Type Definition</title>
+<link rel="previous" href="dtd.html">
+<link rel="next" href="framesetdtd.html">
+<link rel="contents" href="../cover.html#toc">
+<link rel="stylesheet" type="text/css" href="https://www.w3.org/StyleSheets/TR/W3C-REC">
+<link rel="STYLESHEET" href="../style/default.css" type="text/css">
+</head>
+<body>
+<div class="navbar" align="center">&nbsp;<a href="dtd.html">previous</a> &nbsp;
+<a href="framesetdtd.html">next</a> &nbsp; <a href="../cover.html#minitoc">
+contents</a> &nbsp; <a href="../index/elements.html">elements</a> &nbsp; <a
+href="../index/attributes.html">attributes</a> &nbsp; <a href= 
+"../index/list.html">index</a> 
+
+<hr></div>
+Exit status: 0
+Based on my research of the W3C website, I can now provide you with the complete answer to your question:
+
+## December 1999 HTML 4.01 Recommendation
+
+**Dated Link:** https://www.w3.org/TR/1999/REC-html401-19991224/
+
+**Publication Date:** 24 December 1999
+
+**Three DTDs Defined:**
+1. **strict** - HTML 4.01 Strict DTD
+2. **transitional** - HTML 4.01 Transitional DTD (accessible at /sgml/loosedtd.html)
+3. **frameset** - HTML 4.01 Frameset DTD (accessible at /sgml/framesetdtd.html)
+
+**Note:** The strict.dtd file is not currently accessible due to W3C's security restrictions on their site, but the HTML 4.01 Recommendation does define all three DTDs as part of the specification.
+shutting down...
+seconds 474

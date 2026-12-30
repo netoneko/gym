@@ -1,0 +1,1 @@
+Alex, Bo and Clee each gave me a CSV of times they’re free on the same day. Please make slots.csv with columns start,end showing every maximal window when all three are free for at least 25 minutes, sorted by start. Treat back-to-back availability for a person as continuous.

@@ -1,0 +1,7 @@
+warehouse,state,units
+south,Shipped,4
+north,shipped,9
+south,shipped,2
+north,canceled,5
+north, SHIPPED ,3
+east,canceled,5

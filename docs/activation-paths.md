@@ -62,14 +62,16 @@ How many examples there are, at the end of the prompt, with kinds of job in brac
 
 ## What asking again did
 
-Not finished when this was written. At 19:22 Bonsai had been asked to check itself at 18 wrong stops: 8 with one wording, 10 with two others each. None was saved; one right job was spoiled. **This says that asking in words does not help. It says nothing about reaching the paths directly.** Numbers follow in [sage-jit](sage-jit.md).
+Not finished when this was written. At 19:27 Bonsai had been asked to check itself at 21 wrong stops: 8 with one wording, 13 with two others each. None was saved; one right job was spoiled. **This says that asking in words does not help. It says nothing about reaching the paths directly.** Numbers follow in [sage-jit](sage-jit.md).
 
-## Questions for Sol
+## Open questions
+
+For Kirill and Sol. No new experiment starts before they have talked.
 
 1. Is "work is left" real? The shuffled control is high at the end of the prompt and low at `think32`. Why?
-2. Where should judgement be read: at the end of the prompt, in the thought, or on the result of the last command?
-3. How many wrong stops are enough, and how do we get them without choosing jobs because Bonsai fails them?
-4. What is the smallest fair test of cause? For example: push the 20 stop neurons, against 20 random ones of equal strength, on jobs nobody has looked at.
+2. Where should judgement be read: at the end of the prompt, in the thought, or on the result of the last command? Attention and three of every four layers have not been searched for single neurons at all.
+3. How many wrong stops are enough, and how do we get them without choosing jobs because Bonsai fails them? That would be fitting to the test, and so would a cure made from the failures just read (undoing file changes was proposed that way and is set aside).
+4. What is the smallest fair test of cause? For example: push the 20 stop neurons up and down, against 20 random ones of equal strength, on jobs nobody has looked at. Do they steer, or are they a warning light?
 5. Some jobs are ambiguous ("archive this file" may mean copy or move). Do such stops count as wrong judgement?
 
 ## Where everything is (on ryzen)

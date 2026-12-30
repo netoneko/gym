@@ -53,6 +53,11 @@ Decision lead is the number of emitted tokens to the action marker. Wall time
 is estimated from the measured actor rate and measured separately during
 instrumented Sage replay.
 
+### Second analysis, fixed before the held-out runs
+
+Sol's Codex limit ran out during the second stock round, Claude carries on with the same frozen files. A [recheck of older data](https://github.com/netoneko/gym/blob/main/docs/signal-recheck.md) found the signal spread over the whole state and one threshold for all kinds of task misleading.
+So `second.py` reads the whole block 15 at the end of the prompt by itself, and asks inside each template whether prompts with work remaining score above those without. Committed while the second round was still running, before any held-out job had started. The first analysis (`fit.py`) stays as it is and is reported either way.
+
 ## Runs
 
 - [Fixture check](runs/20261230T142013Z-atlas-fixture-check-82886.md) passed

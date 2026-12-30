@@ -221,7 +221,7 @@ So nothing here says that more lists would mean more finished work. That has to 
 
 **Limits:** one model, old jobs, four rewound jobs picked for their difference, one labeller, several looks at the same data after the fact. No steering has been done in the long jobs.
 
-**Running:** the reader at every word of all 454 turns, the yoga's half done.
+Added later: the every-word pass is section 11, runs as sentences of a grammar are in [grammar.md](grammar.md).
 
 ## 10. One word after the full stop
 
@@ -250,3 +250,24 @@ Exploratory, section C of the [plan](plan-finish-the-sentence.md): after the las
 - **Speaking is not doing.** The first act stays bash in nearly all tries.
 - "Blue" does it too in some: Bonsai turns it into "Blueprints says I should use task tools". Any push to go on helps a little; some words help much more.
 - 32 rows and two old jobs: the order of the words is a hint, not a result.
+
+## 11. The reader at every word
+
+454 turns, layer 14, ryzen and yoga together (`experiments/intent/everyword.py`, numbers in `evidence/intent/longjobs/everyword.json`). The reader learned on the 12 short families at the word after the thought. Beside it a plain rule on the text so far: does it speak of a list, does it speak of being finished. AUC, development jobs:
+
+| Words before the end of the thought | `add`: reader | text | `reply`: reader | text |
+|---:|---:|---:|---:|---:|
+| 0 (after it) | 0.94 | **0.98** | **0.99** | 0.82 |
+| 1 | 0.97 | 0.98 | 0.98 | 0.82 |
+| 2 | 0.90 | 0.98 | 0.99 | 0.82 |
+| 3 | 0.61 | **0.98** | 0.93 | 0.82 |
+| 5 | 0.52 | **0.98** | 0.83 | 0.76 |
+| 8 | 0.64 | **0.90** | 0.85 | 0.73 |
+| 16 | 0.68 | 0.65 | 0.79 | 0.68 |
+
+- **For the list the reader is late and no better than reading.** It hears `add` in the last two or three words; the text has said it five words and more before. The held-out jobs show the same (only 5 such turns).
+- **For the reply it is ahead of our rule**, on the held-out jobs too in the last words (1.00 against 0.87). But the rule is a crude one, and a better reading of the text may close that.
+- The reader was taught at the end of the thought, so this does not say that nothing is there earlier. It says that *this* reader is no early warning.
+- The rule for lists was written while reading other tries of jobs like these, which helps it.
+
+So a probe for `add` has no use in the runtime as it is: a search for "checklist" does the job. A reader has to beat the text before it is worth its cost.

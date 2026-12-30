@@ -5,7 +5,55 @@
 **In one paragraph.** What Bonsai writes is a guess until Sage commits it. Sage saves the model's state, lets it write its next step, and a small state machine looks at that step before anything runs. A good step is committed: the command runs, or the answer goes out. A bad one is rewound, and the model never knew. Neurons may say *where to look*. The state machine and the files decide.
 
 ```
+┌─ CLIENT (meow)            [x] built ───────────────────────────────┐
+│ sends the request, the tool list and each command's output         │
+└────────────────────────────────────────────────────────────────────┘
+               │ 
+               v
+┌─ GRAPH                    [ ] missing ─────────────────────────────┐
+│ T tasks      what was asked, open or done                          │
+│ E evidence   what really ran, and for which version of files       │
+│ F findings   believed only once a prediction came true             │
+│ builds a fresh prompt for every step, plus the source in work      │
+└────────────────────────────────────────────────────────────────────┘
+               │ 
+               v
+┌─ DRIVER                   [ ] MISSING, the layer to build next ────┐
+│ runs the loop below and connects all the parts                     │
+│                                                                    │
+│   1 SAVE     keep the model's state           [x] in Sage          │
+│       │<───────────────────────────────┐                           │
+│       v                                │                           │
+│   2 GUESS    write the next step       │      [~] greedy only      │
+│       │      nothing runs yet          │                           │
+│       ├··> NEURONS: "about to stop"    │      [x] probe [ ] map    │
+│       v      only a hint               │                           │
+│   3 JUDGE    the state machine ──bad───┤      [x] sage-machine     │
+│       │      repeat? done, no proof?   │                           │
+│       │      tasks open?               │                           │
+│       │ good           4 REWIND + why ─┘      [x] in Sage          │
+│       │                (3 times at most)                           │
+│       v                                                            │
+│   5 COMMIT   now it is real                   [ ] missing          │
+└────────────────────────────────────────────────────────────────────┘
+               │ the client runs the command
+               v
+┌─ EVIDENCE                 [~] rules built, storage missing ────────┐
+│ the real output, and which files changed                           │
+│ as predicted?  the finding is confirmed, the guess was free        │
+│ different?     rewind to before the prediction                     │
+└────────────────────────────────────────────────────────────────────┘
+               │
+               └──────> back to GRAPH, next step
 
+┌─ TEST BENCH, beside it all ────────────────────────────────────────┐
+│ level 1  random garbage                       [x] 20,000 runs      │
+│ shadow   recorded runs, only watching         [x] 126 runs         │
+│ level 2  a table that acts like Bonsai        [ ] next             │
+│ level 3  Bonsai itself, new jobs              [ ] decides          │
+└────────────────────────────────────────────────────────────────────┘
+
+[x] built   [~] partly   [ ] missing
 ```
 
 State of 30 December 2026, evening. The driver is what turns the parts into a runtime: Sage as it is generates greedily from token ids and has no server, no chat template, no sampling and no reader for tool calls.

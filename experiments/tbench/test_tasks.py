@@ -47,6 +47,18 @@ class TasksTests(unittest.TestCase):
         self.assertEqual(len(play([], STOP).seen), 1)
         self.assertEqual(len(play([meow.TasksTool()], STOP).seen), 1)
 
+    def test_python_in_bash_is_sent_to_the_python_tool(self):
+        for bad in ("curl -s x | python3 -c 'print(1)'", "python3 <<'E'\nprint(1)\nE", "python3 -u - << E\n1\nE", "cat > /tmp/a.py << 'E'\n1\nE\npython3 /tmp/a.py", "cat <<E > a.py\n1\nE", "python3 -c 'broken"):
+            self.assertTrue(meow.PYTHON_SOURCE.search(bad), bad)
+        for good in ("python3 a.py", "python3 -m venv x", "cat a.py", "cat > a.txt <<E\n1\nE", "apk add python3 && grep -c x y", "python3 a.py -c 3"):
+            self.assertFalse(meow.PYTHON_SOURCE.search(good), good)
+        bash = {"role": "assistant", "tool_calls": [{"id": "1", "function": {"name": "bash", "arguments": '{"command": "python3 -c \'print(6*7)\'"}'}}]}
+        for on, tools, said in (("python", ["bash", "python"], "call the python tool"), ("python", ["bash"], "42"), ("", ["bash", "python"], "42")):
+            meow.os.environ["MEOW_CATCH"] = on
+            made = [{"bash": lambda: meow.BashTool(), "python": meow.PythonTool}[t]() for t in tools]
+            self.assertIn(said, play(made, bash, STOP).seen[1]["content"])
+        del meow.os.environ["MEOW_CATCH"]
+
 
 if __name__ == "__main__":
     unittest.main()

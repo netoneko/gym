@@ -485,6 +485,10 @@ def guess_results(command, so_far):
     return result(good, 0), result(bad, 0 if bad is not None else 1)
 
 
+# python -c, or a here-document that python reads or that becomes a .py file
+PYTHON_SOURCE = re.compile(r"\bpython[\d.]*(?:\s+-[a-zA-Z]+)*\s+(?:-[a-zA-Z]*c\b|(?:-\s*)?<<)|\.py\s*<<|<<[^\n]*>\s*\S+\.py\b")
+
+
 class Meow:
     def __init__(self, api=None, _in=None, out=None, tools=None):
         self._api = api
@@ -496,6 +500,8 @@ class Meow:
         # MEOW_SYNTAX_RETRIES: corrected calls allowed after a rejected one, before the task ends
         self._retries = int(os.getenv("MEOW_SYNTAX_RETRIES") or 1)
         self._rejected = 0  # rejections in a row
+        # MEOW_CATCH=python: Python source inside a bash command is not run; the model is sent to the python tool
+        self._catch = os.getenv("MEOW_CATCH") == "python"
         # MEOW_ASKS: with the tasks tool, how often in a row a model that stops with open tasks is asked to go on (0 = never)
         self._asks = int(os.getenv("MEOW_ASKS") or 3)
         self._asked = 0
@@ -540,7 +546,7 @@ class Meow:
             self._asked = 0
 
         for tool_call in tool_calls:
-            if self.reject(tool_call):
+            if self.catch_python(tool_call) or self.reject(tool_call):
                 continue
             event = None
             try:
@@ -584,6 +590,22 @@ class Meow:
                 # print(event)
                 self._in.put(event)
                 # we are not putting it into self._out because it will be processed on the next tick
+
+    def catch_python(self, tool_call):
+        """Answers a bash call that carries Python source with a pointer to the python tool, instead of running it."""
+        func = tool_call["function"]
+        if not self._catch or func["name"] == "python" or not self.find_tool("python"):
+            return False
+        try:
+            command = json.loads(func.get("arguments") or "{}").get("command")
+        except (ValueError, AttributeError):
+            return False
+        if not isinstance(command, str) or not PYTHON_SOURCE.search(command):
+            return False
+        self._api._log({"original": func}, time.time(), 0, {"caught": "python"}, "tool-catch")
+        self._in.put({"role": "tool", "tool_call_id": tool_call["id"],
+                      "content": "Not run: call the python tool to execute Python. It takes the source as it is, without shell quotes.\nExit status: 2"})
+        return True
 
     def reject(self, tool_call):
         """Answers a call that cannot run with what is wrong with it, instead of running it. True if it did."""

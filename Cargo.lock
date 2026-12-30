@@ -274,6 +274,8 @@ version = "0.1.0"
 name = "sage-specter"
 version = "0.1.0"
 dependencies = [
+ "sage",
+ "sage-machine",
  "serde_json",
 ]
 

@@ -158,19 +158,29 @@ impl Machine {
         self.all
     }
 
+    /// What `judge` would say to this step, without recording anything. Tells whether a save is worth making.
+    #[must_use]
+    pub fn peek(&self, step: Step) -> Option<Reason> {
+        let may = self.row < self.limits.in_a_row && self.all < self.limits.in_all;
+        may.then(|| self.objection(step)).flatten()
+    }
+
+    /// The work so far was already gone over, as the conversation shows.
+    pub fn already_reviewed(&mut self) {
+        self.reviewed = true;
+    }
+
     /// Look at a step. `Commit` also records it; after a committed `Call` comes `observe`.
     pub fn judge(&mut self, step: Step) -> Verdict {
-        if self.row < self.limits.in_a_row && self.all < self.limits.in_all {
-            if let Some(reason) = self.objection(step) {
-                self.row += 1;
-                self.all += 1;
-                match reason {
-                    Reason::ListFirst => self.asked_list = true,
-                    Reason::Review => self.reviewed = true,
-                    _ => {}
-                }
-                return Verdict::Rewind(reason);
+        if let Some(reason) = self.peek(step) {
+            self.row += 1;
+            self.all += 1;
+            match reason {
+                Reason::ListFirst => self.asked_list = true,
+                Reason::Review => self.reviewed = true,
+                _ => {}
             }
+            return Verdict::Rewind(reason);
         }
         self.row = 0;
         self.commit(step);

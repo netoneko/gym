@@ -18,13 +18,13 @@
 └────────────────────────────────────────────────────────────────────┘
                │ 
                v
-┌─ SPECTER                  [ ] MISSING, the layer to build next ────┐
+┌─ SPECTER                  [x] one rule, not yet tried on Bonsai ───┐
 │ runs the loop below and connects all the parts                     │
 │                                                                    │
 │   1 SAVE     keep the model's state           [x] in Sage          │
 │       │<───────────────────────────────┐                           │
 │       v                                │                           │
-│   2 GUESS    write the next step       │      [~] greedy only      │
+│   2 GUESS    write the next step       │      [x] sampling         │
 │       │      nothing runs yet          │                           │
 │       ├··> NEURONS: "about to stop"    │      [x] probe [ ] map    │
 │       v      only a hint               │                           │
@@ -34,7 +34,7 @@
 │       │ good           4 REWIND + why ─┘      [x] in Sage          │
 │       │                (3 times at most)                           │
 │       v                                                            │
-│   5 COMMIT   now it is real                   [ ] missing          │
+│   5 COMMIT   now it is real                   [x] built            │
 └────────────────────────────────────────────────────────────────────┘
                │ the client runs the command
                v
@@ -56,7 +56,7 @@
 [x] built   [~] partly   [ ] missing
 ```
 
-State of 30 December 2026, evening. **Specter** is what turns the parts into a runtime. The name is for Spectre, the speculation that leaves traces, and for Max Stirner's spooks: ideas that ask to be obeyed without being real. What the model writes is one until it is committed. Sage as it is generates greedily from token ids and has no server, no chat template, no sampling and no reader for tool calls.
+State of 30 December 2026, evening. **Specter** is what turns the parts into a runtime. The name is for Spectre, the speculation that leaves traces, and for Max Stirner's spooks: ideas that ask to be obeyed without being real. What the model writes is one until it is committed. See "Specter runs" below.
 
 ## Rules of the design
 
@@ -115,3 +115,19 @@ Pure Rust, no dependencies, no model. `judge(step)` says commit or rewind with a
 - **The review fires on every stop with work behind it**, and four of five are needless. That is the place for a neuron: to say which stops deserve it.
 
 `experiments/machine/events.py` turns recorded runs into input for `shadow`. Next: the table of habits (level 2), then Bonsai itself on new jobs.
+
+## Specter runs: `sage/sage-specter`
+
+    specter -XX:+ReviewStops -XX:+PrintSpeculation -Xss12288 model.gguf
+
+A server for `/v1/chat/completions` on this machine, one request at a time, no streaming. Its switches and its log follow the old HotSpot, on purpose:
+
+       21.350     6 %    specter::stop (29 tokens)   made not entrant: Review
+       21.350     6      specter::stop (129 tokens)   committed in 5.4 s, 326 known
+
+- **Format:** the prompts of 607 recorded turns come out identical to llama-server's, and all 607 replies read back the same.
+- **One rule:** the first stop after work is taken back once. The second try begins with a given first sentence of the model's own thought ("Before I answer, I go through the request part by part and check what my commands really changed."). The client sees that thought, and finding it in the conversation later tells Specter that the review is done. So it keeps nothing between requests.
+- **Requests without work before them** make no save for a review and cannot be held.
+- Guesses that were taken back are in the reply's extra field `specter`.
+
+Tried so far only on the 0.8B Qwen on the processor, with made-up command output (`experiments/specter/ask.py`): it held three stops of three, once each. **The review changed no outcome there:** the job was already finished, and the small model did not look again, it only repeated its answer. Whether the sentence makes Bonsai look is the question for level 3.

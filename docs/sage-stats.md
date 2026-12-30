@@ -190,3 +190,16 @@ of each score. The gains over counting are descriptive. Runs repeat
 the same 12 tasks, and this sample covers early turns and one recorded
 reasoning token per turn. Full-turn aggregates, later turns and task
 progress remain untested here.
+
+### Is the gain real? Not shown
+
+Added in review, after the frozen look, with `experiments/telemetry/sage-gain.py`. The 54 runs are 12 tasks repeated, so whole tasks are drawn, not turns.
+
+| Added to counting | Gain in AUC | 95 % interval |
+|---|---:|---:|
+| Entropy | +0.051 | -0.034 to +0.159 |
+| Margin | +0.044 | -0.017 to +0.128 |
+| Movement of block 15 | +0.019 | -0.032 to +0.076 |
+
+All three include zero. Entropy gains on five tasks (most on `inventory` and `iris`), loses on two (most on `html4`) and changes nothing on the other five. Alone, without the counts, each is at the level of guessing (0.46, 0.45, 0.49).
+So nothing here justifies a rule in Sage yet. The statistics read one token per turn, the first of the reasoning; doubt over the whole turn is the open question, and it needs new data, since these runs have now been looked at.

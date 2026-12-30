@@ -325,7 +325,8 @@ A client of llama-server can only approximate these; Sage owns the loop. All are
 
 **Hold back the model's own bad calls.** The runtime reads a tool call before the client does, and every request lists the client's tools. So a call that should not run is never sent: the runtime answers it itself and the model writes another.
 The client sees only the good one. First uses: Python source inside a `bash` command when the list has a `python` tool ("call the python tool to execute Python"), and an identical call repeated without effect. If the list has no better tool, the call goes through.
-The runtime then has turns the client does not know, so it must keep its own version of the conversation and match the client's next request to it. meow has the Python rule for now as `MEOW_CATCH=python`, to see whether it helps at all.
+The runtime then has turns the client does not know. It sends them along in an extra field of the reply: meow keeps a reply as it came and returns it with the next request, so the turns come back by themselves, the prompt can be
+rebuilt exactly, and Sage need not remember conversations or survive its own restart. A client that drops unknown fields still returns the id of the tool call, which can be the key to a copy Sage keeps (not checked with Goose). meow has the Python rule for now as `MEOW_CATCH=python`, to see whether it helps at all.
 
 ### Prior art, audio
 

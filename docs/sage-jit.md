@@ -60,3 +60,25 @@ Level 2 may rule ideas out and choose two or three. **Only level 3 decides**, be
 ## Kept out for now
 
 Steering, embeddings instead of text, several workers. One path, one guard, new jobs for the last test.
+
+## First code: `sage/sage-machine`
+
+Pure Rust, no dependencies, no model. `judge(step)` says commit or rewind with a reason, `observe(outcome)` takes in what really happened. Five rules, each can be switched off: a list first, no repeat while nothing changed, no "done" before something ran, no stop with open tasks, one review before a stop.
+
+**Level 1 found a bug in the design at once:** the first version forbade running a script again for the next item in a queue. A command that changed something may now be repeated. After that 20,000 random runs keep within the limits, and no "done" without a run is ever recorded as done.
+
+**Shadow mode:** 126 recorded runs went past the machine, which only said what it would have held. These are the runs the rules were thought up on, so this shows how often they fire, not that they help.
+
+| Rule | Held | Where the run got nothing new, or was not right |
+|---|---:|---:|
+| Repeat, 54 errands | 295 of 1,592 calls | 295 |
+| Repeat, 72 small jobs | 3 of 232 calls | 3 |
+| "Done" before anything ran | 4 | 4, all in runs that failed |
+| Stop with open tasks | 2 | 2 |
+| Review before a stop | 62 | 13; the other 49 stops were right |
+| List first | 50 runs | (2 of the held calls) |
+
+- **Holding repeats is safe here and worth it on long runs:** one errand call in five, and none of them would have shown a new line. The errand logs do not record file changes, so new output stood in for them.
+- **The review fires on every stop with work behind it**, and four of five are needless. That is the place for a neuron: to say which stops deserve it.
+
+`experiments/machine/events.py` turns recorded runs into input for `shadow`. Next: the table of habits (level 2), then Bonsai itself on new jobs.

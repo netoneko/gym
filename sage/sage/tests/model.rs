@@ -204,3 +204,33 @@ fn captured_turns_keep_greedy_tokens() {
         "{{\"parity_ids\":32,\"different_logit_rows\":{different_logit_rows},\"max_logit_difference\":{max_logit_difference}}}"
     );
 }
+
+#[test]
+#[ignore = "requires SAGE_TEST_MODEL"]
+fn named_taps_read_every_part_and_change_nothing() {
+    let path = std::env::var_os("SAGE_TEST_MODEL").expect("set SAGE_TEST_MODEL");
+    let model = Model::load(std::path::Path::new(&path), 0).unwrap();
+    let config = Config::default();
+    let ids = model.tokenize("Name three colours.", true, false).unwrap();
+    let probe = Session::with_taps(&model, config, &["none".to_owned()]).unwrap();
+    let nodes = probe.describe(&ids).unwrap();
+    let taps: Vec<String> = nodes
+        .lines()
+        .filter_map(|l| l.split('\t').next())
+        .filter(|n| n.starts_with("l_out-") || n.starts_with("ffn_out-"))
+        .map(str::to_owned)
+        .collect();
+    assert!(taps.len() > 16);
+    let mut plain = Session::new(&model, config).unwrap();
+    let mut tapped = Session::with_taps(&model, config, &taps).unwrap();
+    plain.advance(&ids).unwrap();
+    tapped.advance_captured(&[&ids]).unwrap();
+    assert_eq!(plain.logits().unwrap(), tapped.logits().unwrap());
+    for i in 0..taps.len() {
+        let row = tapped.tap(i).unwrap();
+        assert!(!row.is_empty() && row.iter().all(|v| v.is_finite()));
+    }
+    let mut missing = Session::with_taps(&model, config, &["no_such_part-0".to_owned()]).unwrap();
+    missing.advance_captured(&[&ids]).unwrap();
+    assert!(missing.tap(0).is_err());
+}

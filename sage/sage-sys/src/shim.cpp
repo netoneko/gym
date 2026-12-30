@@ -4,13 +4,13 @@
 #include "revision.h"
 
 #include <algorithm>
-#include <array>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <vector>
 #include <limits>
 #include <memory>
+#include <string>
 
 extern "C" int sage_backend_init() noexcept {
     try {
@@ -27,16 +27,17 @@ constexpr int32_t shim_error = std::numeric_limits<int32_t>::min();
 
 using pool_ptr = std::unique_ptr<ggml_threadpool, decltype(&ggml_threadpool_free)>;
 
-struct residual {
-    char name[32]{};
+struct tap {
+    std::string name;
     std::vector<float> row;
     bool seen = false;
 };
 
 struct session {
     bool capture = false;
-    size_t blocks = 0;
-    std::array<residual, 8> states;
+    std::vector<tap> taps;
+    // While set, every named node is described here and none is read.
+    std::string * listing = nullptr;
 
     // Members are destroyed in reverse order. The context borrows both pools.
     pool_ptr pool{nullptr, nullptr};
@@ -45,35 +46,34 @@ struct session {
     std::unique_ptr<llama_batch_ext, decltype(&llama_batch_ext_free)> batch{nullptr, llama_batch_ext_free};
 };
 
-// Values inside the feed-forward part, after the gate: one per neuron.
-constexpr const char * neuron_prefix = "ffn_swiglu-";
-
-int32_t feed_forward_width(const llama_model * model) {
-    char arch[64], key[128], value[32];
-    if (llama_model_meta_val_str(model, "general.architecture", arch, sizeof(arch)) <= 0) return 0;
-    std::snprintf(key, sizeof(key), "%s.feed_forward_length", arch);
-    if (llama_model_meta_val_str(model, key, value, sizeof(value)) <= 0) return 0;
-    return std::atoi(value);
-}
-
-bool read_residual(ggml_tensor * tensor, bool ask, void * data) noexcept {
+bool read_tap(ggml_tensor * tensor, bool ask, void * data) noexcept {
     auto & s = *static_cast<session *>(data);
-    if (!s.capture || (std::strncmp(tensor->name, "l_out-", 6) != 0 &&
-                       std::strncmp(tensor->name, neuron_prefix, std::strlen(neuron_prefix)) != 0)) return false;
-    for (size_t i = 0; i < s.blocks; ++i) {
-        auto & state = s.states[i];
-        if (std::strcmp(tensor->name, state.name) != 0) continue;
+    if (s.listing) {
+        if (ask) {
+            try {
+                char line[256];
+                std::snprintf(line, sizeof(line), "%s\t%s\t%d\t%lld,%lld,%lld,%lld\n", tensor->name,
+                              ggml_type_name(tensor->type), ggml_is_contiguous(tensor) ? 1 : 0,
+                              (long long) tensor->ne[0], (long long) tensor->ne[1],
+                              (long long) tensor->ne[2], (long long) tensor->ne[3]);
+                *s.listing += line;
+            } catch (...) {}
+        }
+        return false;
+    }
+    if (!s.capture) return false;
+    for (auto & tap : s.taps) {
+        if (tap.name != tensor->name) continue;
         if (ask) return true;
-        state.seen = false;
+        tap.seen = false;
+        // One row of ne[0] values for each token, in token order. With several
+        // microbatches in this decode, each overwrites the row left by the previous one.
         if (tensor->type == GGML_TYPE_F32 && ggml_is_contiguous(tensor) &&
-            tensor->ne[0] == static_cast<int64_t>(state.row.size()) &&
-            tensor->ne[1] > 0 && tensor->ne[2] == 1 && tensor->ne[3] == 1) {
-            // Single sequence, in token order. If there are several microbatches
-            // in this decode, each overwrites the row left by the previous one.
-            ggml_backend_tensor_get(tensor, state.row.data(),
-                                    (tensor->ne[1] - 1) * tensor->nb[1],
-                                    state.row.size() * sizeof(float));
-            state.seen = true;
+            tensor->ne[0] > 0 && tensor->ne[1] > 0 && tensor->ne[2] == 1 && tensor->ne[3] == 1) {
+            try { tap.row.resize(tensor->ne[0]); } catch (...) { return true; }
+            ggml_backend_tensor_get(tensor, tap.row.data(), (tensor->ne[1] - 1) * tensor->nb[1],
+                                    tap.row.size() * sizeof(float));
+            tap.seen = true;
         }
         return true;
     }
@@ -137,7 +137,7 @@ extern "C" int32_t sage_is_eog(const llama_model * model, int32_t token) noexcep
 
 extern "C" session * sage_session_new(llama_model * model, uint32_t ctx, uint32_t batch, uint32_t ubatch,
                                       int32_t threads, int32_t batch_threads, int32_t flash,
-                                      const uint32_t * blocks, size_t n_blocks, bool neurons) noexcept {
+                                      const char * const * taps, size_t n_taps) noexcept {
     try {
         auto result = std::make_unique<session>();
         auto params = llama_context_default_params();
@@ -149,18 +149,10 @@ extern "C" session * sage_session_new(llama_model * model, uint32_t ctx, uint32_
         params.n_outputs_max = params.n_outputs_max_per_seq = 1;
         params.swa_full = false;
         params.flash_attn_type = static_cast<llama_flash_attn_type>(flash);
-        if (n_blocks > result->states.size()) return nullptr;
-        if (n_blocks) {
-            const auto width = neurons ? feed_forward_width(model) : llama_model_n_embd(model);
-            if (width <= 0) return nullptr;
-            for (size_t i = 0; i < n_blocks; ++i) {
-                if (blocks[i] >= static_cast<uint32_t>(llama_model_n_layer(model))) return nullptr;
-                auto & state = result->states[i];
-                std::snprintf(state.name, sizeof(state.name), "%s%u", neurons ? neuron_prefix : "l_out-", blocks[i]);
-                state.row.resize(width);
-            }
-            result->blocks = n_blocks;
-            params.cb_eval = read_residual;
+        if (n_taps) {
+            result->taps.resize(n_taps);
+            for (size_t i = 0; i < n_taps; ++i) result->taps[i].name = taps[i];
+            params.cb_eval = read_tap;
             params.cb_eval_user_data = result.get();
         }
         result->ctx.reset(llama_init_from_model(model, params));
@@ -215,9 +207,9 @@ extern "C" int32_t sage_decode(session * s, const int32_t * tokens, int32_t len,
                 !llama_batch_ext_set_pos(batch, i, &pos)) return shim_error;
         }
         if (logits && !llama_batch_ext_set_output_logits(batch, len - 1, true)) return shim_error;
-        s->capture = capture && s->blocks;
+        s->capture = capture && !s->taps.empty();
         if (s->capture) {
-            for (size_t i = 0; i < s->blocks; ++i) s->states[i].seen = false;
+            for (auto & tap : s->taps) tap.seen = false;
         }
         const int32_t status = llama_process(ctx, LLAMA_PROCESS_TYPE_DECODE, batch);
         s->capture = false;
@@ -250,9 +242,9 @@ extern "C" size_t sage_state_restore(session * s, const uint8_t * bytes, size_t 
     try { return llama_state_set_data(s->ctx.get(), bytes, size); } catch (...) { return 0; }
 }
 
-extern "C" const float * sage_residual(const session * s, size_t index, size_t * width) noexcept {
-    if (index >= s->blocks || !s->states[index].seen) return nullptr;
-    const auto & row = s->states[index].row;
+extern "C" const float * sage_tap(const session * s, size_t index, size_t * width) noexcept {
+    if (index >= s->taps.size() || !s->taps[index].seen) return nullptr;
+    const auto & row = s->taps[index].row;
     *width = row.size();
     return row.data();
 }
@@ -264,5 +256,23 @@ extern "C" bool sage_reset(session * s) noexcept {
         return true;
     } catch (...) {
         return false;
+    }
+}
+
+// Decodes the tokens and describes every node of the graph on the way: name, type,
+// contiguous, shape. Returns the length needed; writes only what fits.
+extern "C" size_t sage_describe(session * s, const int32_t * tokens, int32_t len, int32_t position,
+                                char * text, size_t cap) noexcept {
+    try {
+        std::string lines;
+        s->listing = &lines;
+        const int32_t status = sage_decode(s, tokens, len, position, nullptr, 0, false);
+        s->listing = nullptr;
+        if (status != 0) return 0;
+        std::copy_n(lines.data(), std::min(cap, lines.size()), text);
+        return lines.size();
+    } catch (...) {
+        s->listing = nullptr;
+        return 0;
     }
 }

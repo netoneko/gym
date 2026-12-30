@@ -38,6 +38,19 @@ impl<'m> Session<'m> {
         sage_sys::Session::with_states(model, config, blocks, true).map(Self)
     }
 
+    /// Reads any named values of the graph; `Session::describe` lists the names.
+    pub fn with_taps(model: &'m Model, config: Config, taps: &[String]) -> Result<Self> {
+        sage_sys::Session::with_taps(model, config, taps).map(Self)
+    }
+
+    pub fn describe(self, tokens: &[Token]) -> Result<String> {
+        self.0.describe(tokens)
+    }
+
+    pub fn tap(&self, index: usize) -> Result<&[f32]> {
+        self.0.tap(index)
+    }
+
     pub fn advance_captured(&mut self, batches: &[&[Token]]) -> Result<()> {
         self.0.advance_captured(batches)
     }

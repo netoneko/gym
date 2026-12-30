@@ -52,9 +52,8 @@ unsafe extern "C" {
         threads: i32,
         batch_threads: i32,
         flash: i32,
-        blocks: *const u32,
-        n_blocks: usize,
-        neurons: bool,
+        taps: *const *const c_char,
+        n_taps: usize,
     ) -> *mut NativeSession;
     fn sage_session_free(session: *mut NativeSession);
     fn sage_batch_size(session: *const NativeSession) -> u32;
@@ -67,7 +66,15 @@ unsafe extern "C" {
         vocab_size: i32,
         capture: bool,
     ) -> i32;
-    fn sage_residual(session: *const NativeSession, index: usize, width: *mut usize) -> *const f32;
+    fn sage_tap(session: *const NativeSession, index: usize, width: *mut usize) -> *const f32;
+    fn sage_describe(
+        session: *mut NativeSession,
+        tokens: *const i32,
+        len: i32,
+        position: i32,
+        text: *mut c_char,
+        cap: usize,
+    ) -> usize;
     fn sage_reset(session: *mut NativeSession) -> bool;
     fn sage_state_size(session: *mut NativeSession) -> usize;
     fn sage_state_save(session: *mut NativeSession, bytes: *mut u8, size: usize) -> usize;
@@ -112,7 +119,7 @@ impl fmt::Display for Error {
             Self::Decode(status) => write!(f, "llama.cpp decode failed ({status})"),
             Self::Bridge => f.write_str("the C++ bridge caught an exception or a refused batch"),
             Self::InvalidSession => f.write_str("session is unusable after a native failure"),
-            Self::NoResidual => f.write_str("residual tensor missing or incompatible"),
+            Self::NoResidual => f.write_str("captured tensor missing or incompatible"),
             Self::NoLogits => f.write_str("no logits available"),
             Self::SnapshotSave => f.write_str("could not save the complete llama.cpp state"),
             Self::IncompatibleSnapshot => f.write_str("snapshot model, context, or size mismatch"),
@@ -290,6 +297,9 @@ impl Default for Config {
     }
 }
 
+/// Enough for eight parts of 64 layers.
+pub const MAX_TAPS: usize = 512;
+
 pub struct Session<'m> {
     raw: NonNull<NativeSession>,
     model: &'m Model,
@@ -323,7 +333,7 @@ impl Snapshot<'_> {
 
 impl<'m> Session<'m> {
     pub fn new(model: &'m Model, config: Config) -> Result<Self> {
-        Self::with_states(model, config, &[], false)
+        Self::with_taps(model, config, &[])
     }
 
     /// Select up to eight zero-based blocks. An empty list installs no callback. Reads the residual after each
@@ -334,16 +344,27 @@ impl<'m> Session<'m> {
         blocks: &[u32],
         neurons: bool,
     ) -> Result<Self> {
+        if blocks.len() > 8 {
+            return Err(Error::Config);
+        }
+        let part = if neurons { "ffn_swiglu" } else { "l_out" };
+        let taps: Vec<String> = blocks.iter().map(|b| format!("{part}-{b}")).collect();
+        Self::with_taps(model, config, &taps)
+    }
+
+    /// Read any named values of the graph, such as `attn_gated-3`. An empty list installs no callback. `describe` lists
+    /// the names. A name that the graph lacks shows up as an error at `tap`, not here.
+    pub fn with_taps(model: &'m Model, config: Config, taps: &[String]) -> Result<Self> {
         if !(1..=i32::MAX as u32 - 256).contains(&config.context)
             || !(1..=config.context).contains(&config.batch)
             || !(1..=config.batch).contains(&config.micro_batch)
             || config.threads <= 0
             || config.batch_threads <= 0
-            || blocks.len() > 8
-            || blocks
+            || taps.len() > MAX_TAPS
+            || taps
                 .iter()
                 .enumerate()
-                .any(|(i, b)| blocks[..i].contains(b))
+                .any(|(i, tap)| tap.is_empty() || taps[..i].contains(tap))
         {
             return Err(Error::Config);
         }
@@ -352,7 +373,12 @@ impl<'m> Session<'m> {
             FlashAttention::Off => 0,
             FlashAttention::On => 1,
         };
-        // SAFETY: the borrowed model outlives the native session, and settings are range checked.
+        let owned = taps
+            .iter()
+            .map(|tap| CString::new(tap.as_str()).map_err(|_| Error::Config))
+            .collect::<Result<Vec<_>>>()?;
+        let names: Vec<*const c_char> = owned.iter().map(|name| name.as_ptr()).collect();
+        // SAFETY: the shim copies the names. The borrowed model outlives the native session, and settings are range checked.
         let raw = NonNull::new(unsafe {
             sage_session_new(
                 model.raw.as_ptr(),
@@ -362,9 +388,8 @@ impl<'m> Session<'m> {
                 config.threads,
                 config.batch_threads,
                 flash,
-                blocks.as_ptr(),
-                blocks.len(),
-                neurons,
+                names.as_ptr(),
+                names.len(),
             )
         })
         .ok_or(Error::Context)?;
@@ -449,8 +474,48 @@ impl<'m> Session<'m> {
         Ok(())
     }
 
+    /// Append tokens and list the graph's nodes on the way, a line each: name, type, contiguous, shape. Needs a session
+    /// with at least one tap, and leaves no logits, so the session is of no further use.
+    pub fn describe(mut self, tokens: &[i32]) -> Result<String> {
+        self.check_live()?;
+        self.model.check_tokens(tokens)?;
+        if tokens.is_empty() {
+            return Err(Error::EmptyInput);
+        }
+        if tokens.len()
+            > self
+                .batch
+                .min((self.config.context - self.position) as usize)
+        {
+            return Err(Error::Capacity);
+        }
+        let mut text = vec![0u8; 4 << 20];
+        // SAFETY: the session is owned, IDs and positions are in range, text has the stated writable length.
+        let size = unsafe {
+            sage_describe(
+                self.raw.as_ptr(),
+                tokens.as_ptr(),
+                tokens.len() as i32,
+                self.position as i32,
+                text.as_mut_ptr().cast(),
+                text.len(),
+            )
+        };
+        self.poisoned = true;
+        if size == 0 || size > text.len() {
+            return Err(Error::Bridge);
+        }
+        text.truncate(size);
+        String::from_utf8(text).map_err(|_| Error::Bridge)
+    }
+
     /// Borrow a captured row by index in the configured block list.
     pub fn residual(&self, index: usize) -> Result<&[f32]> {
+        self.tap(index)
+    }
+
+    /// Borrow the captured values of the last token, by index in the configured list.
+    pub fn tap(&self, index: usize) -> Result<&[f32]> {
         self.check_live()?;
         if !self.captured {
             return Err(Error::NoResidual);
@@ -458,7 +523,7 @@ impl<'m> Session<'m> {
         let mut width = 0;
         // SAFETY: the live session owns the row. Mutating or dropping the
         // session, which could overwrite or free it, requires an exclusive borrow.
-        let row = unsafe { sage_residual(self.raw.as_ptr(), index, &mut width) };
+        let row = unsafe { sage_tap(self.raw.as_ptr(), index, &mut width) };
         let row = NonNull::new(row.cast_mut()).ok_or(Error::NoResidual)?;
         Ok(unsafe { std::slice::from_raw_parts(row.as_ptr(), width) })
     }

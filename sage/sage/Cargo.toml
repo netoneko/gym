@@ -4,6 +4,14 @@ version = "0.1.0"
 edition = "2021"
 license = "BSD-2-Clause"
 
+[[bin]]
+name = "sage"
+path = "src/main.rs"
+
+[[bin]]
+name = "sage-profile"
+path = "src/bin/profile.rs"
+
 [features]
 default = ["cpu"]
 cpu = ["sage-sys/cpu"]

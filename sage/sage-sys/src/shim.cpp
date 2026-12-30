@@ -33,9 +33,21 @@ struct tap {
     bool seen = false;
 };
 
+// A change to the last token's row, made after the row is computed and before
+// anything reads it.
+struct edit {
+    size_t tap, start;
+    bool scale;
+    float factor;
+    std::vector<float> values, before;
+    bool applied = false;
+};
+
 struct session {
     bool capture = false;
+    bool watched = false;
     std::vector<tap> taps;
+    std::vector<edit> edits;
     // While set, every named node is described here and none is read.
     std::string * listing = nullptr;
 
@@ -74,6 +86,16 @@ bool read_tap(ggml_tensor * tensor, bool ask, void * data) noexcept {
             ggml_backend_tensor_get(tensor, tap.row.data(), (tensor->ne[1] - 1) * tensor->nb[1],
                                     tap.row.size() * sizeof(float));
             tap.seen = true;
+            const size_t index = &tap - s.taps.data();
+            for (auto & e : s.edits) {
+                if (e.tap != index || e.start + e.values.size() > tap.row.size()) continue;
+                auto * at = tap.row.data() + e.start;
+                std::copy_n(at, e.values.size(), e.before.data());
+                for (size_t i = 0; i < e.values.size(); ++i) at[i] = e.scale ? at[i] * e.factor : e.values[i];
+                ggml_backend_tensor_set(tensor, at, (tensor->ne[1] - 1) * tensor->nb[1] + e.start * sizeof(float),
+                                        e.values.size() * sizeof(float));
+                e.applied = true;
+            }
         }
         return true;
     }
@@ -152,6 +174,7 @@ extern "C" session * sage_session_new(llama_model * model, uint32_t ctx, uint32_
         if (n_taps) {
             result->taps.resize(n_taps);
             for (size_t i = 0; i < n_taps; ++i) result->taps[i].name = taps[i];
+            result->watched = true;
             params.cb_eval = read_tap;
             params.cb_eval_user_data = result.get();
         }
@@ -275,4 +298,40 @@ extern "C" size_t sage_describe(session * s, const int32_t * tokens, int32_t len
         s->listing = nullptr;
         return 0;
     }
+}
+
+// Choose other values to read. Only for a session made with taps: the callback is
+// fixed when the context is created.
+extern "C" bool sage_set_taps(session * s, const char * const * taps, size_t n_taps) noexcept {
+    try {
+        if (!s->watched) return false;
+        std::vector<tap> next(n_taps);
+        for (size_t i = 0; i < n_taps; ++i) next[i].name = taps[i];
+        s->taps = std::move(next);
+        s->edits.clear();
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+extern "C" void sage_clear_edits(session * s) noexcept { s->edits.clear(); }
+
+// With values, set them; without, multiply len values by factor.
+extern "C" bool sage_add_edit(session * s, size_t tap, size_t start, const float * values, size_t len, float factor) noexcept {
+    try {
+        if (tap >= s->taps.size() || len == 0) return false;
+        edit e{tap, start, values == nullptr, factor, std::vector<float>(len), std::vector<float>(len)};
+        if (values) std::copy_n(values, len, e.values.data());
+        s->edits.push_back(std::move(e));
+        return true;
+    } catch (...) {
+        return false;
+    }
+}
+
+// The values found before the change, or null if it was not made.
+extern "C" const float * sage_edit_before(const session * s, size_t index) noexcept {
+    if (index >= s->edits.size() || !s->edits[index].applied) return nullptr;
+    return s->edits[index].before.data();
 }

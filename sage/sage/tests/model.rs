@@ -234,3 +234,71 @@ fn named_taps_read_every_part_and_change_nothing() {
     missing.advance_captured(&[&ids]).unwrap();
     assert!(missing.tap(0).is_err());
 }
+
+#[test]
+#[ignore = "requires SAGE_TEST_MODEL"]
+fn edits_reach_the_model_once_and_an_empty_one_changes_nothing() {
+    use sage::{Change, Edit};
+    let path = std::env::var_os("SAGE_TEST_MODEL").expect("set SAGE_TEST_MODEL");
+    let model = Model::load(std::path::Path::new(&path), 0).unwrap();
+    let ids = model
+        .tokenize("The capital of France is", true, false)
+        .unwrap();
+    let (last, start) = ids.split_last().unwrap();
+    let taps = ["l_out-5".to_owned(), "l_out-6".to_owned()];
+    let mut s = Session::with_taps(&model, Config::default(), &taps).unwrap();
+    s.advance(start).unwrap();
+    let save = s.snapshot().unwrap();
+    s.advance(&[*last]).unwrap();
+    let stock = s.logits().unwrap().to_vec();
+
+    fn run<'m>(
+        s: &mut Session<'m>,
+        save: &sage::Snapshot<'m>,
+        last: i32,
+        change: Change,
+    ) -> (Vec<f32>, f32, Vec<f32>, Vec<f32>) {
+        s.restore(save).unwrap();
+        let edit = Edit {
+            tap: 0,
+            start: 7,
+            change,
+        };
+        let before = s.advance_edited(last, &[edit]).unwrap().remove(0);
+        let (after, next) = (s.tap(0).unwrap()[7], s.tap(1).unwrap().to_vec());
+        (before, after, next, s.logits().unwrap().to_vec())
+    }
+    let (before, after, next, logits) = run(&mut s, &save, *last, Change::Scale(1, 1.));
+    assert_eq!(before, [after]);
+    assert_eq!(logits, stock);
+    let (same, zero, moved, logits) = run(&mut s, &save, *last, Change::Set(vec![50.]));
+    assert_eq!((same, zero), (before, 50.));
+    assert_ne!(moved, next);
+    assert_ne!(logits, stock);
+    // Nothing stays behind.
+    s.restore(&save).unwrap();
+    s.advance(&[*last]).unwrap();
+    assert_eq!(s.logits().unwrap(), stock);
+    // Refused: outside the row, and not a number.
+    s.restore(&save).unwrap();
+    assert!(s
+        .advance_edited(
+            *last,
+            &[Edit {
+                tap: 0,
+                start: 1 << 19,
+                change: Change::Scale(1, 2.)
+            }]
+        )
+        .is_err());
+    assert!(s
+        .advance_edited(
+            *last,
+            &[Edit {
+                tap: 0,
+                start: 0,
+                change: Change::Set(vec![f32::NAN])
+            }]
+        )
+        .is_err());
+}

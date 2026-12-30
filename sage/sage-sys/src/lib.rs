@@ -67,6 +67,21 @@ unsafe extern "C" {
         capture: bool,
     ) -> i32;
     fn sage_tap(session: *const NativeSession, index: usize, width: *mut usize) -> *const f32;
+    fn sage_set_taps(
+        session: *mut NativeSession,
+        taps: *const *const c_char,
+        n_taps: usize,
+    ) -> bool;
+    fn sage_clear_edits(session: *mut NativeSession);
+    fn sage_add_edit(
+        session: *mut NativeSession,
+        tap: usize,
+        start: usize,
+        values: *const f32,
+        len: usize,
+        factor: f32,
+    ) -> bool;
+    fn sage_edit_before(session: *const NativeSession, index: usize) -> *const f32;
     fn sage_describe(
         session: *mut NativeSession,
         tokens: *const i32,
@@ -97,6 +112,7 @@ pub enum Error {
     InvalidSession,
     NoLogits,
     NoResidual,
+    Edit,
     SnapshotSave,
     IncompatibleSnapshot,
     SnapshotRestore,
@@ -120,6 +136,7 @@ impl fmt::Display for Error {
             Self::Bridge => f.write_str("the C++ bridge caught an exception or a refused batch"),
             Self::InvalidSession => f.write_str("session is unusable after a native failure"),
             Self::NoResidual => f.write_str("captured tensor missing or incompatible"),
+            Self::Edit => f.write_str("a change to the model's values was refused or not made"),
             Self::NoLogits => f.write_str("no logits available"),
             Self::SnapshotSave => f.write_str("could not save the complete llama.cpp state"),
             Self::IncompatibleSnapshot => f.write_str("snapshot model, context, or size mismatch"),
@@ -295,6 +312,22 @@ impl Default for Config {
             flash_attention: FlashAttention::Auto,
         }
     }
+}
+
+/// What to do to values of a tap, in the row of the token being read.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Change {
+    Set(Vec<f32>),
+    /// Multiply this many values.
+    Scale(usize, f32),
+}
+
+/// A change to `tap` (index in the session's list) from coordinate `start` on.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Edit {
+    pub tap: usize,
+    pub start: usize,
+    pub change: Change,
 }
 
 /// Enough for eight parts of 64 layers.
@@ -507,6 +540,66 @@ impl<'m> Session<'m> {
         }
         text.truncate(size);
         String::from_utf8(text).map_err(|_| Error::Bridge)
+    }
+
+    /// Read other values from now on. Only for a session made with at least one tap.
+    pub fn set_taps(&mut self, taps: &[String]) -> Result<()> {
+        self.check_live()?;
+        if taps.len() > MAX_TAPS {
+            return Err(Error::Config);
+        }
+        let owned = taps
+            .iter()
+            .map(|tap| CString::new(tap.as_str()).map_err(|_| Error::Config))
+            .collect::<Result<Vec<_>>>()?;
+        let names: Vec<*const c_char> = owned.iter().map(|name| name.as_ptr()).collect();
+        self.captured = false;
+        // SAFETY: the session is live and exclusively borrowed; the shim copies the names.
+        if unsafe { sage_set_taps(self.raw.as_ptr(), names.as_ptr(), names.len()) } {
+            Ok(())
+        } else {
+            Err(Error::Config)
+        }
+    }
+
+    /// Read one token and change values on the way: each after it is computed and before anything reads it. Every edit is
+    /// for this token only. Returns the values found before each change, or an error if any change was not made; then the
+    /// session has read the token without it and should be restored. The taps show the changed values.
+    pub fn advance_edited(&mut self, token: i32, edits: &[Edit]) -> Result<Vec<Vec<f32>>> {
+        self.check_live()?;
+        // SAFETY: the session is live and exclusively borrowed, here and below.
+        unsafe { sage_clear_edits(self.raw.as_ptr()) };
+        let mut lengths = Vec::new();
+        for edit in edits {
+            let (values, len, factor) = match &edit.change {
+                Change::Set(v) if v.iter().all(|v| v.is_finite()) => (v.as_ptr(), v.len(), 0.),
+                Change::Scale(len, f) if f.is_finite() => (ptr::null(), *len, *f),
+                _ => return Err(Error::Edit),
+            };
+            // SAFETY: values is null or points to len floats, which the shim copies.
+            if len > 1 << 20
+                || !unsafe {
+                    sage_add_edit(self.raw.as_ptr(), edit.tap, edit.start, values, len, factor)
+                }
+            {
+                return Err(Error::Edit);
+            }
+            lengths.push(len);
+        }
+        let read = self.decode(&[&[token]], true);
+        let before = lengths
+            .iter()
+            .enumerate()
+            .map(|(i, &len)| {
+                // SAFETY: the shim returns null or the len values stored with edit i, live until the edits are cleared.
+                let row = unsafe { sage_edit_before(self.raw.as_ptr(), i) };
+                let row = NonNull::new(row.cast_mut()).ok_or(Error::Edit)?;
+                Ok(unsafe { std::slice::from_raw_parts(row.as_ptr(), len) }.to_vec())
+            })
+            .collect();
+        unsafe { sage_clear_edits(self.raw.as_ptr()) };
+        read?;
+        before
     }
 
     /// Borrow a captured row by index in the configured block list.

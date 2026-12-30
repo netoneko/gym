@@ -2,7 +2,7 @@
 
 //! Token-oriented, single-sequence inference with llama.cpp.
 
-pub use sage_sys::{Config, Error, FlashAttention, Model, Result, Snapshot};
+pub use sage_sys::{Change, Config, Edit, Error, FlashAttention, Model, Result, Snapshot};
 
 pub mod stats;
 
@@ -41,6 +41,15 @@ impl<'m> Session<'m> {
     /// Reads any named values of the graph; `Session::describe` lists the names.
     pub fn with_taps(model: &'m Model, config: Config, taps: &[String]) -> Result<Self> {
         sage_sys::Session::with_taps(model, config, taps).map(Self)
+    }
+
+    pub fn set_taps(&mut self, taps: &[String]) -> Result<()> {
+        self.0.set_taps(taps)
+    }
+
+    /// Reads one token and changes values on the way, before anything reads them. Returns what they were.
+    pub fn advance_edited(&mut self, token: Token, edits: &[Edit]) -> Result<Vec<Vec<f32>>> {
+        self.0.advance_edited(token, edits)
     }
 
     pub fn describe(self, tokens: &[Token]) -> Result<String> {

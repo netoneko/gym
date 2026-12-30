@@ -94,3 +94,13 @@ on the development tasks first. Their sealed results will be exploratory in any 
 
 **Missing files, in `catch`.** In all 32 blocked episodes the output said "No such file or directory", and 29 last answers did not mention it, so the runtime can know it from the text alone. It must: Sage may run far from the client and
 sees only what passes through the conversation. Tried first on `filetasks.py`, 24 new development variants (a file to sum, append or copy that is in another folder, or gone with a lookalike at hand).
+
+| `filetasks.py`, seeds 101 and 211 | stock | catch |
+|---|---:|---:|
+| ended well | 38/48 (79 %) | **45/48 (94 %)**, +15 (+4 to +27) |
+| the file is in another folder | 20/24 | 23/24 |
+| the file is gone | 18/24 | 22/24 |
+| requests a task | 3.8 | 3.0 |
+
+The mistake it was made for is gone here (another file used in its place: 5 times without the rule, 0 with it), and no file was called missing that could be found. Two of the three misses wrote "X is missing" into the result file; the third added wrongly.
+The tasks were written around this mistake, so this is no general score. Because the rule came from reading the first sealed round, its result on the sealed `failure` tasks will be exploratory. Episodes: `evidence/task-memory/files-dev.tar.xz`.

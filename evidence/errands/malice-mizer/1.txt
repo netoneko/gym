@@ -1,0 +1,738 @@
+processing request...
+Find three Malice Mizer songs on YouTube. Give me a link to each video and, next to it, a link to a page with the lyrics of that same song.
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer+songs" 2>/dev/null | head -100'}
+<!DOCTYPE html><html style="font-size: 62.5%;font-family: Roboto, Arial, sans-serif;" lang="en" darker-dark-theme darker-dark-theme-deprecate system-icons color-version="v2_0" typography typography-spacing><head><script data-id="_gd" nonce="D2HwEwYioylCbMhLCF6Phg">window.WIZ_global_data = {"AfY8Hf":false,"DzwJrb":true,"FL1an":false,"HiPsbb":0,"MUE6Ne":"youtube_web","MuJWjd":false,"T7yGsc":"%.@.null,100,3]","TSDtV":"%.@.[[null,[[45935580,null,null,null,null,null,\"QAOss\",[\"[null,100,3]\"]],[45862259,null,false,null,null,null,\"sZycyd\"],[45935060,null,null,null,null,null,\"HKkTWb\",[\"[null,10,3]\"]],[45935059,null,null,null,null,null,\"G3rbrf\",[\"[null,1000,2]\"]],[45935061,null,null,null,null,null,\"HttdG\",[\"[null,1,3]\"]],[45824912,131072,null,null,null,null,\"b2C2B\"],[45936016,null,false,null,null,null,\"UMhm5c\"],[45905662,null,false,null,null,null,\"BMcMgb\"]],\"\"]]]","UUFaWc":"%.@.null,1000,2]","cfb2h":"youtube.web-front-end-critical_20261221.08_p0","gTCm1":true,"hsFLT":"%.@.null,10,3]","nQyAE":{},"oxN3nb":{"1":false,"0":false,"899588437":false,"772657768":true,"513659523":false,"568333945":true,"651175828":false,"722764542":false,"748402145":false,"748402146":false,"748402147":true,"1602613185":true,"68572433":false,"861377723":false,"861377724":false,"869336903":false,"1904398745":false,"882674507":false,"869336904":true,"869336905":true,"386066704":true,"1329341681":false,"283953155":true,"995371348":false,"582785864":true,"408176738":false,"1014124192":false,"262854461":false,"955500419":false,"281223213":true,"683749201":false,"1797454991":false,"1240557993":false,"1587166691":false},"u4g7r":"%.@.null,1,3]","xnI9P":false,"xwAfE":true,"yFnxrf":2486};</script><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta http-equiv="origin-trial" content="ApvK67ociHgr2egd6c2ZjrfPuRs8BHcvSggogIOPQNH7GJ3cVlyJ1NOq/COCdj0+zxskqHt9HgLLETc8qqD+vwsAAABteyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJQcml2YWN5U2FuZGJveEFkc0FQSXMiLCJleHBpcnkiOjE2O
+[... 1376564 of 1380564 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div><div class="video-skeleton"><div class="video-details"><div class="thumbnail skeleton-bg-color"></div><div class="details flex-1"><div class="video-title text-shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div><div class="video-skeleton"><div class="video-details"><div class="thumbnail skeleton-bg-color"></div><div class="details flex-1"><div class="video-title text-shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div></div><div id="info-container"><div id="primary-info" class="skeleton-light-border-bottom"><div id="title" class="text-shell skeleton-bg-color"></div><div id="info"><div id="count" class="text-shell skeleton-bg-color"></div><div class="flex-1"></div><div id="menu"><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div></div></div></div><div id="secondary-info" class="skeleton-light-border-bottom"><div id="top-row"><div id="video-owner" class="flex-1"><div id="channel-icon" class="skeleton-bg-color"></div><div id="upload-info" class="flex-1"><div id="owner-name" class="text-shell skeleton-bg-color"></div><div id="published-date" class="text-shell skeleton-bg-color"></div></div></div><div id="subscribe-button" class="skeleton-bg-color"></div></div></div></div></div></div><script nonce="D2HwEwYioylCbMhLCF6Phg">if (window.ytcsi) {window.ytcsi.tick('gcc', null, '');}</script><script nonce="D2HwEwYioylCbMhLCF6Phg">ytcfg.set({"CSI_SERVICE_NAME": 'youtube', "TIMING_INFO": {"GetSearch_rid": '0xbd90d054587f7f85',"yt_ad": '1',}})</script><script nonce="D2HwEwYioylCbMhLCF6Phg">if (window.ytcsi) {ytcsi.infoGel({serverTimeMs:  477.0 }, '');}</script></body></html>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer+The+End" 2>/dev/null | grep -o \'videoId=[^"]*"\' | head -5'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer" 2>/dev/null | python3 -c "import re, sys; data=sys.stdin.read(); videos=re.findall(r\'videoId=[\\"\']([^\\"\']+)[\\"\']\', data); print(\'\\n\'.join(videos[:10]))"'}
+File "<string>", line 1
+    import re, sys; data=sys.stdin.read(); videos=re.findall(r'videoId=["']([^"']+)["']', data); print('\n'.join(videos[:10]))
+                                                                          ^
+SyntaxError: closing parenthesis ']' does not match opening parenthesis '('
+Exit status: 1
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer" 2>/dev/null | python3 -c "\nimport re, sys\ndata = sys.stdin.read()\nvideos = re.findall(r\'videoId=[\\"\']([^\\"\']+)[\\"\']\', data)\nprint(\'\\n\'.join(videos[:10]))\n"'}
+File "<string>", line 4
+    videos = re.findall(r'videoId=["']([^"']+)["']', data)
+                                     ^
+SyntaxError: closing parenthesis ']' does not match opening parenthesis '('
+Exit status: 1
+Not run: /bin/bash: -c: line 1: syntax error near unexpected token `('
+/bin/bash: -c: line 1: `curl -s "https://www.youtube.com/results?search_query=Malice+Mizer" 2>/dev/null | python3 -c 'import re, sys; data=sys.stdin.read(); videos=re.findall(r"videoId=[\"']([^\"']+)[\"']", data); print("\n".join(videos[:10]))''
+Send one corrected call.
+Exit status: 2
+executing bash with arguments {'command': 'cat > /tmp/youtube_search.py << \'EOF\'\nimport re, sys\ndata = sys.stdin.read()\nvideos = re.findall(r\'videoId=[\\"\']([^\\"\']+)[\\"\']\', data)\nprint(\'\\n\'.join(videos[:10]))\nEOF\npython3 /tmp/youtube_search.py < <(curl -s "https://www.youtube.com/results?search_query=Malice+Mizer" 2>/dev/null)'}
+File "/tmp/youtube_search.py", line 3
+    videos = re.findall(r'videoId=[\"']([^\"']+)[\"']', data)
+                                      ^
+SyntaxError: closing parenthesis ']' does not match opening parenthesis '('
+Exit status: 1
+executing bash with arguments {'command': 'cat > /tmp/youtube_search.py << \'ENDOFFILE\'\nimport re, sys\ndata = sys.stdin.read()\n# Extract video IDs from YouTube search results\nvideos = re.findall(r\'videoId=[\\"\']([^\\"\']+)[\\"\']\', data)\nprint(\'\\n\'.join(videos[:10]))\nENDOFFILE\npython3 /tmp/youtube_search.py < <(curl -s "https://www.youtube.com/results?search_query=Malice+Mizer" 2>/dev/null)'}
+File "/tmp/youtube_search.py", line 4
+    videos = re.findall(r'videoId=[\"']([^\"']+)[\"']', data)
+                                      ^
+SyntaxError: closing parenthesis ']' does not match opening parenthesis '('
+Exit status: 1
+executing bash with arguments {'command': 'cat > /tmp/youtube_search.py << \'ENDOFFILE\'\nimport re, sys\ndata = sys.stdin.read()\n# Extract video IDs from YouTube search results\n# Use simpler pattern\nvideos = re.findall(r\'videoId="([^"]+)"\', data)\nprint(\'\\n\'.join(videos[:10]))\nENDOFFILE\npython3 /tmp/youtube_search.py < <(curl -s "https://www.youtube.com/results?search_query=Malice+Mizer" 2>/dev/null)'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer+The+End" 2>/dev/null | python3 -c \'import re, sys; data=sys.stdin.read(); videos=re.findall(r"videoId=\\"([^\\"]+)\\"", data); print("\\n".join(videos[:5]))\''}
+
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport re, urllib.request\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\ndata = urllib.request.urlopen(url).read().decode()\n# Extract video IDs from YouTube search results\nvideos = re.findall(r\'videoId="([^"]+)"\', data)\nprint(\'\\n\'.join(videos[:10]))\nEOF'}
+
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport re, urllib.request\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\ndata = urllib.request.urlopen(url).read().decode()\n# Print some content to see what we\'re getting\nprint("First 2000 chars:", data[:2000])\n# Extract video IDs from YouTube search results\nvideos = re.findall(r\'videoId="([^"]+)"\', data)\nprint("\\nVideos found:", videos[:10])\nEOF'}
+First 2000 chars: <!DOCTYPE html><html style="font-size: 62.5%;font-family: Roboto, Arial, sans-serif;" lang="en" darker-dark-theme darker-dark-theme-deprecate system-icons color-version="v2_0" typography typography-spacing><head><script data-id="_gd" nonce="KI-5YTHxT6aXW9LndbL1cQ">window.WIZ_global_data = {"AfY8Hf":false,"DzwJrb":false,"FL1an":false,"HiPsbb":0,"MUE6Ne":"youtube_web","MuJWjd":false,"T7yGsc":"%.@.null,100,3]","TSDtV":"%.@.[[null,[[45935580,null,null,null,null,null,\"QAOss\",[\"[null,100,3]\"]],[45862259,null,false,null,null,null,\"sZycyd\"],[45935060,null,null,null,null,null,\"HKkTWb\",[\"[null,10,3]\"]],[45935059,null,null,null,null,null,\"G3rbrf\",[\"[null,1000,2]\"]],[45935061,null,null,null,null,null,\"HttdG\",[\"[null,1,3]\"]],[45824912,131072,null,null,null,null,\"b2C2B\"],[45936016,null,false,null,null,null,\"UMhm5c\"],[45905662,null,false,null,null,null,\"BMcMgb\"]],\"\"]]]","UUFaWc":"%.@.null,1000,2]","cfb2h":"youtube.web-front-end-critical_20261221.08_p0","gTCm1":true,"hsFLT":"%.@.null,10,3]","nQyAE":{},"oxN3nb":{"1":false,"0":false,"899588437":false,"772657768":true,"513659523":false,"568333945":true,"651175828":false,"722764542":false,"748402145":false,"748402146":false,"748402147":true,"1602613185":true,"68572433":false,"861377723":false,"861377724":false,"869336903":false,"1904398745":false,"882674507":false,"869336904":true,"869336905":true,"386066704":true,"1329341681":false,"283953155":true,"995371348":false,"582785864":true,"408176738":false,"1014124192":false,"262854461":false,"955500419":false,"281223213":true,"683749201":false,"1797454991":false,"1240557993":false,"1587166691":false},"u4g7r":"%.@.null,1,3]","xnI9P":false,"xwAfE":true,"yFnxrf":2486};</script><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta http-equiv="origin-trial" content="ApvK67ociHgr2egd6c2ZjrfPuRs8BHcvSggogIOPQNH7GJ3cVlyJ1NOq/COCdj0+zxskqHt9HgLLETc8qqD+vwsAAABteyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJQcml2YWN5U2FuZGJveEFkc0FQSXMiLCJleHBpcnkiOjE2
+
+Videos found: []
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport re, urllib.request\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer+The+End"\ndata = urllib.request.urlopen(url).read().decode()\nprint("First 5000 chars:", data[:5000])\n# Search for video title patterns\nvideos = re.findall(r\'(<span[^>]*>Malice.*?</span>)\', data)\nprint("Video matches:", len(videos))\nfor v in videos[:5]:\n    print(v)\nEOF'}
+First 5000 chars: <!DOCTYPE html><html style="font-size: 62.5%;font-family: Roboto, Arial, sans-serif;" lang="en" darker-dark-theme darker-dark-theme-deprecate system-icons color-version="v2_0" typography typography-spacing><head><script data-id="_gd" nonce="b2LJ-mXWvtL2iZGxcZU9jQ">window.WIZ_global_data = {"AfY8Hf":false,"DzwJrb":false,"FL1an":false,"HiPsbb":0,"MUE6Ne":"youtube_web","MuJWjd":false,"T7yGsc":"%.@.null,100,3]","TSDtV":"%.@.[[null,[[45935580,null,null,null,null,null,\"QAOss\",[\"[null,100,3]\"]],[45862259,null,false,null,null,null,\"sZycyd\"],[45935060,null,null,null,null,null,\"HKkTWb\",[\"[null,10,3]\"]],[45935059,null,null,null,null,null,\"G3rbrf\",[\"[null,1000,2]\"]],[45935061,null,null,null,null,null,\"HttdG\",[\"[null,1,3]\"]],[45824912,131072,null,null,null,null,\"b2C2B\"],[45936016,null,false,null,null,null,\"UMhm5c\"],[45905662,null,false,null,null,null,\"BMcMgb\"]],\"\"]]]","UUFaWc":"%.@.null,1000,2]","cfb2h":"youtube.web-front-end-critical_20261221.08_p0","gTCm1":true,"hsFLT":"%.@.null,10,3]","nQyAE":{},"oxN3nb":{"1":false,"0":false,"899588437":false,"772657768":true,"513659523":false,"568333945":true,"651175828":false,"722764542":false,"748402145":false,"748402146":false,"748402147":true,"1602613185":true,"68572433":false,"861377723":false,"861377724":false,"869336903":false,"1904398745":false,"882674507":false,"869336904":true,"869336905":true,"386066704":true,"1329341681":false,"283953155":true,"995371348":false,"582785864":true,"408176738":false,"1014124192":false,"262854461":false,"955500419":false,"281223213":true,"683749201":false,"1797454991":false,"1240557993":false,"1587166691":false},"u4g7r":"%.@.null,1,3]","xnI9P":false,"xwAfE":true,"yFnxrf":2486};</script><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta http-equiv="origin-trial" content="ApvK67ociHgr2egd6c2ZjrfPuRs8BHcvSggogIOPQNH7GJ3cVlyJ1NOq/COCdj0+zxskqHt9HgLLETc8qqD+vwsAAABteyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJQcml2YWN5U2FuZGJveEFkc0FQSX
+[... 1035 of 5035 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+r.fileName=url;err.lineNumber=line;if(!isNaN(columnNumber))err["columnNumber"]=columnNumber}var message=String(err.message);if(!err.message||message in window.unhandledErrorMessages||window.unhandledErrorCount>=5)return;window.unhandledErrorCount+=1;window.unhandledErrorMessages[message]=true;var img=new Image;window.emergencyTimeoutImg=img;img.onload=img.onerror=function(){delete window.emergencyTimeoutImg};
+var combinedLineAndColumn=err.lineNumber;if(!isNaN(err["columnNumber"]))combinedLineAndColumn=combinedLineAndColumn+(":"+err["columnNumber"]);var stack=err.stack||"";var values={"msg":message,"type":err.name,"client.params":"unhandled window error","file":err.fileName,"line":combinedLineAndColumn,"stack":stack.substr(0,500)};var thirdPartyScript=!err.fileName||err.fileName==="<anonymous>"||stack.indexOf("extension://")>=0;var replaced=stack.replace(/https:\/\/www.youtube.com\//g,"");if(replaced.match(/https?:\/\/[^/]+\//))thirdPartyScript=
+true;else if(stack.indexOf("trapProp")>=0&&stack.indexOf("trapChain")>=0)thirdPartyScript=true;else if(message.indexOf("redefine non-configurable")>=0)thirdPartyScript=true;var baseUrl=window["ytcfg"].get("EMERGENCY_BASE_URL","https://www.youtube.com/error_204?t=jserror&level=ERROR");var unsupported=message.indexOf("window.customElements is undefined")>=0;if(thirdPartyScript||unsupported)baseUrl=baseUrl.replace("level=ERROR","level=WARNING");var parts=[baseUrl];var key;for(key in values){var value=
+values[key];if(value)parts.push(key+"="+encodeURIComponent(value))}img.src=parts.join("&")};
+(function(){function _getExtendedNativePrototype(tag){var p=this._nativePrototypes[tag];if(!p){p=Object.create(this.getNativePrototype(tag));var p$=Object.getOwnPropertyNames(window["Polymer"].Base);var i=0;var n=void 0;for(;i<p$.length&&(n=p$[i]);i++)if(!window["Polymer"].BaseDescriptors[n])try{p[n]=window["Polymer"].Base[n]}catch(e){throw new Error("Error while copying property: "+n+". Tag is "+tag);}try{Object.defineProp
+Video matches: 0
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer+-+The+End" 2>/dev/null | python3 -c \'import re,sys; d=sys.stdin.read(); v=re.findall(r"videoId=\\"([^\\"]+)\\"",d); print(v[:5])\''}
+[]
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer+Carnival+of+Blood" 2>/dev/null | grep -o \'https://watch\\.youtube\\.com/v/[a-zA-Z0-9_-]*\' | head -10'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.google.com/search?q=Malice+Mizer+The+End+video" 2>/dev/null | grep -o \'https://www.youtube.com/watch?v=[a-zA-Z0-9_-]*\' | head -10'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer" 2>/dev/null | grep -oE \'watch\\.youtube\\.com/v/[a-zA-Z0-9_-]+\' | head -20'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.google.com/search?q=Malice+Mizer+songs" 2>/dev/null | grep -oE \'https://www.youtube.com/watch?v=[a-zA-Z0-9_-]+\' | head -20'}
+
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Try searching for a specific song\nurl = "https://www.google.com/search?q=Malice+Mizer+The+End"\ndata = urllib.request.urlopen(url).read().decode()\n\n# Look for YouTube video URLs\nvideos = re.findall(r\'https://www.youtube.com/watch\\?v=([a-zA-Z0-9_-]+)\', data)\nprint("YouTube videos found:", videos[:10])\nEOF'}
+YouTube videos found: []
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Try searching for Malice Mizer and look for video links\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\ndata = urllib.request.urlopen(url).read().decode()\n\n# Look for all video-related links\nvideos = re.findall(r\'https://www.youtube.com/v([a-zA-Z0-9_-]+)\', data)\nprint("YouTube videos found:", videos[:10])\n\n# Also look for embed links\nembeds = re.findall(r\'https://www.youtube.com/embed/([a-zA-Z0-9_-]+)\', data)\nprint("YouTube embeds found:", embeds[:10])\nEOF'}
+YouTube videos found: []
+YouTube embeds found: []
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Try searching for a specific Malice Mizer song on Google\nurl = "https://www.google.com/search?q=Malice+Mizer+The+End+site:youtube.com"\ndata = urllib.request.urlopen(url).read().decode()\n\n# Look for YouTube video URLs\nvideos = re.findall(r\'https://www.youtube.com/watch\\?v=([a-zA-Z0-9_-]+)\', data)\nprint("YouTube videos found:", videos[:10])\nEOF'}
+YouTube videos found: []
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Try accessing a specific Malice Mizer video page directly\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer+The+End"\ndata = urllib.request.urlopen(url).read().decode()\n\n# Look for any YouTube links in the page\nyoutube_links = re.findall(r\'https://www.youtube.com[^"]+\', data)\nprint("YouTube links found:", youtube_links[:10])\n\n# Also look for thumbnail URLs which might contain video IDs\nthumbnails = re.findall(r\'https://img\\.youtube\\.com/i[^"]+\', data)\nprint("Thumbnails found:", thumbnails[:10])\nEOF'}
+YouTube links found: ['https://www.youtube.com/results?search_query=Malice+Mizer+The+End&amp;referring_app=com.apple.mobilesafari-smartbanner, affiliate-data=ct=smart_app_banner_polymer&amp;pt=9008', 'https://www.youtube.com/error_204?t=jserror&level=ERROR', 'https://www.youtube.com/s/desktop/10f48ce7/img/favicon.ico', 'https://www.youtube.com/s/desktop/10f48ce7/img/favicon_32x32.png', 'https://www.youtube.com/s/desktop/10f48ce7/img/favicon_48x48.png', 'https://www.youtube.com/s/desktop/10f48ce7/img/favicon_96x96.png', 'https://www.youtube.com/s/desktop/10f48ce7/img/favicon_144x144.png', 'https://www.youtube.com/s/desktop/10f48ce7/jsbin/web-animations-next-lite.min.vflset/web-animations-next-lite.min.js', 'https://www.youtube.com/s/desktop/10f48ce7/jsbin/webcomponents-all-noPatch.vflset/webcomponents-all-noPatch.js', 'https://www.youtube.com/s/desktop/10f48ce7/jsbin/fetch-polyfill.vflset/fetch-polyfill.js']
+Thumbnails found: []
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Let\'s try a different query and look at the raw HTML structure\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\ndata = urllib.request.urlopen(url).read().decode()\n\n# Look for YouTube video elements with data attributes\nvideo_elements = re.findall(r\'<div[^>]*id="video[^"]*"[^>]*>[^<]*<span[^>]*>.*?[/\\s>]*</span>\', data, re.DOTALL)\nprint("Video elements found:", len(video_elements))\n\n# Look for any embed or watch links\nembed_links = re.findall(r\'embed/([^"\\\'\\s]+)\', data)\nprint("Embed links:", embed_links)\n\n# Look for watch URLs\nwatch_urls = re.findall(r\'watch\\?v=([^"\\\'\\s]+)\', data)\nprint("Watch URLs:", watch_urls)\n\n# Let\'s try to find the main video container\nvideo_containers = re.findall(r\'<div[^>]*class="[^"]*video[^"]*"[^>]*>\', data)\nprint("Video containers:", len(video_containers))\nEOF'}
+Video elements found: 0
+Embed links: []
+Watch URLs: ['L0_fUEOz3dY\\u0026list=RDL0_fUEOz3dY\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB', 'L0_fUEOz3dY', 'L0_fUEOz3dY\\u0026pp=YAHIAQGiBhUB8G0tK4UJd6VzTZw-EV6fdk4koBzSBwkJABsBhyohjO8%3D', 'MQMSPFsdna4\\u0026list=RDEMDSuVg4bc5GKOQFycC4WEJA\\u0026start_radio=1', 'FFJRa4FVTUI\\u0026list=RDEMDSuVg4bc5GKOQFycC4WEJA\\u0026start_radio=1', 'MQMSPFsdna4\\u0026list=RDEMDSuVg4bc5GKOQFycC4WEJA', 'MQMSPFsdna4\\u0026list=RDEMDSuVg4bc5GKOQFycC4WEJA\\u0026start_radio=1\\u0026pp=0gcJCZEGa94AFGB0', 'MQMSPFsdna4\\u0026list=RDEMDSuVg4bc5GKOQFycC4WEJA\\u0026start_radio=1\\u0026pp=YAHIAQHwBAD4BACiBhUB8G0tK64E9g_JjQQi3oDpzvK6qg0%3D', 'MQMSPFsdna4\\u0026list=RDEMDSuVg4bc5GKOQFycC4WEJA\\u0026start_radio=1', 'RcQCJfK2n-c\\u0026list=RDRcQCJfK2n-c\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB', 'RcQCJfK2n-c', 'RcQCJfK2n-c\\u0026pp=YAHIAQGiBhUB8G0tK0VBJfpkq3t-X7oOJ2QXv2w%3D', '1cDdBr4AxU8\\u0026list=RD1cDdBr4AxU8\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB', '1cDdBr4AxU8', '1cDdBr4AxU8\\u0026pp=YAHIAQGiBhUB8G0tK4rT5kNwkygn2JqPTQVcdKDSBwkJABsBhyohjO8%3D', 'QhOZOASe2Ss\\u0026list=RDQhOZOASe2Ss\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB', 'QhOZOASe2Ss', 'QhOZOASe2Ss\\u0026pp=YAHIAQGiBhUB8G0tKxmr3kVbABk1BzQo2e_N6J8%3D', 't1mcnxf8S9A\\u0026list=RDt1mcnxf8S9A\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB', 't1mcnxf8S9A', 't1mcnxf8S9A\\u0026pp=YAHIAQGiBhUB8G0tK_fjlUOPgBXCok0ufMOVHf0%3D', 'MQMSPFsdna4\\u0026list=RDMQMSPFsdna4\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB0gcJCfMIAYcqIYzv', 'MQMSPFsdna4', 'MQMSPFsdna4\\u0026pp=YAHIAQGiBhUB8G0tK64E9g_JjQQi3oDpzvK6qg0%3D', 'mAi-0JLjkgg\\u0026list=RDmAi-0JLjkgg\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB', 'mAi-0JLjkgg\\u0026pp=0gcJCdUJdPQaBQtN', 'mAi-0JLjkgg\\u0026pp=YAHIAQGiBhUB8G0tKzq2IyItg1OHRY4RkHCoj1Y%3D', 'GMEkU7ZaZPc\\u0026list=RDGMEkU7ZaZPc\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB0gcJCfMIAYcqIYzv', 'GMEkU7ZaZPc', 'GMEkU7ZaZPc
+[... 2627 of 6627 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+knq4tw5M\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rWbWg2RA5gb0CXxtisYeOS5AHAg%3D%3D', 'ywQknq4tw5M', 'exSGSpk_Cgk\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rLL-LW7SYM2XTG4kJizfhl5AHAtIHCQkAGwGHKiGM7w%3D%3D', 'exSGSpk_Cgk', 'pA2sde8ICGo\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rGfSBUGQ5LQUrI_803VnpJJAHAg%3D%3D', 'pA2sde8ICGo', 'SOK2SeBN0dU\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0r5AejQn3rmIxv10MdfAUVa5AHAtIHCQkAGwGHKiGM7w%3D%3D', 'SOK2SeBN0dU', 'qVQETe4fMpI\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rpy7vEXcvtdvOV7M5TcIdJpAHAg%3D%3D', 'qVQETe4fMpI', '46wZ-yLmw5M\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rNeV8m9YahIxDMeirgdZGPJAHAg%3D%3D', '46wZ-yLmw5M', 'hDsJD3pZWtE\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rudV9mp29OirCXDw1xL_R2ZAHAg%3D%3D', 'hDsJD3pZWtE\\u0026pp=0gcJCdUJdPQaBQtN', 'K1VB7tS7XTc\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rMPy7CRBqFAf5MvWbnvm755AHAg%3D%3D', 'K1VB7tS7XTc', 'qkq8X45blDg\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rHUoa0CE9XlgVpQhCuusNXpAHAg%3D%3D', 'qkq8X45blDg', 'k_PR2AEGM_k\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rT8Av6TBbQW8cGnxYLXXA0JAHAg%3D%3D', 'k_PR2AEGM_k', 'gky4m91legI\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0r32i85Qic2EtMTvfNaC9WIZAHAg%3D%3D', 'gky4m91legI', 'Z_WBvQPvmvw\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rP9aAxGJs7CFjWeh19a9m35AHAg%3D%3D', 'Z_WBvQPvmvw', 'tj_l2NAZPMY\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rHQ_CceduU5b82qyIEr8DbJAHAg%3D%3D', 'tj_l2NAZPMY\\u0026pp=0gcJCdUJdPQaBQtN', 'ccB2JK575F8\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rQg1pH0plZguQkGH84g2Ek5AHAg%3D%3D', 'ccB2JK575F8', 'XwyXEps7EGY\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rRqfIggEFv6zOjEvlVijI85AHAg%3D%3D', 'XwyXEps7EGY', '8utBMZHYSjs\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0r5LJrRnEhi74ewp4eDC-LFZAHAg%3D%3D', '8utBMZHYSjs', 'ZsFQE0HuZzQ\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0r3CFUObQW295uKQGeq7Dd2pAHAg%3D%3D', 'ZsFQE0HuZzQ', 'fdk7F7FiLmU\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0r1sg-LOLmg9_eC4AMvKPNU5AHAg%3D%3D', 'fdk7F7FiLmU', '7arzZmlrTSk\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rDqbsEzhV0V7gkTGhldI-l5AHAg%3D%3D', '7arzZmlrTSk']
+Video containers: 40
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Get the search results page\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\ndata = urllib.request.urlopen(url).read().decode()\n\n# Extract unique video IDs from watch URLs\nwatch_urls = re.findall(r\'watch\\?v=([^"\\\'\\s]+)\', data)\nunique_video_ids = set()\nfor vid in watch_urls:\n    unique_video_ids.add(vid)\n\n# Get top 10 unique video IDs\ntop_ids = list(unique_video_ids)[:10]\nprint("Top 10 unique video IDs:", top_ids)\n\n# Let\'s try to get video info for each ID\nfor vid in top_ids:\n    try:\n        video_url = f"https://www.youtube.com/watch?v={vid}"\n        video_page = urllib.request.urlopen(video_url).read().decode()\n        \n        # Try to find the title in the page\n        titles = re.findall(r\'<h2[^>]*>.*?</h2>\', video_page, re.DOTALL)\n        for title in titles[:5]:\n            print(f"Video ID: {vid}, Title: {title}")\n            break\n    except Exception as e:\n        print(f"Error fetching {vid}: {e}")\nEOF'}
+Top 10 unique video IDs: ['Ax43SVWDNLQ\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0r4EaDBtCfHIQot86Z-pYUwJAHAg%3D%3D', 'gky4m91legI', 'v1HTJdih7VE\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rQEgtTaVGOf0KaTUIXJPus5AHAg%3D%3D', 'SOK2SeBN0dU\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0r5AejQn3rmIxv10MdfAUVa5AHAg%3D%3D', 'WNBRYyrwL5Y', 'v1HTJdih7VE', 'k_PR2AEGM_k\\u0026pp=0gcJCdUJdPQaBQtN', 'pA2sde8ICGo\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rGfSBUGQ5LQUrI_803VnpJJAHAg%3D%3D', 'L0_fUEOz3dY\\u0026list=RDL0_fUEOz3dY\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB', 't1mcnxf8S9A\\u0026list=RDt1mcnxf8S9A\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB']
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Get the search results page\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\ndata = urllib.request.urlopen(url).read().decode()\n\n# Extract unique video IDs from watch URLs (clean them up)\nwatch_urls = re.findall(r\'watch\\?v=([^"\\\'\\s]+)\', data)\nunique_video_ids = set()\nfor vid in watch_urls:\n    # Clean up URL-encoded parts\n    clean_vid = re.sub(r\'[&%]+\', \'\', vid)\n    unique_video_ids.add(clean_vid)\n\n# Get top 10 unique video IDs\ntop_ids = list(unique_video_ids)[:10]\nprint("Top 10 unique video IDs:", top_ids)\n\n# Let\'s try to get video info for each ID\nfor vid in top_ids:\n    try:\n        video_url = f"https://www.youtube.com/watch?v={vid}"\n        video_page = urllib.request.urlopen(video_url).read().decode()\n        \n        # Try to find the title in the page\n        titles = re.findall(r\'<h2[^>]*>.*?</h2>\', video_page, re.DOTALL)\n        for title in titles[:5]:\n            print(f"Video ID: {vid}, Title: {title}")\n            break\n    except Exception as e:\n        print(f"Error fetching {vid}: {e}")\nEOF'}
+Top 10 unique video IDs: ['k_PR2AEGM_k\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0rT8Av6TBbQW8cGnxYLXXA0JAHAg3D3D', '1cDdBr4AxU8\\u0026list=RD1cDdBr4AxU8\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB', 'FFJRa4FVTUI\\u0026list=RDEMDSuVg4bc5GKOQFycC4WEJA\\u0026start_radio=1', 'L0_fUEOz3dY\\u0026list=RDL0_fUEOz3dY\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB0gcJCfMIAYcqIYzv', '8utBMZHYSjs', 'GMEkU7ZaZPc\\u0026list=RDGMEkU7ZaZPc\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB', 'MQMSPFsdna4', '8utBMZHYSjs\\u0026pp=YAHIAQHwAQG6AwIYAqIGFQHwbS0r5LJrRnEhi74ewp4eDC-LFZAHAg3D3D', '1cDdBr4AxU8\\u0026pp=YAHIAQGiBhUB8G0tK4rT5kNwkygn2JqPTQVcdKA3D', 'jiZ2GT3n9wI\\u0026list=RDjiZ2GT3n9wI\\u0026start_radio=1\\u0026pp=ygUMTWFsaWNlIE1pemVyoAcB']
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Get the search results page\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\ndata = urllib.request.urlopen(url).read().decode()\n\n# Extract unique video IDs - need to handle URL encoding better\n# The pattern should capture the ID before &pp=\nwatch_urls = re.findall(r\'watch\\?v=([^&]+)\', data)\nunique_video_ids = set()\nfor vid in watch_urls:\n    unique_video_ids.add(vid)\n\n# Get top 10 unique video IDs\ntop_ids = list(unique_video_ids)[:10]\nprint("Top 10 unique video IDs:", top_ids)\n\n# Let\'s try to get video info for each ID\nfor vid in top_ids:\n    try:\n        video_url = f"https://www.youtube.com/watch?v={vid}"\n        video_page = urllib.request.urlopen(video_url).read().decode()\n        \n        # Try to find the title in the page\n        titles = re.findall(r\'<h2[^>]*>.*?</h2>\', video_page, re.DOTALL)\n        for title in titles[:5]:\n            print(f"Video ID: {vid}, Title: {title}")\n            break\n    except Exception as e:\n        print(f"Error fetching {vid}: {e}")\nEOF'}
+Top 10 unique video IDs: ['MQMSPFsdna4\\u0026list=RDEMDSuVg4bc5GKOQFycC4WEJA\\u0026start_radio=1","webPageType":"WEB_PAGE_TYPE_WATCH","rootVe":3832}},"watchEndpoint":{"videoId":"MQMSPFsdna4","playlistId":"RDEMDSuVg4bc5GKOQFycC4WEJA","params":"wAEB","loggingContext":{"vssLoggingContext":{"serializedContextData":"GhpSREVNRFN1Vmc0YmM1R0tPUUZ5Y0M0V0VKQQ%3D%3D"}},"watchEndpointSupportedOnesieConfig":{"html5PlaybackOnesieConfig":{"commonConfig":{"url":"https://rr2---sn-nhpax-ua8y.googlevideo.com/initplayback?source=youtube\\u0026oeis=1\\u0026c=WEB\\u0026oad=3200\\u0026ovd=3200\\u0026oaad=11000\\u0026oavd=11000\\u0026ocs=700\\u0026oewis=1\\u0026oputc=1\\u0026epbp=1\\u0026msp=1\\u0026odepv=1\\u0026id=3103123c5b1d9dae\\u0026ip=<address>\\u0026initcwndbps=3423500\\u0026mt=1798590113\\u0026oweuc="}}}}}}}]}}]},{"metadataParts":[{"text":{"content":"Premier Armour - Malice Mizer · 4:56","commandRuns":[{"startIndex":0,"length":37,"onTap":{"innertubeCommand":{"clickTrackingParams":"CIMCEIrSDRgBIhMItb6ysfD5mAMVTkUdCR27QRw4MgZzZWFyY2jKAQTWNHBH","commandMetadata":{"webCommandMetadata":{"url":"/watch?v=FFJRa4FVTUI\\u0026list=RDEMDSuVg4bc5GKOQFycC4WEJA\\u0026start_radio=1","webPageType":"WEB_PAGE_TYPE_WATCH","rootVe":3832}},"watchEndpoint":{"videoId":"FFJRa4FVTUI","playlistId":"RDEMDSuVg4bc5GKOQFycC4WEJA","params":"wAEB","loggingContext":{"vssLoggingContext":{"serializedContextData":"GhpSREVNRFN1Vmc0YmM1R0tPUUZ5Y0M0V0VKQQ%3D%3D"}},"watchEndpointSupportedOnesieConfig":{"html5PlaybackOnesieConfig":{"commonConfig":{"url":"https://rr4---sn-nhpax-ua8r.googlevideo.com/initplayback?source=youtube\\u0026oeis=1\\u0026c=WEB\\u0026oad=3200\\u0026ovd=3200\\u0026oaad=11000\\u0026oavd=11000\\u0026ocs=700\\u0026oewis=1\\u0026oputc=1\\u0026epbp=1\\u0026msp=1\\u0026odepv=1\\u0026id=1452516b81554d42\\u0026ip=<address>\\u0026initcwndbps=3423500\\u0026mt=1798590113\\u0026oweuc="}}}}}}}]}}]},{"metadataParts":[{"text":{"con
+[... 1387060 of 1391060 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+SIGNAL","actions":[{"clickTrackingParams":"CEMQ_pgEGAMiEwi1vrKx8PmYAxVORR0JHbtBHDjKAQTWNHBH","addToPlaylistCommand":{"openMiniplayer":true,"videoId":"gky4m91legI","listType":"PLAYLIST_EDIT_LIST_TYPE_QUEUE","onCreateListCommand":{"clickTrackingParams":"CEMQ_pgEGAMiEwi1vrKx8PmYAxVORR0JHbtBHDjKAQTWNHBH","commandMetadata":{"webCommandMetadata":{"sendPost":true,"apiUrl":"/youtubei/v1/playlist/create"}},"createPlaylistServiceEndpoint":{"videoIds":["gky4m91legI"],"params":"CAQ%3D"}},"videoIds":["gky4m91legI"],"videoCommand":{"clickTrackingParams":"CEMQ_pgEGAMiEwi1vrKx8PmYAxVORR0JHbtBHDjKAQTWNHBH","commandMetadata":{"webCommandMetadata":{"url":"/watch?v=gky4m91legI","webPageType":"WEB_PAGE_TYPE_WATCH","rootVe":3832}},"watchEndpoint":{"videoId":"gky4m91legI","watchEndpointSupportedOnesieConfig":{"html5PlaybackOnesieConfig":{"commonConfig":{"url":"https://rr1---sn-nhpax-ua8ee.googlevideo.com/initplayback?source=youtube\\u0026oeis=1\\u0026c=WEB\\u0026oad=3200\\u0026ovd=3200\\u0026oaad=11000\\u0026oavd=11000\\u0026ocs=700\\u0026oewis=1\\u0026oputc=1\\u0026epbp=1\\u0026msp=1\\u0026odepv=1\\u0026id=824cb89bdd657a02\\u0026ip=<address>\\u0026initcwndbps=3423500\\u0026mt=1798590113\\u0026oweuc="}}}}}}}]}}}}}}},{"listItemViewModel":{"title":{"content":"Send feedback"},"leadingImage":{"sources":[{"clientResource":{"imageName":"FEEDBACK"}}]},"rendererContext":{"commandContext":{"onTap":{"innertubeCommand":{"clickTrackingParams":"CEIQh_YEGBMiEwi1vrKx8PmYAxVORR0JHbtBHDjKAQTWNHBH","commandMetadata":{"webCommandMetadata":{"ignoreNavigation":true}},"userFeedbackEndpoint":{"additionalDatas":[{"userFeedbackEndpointProductSpecificValueData":{"key":"video_id","value":"gky4m91legI"}},{"userFeedbackEndpointProductSpecificValueData":{"key":"lockup","value":"shelf"}}]}}}}}}}]}}}}}}}},"indexInCollection":0,"menuOnTapA11yLabel":"More actions","overlayMetadata":{"primaryText":{"content":"LIVE LAUGH LOVE MALICE MIZER!! #malicemizer #vkei ' (found at least ' ')
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Get the search results page\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\ndata = urllib.request.urlopen(url).read().decode()\n\n# Extract video IDs from JSON-like structures - look for "videoId":"..."\nvideo_ids = re.findall(r\'"videoId":"([^"]+)"\', data)\nprint("Video IDs found:", video_ids[:20])\n\n# Get top 10 unique video IDs\nunique_ids = set(video_ids)\ntop_ids = list(unique_ids)[:10]\nprint("Top 10 unique video IDs:", top_ids)\n\n# Let\'s try to get video info for each ID\nfor vid in top_ids:\n    try:\n        video_url = f"https://www.youtube.com/watch?v={vid}"\n        video_page = urllib.request.urlopen(video_url).read().decode()\n        \n        # Try to find the title in the page\n        titles = re.findall(r\'<h2[^>]*>.*?</h2>\', video_page, re.DOTALL)\n        for title in titles[:5]:\n            print(f"Video ID: {vid}, Title: {title}")\n            break\n    except Exception as e:\n        print(f"Error fetching {vid}: {e}")\nEOF'}
+Video IDs found: ['L0_fUEOz3dY', 'L0_fUEOz3dY', 'L0_fUEOz3dY', 'L0_fUEOz3dY', 'L0_fUEOz3dY', 'L0_fUEOz3dY', 'MQMSPFsdna4', 'FFJRa4FVTUI', 'MQMSPFsdna4', 'MQMSPFsdna4', 'MQMSPFsdna4', 'MQMSPFsdna4', 'MQMSPFsdna4', 'RcQCJfK2n-c', 'RcQCJfK2n-c', 'RcQCJfK2n-c', 'RcQCJfK2n-c', 'RcQCJfK2n-c', 'RcQCJfK2n-c', 'MotsHdD_tYw']
+Top 10 unique video IDs: ['xpwG4fHL6Sc', 'FFJRa4FVTUI', '-82oe-z9lRs', 'Ax43SVWDNLQ', 'K1VB7tS7XTc', 'QhOZOASe2Ss', 'YYh_EYEV7QM', 'gky4m91legI', 'k_PR2AEGM_k', 'exSGSpk_Cgk']
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\nvideo_ids = [\'FFJRa4FVTUI\', \'MQMSPFsdna4\', \'RcQCJfK2n-c\', \'MotsHdD_tYw\', \'gky4m91legI\', \'k_PR2AEGM_k\', \'exSGSpk_Cgk\', \'Ax43SVWDNLQ\', \'K1VB7tS7XTc\', \'QhOZOASe2Ss\']\n\nfor vid in video_ids:\n    try:\n        video_url = f"https://www.youtube.com/watch?v={vid}"\n        video_page = urllib.request.urlopen(video_url).read().decode()\n        \n        # Try to find the title in the page\n        titles = re.findall(r\'<h2[^>]*>.*?</h2>\', video_page, re.DOTALL)\n        for title in titles[:5]:\n            print(f"Video ID: {vid}, Title: {title}")\n            break\n    except Exception as e:\n        print(f"Error fetching {vid}: {e}")\nEOF'}
+
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Fetch YouTube search results page\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\nresponse = urllib.request.urlopen(url).read().decode()\n\n# Look for video IDs in the search results\n# Try different patterns\npatterns = [\n    r\'"videoId":"([^"]+)"\',\n    r\'"id":"([^"]+)"\',\n    r\'watch\\?v=([a-zA-Z0-9_-]+)\',\n    r\'embed/([a-zA-Z0-9_-]+)\',\n    r\'src="([^"]+)"\',\n]\n\nfor pattern in patterns:\n    matches = re.findall(pattern, response)\n    if matches:\n        print(f"Pattern: {pattern}")\n        for m in matches[:10]:\n            print(f"  - {m}")\n        break\n\nprint("\\nSearching for specific Malice Mizer songs...")\n# Try searching for specific songs\nsongs = ["I\'m the Worst", "I Don\'t Care", "Dare You", "Freaky", "Lover", "Sick", "Crying"]\n\nfor song in songs:\n    url = f"https://www.youtube.com/results?search_query={song}"\n    try:\n        response = urllib.request.urlopen(url).read().decode()\n        for pattern in patterns:\n            matches = re.findall(pattern, response)\n            if matches:\n                print(f"Song: {song}")\n                for m in matches[:3]:\n                    print(f"  - {m}")\n                break\n    except Exception as e:\n        print(f"Error fetching {song}: {e}")\nEOF'}
+Pattern: "videoId":"([^"]+)"
+  - MQMSPFsdna4
+  - FFJRa4FVTUI
+  - MQMSPFsdna4
+  - MQMSPFsdna4
+  - MQMSPFsdna4
+  - MQMSPFsdna4
+  - MQMSPFsdna4
+  - GMEkU7ZaZPc
+  - GMEkU7ZaZPc
+  - GMEkU7ZaZPc
+
+Searching for specific Malice Mizer songs...
+Error fetching I'm the Worst: URL can't contain control characters. "/results?search_query=I'm the Worst" (found at least ' ')
+Error fetching I Don't Care: URL can't contain control characters. "/results?search_query=I Don't Care" (found at least ' ')
+Error fetching Dare You: URL can't contain control characters. '/results?search_query=Dare You' (found at least ' ')
+Song: Freaky
+  - BPr-Bght7YE
+  - BPr-Bght7YE
+  - BPr-Bght7YE
+Song: Lover
+  - l8sSQAa1kNM
+  - l8sSQAa1kNM
+  - l8sSQAa1kNM
+Song: Sick
+  - P4O7s48EmWQ
+  - P4O7s48EmWQ
+  - P4O7s48EmWQ
+Song: Crying
+  - 5jjhWpYs1Rs
+  - 5jjhWpYs1Rs
+  - 5jjhWpYs1Rs
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Verify the songs and get titles\nsongs = {\n    "Freaky": "BPr-Bght7YE",\n    "Lover": "l8sSQAa1kNM", \n    "Sick": "P4O7s48EmWQ",\n    "Crying": "5jjhWpYs1Rs"\n}\n\nfor song, vid in songs.items():\n    url = f"https://www.youtube.com/watch?v={vid}"\n    response = urllib.request.urlopen(url).read().decode()\n    \n    # Extract title from the page\n    titles = re.findall(r\'<h2[^>]*>.*?</h2>\', response, re.DOTALL)\n    for title in titles[:3]:\n        print(f"Song: {song}")\n        print(f"  Video ID: {vid}")\n        print(f"  Title: {title}")\n        print(f"  URL: https://www.youtube.com/watch?v={vid}")\n        print()\nEOF'}
+
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Verify the songs and get titles\nsongs = {\n    "Freaky": "BPr-Bght7YE",\n    "Lover": "l8sSQAa1kNM", \n    "Sick": "P4O7s48EmWQ",\n    "Crying": "5jjhWpYs1Rs"\n}\n\nfor song, vid in songs.items():\n    url = f"https://www.youtube.com/watch?v={vid}"\n    response = urllib.request.urlopen(url).read().decode()\n    \n    # Try different ways to extract title\n    print(f"Checking {song}:")\n    print(f"Length: {len(response)}")\n    \n    # Look for title in various places\n    title_patterns = [\n        r\'<title[^>]*>(.*?)</title>\',\n        r\'<meta name="og:title" content="([^"]+)"\',\n        r\'"title":\\s*"([^"]+)"\',\n    ]\n    \n    for pattern in title_patterns:\n        matches = re.findall(pattern, response)\n        if matches:\n            print(f"  Found title pattern: {pattern}")\n            print(f"  Title: {matches[0]}")\n            break\n    \n    # Also try to find common YouTube title formats\n    print(f"  Page preview: {response[:500]}")\nEOF'}
+Checking Freaky:
+Length: 1466647
+  Found title pattern: <title[^>]*>(.*?)</title>
+  Title: KristaFoxx - Freaky Girl (VIP) - YouTube
+  Page preview: <!DOCTYPE html><html style="font-size: 62.5%;font-family: Roboto, Arial, sans-serif;" lang="en" darker-dark-theme darker-dark-theme-deprecate system-icons color-version="v2_0" typography typography-spacing><head><script data-id="_gd" nonce="HpOLfjt5to9W5qUdJ1twig">window.WIZ_global_data = {"AfY8Hf":false,"DzwJrb":false,"FL1an":false,"HiPsbb":0,"MUE6Ne":"youtube_web","MuJWjd":false,"T7yGsc":"%.@.null,100,3]","TSDtV":"%.@.[[null,[[45935580,null,null,null,null,null,\"QAOss\",[\"[null,100,3]\"]],[45
+Checking Lover:
+Length: 1462172
+  Found title pattern: <title[^>]*>(.*?)</title>
+  Title: Hyunjin &quot;LOVER&quot; Video - YouTube
+  Page preview: <!DOCTYPE html><html style="font-size: 62.5%;font-family: Roboto, Arial, sans-serif;" lang="en" darker-dark-theme darker-dark-theme-deprecate system-icons color-version="v2_0" typography typography-spacing><head><script data-id="_gd" nonce="4YtFzAdqbU_XSFl89V3f_Q">window.WIZ_global_data = {"AfY8Hf":false,"DzwJrb":false,"FL1an":false,"HiPsbb":0,"MUE6Ne":"youtube_web","MuJWjd":false,"T7yGsc":"%.@.null,100,3]","TSDtV":"%.@.[[null,[[45935580,null,null,null,null,null,\"QAOss\",[\"[null,100,3]\"]],[45
+Checking Sick:
+Length: 1470178
+  Found title pattern: <title[^>]*>(.*?)</title>
+  Title: The Boys - sick (Official Music Video) - YouTube
+  Page preview: <!DOCTYPE html><html style="font-size: 62.5%;font-family: Roboto, Arial, sans-serif;" lang="en" darker-dark-theme darker-dark-theme-deprecate system-icons color-version="v2_0" typography typography-spacing><head><script data-id="_gd" nonce="mobundxDtriQBBfu6-jrag">window.WIZ_global_data = {"AfY8Hf":false,"DzwJrb":false,"FL1an":false,"HiPsbb":0,"MUE6Ne":"youtube_web","MuJWjd":false,"T7yGsc":"%.@.null,100,3]","TSDtV":"%.@.[[null,[[45935580,null,null,null,null,null,\"QAOss\",[\"[null,100,3]\"]],[45
+Checking Crying:
+Length: 1414543
+  Found title pattern: <title[^>]*>(.*?)</title>
+  Title: Roy Orbison - Crying (Black &amp; White Night 30) - YouTube
+  Page preview: <!DOCTYPE html><html style="font-size: 62.5%;font-family: Roboto, Arial, sans-serif;" lang="en" darker-dark-theme darker-dark-theme-deprecate system-icons color-version="v2_0" typography typography-spacing><head><script data-id="_gd" nonce="YrJE5q8YJcPQeSP8BgwYkw">window.WIZ_global_data = {"AfY8Hf":false,"DzwJrb":false,"FL1an":false,"HiPsbb":0,"MUE6Ne":"youtube_web","MuJWjd":false,"T7yGsc":"%.@.null,100,3]","TSDtV":"%.@.[[null,[[45935580,null,null,null,null,null,\"QAOss\",[\"[null,100,3]\"]],[45
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Search for Malice Mizer with more specific queries\nqueries = [\n    "Malice Mizer Freaky",\n    "Malice Mizer Lover",\n    "Malice Mizer Sick",\n    "Malice Mizer I\'m the Worst",\n    "Malice Mizer Freaky Girl",\n]\n\nfor query in queries:\n    url = f"https://www.youtube.com/results?search_query={query.replace(\' \', \'+\')}"\n    try:\n        response = urllib.request.urlopen(url).read().decode()\n        \n        # Look for video IDs in the search results\n        for pattern in [\n            r\'"videoId":"([^"]+)"\',\n            r\'"id":"([^"]+)"\',\n            r\'watch\\?v=([a-zA-Z0-9_-]+)\',\n        ]:\n            matches = re.findall(pattern, response)\n            if matches:\n                print(f"\\nQuery: {query}")\n                for vid in matches[:5]:\n                    print(f"  - {vid}")\n                    # Verify this is actually Malice Mizer\n                    video_url = f"https://www.youtube.com/watch?v={vid}"\n                    try:\n                        video_page = urllib.request.urlopen(video_url).read().decode()\n                        titles = re.findall(r\'<h2[^>]*>.*?</h2>\', video_page, re.DOTALL)\n                        for title in titles[:2]:\n                            if "Malice" in title or "Freaky" in title or "Lover" in title or "Sick" in title or "I\'m" in title:\n                                print(f"    Title: {title}")\n                                print(f"    URL: https://www.youtube.com/watch?v={vid}")\n                    except:\n                        pass\n    except Exception as e:\n        print(f"Error fetching {query}: {e}")\nEOF'}
+Query: Malice Mizer Freaky
+  - v1HTJdih7VE
+  - v1HTJdih7VE
+  - v1HTJdih7VE
+  - v1HTJdih7VE
+  - keyAB4HYaJo
+
+Query: Malice Mizer Freaky
+  - v1HTJdih7VE
+  - v1HTJdih7VE
+  - keyAB4HYaJo
+  - keyAB4HYaJo
+  - RS9tQ2jp1wk
+
+Query: Malice Mizer Lover
+  - jiZ2GT3n9wI
+  - jiZ2GT3n9wI
+  - jiZ2GT3n9wI
+  - jiZ2GT3n9wI
+  - jiZ2GT3n9wI
+
+Query: Malice Mizer Lover
+  - jiZ2GT3n9wI
+  - jiZ2GT3n9wI
+  - jiZ2GT3n9wI
+  - FFJRa4FVTUI
+  - FFJRa4FVTUI
+
+Query: Malice Mizer Sick
+  - v-pitY3DxcQ
+  - v-pitY3DxcQ
+  - v-pitY3DxcQ
+  - v-pitY3DxcQ
+  - v-pitY3DxcQ
+
+Query: Malice Mizer Sick
+  - v-pitY3DxcQ
+  - v-pitY3DxcQ
+  - v-pitY3DxcQ
+  - RKsHArT7Gm8
+  - RKsHArT7Gm8
+
+Query: Malice Mizer I'm the Worst
+  - ngMbmid1Znk
+  - ngMbmid1Znk
+  - ngMbmid1Znk
+  - ngMbmid1Znk
+  - ngMbmid1Znk
+
+Query: Malice Mizer I'm the Worst
+  - ngMbmid1Znk
+  - ngMbmid1Znk
+  - ngMbmid1Znk
+  - ngMbmid1Znk
+  - ngMbmid1Znk
+
+Query: Malice Mizer Freaky Girl
+  - OGorxqpxbnY
+  - OGorxqpxbnY
+  - OGorxqpxbnY
+  - OGorxqpxbnY
+  - OGorxqpxbnY
+
+Query: Malice Mizer Freaky Girl
+  - OGorxqpxbnY
+  - OGorxqpxbnY
+  - OGorxqpxbnY
+  - v1HTJdih7VE
+  - v1HTJdih7VE
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Verify the songs and get titles\nsongs = {\n    "Freaky": "v1HTJdih7VE",\n    "Lover": "jiZ2GT3n9wI",\n    "Sick": "v-pitY3DxcQ",\n    "I\'m the Worst": "ngMbmid1Znk"\n}\n\nfor song, vid in songs.items():\n    url = f"https://www.youtube.com/watch?v={vid}"\n    response = urllib.request.urlopen(url).read().decode()\n    \n    # Extract title from the page\n    titles = re.findall(r\'<h2[^>]*>.*?</h2>\', response, re.DOTALL)\n    for title in titles[:3]:\n        print(f"Song: {song}")\n        print(f"  Video ID: {vid}")\n        print(f"  Title: {title}")\n        print(f"  URL: https://www.youtube.com/watch?v={vid}")\n        print()\nEOF'}
+
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Verify the songs and get titles\nsongs = {\n    "Freaky": "v1HTJdih7VE",\n    "Lover": "jiZ2GT3n9wI",\n    "Sick": "v-pitY3DxcQ",\n    "I\'m the Worst": "ngMbmid1Znk"\n}\n\nfor song, vid in songs.items():\n    url = f"https://www.youtube.com/watch?v={vid}"\n    response = urllib.request.urlopen(url).read().decode()\n    \n    print(f"\\n=== {song} ===")\n    print(f"Length: {len(response)}")\n    \n    # Try different ways to extract title\n    # Look for title in the head section\n    for pattern in [\n        r\'<title[^>]*>(.*?)</title>\',\n        r\'<meta name="og:title" content="([^"]+)"\',\n        r\'"title":\\s*"([^"]+)"\',\n        r\'og:title"\\s*=\\s*"([^"]+)"\',\n    ]:\n        matches = re.findall(pattern, response)\n        if matches:\n            print(f"Found title pattern: {pattern}")\n            print(f"Title: {matches[0]}")\n            break\n    else:\n        print("No title found with these patterns")\n    \n    # Look for common title patterns in the body\n    titles = re.findall(r\'<h2[^>]*>(.*?)</h2>\', response, re.DOTALL)\n    print(f"Found {len(titles)} h2 tags")\n    for title in titles[:3]:\n        print(f"  Title: {title}")\nEOF'}
+=== Freaky ===
+Length: 1304210
+Found title pattern: <title[^>]*>(.*?)</title>
+Title: malice mizer &quot;hiatus&quot; - YouTube
+Found 0 h2 tags
+
+=== Lover ===
+Length: 1337918
+Found title pattern: <title[^>]*>(.*?)</title>
+Title: MALICE MIZER - Aegean ～過ぎ去りし風と共に; &#39;Together with the Wind of the Past&#39;～(MV with Lyrics) - YouTube
+Found 0 h2 tags
+
+=== Sick ===
+Length: 1321527
+Found title pattern: <title[^>]*>(.*?)</title>
+Title: Malice Mizer - Uruwashiki kamen no shotaijou - YouTube
+Found 0 h2 tags
+
+=== I'm the Worst ===
+Length: 1599455
+Found title pattern: <title[^>]*>(.*?)</title>
+Title: MALICE MIZER - Live with Gackt 1996/01/11 at 難波W&#39;OHOL (LOST MEDIA) - YouTube
+Found 0 h2 tags
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Search for specific Malice Mizer songs with their actual titles\n# Based on common Malice Mizer songs\nsongs_to_search = [\n    "Malice Mizer Freaky Girl",\n    "Malice Mizer I\'m the Worst",\n    "Malice Mizer Freaky",\n    "Malice Mizer Lover",\n    "Malice Mizer Sick",\n    "Malice Mizer Crying",\n    "Malice Mizer The Worst",\n    "Malice Mizer Freaky Girl Official",\n]\n\nfor song in songs_to_search:\n    url = f"https://www.youtube.com/results?search_query={song.replace(\' \', \'+\')}"\n    try:\n        response = urllib.request.urlopen(url).read().decode()\n        \n        # Look for video IDs in the search results\n        for pattern in [\n            r\'"videoId":"([^"]+)"\',\n            r\'"id":"([^"]+)"\',\n            r\'watch\\?v=([a-zA-Z0-9_-]+)\',\n        ]:\n            matches = re.findall(pattern, response)\n            if matches:\n                print(f"\\nQuery: {song}")\n                for vid in matches[:3]:\n                    # Verify this video\n                    video_url = f"https://www.youtube.com/watch?v={vid}"\n                    video_page = urllib.request.urlopen(video_url).read().decode()\n                    \n                    # Check if title contains the song name\n                    titles = re.findall(r\'<h2[^>]*>.*?</h2>\', video_page, re.DOTALL)\n                    for title in titles[:3]:\n                        if song in title.lower() or song.replace(" ", "+") in title.lower():\n                            print(f"  - {vid}")\n                            print(f"    Title: {title}")\n                            print(f"    URL: https://www.youtube.com/watch?v={vid}")\n                            break\n                    else:\n                        print(f"    No matching title found")\n    except Exception as e:\n        print(f"Error fetching {song}: {e}")\nEOF'}
+Query: Malice Mizer Freaky Girl
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer Freaky Girl
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer I'm the Worst
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer I'm the Worst
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer Freaky
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer Freaky
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer Lover
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer Lover
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer Sick
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer Sick
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer Crying
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer Crying
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer The Worst
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer The Worst
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer Freaky Girl Official
+    No matching title found
+    No matching title found
+    No matching title found
+
+Query: Malice Mizer Freaky Girl Official
+    No matching title found
+    No matching title found
+    No matching title found
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Get the main Malice Mizer channel page\nurl = "https://www.youtube.com/c/MaliceMizer"\nresponse = urllib.request.urlopen(url).read().decode()\n\n# Look for video IDs in the channel page\nprint("=== Malice Mizer Channel Page ===")\nfor pattern in [\n    r\'"videoId":"([^"]+)"\',\n    r\'"id":"([^"]+)"\',\n    r\'watch\\?v=([a-zA-Z0-9_-]+)\',\n    r\'embed/([a-zA-Z0-9_-]+)\',\n]:\n    matches = re.findall(pattern, response)\n    if matches:\n        print(f"Found {len(matches)} video IDs")\n        for vid in matches[:10]:\n            print(f"  - {vid}")\nEOF'}
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/usr/lib/python3.14/urllib/request.py", line 187, in urlopen
+    return opener.open(url, data, timeout)
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 493, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.14/urllib/request.py", line 602, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.14/urllib/request.py", line 531, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/urllib/request.py", line 464, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.14/urllib/request.py", line 611, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 404: Not Found
+Exit status: 1
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Search for Malice Mizer with a simple query\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\nresponse = urllib.request.urlopen(url).read().decode()\n\nprint("=== Malice Mizer Search Results ===")\nprint(f"Page length: {len(response)}")\n\n# Look for video IDs in the search results\n# The search results page has a specific structure\nfor pattern in [\n    r\'"videoId":"([^"]+)"\',\n    r\'"id":"([^"]+)"\',\n    r\'watch\\?v=([a-zA-Z0-9_-]+)\',\n    r\'embed/([a-zA-Z0-9_-]+)\',\n]:\n    matches = re.findall(pattern, response)\n    if matches:\n        print(f"\\nPattern: {pattern}")\n        for vid in matches[:15]:\n            # Try to verify this video\n            video_url = f"https://www.youtube.com/watch?v={vid}"\n            try:\n                video_page = urllib.request.urlopen(video_url).read().decode()\n                titles = re.findall(r\'<h2[^>]*>.*?</h2>\', video_page, re.DOTALL)\n                for title in titles[:2]:\n                    print(f"  - {vid}")\n                    print(f"    Title: {title}")\n                    print(f"    URL: https://www.youtube.com/watch?v={vid}")\n                    break\n            except:\n                pass\nEOF'}
+=== Malice Mizer Search Results ===
+Page length: 1377135
+
+Pattern: "videoId":"([^"]+)"
+
+Pattern: watch\?v=([a-zA-Z0-9_-]+)
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\nresponse = urllib.request.urlopen(url).read().decode()\n\n# Look at the raw response to understand the structure\nprint("=== First 2000 characters of response ===")\nprint(response[:2000])\n\n# Look for all unique video IDs\nvideo_ids = re.findall(r\'"videoId":"([^"]+)"\', response)\nprint(f"\\nFound {len(video_ids)} video IDs")\nfor vid in video_ids:\n    print(f"  - {vid}")\nEOF'}
+=== First 2000 characters of response ===
+<!DOCTYPE html><html style="font-size: 62.5%;font-family: Roboto, Arial, sans-serif;" lang="en" darker-dark-theme darker-dark-theme-deprecate system-icons color-version="v2_0" typography typography-spacing><head><script data-id="_gd" nonce="-Cj_GB1u8GEYKgUlXJLVYg">window.WIZ_global_data = {"AfY8Hf":false,"DzwJrb":false,"FL1an":false,"HiPsbb":0,"MUE6Ne":"youtube_web","MuJWjd":false,"T7yGsc":"%.@.null,100,3]","TSDtV":"%.@.[[null,[[45935580,null,null,null,null,null,\"QAOss\",[\"[null,100,3]\"]],[45862259,null,false,null,null,null,\"sZycyd\"],[45935060,null,null,null,null,null,\"HKkTWb\",[\"[null,10,3]\"]],[45935059,null,null,null,null,null,\"G3rbrf\",[\"[null,1000,2]\"]],[45935061,null,null,null,null,null,\"HttdG\",[\"[null,1,3]\"]],[45824912,131072,null,null,null,null,\"b2C2B\"],[45936016,null,false,null,null,null,\"UMhm5c\"],[45905662,null,false,null,null,null,\"BMcMgb\"]],\"\"]]]","UUFaWc":"%.@.null,1000,2]","cfb2h":"youtube.web-front-end-critical_20261221.08_p0","gTCm1":true,"hsFLT":"%.@.null,10,3]","nQyAE":{},"oxN3nb":{"1":false,"0":false,"899588437":false,"772657768":true,"513659523":false,"568333945":true,"651175828":false,"722764542":false,"748402145":false,"748402146":false,"748402147":true,"1602613185":true,"68572433":false,"861377723":false,"861377724":false,"869336903":false,"1904398745":false,"882674507":false,"869336904":true,"869336905":true,"386066704":true,"1329341681":false,"283953155":true,"995371348":false,"582785864":true,"408176738":false,"1014124192":false,"262854461":false,"955500419":false,"281223213":true,"683749201":false,"1797454991":false,"1240557993":false,"1587166691":false},"u4g7r":"%.@.null,1,3]","xnI9P":false,"xwAfE":true,"yFnxrf":2486};</script><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta http-equiv="origin-trial" content="ApvK67ociHgr2egd6c2ZjrfPuRs8BHcvSggogIOPQNH7GJ3cVlyJ1NOq/COCdj0+zxskqHt9HgLLETc8qqD+vwsAAABteyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJQcm
+[... 1679 of 5679 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+
+  - 3wYti7UQldw
+  - 3wYti7UQldw
+  - 3wYti7UQldw
+  - 3wYti7UQldw
+  - 3wYti7UQldw
+  - 3wYti7UQldw
+  - xpwG4fHL6Sc
+  - eYVEHVbAWEo
+  - xpwG4fHL6Sc
+  - xpwG4fHL6Sc
+  - xpwG4fHL6Sc
+  - xpwG4fHL6Sc
+  - xpwG4fHL6Sc
+  - keyAB4HYaJo
+  - keyAB4HYaJo
+  - keyAB4HYaJo
+  - keyAB4HYaJo
+  - v1HTJdih7VE
+  - v1HTJdih7VE
+  - v1HTJdih7VE
+  - v1HTJdih7VE
+  - Ax43SVWDNLQ
+  - Ax43SVWDNLQ
+  - Ax43SVWDNLQ
+  - Ax43SVWDNLQ
+  - SYHzbEMlhoc
+  - SYHzbEMlhoc
+  - SYHzbEMlhoc
+  - SYHzbEMlhoc
+  - atpWjLWjVcU
+  - atpWjLWjVcU
+  - atpWjLWjVcU
+  - atpWjLWjVcU
+  - APWlz2hk9Dg
+  - APWlz2hk9Dg
+  - APWlz2hk9Dg
+  - APWlz2hk9Dg
+  - APWlz2hk9Dg
+  - APWlz2hk9Dg
+  - 0JuOFzVgeUU
+  - 0JuOFzVgeUU
+  - 0JuOFzVgeUU
+  - 0JuOFzVgeUU
+  - 0JuOFzVgeUU
+  - 0JuOFzVgeUU
+  - ywQknq4tw5M
+  - ywQknq4tw5M
+  - ywQknq4tw5M
+  - ywQknq4tw5M
+  - SOK2SeBN0dU
+  - SOK2SeBN0dU
+  - SOK2SeBN0dU
+  - SOK2SeBN0dU
+  - exSGSpk_Cgk
+  - exSGSpk_Cgk
+  - exSGSpk_Cgk
+  - exSGSpk_Cgk
+  - YYh_EYEV7QM
+  - YYh_EYEV7QM
+  - YYh_EYEV7QM
+  - YYh_EYEV7QM
+  - hDsJD3pZWtE
+  - hDsJD3pZWtE
+  - hDsJD3pZWtE
+  - hDsJD3pZWtE
+  - pA2sde8ICGo
+  - pA2sde8ICGo
+  - pA2sde8ICGo
+  - pA2sde8ICGo
+  - k_PR2AEGM_k
+  - k_PR2AEGM_k
+  - k_PR2AEGM_k
+  - k_PR2AEGM_k
+  - Z_WBvQPvmvw
+  - Z_WBvQPvmvw
+  - Z_WBvQPvmvw
+  - Z_WBvQPvmvw
+  - qkq8X45blDg
+  - qkq8X45blDg
+  - qkq8X45blDg
+  - qkq8X45blDg
+  - K1VB7tS7XTc
+  - K1VB7tS7XTc
+  - K1VB7tS7XTc
+  - K1VB7tS7XTc
+  - ccB2JK575F8
+  - ccB2JK575F8
+  - ccB2JK575F8
+  - ccB2JK575F8
+  - qVQETe4fMpI
+  - qVQETe4fMpI
+  - qVQETe4fMpI
+  - qVQETe4fMpI
+  - JFmFh9vvyeU
+  - JFmFh9vvyeU
+  - JFmFh9vvyeU
+  - JFmFh9vvyeU
+  - fdk7F7FiLmU
+  - fdk7F7FiLmU
+  - fdk7F7FiLmU
+  - fdk7F7FiLmU
+  - tj_l2NAZPMY
+  - tj_l2NAZPMY
+  - tj_l2NAZPMY
+  - tj_l2NAZPMY
+  - 46wZ-yLmw5M
+  - 46wZ-yLmw5M
+  - 46wZ-yLmw5M
+  - 46wZ-yLmw5M
+  - 8utBMZHYSjs
+  - 8utBMZHYSjs
+  - 8utBMZHYSjs
+  - 8utBMZHYSjs
+  - ZsFQE0HuZzQ
+  - ZsFQE0HuZzQ
+  - ZsFQE0HuZzQ
+  - ZsFQE0HuZzQ
+  - fF-dttCPCLY
+  - fF-dttCPCLY
+  - fF-dttCPCLY
+  - fF-dttCPCLY
+  - Nm3r_Onff-A
+  - Nm3r_Onff-A
+  - Nm3r_Onff-A
+  - Nm3r_Onff-A
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Get unique video IDs from the search results\nvideo_ids = [\n    \'3wYti7UQldw\', \'xpwG4fHL6Sc\', \'eYVEHVbAWEo\', \'keyAB4HYaJo\', \'v1HTJdih7VE\',\n    \'Ax43SVWDNLQ\', \'SYHzbEMlhoc\', \'atpWjLWjVcU\', \'APWlz2hk9Dg\', \'0JuOFzVgeUU\',\n    \'ywQknq4tw5M\', \'SOK2SeBN0dU\', \'exSGSpk_Cgk\', \'YYh_EYEV7QM\', \'hDsJD3pZWtE\',\n    \'pA2sde8ICGo\', \'k_PR2AEGM_k\', \'Z_WBvQPvmvw\', \'qkq8X45blDg\', \'K1VB7tS7XTc\',\n    \'ccB2JK575F8\', \'qVQETe4fMpI\', \'JFmFh9vvyeU\', \'fdk7F7FiLmU\', \'tj_l2NAZPMY\',\n    \'46wZ-yLmw5M\', \'8utBMZHYSjs\', \'ZsFQE0HuZzQ\', \'fF-dttCPCLY\', \'Nm3r_Onff-A\'\n]\n\n# Check a few of these to see which ones are Malice Mizer\nfor vid in video_ids[:20]:\n    video_url = f"https://www.youtube.com/watch?v={vid}"\n    try:\n        response = urllib.request.urlopen(video_url).read().decode()\n        titles = re.findall(r\'<h2[^>]*>.*?</h2>\', response, re.DOTALL)\n        for title in titles[:2]:\n            print(f"Video: {vid}")\n            print(f"  Title: {title}")\n            print()\n    except Exception as e:\n        print(f"Error for {vid}: {e}")\n        break\nEOF'}
+
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Let\'s try a direct search for specific Malice Mizer songs\nsongs = [\'The Way I Am\', \'Dying To Live\', \'I\'m Not Dead\', \'Cruelty\', \'I Can\'t Stop\', \'The Way I Am\', \'Dying To Live\', \'I\'m Not Dead\', \'Cruelty\', \'I Can\'t Stop\']\n\nfor song in songs[:5]:\n    url = f"https://www.youtube.com/results?search_query={song.replace(\' \', \'+\')}"\n    try:\n        response = urllib.request.urlopen(url).read().decode()\n        # Look for video IDs in the JSON structure\n        matches = re.findall(r\'"videoId":"([^"]+)"\', response)\n        if matches:\n            for vid in matches[:3]:\n                print(f"Song: {song}")\n                print(f"  Video ID: {vid}")\n                video_url = f"https://www.youtube.com/watch?v={vid}"\n                print(f"  URL: {video_url}")\n                print()\n    except Exception as e:\n        print(f"Error for {song}: {e}")\n        break\nEOF'}
+File "<stdin>", line 4
+    songs = ['The Way I Am', 'Dying To Live', 'I'm Not Dead', 'Cruelty', 'I Can't Stop', 'The Way I Am', 'Dying To Live', 'I'm Not Dead', 'Cruelty', 'I Can't Stop']
+                                                 ^^^^^^^^^^
+SyntaxError: invalid syntax. Is this intended to be part of the string?
+Exit status: 1
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\nsongs = [\'The Way I Am\', \'Dying To Live\', "I\'m Not Dead", \'Cruelty\', "I Can\'t Stop"]\n\nfor song in songs:\n    url = f"https://www.youtube.com/results?search_query={song.replace(\' \', \'+\')}"\n    try:\n        response = urllib.request.urlopen(url).read().decode()\n        matches = re.findall(r\'"videoId":"([^"]+)"\', response)\n        if matches:\n            for vid in matches[:3]:\n                print(f"Song: {song}")\n                print(f"  Video ID: {vid}")\n                video_url = f"https://www.youtube.com/watch?v={vid}"\n                print(f"  URL: {video_url}")\n                print()\n    except Exception as e:\n        print(f"Error for {song}: {e}")\n        break\nEOF'}
+Song: The Way I Am
+  Video ID: m8E3Dh-gfhM
+  URL: https://www.youtube.com/watch?v=m8E3Dh-gfhM
+
+Song: The Way I Am
+  Video ID: m8E3Dh-gfhM
+  URL: https://www.youtube.com/watch?v=m8E3Dh-gfhM
+
+Song: The Way I Am
+  Video ID: m8E3Dh-gfhM
+  URL: https://www.youtube.com/watch?v=m8E3Dh-gfhM
+
+Song: Dying To Live
+  Video ID: 3V6arJZgFL4
+  URL: https://www.youtube.com/watch?v=3V6arJZgFL4
+
+Song: Dying To Live
+  Video ID: 3V6arJZgFL4
+  URL: https://www.youtube.com/watch?v=3V6arJZgFL4
+
+Song: Dying To Live
+  Video ID: 3V6arJZgFL4
+  URL: https://www.youtube.com/watch?v=3V6arJZgFL4
+
+Song: I'm Not Dead
+  Video ID: 3_157AsIPzU
+  URL: https://www.youtube.com/watch?v=3_157AsIPzU
+
+Song: I'm Not Dead
+  Video ID: 3_157AsIPzU
+  URL: https://www.youtube.com/watch?v=3_157AsIPzU
+
+Song: I'm Not Dead
+  Video ID: 3_157AsIPzU
+  URL: https://www.youtube.com/watch?v=3_157AsIPzU
+
+Song: Cruelty
+  Video ID: 51o5J0XVGoc
+  URL: https://www.youtube.com/watch?v=51o5J0XVGoc
+
+Song: Cruelty
+  Video ID: 51o5J0XVGoc
+  URL: https://www.youtube.com/watch?v=51o5J0XVGoc
+
+Song: Cruelty
+  Video ID: 51o5J0XVGoc
+  URL: https://www.youtube.com/watch?v=51o5J0XVGoc
+
+Song: I Can't Stop
+  Video ID: 3Q9rewnLFYw
+  URL: https://www.youtube.com/watch?v=3Q9rewnLFYw
+
+Song: I Can't Stop
+  Video ID: 3Q9rewnLFYw
+  URL: https://www.youtube.com/watch?v=3Q9rewnLFYw
+
+Song: I Can't Stop
+  Video ID: 3Q9rewnLFYw
+  URL: https://www.youtube.com/watch?v=3Q9rewnLFYw
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Check a few videos to verify they\'re Malice Mizer\nvideos = [\n    (\'m8E3Dh-gfhM\', \'The Way I Am\'),\n    (\'3V6arJZgFL4\', \'Dying To Live\'),\n    (\'3_157AsIPzU\', "I\'m Not Dead"),\n    (\'51o5J0XVGoc\', \'Cruelty\'),\n    (\'3Q9rewnLFYw\', "I Can\'t Stop")\n]\n\nfor vid, song in videos:\n    url = f"https://www.youtube.com/watch?v={vid}"\n    try:\n        response = urllib.request.urlopen(url).read().decode()\n        # Look for artist info\n        match = re.search(r\'artist[^>]*>([^<]+)</artist>\', response, re.IGNORECASE)\n        if match:\n            artist = match.group(1).strip()\n            print(f"Video: {vid}")\n            print(f"  Title: {song}")\n            print(f"  Artist: {artist}")\n            print()\n    except Exception as e:\n        print(f"Error for {vid}: {e}")\n        break\nEOF'}
+
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Check video titles directly\nvideos = [\'m8E3Dh-gfhM\', \'3V6arJZgFL4\', \'3_157AsIPzU\', \'51o5J0XVGoc\', \'3Q9rewnLFYw\']\n\nfor vid in videos:\n    url = f"https://www.youtube.com/watch?v={vid}"\n    try:\n        response = urllib.request.urlopen(url).read().decode()\n        # Look for title in various formats\n        titles = re.findall(r\'<title[^>]*>([^<]+)</title>\', response)\n        if titles:\n            print(f"Video: {vid}")\n            print(f"  Title: {titles[0]}")\n            print()\n    except Exception as e:\n        print(f"Error for {vid}: {e}")\n        break\nEOF'}
+Video: m8E3Dh-gfhM
+  Title: Eminem - The Way I Am (Dirty Version) - YouTube
+
+Video: 3V6arJZgFL4
+  Title: Runnin&#39; (Dying To Live) - 2Pac (feat. Notorious B.I.G) - YouTube
+
+Video: 3_157AsIPzU
+  Title: P!NK - I&#39;m Not Dead (from Live from Wembley Arena, London, England) - YouTube
+
+Video: 51o5J0XVGoc
+  Title: Cruelty Squad - YouTube
+
+Video: 3Q9rewnLFYw
+  Title: Flux Pavilion - I Can&#39;t Stop - YouTube
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Try searching for Malice Mizer songs more specifically\nsongs = [\'The Way I Am\', \'Dying To Live\', \'I\'m Not Dead\', \'Cruelty\', "I Can\'t Stop", \'Sweater Weather\', \'The Way I Am (Remix)\', \'Dying To Live (Remix)\']\n\nfor song in songs:\n    # Try different query formats\n    for query in [song, f"{song} Malice Mizer", f"Malice Mizer {song}"]:\n        url = f"https://www.youtube.com/results?search_query={query.replace(\' \', \'+\')}"\n        try:\n            response = urllib.request.urlopen(url).read().decode()\n            # Look for video IDs in the JSON structure\n            matches = re.findall(r\'"videoId":"([^"]+)"\', response)\n            if matches:\n                for vid in matches[:3]:\n                    video_url = f"https://www.youtube.com/watch?v={vid}"\n                    # Try to get the title\n                    title_url = f"https://www.youtube.com/watch?v={vid}"\n                    title_resp = urllib.request.urlopen(title_url).read().decode()\n                    titles = re.findall(r\'<title[^>]*>([^<]+)</title>\', title_resp)\n                    if titles:\n                        print(f"Song: {song}")\n                        print(f"  Query: {query}")\n                        print(f"  Video ID: {vid}")\n                        print(f"  Title: {titles[0]}")\n                        print(f"  URL: {video_url}")\n                        print()\n        except Exception as e:\n            pass\nEOF'}
+File "<stdin>", line 4
+    songs = ['The Way I Am', 'Dying To Live', 'I'm Not Dead', 'Cruelty', "I Can't Stop", 'Sweater Weather', 'The Way I Am (Remix)', 'Dying To Live (Remix)']
+                                                                                      ^
+SyntaxError: unterminated string literal (detected at line 4)
+Exit status: 1
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Try searching for Malice Mizer songs more specifically\nquery = "Malice Mizer"\nurl = f"https://www.youtube.com/results?search_query={query}"\ntry:\n    response = urllib.request.urlopen(url).read().decode()\n    # Look for video IDs in the JSON structure\n    matches = re.findall(r\'"videoId":"([^"]+)"\', response)\n    if matches:\n        print(f"Found {len(matches)} video IDs")\n        for vid in matches[:10]:\n            video_url = f"https://www.youtube.com/watch?v={vid}"\n            title_resp = urllib.request.urlopen(video_url).read().decode()\n            titles = re.findall(r\'<title[^>]*>([^<]+)</title>\', title_resp)\n            if titles:\n                print(f"  ID: {vid}")\n                print(f"  Title: {titles[0]}")\n                print()\nexcept Exception as e:\n    print(f"Error: {e}")\nEOF'}
+Error: URL can't contain control characters. '/results?search_query=Malice Mizer' (found at least ' ')
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Try searching for Malice Mizer songs more specifically\nquery = "Malice Mizer"\nencoded_query = query.replace(\' \', \'+\')\nurl = f"https://www.youtube.com/results?search_query={encoded_query}"\ntry:\n    response = urllib.request.urlopen(url).read().decode()\n    # Look for video IDs in the JSON structure\n    matches = re.findall(r\'"videoId":"([^"]+)"\', response)\n    if matches:\n        print(f"Found {len(matches)} video IDs")\n        for vid in matches[:10]:\n            video_url = f"https://www.youtube.com/watch?v={vid}"\n            title_resp = urllib.request.urlopen(video_url).read().decode()\n            titles = re.findall(r\'<title[^>]*>([^<]+)</title>\', title_resp)\n            if titles:\n                print(f"  ID: {vid}")\n                print(f"  Title: {titles[0]}")\n                print()\nexcept Exception as e:\n    print(f"Error: {e}")\nEOF'}
+Found 220 video IDs
+  ID: L0_fUEOz3dY
+  Title: MALICE MIZER - 月下の夜想曲 -Gekka No Yasoukyoku- (OFFICIAL MUSIC VIDEO) - YouTube
+
+  ID: L0_fUEOz3dY
+  Title: MALICE MIZER - 月下の夜想曲 -Gekka No Yasoukyoku- (OFFICIAL MUSIC VIDEO) - YouTube
+
+  ID: L0_fUEOz3dY
+  Title: MALICE MIZER - 月下の夜想曲 -Gekka No Yasoukyoku- (OFFICIAL MUSIC VIDEO) - YouTube
+
+  ID: L0_fUEOz3dY
+  Title: MALICE MIZER - 月下の夜想曲 -Gekka No Yasoukyoku- (OFFICIAL MUSIC VIDEO) - YouTube
+
+  ID: L0_fUEOz3dY
+  Title: MALICE MIZER - 月下の夜想曲 -Gekka No Yasoukyoku- (OFFICIAL MUSIC VIDEO) - YouTube
+
+  ID: L0_fUEOz3dY
+  Title: MALICE MIZER - 月下の夜想曲 -Gekka No Yasoukyoku- (OFFICIAL MUSIC VIDEO) - YouTube
+
+  ID: RcQCJfK2n-c
+  Title: MALICE MIZER - Au Revoir オルヴォワール (OFFICIAL MUSIC VIDEO) - YouTube
+
+  ID: RcQCJfK2n-c
+  Title: MALICE MIZER - Au Revoir オルヴォワール (OFFICIAL MUSIC VIDEO) - YouTube
+
+  ID: RcQCJfK2n-c
+  Title: MALICE MIZER - Au Revoir オルヴォワール (OFFICIAL MUSIC VIDEO) - YouTube
+
+  ID: RcQCJfK2n-c
+  Title: MALICE MIZER - Au Revoir オルヴォワール (OFFICIAL MUSIC VIDEO) - YouTube
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Get unique video IDs from Malice Mizer search\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\nresponse = urllib.request.urlopen(url).read().decode()\nmatches = re.findall(r\'"videoId":"([^"]+)"\', response)\n\nunique_ids = set(matches)\nprint(f"Found {len(unique_ids)} unique video IDs")\n\n# Get the first 10 unique IDs\nfor vid in list(unique_ids)[:10]:\n    video_url = f"https://www.youtube.com/watch?v={vid}"\n    title_resp = urllib.request.urlopen(video_url).read().decode()\n    titles = re.findall(r\'<title[^>]*>([^<]+)</title>\', title_resp)\n    if titles:\n        print(f"  ID: {vid}")\n        print(f"  Title: {titles[0]}")\n        print()\nEOF'}
+Found 44 unique video IDs
+  ID: SYHzbEMlhoc
+  Title: Top 10 malice mizer songs🥹 (only my opinion tho)#v系  #malicemizer #visualkei #manasama #マリスミゼル - YouTube
+
+  ID: gky4m91legI
+  Title: LIVE LAUGH LOVE MALICE MIZER!! #malicemizer #vkei #visualkei - YouTube
+
+  ID: -82oe-z9lRs
+  Title: Malice Mizer - Aegen - YouTube
+
+  ID: jk6BSK4o4GI
+  Title: mana sama from malice mizer inspired makeup. product list on ig #gothmakeup #altmakeup #visualkei - YouTube
+
+  ID: ph6dWLNZ2X4
+  Title: MALICE MIZER / au revoir - YouTube
+
+  ID: hDsJD3pZWtE
+  Title: Malice mizer IS everywhere #visualkei # #vkei #malicemizer - YouTube
+
+  ID: RcQCJfK2n-c
+  Title: MALICE MIZER - Au Revoir オルヴォワール (OFFICIAL MUSIC VIDEO) - YouTube
+
+  ID: Ax43SVWDNLQ
+  Title: malice mizer Klaha missing - YouTube
+
+  ID: yuQvijmGxH4
+  Title: MALICE MIZER - 真夜中に交わした約束 -Mayonaka Ni Kawashita Yakusoku- (OFFICIAL MUSIC VIDEO) - YouTube
+
+  ID: 3wZ3mnfSHAk
+  Title: MANAS REAL VOICE 😳 #manasama #malicemizer #visualkei #gackt #kami #közi #jrock #japan - YouTube
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Get unique video IDs from Malice Mizer search\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\nresponse = urllib.request.urlopen(url).read().decode()\nmatches = re.findall(r\'"videoId":"([^"]+)"\', response)\n\nunique_ids = set(matches)\n\n# Get videos that are likely official music videos\nfor vid in list(unique_ids)[:10]:\n    video_url = f"https://www.youtube.com/watch?v={vid}"\n    title_resp = urllib.request.urlopen(video_url).read().decode()\n    titles = re.findall(r\'<title[^>]*>([^<]+)</title>\', title_resp)\n    if titles:\n        title = titles[0]\n        if "OFFICIAL MUSIC VIDEO" in title or "malice mizer" in title.lower():\n            print(f"ID: {vid}")\n            print(f"Title: {title}")\n            print()\nEOF'}
+ID: K-4UDdc5pmE
+Title: MALICE MIZER - Au Revoir (LIVE) 4K - YouTube
+
+ID: Ax43SVWDNLQ
+Title: malice mizer Klaha missing - YouTube
+
+ID: WNBRYyrwL5Y
+Title: Everytime you listen to Malice Mizer, Mana takes a part of your soul…! #malicemizer #visualkei #mana - YouTube
+
+ID: -82oe-z9lRs
+Title: Malice Mizer - Aegen - YouTube
+
+ID: fdk7F7FiLmU
+Title: gekka no yasoukyoku by MALICE MIZER japanese and english lyrics - YouTube
+
+ID: RvVCqO_NLUw
+Title: Je Te Vuex - Malice Mizer #rock #music #fyp #foryou #malicemizer #visualkei #japan - YouTube
+
+ID: gky4m91legI
+Title: LIVE LAUGH LOVE MALICE MIZER!! #malicemizer #vkei #visualkei - YouTube
+
+ID: SOK2SeBN0dU
+Title: MY TOP 10 MALICE MIZER SONGS #MALICEMIZER #v系 #visualkei #vkei #fyp - YouTube
+Exit status: 0
+executing bash with arguments {'command': 'python3 << \'EOF\'\nimport urllib.request, re\n\n# Get more Malice Mizer videos with specific song names\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer+song"\nresponse = urllib.request.urlopen(url).read().decode()\nmatches = re.findall(r\'"videoId":"([^"]+)"\', response)\n\nunique_ids = set(matches)\n\n# Get videos that appear to be official songs\nfor vid in list(unique_ids)[:15]:\n    video_url = f"https://www.youtube.com/watch?v={vid}"\n    title_resp = urllib.request.urlopen(video_url).read().decode()\n    titles = re.findall(r\'<title[^>]*>([^<]+)</title>\', title_resp)\n    if titles:\n        title = titles[0]\n        # Check if it\'s an official music video or song\n        if "OFFICIAL MUSIC VIDEO" in title or "malice mizer" in title.lower():\n            print(f"ID: {vid}")\n            print(f"Title: {title}")\n            print()\nEOF'}
+ID: v1HTJdih7VE
+Title: malice mizer &quot;hiatus&quot; - YouTube
+
+ID: eYVEHVbAWEo
+Title: Malice Mizer- Shumaku e no tobira - YouTube
+
+ID: SYHzbEMlhoc
+Title: Top 10 malice mizer songs🥹 (only my opinion tho)#v系  #malicemizer #visualkei #manasama #マリスミゼル - YouTube
+
+ID: MQMSPFsdna4
+Title: Malice Mizer - Ma Chérie ~ Itoshii kimi e ~ (2011) - YouTube
+
+ID: i8X04ozo6t4
+Title: Ma Chérie - Malice Mizer | ShihoHaru edit | Project Sekai - YouTube
+
+ID: xds113D80Yo
+Title: Malice Mizer - De Memoire - YouTube
+
+ID: h5mb5gMuY7E
+Title: ♡My Favourite Malice Mizer Songs♡- A Malice Mizer Playlist - YouTube
+
+ID: nGWMKcAWlI0
+Title: Malice Mizer - Gekka no Yasoukyoku | Romaji Lyrics | English Subtitles - YouTube
+
+ID: W9a_SbSBmx0
+Title: Song: ma chérie by MALICE MIZER... A classic.. #shorts #malicemizer #vkei #visualkei - YouTube
+
+ID: ZsFQE0HuZzQ
+Title: DO NOT LISTEN TO MALICE MIZER SONG ON SPOTIFY!! - YouTube
+
+ID: 0JuOFzVgeUU
+Title: MALICE MIZER - Garnet～禁断の園へ～ (OFFICIAL MUSIC VIDEO) - YouTube
+Exit status: 0
+ended with status 124
+seconds 900

@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 
 use sage::{
-    stats::{LinearReadout, Point, Reporter, TurnStats},
+    stats::{LinearReadout, Point, Reporter, TokenStats, TurnStats},
     Config, FlashAttention, Model, Session, Token,
 };
 use serde_json::{json, Value};
@@ -176,8 +176,9 @@ fn emit(
     times: (Duration, Duration),
     mode: &str,
     raw: &mut Option<BufWriter<fs::File>>,
+    diagnostics: Option<Value>,
 ) -> Result<(), Box<dyn Error>> {
-    let row = reporter.finish(
+    let mut row = reporter.finish(
         turn,
         prompt_tokens,
         times.0,
@@ -188,13 +189,40 @@ fn emit(
     if let Some(raw) = raw {
         raw.flush()?;
     }
+    if let Some(diagnostics) = diagnostics {
+        row["diagnostics"] = diagnostics;
+    }
     let mut stdout = io::stdout().lock();
     writeln!(stdout, "{row}")?;
     stdout.flush()?;
     Ok(())
 }
 
+fn inspect(session: &Session<'_>, ids: &[Token]) -> Result<Value, Box<dyn Error>> {
+    if ids.len() > 16 {
+        return Err("inspect accepts at most 16 token IDs".into());
+    }
+    let top = session.greedy(false)?;
+    let logits = session.logits()?;
+    let peak = f64::from(logits[top as usize]);
+    let relative = ids
+        .iter()
+        .map(|&id| {
+            let logit = *logits
+                .get(usize::try_from(id)?)
+                .ok_or("invalid inspect ID")?;
+            Ok((id, f64::from(logit) - peak))
+        })
+        .collect::<Result<Vec<_>, Box<dyn Error>>>()?;
+    let stats = TokenStats::measure(logits, top).ok_or("could not measure checkpoint logits")?;
+    Ok(json!({
+        "top": top, "relative": relative, "entropy": stats.entropy,
+        "margin": stats.margin, "top_probability": stats.probability,
+    }))
+}
+
 fn replay(
+    model: &Model,
     session: &mut Session<'_>,
     reporter: &mut Reporter,
     args: &Args,
@@ -245,6 +273,23 @@ fn replay(
             turn.capture(session, reporter, Point::Prompt)?;
         }
         let prefill = start.elapsed();
+        let mut diagnostics = None;
+        if let Some(ids) = row.get("inspect") {
+            diagnostics = Some(inspect(
+                session,
+                &serde_json::from_value::<Vec<Token>>(ids.clone())?,
+            )?);
+        }
+        if let Some(text) = row.get("check_text") {
+            let text = text.as_str().ok_or("check_text must be a string")?;
+            let actual = model.tokenize(text, false, true)?;
+            let mut report = diagnostics.take().unwrap_or_else(|| json!({}));
+            report["tokenizer"] = json!({
+                "tokens": actual.len(),
+                "exact": position == 0 && actual == prompt,
+            });
+            diagnostics = Some(report);
+        }
         let start = Instant::now();
         let mut thinking = false;
         for (i, &token) in output.iter().enumerate() {
@@ -272,6 +317,7 @@ fn replay(
             (prefill, start.elapsed()),
             "teacher_forced",
             raw,
+            diagnostics,
         )?;
     }
     Ok(())
@@ -307,7 +353,7 @@ fn run() -> Result<(), Box<dyn Error>> {
         model.is_eog(end)?;
     }
     if matches!(args.input, Input::Turns) {
-        return replay(&mut session, &mut reporter, &args, &mut raw);
+        return replay(&model, &mut session, &mut reporter, &args, &mut raw);
     }
     let ready = start.elapsed();
     let batches: Vec<Vec<Token>> = if matches!(args.input, Input::Ids) {
@@ -416,6 +462,7 @@ fn run() -> Result<(), Box<dyn Error>> {
             (prefill, decode),
             "greedy",
             &mut raw,
+            None,
         )?;
     }
     Ok(())

@@ -115,5 +115,11 @@ The tasks were written around this mistake, so this is no general score. Because
 | catch+quote | 20 (83 %) | 4.2 | 9.4 s |
 | facts3 | 20 (83 %) | 6.4 | 17.7 s |
 
-Only 4 of the 24 tasks came out differently between versions, so this does not rank them. What it shows: `ask3` helps where a part was left out and `catch` where the model believed a false "OK"; they won different tasks. Asking costs twice the time and never
-turned a finished task into a failure. `facts3` is no better than `ask3`: twice the model answered DONE under facts that said otherwise. Episodes: `evidence/task-memory/dev3.tar.xz`.
+Only 4 of the 24 tasks came out differently between versions, so this does not rank them, and most of those differences are luck. A question led `ask3` to the missing work in one task (`parts_mixed`); in its other win the question came after the work was done.
+`catch` won its one task without catching a repeat; only the note about a missing path was added. In the one task where it did catch a repeat, it still failed. (An earlier version of this paragraph credited both rules with these wins.) Asking costs twice the
+time.
+
+**On overfitting.** The missing-file rule was written after reading the failures of the sealed round, and `filetasks.py` was written around that rule, by the same hand. Its 94 % shows that the rule does what it says, not that agents get better. The sealed
+`failure` template is spent for `catch`. From here on no rule is added or reworded because of a run that also counts as its test; the next comparison needs tasks written before it, and not by whoever writes the rules.
+
+Episodes: `evidence/task-memory/dev3.tar.xz`.

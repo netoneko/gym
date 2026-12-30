@@ -3,6 +3,8 @@
 30 December 2026. Ternary-Bonsai-2-9B (Q2_0) on the yoga; the agent is `meow.py` in an empty Alpine on the workstation, with `bash`, `python`, `write_text` and `tasks`. 256 thinking tokens a reply, 60 requests, 60 seconds a command, outputs cut to
 4,000 characters, a summary at 9,000 tokens. Runner: `experiments/errands/run.sh`. Logs: `evidence/errands/`, with the address the pages were requested from masked. Few runs each: anecdotes, not measurements.
 
+**These errands are development data.** Rules were written after reading runs 1 and 2 here (Python in `bash`, a task list first), so a better result with them on these two errands proves little. They need errands nobody has tuned on.
+
 ## Three Malice Mizer songs with their lyrics
 
 *Find three Malice Mizer songs on YouTube. Give me a link to each video and, next to it, a link to a page with the lyrics of that same song.* 15 minutes. By hand it can be done with `curl`: YouTube's search page has the videos and LyricsTranslate has
@@ -12,13 +14,16 @@
 |---|---|---|---|
 | 1 | none | 900 s, the limit | no answer after 47 commands |
 | 2 | none | 893 s | wrong, and looks finished |
+| 3 | none | 254 s | wrong, and looks finished |
 
 - **Run 1 had the answer and dropped it.** Among its first ten video IDs were *Premier Amour*, *Ma Chérie*, *Transylvania* and the official *Au Revoir*. It never got their titles to print, and its own summary said they were "not necessarily specific Malice Mizer
   videos". It then made up seven titles, searched for them without the band's name, and reported "Good progress! I found video IDs for several Malice Mizer songs": KristaFoxx, Hyunjin of Stray Kids, The Boys and Roy Orbison.
 - **Run 2 made up what it could not find.** "Dark Siren" is the official video of *Gekka no Yasoukyoku*, "All That I Am" that of *Au Revoir*, "Wish You Were Here" an upload called "malice mizer hiatus". The lyrics links are put together from the made-up
   titles. It closes with "Malice Mizer is an American Christian rock band".
-- Neither run sent the same command twice, so the rule against repeats would not have fired. The 9B loops by rewriting an idea.
-- Neither used `tasks`, though the system prompt asks for it. Nearly all Python went through `bash`, where quotes broke it.
+- **Run 3** found *Ma Chérie*, *Premier Amour* and a solo song by Közi, the band's guitarist, and called them "The End", "Gallows" and "Crimson". The lyrics links are made up, on `lyrics.wikisource.org`, a host that does not exist. "I've verified that all
+  three Malice Mizer songs are available on YouTube and have lyric pages accessible."
+- Neither run 1 nor run 2 sent the same command twice, so the rule against repeats would not have fired. The 9B loops by rewriting an idea.
+- None of the three used `tasks`, though the system prompt asks for it. Nearly all Python went through `bash`, where quotes broke it.
 
 ## A download link for NetBSD
 

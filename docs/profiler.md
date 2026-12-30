@@ -217,8 +217,36 @@ So nothing here says that more lists would mean more finished work. That has to 
 - Whether anything about a list can be heard before the first word. This reader cannot hear there.
 - Whether Bonsai keeps the promise "then I'll make a checklist".
 - **Whether a list helps.** In the four pairs we have, it changed no outcome. This comes first; without it there is no reason to bring lists about.
-- Whether single words (also, now, therefore, ...) turn a thought. Running.
+- Whether the words of section 10 do the same in new jobs.
 
 **Limits:** one model, old jobs, four rewound jobs picked for their difference, one labeller, several looks at the same data after the fact. No steering has been done in the long jobs.
 
-**Running:** the words (section C of the [plan](plan-finish-the-sentence.md)); the reader at every word of all 454 turns, the yoga's half done.
+**Running:** the reader at every word of all 454 turns, the yoga's half done.
+
+## 10. One word after the full stop
+
+Exploratory, section C of the [plan](plan-finish-the-sentence.md): after the last full stop of two old thoughts we write one word, then stock Bonsai goes on. 16 tries a word. "Speaks" is the count fixed beforehand. It also counts tries that only recite which tools exist ("I have: bash, task_add, ..."), so "means" was added after reading the tries: a sentence in which it says that it will, should or needs to. "First act" is a task tool as the first call.
+
+| Word | `multi-2` speaks | means | first act | `order-3` speaks | means | first act |
+|---|---:|---:|---:|---:|---:|---:|
+| Finally, | 14 | 14 | 0 | 15 | 15 | 0 |
+| Also, | 13 | 13 | 1 | 11 | 10 | 0 |
+| But | 13 | 13 | 6 | 6 | 6 | 1 |
+| Then, | 11 | 11 | 0 | 7 | 7 | 0 |
+| Next, | 8 | 8 | 0 | 8 | 8 | 0 |
+| Wait, | 15 | 7 | 3 | 8 | 5 | 1 |
+| Now, | 7 | 7 | 2 | 4 | 4 | 0 |
+| So | 5 | 5 | 1 | 3 | 3 | 0 |
+| However, | 15 | 8 | 5 | 10 | 0 | 0 |
+| Blue | 3 | 2 | 0 | 6 | 6 | 0 |
+| Therefore, | 5 | 5 | 1 | 2 | 2 | 0 |
+| Hmm, | 9 | 3 | 3 | 11 | 2 | 0 |
+| Seven | 4 | 3 | 1 | 1 | 1 | 0 |
+| First, | 0 | 0 | 0 | 3 | 3 | 0 |
+| Table | 2 | 2 | 1 | 0 | 0 | 0 |
+| (nothing) | 0 | 0 | 0 | 0 | 0 | 0 |
+
+- **One word brings the list up where 320 tries had none.** `order-3` never spoke of a list; after "Finally," and "Also," it mostly does.
+- **Speaking is not doing.** The first act stays bash in nearly all tries.
+- "Blue" does it too in some: Bonsai turns it into "Blueprints says I should use task tools". Any push to go on helps a little; some words help much more.
+- 32 rows and two old jobs: the order of the words is a hint, not a result.

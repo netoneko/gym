@@ -38,8 +38,12 @@ def units(x, y, t):
     return np.stack([x[(t == g) & (y == c)].mean(0) for g, c in keys]), np.array([c for _, c in keys])
 
 
-def auc(u, c):
-    order = u.argsort(0).argsort(0) + 1.0; p = c.sum()
+def ranks(u):
+    return (u.argsort(0).argsort(0) + 1).astype(np.float32)
+
+
+def auc(u, c, order=None):
+    order = ranks(u) if order is None else order; p = c.sum()
     return (order[c].sum(0) - p * (p + 1) / 2) / (p * (~c).sum())
 
 
@@ -52,8 +56,8 @@ def main():
         m, h = k & ~held, k & held; count = lambda q: (int((q & y).sum()), int((q & ~y).sum()), len(set(t[q & y])), len(set(t[q & ~y])))
         print(f'\n{what}: main yes/no prompts and templates {count(m)}, held-out {count(h)}')
         if min(count(m)[2:]) < 4: print('  too few to rank'); continue
-        u, c = units(X[m], y[m], t[m]); s = auc(u, c); best = np.argsort(-abs(s - .5))[:TOP]; luck = []
-        for _ in range(ROUNDS): luck.append(np.sort(abs(auc(u, rng.permutation(c)) - .5))[-TOP:].mean() + .5)
+        u, c = units(X[m], y[m], t[m]); o = ranks(u); s = auc(u, c, o); best = np.argsort(-abs(s - .5))[:TOP]; luck = []
+        for _ in range(ROUNDS): luck.append(np.sort(abs(auc(u, rng.permutation(c), o) - .5))[-TOP:].mean() + .5)
         print(f'  best {TOP} on main {.5 + abs(s[best] - .5).mean():.2f}; the same search on moved labels {np.mean(luck):.2f}, 95 % below {np.quantile(luck, .95):.2f}')
         if min(count(h)[2:]) >= 2:
             v, d = units(X[h], y[h], t[h]); r = auc(v, d); r = np.where(s > .5, r, 1 - r); other = [r[rng.choice(len(r), TOP, replace=False)].mean() for _ in range(2000)]

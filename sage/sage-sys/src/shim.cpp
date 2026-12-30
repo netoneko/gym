@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <vector>
 #include <limits>
@@ -44,9 +45,21 @@ struct session {
     std::unique_ptr<llama_batch_ext, decltype(&llama_batch_ext_free)> batch{nullptr, llama_batch_ext_free};
 };
 
+// Values inside the feed-forward part, after the gate: one per neuron.
+constexpr const char * neuron_prefix = "ffn_swiglu-";
+
+int32_t feed_forward_width(const llama_model * model) {
+    char arch[64], key[128], value[32];
+    if (llama_model_meta_val_str(model, "general.architecture", arch, sizeof(arch)) <= 0) return 0;
+    std::snprintf(key, sizeof(key), "%s.feed_forward_length", arch);
+    if (llama_model_meta_val_str(model, key, value, sizeof(value)) <= 0) return 0;
+    return std::atoi(value);
+}
+
 bool read_residual(ggml_tensor * tensor, bool ask, void * data) noexcept {
     auto & s = *static_cast<session *>(data);
-    if (!s.capture || std::strncmp(tensor->name, "l_out-", 6) != 0) return false;
+    if (!s.capture || (std::strncmp(tensor->name, "l_out-", 6) != 0 &&
+                       std::strncmp(tensor->name, neuron_prefix, std::strlen(neuron_prefix)) != 0)) return false;
     for (size_t i = 0; i < s.blocks; ++i) {
         auto & state = s.states[i];
         if (std::strcmp(tensor->name, state.name) != 0) continue;
@@ -124,7 +137,7 @@ extern "C" int32_t sage_is_eog(const llama_model * model, int32_t token) noexcep
 
 extern "C" session * sage_session_new(llama_model * model, uint32_t ctx, uint32_t batch, uint32_t ubatch,
                                       int32_t threads, int32_t batch_threads, int32_t flash,
-                                      const uint32_t * blocks, size_t n_blocks) noexcept {
+                                      const uint32_t * blocks, size_t n_blocks, bool neurons) noexcept {
     try {
         auto result = std::make_unique<session>();
         auto params = llama_context_default_params();
@@ -138,12 +151,12 @@ extern "C" session * sage_session_new(llama_model * model, uint32_t ctx, uint32_
         params.flash_attn_type = static_cast<llama_flash_attn_type>(flash);
         if (n_blocks > result->states.size()) return nullptr;
         if (n_blocks) {
-            const auto width = llama_model_n_embd(model);
+            const auto width = neurons ? feed_forward_width(model) : llama_model_n_embd(model);
             if (width <= 0) return nullptr;
             for (size_t i = 0; i < n_blocks; ++i) {
                 if (blocks[i] >= static_cast<uint32_t>(llama_model_n_layer(model))) return nullptr;
                 auto & state = result->states[i];
-                std::snprintf(state.name, sizeof(state.name), "l_out-%u", blocks[i]);
+                std::snprintf(state.name, sizeof(state.name), "%s%u", neurons ? neuron_prefix : "l_out-", blocks[i]);
                 state.row.resize(width);
             }
             result->blocks = n_blocks;

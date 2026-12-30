@@ -54,6 +54,7 @@ unsafe extern "C" {
         flash: i32,
         blocks: *const u32,
         n_blocks: usize,
+        neurons: bool,
     ) -> *mut NativeSession;
     fn sage_session_free(session: *mut NativeSession);
     fn sage_batch_size(session: *const NativeSession) -> u32;
@@ -322,11 +323,17 @@ impl Snapshot<'_> {
 
 impl<'m> Session<'m> {
     pub fn new(model: &'m Model, config: Config) -> Result<Self> {
-        Self::with_residuals(model, config, &[])
+        Self::with_states(model, config, &[], false)
     }
 
-    /// Select up to eight zero-based residual blocks. An empty list installs no callback.
-    pub fn with_residuals(model: &'m Model, config: Config, blocks: &[u32]) -> Result<Self> {
+    /// Select up to eight zero-based blocks. An empty list installs no callback. Reads the residual after each
+    /// block, or with `neurons` the gated values inside its feed-forward part.
+    pub fn with_states(
+        model: &'m Model,
+        config: Config,
+        blocks: &[u32],
+        neurons: bool,
+    ) -> Result<Self> {
         if !(1..=i32::MAX as u32 - 256).contains(&config.context)
             || !(1..=config.context).contains(&config.batch)
             || !(1..=config.batch).contains(&config.micro_batch)
@@ -357,6 +364,7 @@ impl<'m> Session<'m> {
                 flash,
                 blocks.as_ptr(),
                 blocks.len(),
+                neurons,
             )
         })
         .ok_or(Error::Context)?;

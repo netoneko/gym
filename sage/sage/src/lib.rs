@@ -30,7 +30,12 @@ impl<'m> Session<'m> {
     }
 
     pub fn with_residuals(model: &'m Model, config: Config, blocks: &[u32]) -> Result<Self> {
-        sage_sys::Session::with_residuals(model, config, blocks).map(Self)
+        sage_sys::Session::with_states(model, config, blocks, false).map(Self)
+    }
+
+    /// Like `with_residuals`, but reads the feed-forward neurons of the blocks.
+    pub fn with_neurons(model: &'m Model, config: Config, blocks: &[u32]) -> Result<Self> {
+        sage_sys::Session::with_states(model, config, blocks, true).map(Self)
     }
 
     pub fn advance_captured(&mut self, batches: &[&[Token]]) -> Result<()> {

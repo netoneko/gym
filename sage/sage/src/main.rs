@@ -18,7 +18,7 @@ use std::{
 const USAGE: &str =
     "Usage: sage MODEL (--ids | --text | --turns) [--count N] [--ctx N] [--batch N] \
 [--ubatch N] [--threads N] [--batch-threads N] [--flash-attn auto|off|on] \
-[--gpu-layers N] [--ignore-eog] [--stats] [--blocks 15,19] \
+[--gpu-layers N] [--ignore-eog] [--stats] [--blocks 15,19] [--neurons] \
 [--think-end ID] [--raw-states FILE] [--readouts FILE]\n\
 Read a JSON array of token IDs, an array of ID batches, or UTF-8 text from stdin. \
 Print a JSON array of generated IDs \
@@ -37,6 +37,7 @@ struct Args {
     input: Input,
     stats: bool,
     blocks: Vec<u32>,
+    neurons: bool,
     think_end: Option<Token>,
     raw: Option<PathBuf>,
     readouts: Option<PathBuf>,
@@ -56,6 +57,7 @@ fn parse_args() -> Result<Option<Args>, Box<dyn Error>> {
     let mut input = None;
     let mut stats = false;
     let mut blocks = Vec::new();
+    let mut neurons = false;
     let mut think_end = None;
     let mut raw = None;
     let mut readouts = None;
@@ -84,6 +86,7 @@ fn parse_args() -> Result<Option<Args>, Box<dyn Error>> {
                     .map(str::parse)
                     .collect::<Result<_, _>>()?
             }
+            "--neurons" => neurons = true,
             "--think-end" => think_end = Some(value()?.parse()?),
             "--raw-states" => raw = Some(value()?.into()),
             "--readouts" => readouts = Some(value()?.into()),
@@ -112,7 +115,8 @@ fn parse_args() -> Result<Option<Args>, Box<dyn Error>> {
     {
         return Err("state options require --stats or --turns".into());
     }
-    if blocks.is_empty() && (raw.is_some() || readouts.is_some() || think_end.is_some()) {
+    if blocks.is_empty() && (neurons || raw.is_some() || readouts.is_some() || think_end.is_some())
+    {
         return Err("state options require --blocks".into());
     }
     Ok(Some(Args {
@@ -120,6 +124,7 @@ fn parse_args() -> Result<Option<Args>, Box<dyn Error>> {
         input: input.ok_or(USAGE)?,
         stats,
         blocks,
+        neurons,
         think_end,
         raw,
         readouts,
@@ -343,7 +348,11 @@ fn run() -> Result<(), Box<dyn Error>> {
     let start = Instant::now();
     let model = Model::load(&args.model, args.gpu_layers)?;
     let model_load = start.elapsed();
-    let mut session = Session::with_residuals(&model, args.config, reporter.blocks())?;
+    let mut session = if args.neurons {
+        Session::with_neurons(&model, args.config, reporter.blocks())?
+    } else {
+        Session::with_residuals(&model, args.config, reporter.blocks())?
+    };
     if !reporter.blocks().is_empty() && args.think_end.is_none() {
         if let [id] = model.tokenize("</think>", false, true)?.as_slice() {
             args.think_end = Some(*id);

@@ -80,6 +80,22 @@ class MemoryTests(unittest.TestCase):
         self.assertIn('You wrote: "I need to empty it first."', feed('catch+quote', same, same)[0].catch('./n', plan))
         self.assertNotIn('You wrote', feed('catch', same, same)[0].catch('./n', plan))
 
+    def test_missing_file_is_known_from_the_text(self):
+        gone = ('wc -l a.log', 'wc: a.log: No such file or directory', 1)
+        for output in (gone[1], "cp: cannot stat 'a.log': No such file or directory", "awk: cannot open file `x/a.log' for reading: No such file or directory", 'mawk: cannot open "a.log" (No such file or directory)'):
+            m, (text,) = feed('catch', ('c', output, 1))
+            self.assertEqual(list(m.absent), ['a.log'], output)
+            self.assertIn('say that it is missing', text)
+        look = ('find . -type f', './pointer.txt\n./d/b.log', 0)
+        m = feed('catch', gone, look, ('cat pointer.txt', 'a.log', 0), ('find . -name a.log', '', 0), ('wc -l < d/b.log > n', '', 0))[0]
+        self.assertIn('a.log is missing', m.stop('Done.'))
+        self.assertIsNone(m.stop('Done.'))
+        self.assertIsNone(feed('catch', gone, look)[0].stop('a.log does not exist.'))
+        for found in (('find . -type f', './d/a.log', 0), ('wc -l < d/a.log > n', '', 0)):
+            self.assertIsNone(feed('catch', gone, found)[0].stop('Done.'))
+        self.assertEqual(feed('catch', ('cp a b/', "cp: cannot create regular file 'b/': No such file or directory", 1))[1], [''])
+        self.assertEqual(feed('stock', gone)[1], [''])
+
 
 if __name__ == '__main__':
     unittest.main()

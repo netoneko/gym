@@ -15,7 +15,7 @@ Ternary-Bonsai-2-9B Q2_0, unchanged weights, no steering. This part was written 
 | `check+note` | both |
 | `askN` (`ask3`) | a stop needs a tool call or a verdict: the model gets the parts of the request as a numbered list (its sentences and enumerations; one line if there is only one) and is told to call the tool if something is open, else to answer DONE, or BLOCKED and what is missing. Any other answer is asked again; after N in a row the runtime gives up. A tool call resets the count |
 | `factsN` (`facts3`) | `askN` with the ledger in the question in place of the request's parts, and the ledger after a command that repeated without a change; nothing at other times |
-| `catch` | a call that gave the same output and exit status twice in a row is not run a third time: the model is told so and to try another way. Any other command in between, or a changed result, resets it |
+| `catch` | a call that gave the same output and exit status twice in a row is not run a third time: the model is told so and to try another way. Any other command in between, or a changed result, resets it. From 2026-12-30 also: when an output says that a file does not exist, the model is told to look for that file and not to use another; and it is asked once more at a stop if no output has shown the file and the answer does not call it missing |
 | `catch+quote` | `catch`, and the last sentence of the model's thought that names something else to do is quoted back |
 | `think64`, `think128` | stock with 64 or 128 thinking tokens |
 
@@ -91,3 +91,6 @@ thought names another action (empty, remove, look, check; a loose word list) whi
 
 Kirill's choice after this round: `stock` as the control, `ledger`, `check+note` and `check` go on to seed 211; `reminder`, `note`, `think64` and `think128` are dropped. `ask3`, `facts3`, `catch` and `catch+quote` have to do well
 on the development tasks first. Their sealed results will be exploratory in any case.
+
+**Missing files, in `catch`.** In all 32 blocked episodes the output said "No such file or directory", and 29 last answers did not mention it, so the runtime can know it from the text alone. It must: Sage may run far from the client and
+sees only what passes through the conversation. Tried first on `filetasks.py`, 24 new development variants (a file to sum, append or copy that is in another folder, or gone with a lookalike at hand).

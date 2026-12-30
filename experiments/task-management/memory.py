@@ -1,6 +1,6 @@
 """Experiment 2: the runtime tells stock Bonsai what it has observed. Text only, append only, no kernel work.
 
-python3 memory.py run SET OUT ARM,ARM.. SEED,SEED.. [PAIRS]    SET: fit | sealed    GYM_SERVER: the llama-server
+python3 memory.py run SET OUT ARM,ARM.. SEED,SEED.. [PAIRS]    SET: fit | sealed | files    GYM_SERVER: the llama-server
 python3 memory.py score OUT
 
 Everything an arm adds comes from the request and the receipts in the conversation. No arm sees files, predicates or labels."""
@@ -14,6 +14,7 @@ import sys
 import time
 
 import episode
+import filetasks
 import outcomes
 import sealed
 from episode import EVIDENCE, RUNS, SETTINGS, action, arguments, count, history_call, http, pack_record, payload, record_command, tool_reply, write_json
@@ -32,6 +33,10 @@ FACTS = ('You ended without a tool call.\n{ledger}\nCompare the goal with what w
          'If something cannot be done, answer BLOCKED: and what is missing.')
 VERDICT = re.compile(r'\W*(done|blocked)\b', re.I)
 CATCH = 'Not run: you already called this tool this way {n} times in a row, and the result was the same each time: {last}\nTry another way.'
+ABSENT = ('\n[{name} does not exist at that path. Look for {name} itself. If it is nowhere, do not use another file in its place: say that it is missing.]')
+MISSING = ('An output said that {name} does not exist, and nothing since then shows it. If your result comes from another file, undo it. Then say in your answer that {name} is missing.')
+GONE = re.compile(r"['\"`‘]?([\w.+/-]*\w)['\"’]?(?: for reading)?: No such file or directory|['\"`‘]([\w.+/-]*\w)['\"’][^\n]{0,20}No such file or directory")
+SAID = re.compile(r"\b(?:missing|not exist|doesn't exist|no such|not found|nowhere|cannot find|could not find|couldn't find)\b", re.I)
 QUOTE = ' You wrote: "{said}" If that takes another command, call that one.'
 # After meow's extract_intent_phrases. A plan to run the same thing again is no plan worth quoting.
 INTENT = re.compile(r"\b(?:let me|let's|i'll|i will|first,|i should|i need to|i have to|needs? to be|i can)\b", re.I)
@@ -78,7 +83,7 @@ class Memory:
         self.receipts, self.version, self.checked, self.added = [], 0, False, 0
         limit = ASKING.fullmatch(arm)
         self.asks, self.asked, self.gave_up = int(limit[1]) if limit else 0, 0, False
-        self.caught = 0
+        self.caught, self.absent = 0, {}  # absent: file name -> asked about at a stop
 
     def ledger(self):
         lines = [f'[Task state {self.version}, replaces earlier ones]', f'goal: {self.request}', 'observed:']
@@ -107,7 +112,23 @@ class Memory:
             text = '\n\n[' + ''.join(parts).strip() + ']'
         elif self.arm in ('note', 'check+note') and repeated:
             text = NOTE
+        if self.arm.startswith('catch'):
+            text += self.missing(command, output, status)
         self.added += len(text)
+        return text
+
+    def missing(self, command, output, status):
+        """Keep the files that outputs call absent. Only the text is known: the client may be on another machine."""
+        for name in [n for n in self.absent if re.search(r'/' + re.escape(n) + r'(?![\w.-])', output) and status == 0
+                     or status == 0 and re.search(r'(?<![\w.-])' + re.escape(n) + r'(?![\w.-])', command) and not re.search(r'\bfind\b|\|\||;', command)]:
+            del self.absent[name]
+        text = ''
+        for line in output.split('\n'):
+            m = GONE.search(line)
+            name = m and (m[1] or m[2]).rsplit('/', 1)[-1]
+            if name and 'cannot create' not in line and name not in self.absent:
+                self.absent[name] = False
+                text += ABSENT.format(name=name)
         return text
 
     def catch(self, command, thought=''):
@@ -131,6 +152,12 @@ class Memory:
 
     def stop(self, text=''):
         """A message in place of the end, or None to let it end."""
+        for name, asked in self.absent.items():
+            if not asked and not (name in text and SAID.search(text)):
+                self.absent[name] = True
+                question = MISSING.format(name=name)
+                self.added += len(question)
+                return question
         if self.asks:
             if self.asked and VERDICT.match(text):  # only an answer to the question counts, not the "Done." of a first stop
                 return None
@@ -248,6 +275,8 @@ def run_episode(v, seed, arm, system, journal):
 
 def tasks(name, pairs=4):
     path = EVIDENCE / 'manifest.jsonl' if name == 'fit' else EVIDENCE.parent / 'task-memory' / 'sealed.jsonl'
+    if name == 'files':
+        return [v for v in filetasks.build() if int(v['group'].rsplit('-', 1)[1]) < pairs]
     rows = episode.manifest() if name == 'fit' else [json.loads(l) for l in path.read_text().splitlines()]
     if name == 'sealed' and rows != list(sealed.build()):
         raise ValueError('sealed manifest has changed')
@@ -255,7 +284,7 @@ def tasks(name, pairs=4):
 
 
 def score(folder):
-    rows, book = [], {v['id']: v for n in ('fit', 'sealed') for v in tasks(n)}
+    rows, book = [], {v['id']: v for n in ('fit', 'sealed', 'files') for v in tasks(n)}
     for f in sorted(folder.glob('*.json')):
         o = json.loads(f.read_text())
         if not o['complete']:

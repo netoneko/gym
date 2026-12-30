@@ -5,6 +5,7 @@
 // sequences: records of `u32 n, n token ids, u32 m, m ascending lengths`: the states of the last token of each of these prefixes, as cap writes
 // them, from one pass over the ids. prompts: records of `u32 length, bytes`. WATCH: comma-separated token ids whose logits are reported.
 // The prompt runs without its last token first, so every hook of the second pass has one row.
+// points also reads CAPTURE_CTX (4096; up to 16384) and CAPTURE_SITES, a comma-separated list of the hooks to write (all of them).
 // steer: each prompt restarts from the saved state for every F32 row of DELTAS, which is added to l_out-LAYER of the last
 // token. GENERATE > 0: then at most so many greedy tokens, `</think>` forced after them, and the logits that follow it.
 #include "llama.h"
@@ -16,6 +17,14 @@
 
 static struct { int armed, steer, count; const float *delta; char site[32]; float *row; int width; } cap;
 static int watch[16], n_watch;
+static const char *sites;
+
+static bool wanted(const char *name) {
+    size_t n = strlen(name);
+    for (const char *p = sites; p && *p; p = strchr(p, ',') ? strchr(p, ',') + 1 : NULL)
+        if (!strncmp(p, name, n) && (p[n] == ',' || !p[n])) return true;
+    return !sites;
+}
 
 static void put(const void *p, size_t n) { if (fwrite(p, 1, n, stdout) != n) exit(9); }
 static void put32(int32_t v) { put(&v, 4); }
@@ -26,6 +35,7 @@ static bool hook(struct ggml_tensor *t, bool ask, void *user) {
         // the linear layers use the name attn_output for an inner tensor; every fourth layer is full attention
         if (!cap.armed || t->type != GGML_TYPE_F32) return false;
         if (cap.steer) return cap.delta && !strcmp(t->name, cap.site);
+        if (sites) return wanted(t->name);
         return !strncmp(t->name, "l_out-", 6) || !strncmp(t->name, "ffn_out-", 8) || !strncmp(t->name, "attn_residual-", 14) ||
                (!strncmp(t->name, "attn_output-", 12) && atoi(t->name + 12) % 4 == 3) || !strncmp(t->name, "linear_attn_out-", 16) || !strcmp(t->name, "result_norm");
     }
@@ -92,7 +102,10 @@ int main(int argc, char **argv) {
     cap.width = llama_model_n_embd(m); cap.row = malloc(cap.width * 4);
     vocab = llama_model_get_vocab(m); n_vocab = llama_vocab_n_tokens(vocab);
     struct llama_context_params cp = llama_context_default_params();
-    cp.n_ctx = 4096; cp.n_batch = cp.n_ubatch = 512; cp.n_threads = cp.n_threads_batch = 6;
+    int n_ctx = getenv("CAPTURE_CTX") ? atoi(getenv("CAPTURE_CTX")) : 4096;
+    if (n_ctx < 512 || n_ctx > 16384) return 2;
+    sites = getenv("CAPTURE_SITES");
+    cp.n_ctx = n_ctx; cp.n_batch = cp.n_ubatch = 512; cp.n_threads = cp.n_threads_batch = 6;
     cp.cb_eval = hook;
     ctx = llama_init_from_model(m, cp);
     if (!ctx) return 4;
@@ -105,13 +118,13 @@ int main(int argc, char **argv) {
         deltas = malloc(size); if (fread(deltas, 1, size, f) != (size_t) size) return 5;
         trials = size / 4 / cap.width;
     }
-    static llama_token ids[4096], end[16];
+    static llama_token ids[16384], end[16];
     int n_end = llama_tokenize(vocab, close_think, strlen(close_think), end, 16, false, true);
     put32(cap.width); put32(n_watch); put32(trials); put32(generate);
     uint32_t len;
     for (int k = 0; !strcmp(argv[2], "points") && fread(&len, 4, 1, stdin) == 1; ++k) {
-        uint32_t m, at[64]; int done = 0;
-        if (len < 2 || len > 4096 || fread(ids, 4, len, stdin) != len || fread(&m, 4, 1, stdin) != 1 || m > 64 || fread(at, 4, m, stdin) != m) return 5;
+        static uint32_t at[512]; uint32_t m; int done = 0;
+        if (len < 2 || len > (uint32_t) n_ctx || fread(ids, 4, len, stdin) != len || fread(&m, 4, 1, stdin) != 1 || m > 512 || fread(at, 4, m, stdin) != m) return 5;
         for (uint32_t i = 0; i < len; ++i) if (ids[i] < 0 || ids[i] >= n_vocab) return 5;
         llama_memory_clear(llama_get_memory(ctx), true);
         for (uint32_t i = 0; i < m; ++i) {

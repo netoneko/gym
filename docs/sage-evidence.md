@@ -18,6 +18,7 @@ Same 64 tokens as llama-server on 8 of 8 prompts, on the CPU, with Qwen3.5-0.8B 
 | The model's notes claim work nobody did | "Fixed test_..." in at least 3 of 6 stories with headed notes | same | seen in the text, not a rate |
 | Compaction by itself does not free a stuck run | calls with nothing new: 47 % in the five before, 48 % in the five after | errands, recount | an earlier hint of the opposite came from spoiled runs |
 | The state shows a coming wasted call, but no better than counting | 0.69 to 0.70 from block 15, 0.72 from the log (0.5 is guessing) | [errands-collected.md](errands-collected.md), end | 8 old runs, exploratory |
+| The state knows whether work remains, from block 15 on | 0.95 of matched pairs, text 0.62 to 0.66; other kinds of task 0.87; but 7 of 12 where the model starts wrong | [signal-recheck.md](signal-recheck.md) | look back at 120 saved prompts, 15 templates; to be confirmed |
 | Sage: doubt at the start of a turn adds little or nothing to counting | 0.677 with entropy, 0.627 without; the gain may be zero (-0.03 to +0.16) | [sage-stats.md](sage-stats.md) | frozen runs, first six turns, one token per turn |
 | Single Dask changes are beyond it | 0 of 8, 32k context, no compaction; two of the eight need names the request does not give | `experiments/compaction/dask` | one attempt each |
 

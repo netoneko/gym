@@ -1,0 +1,9 @@
+run | requests | min | compactions | s compacting | same command again | compactions right after each other | report words
+forget-12288-1 | 77 | 8 | 2 | 0 | 34 of 76 | 0 | 477
+forget-4096-1 | 80 | 7 | 10 | 0 | 38 of 80 | 0 | none
+forget-4096-2 | 80 | 12 | 10 | 0 | 36 of 80 | 0 | none
+list-12288-1 | 42 | 5 | 1 | 0 | 13 of 41 | 0 | 398
+list-4096-1 | 80 | 11 | 21 | 0 | 38 of 80 | 3 | none
+list-4096-2 | 80 | 11 | 20 | 0 | 42 of 80 | 2 | none
+own-12288-1 | 56 | 6 | 1 | 40 | 16 of 55 | 0 | 371
+own-4096-1 | 33 | 14 | 15 | 404 | 7 of 32 | 13 | 281

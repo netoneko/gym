@@ -1,0 +1,10 @@
+[package]
+name = "sage-machine"
+version = "0.1.0"
+edition = "2021"
+license = "BSD-2-Clause"
+description = "The state machine that commits or rewinds what the model writes. No I/O, no model."
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"

@@ -22,6 +22,7 @@ Sol (gpt-6.2-sol) built and ran the experiment to episode 82 of the held-out 144
 5. **Before thinking the state says more about open work than the visible text does**: 80.0 % against 57.5 % (planned site, +5 to +37.5 points, 20 pairs).
    It is right on all of `state`, `goal` and `parts` and no better than a constant on `receipt` and `failure`. In development it did not carry over to a
    family it was not fitted on (41.2 % against 45.0 %).
+   *Rechecked 30 December: the direction does carry over, one threshold for all families does not. See [signal-recheck.md](signal-recheck.md).*
 6. **After thinking that lead is gone** (64.2 % against 61.7 %).
 
 **Does the state know better than the model acts?** Looked at after the fact, on the 16 held-out first actions that stopped too early (8 variants): before thinking

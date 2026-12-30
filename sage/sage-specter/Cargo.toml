@@ -1,0 +1,23 @@
+[package]
+name = "sage-specter"
+version = "0.1.0"
+edition = "2021"
+license = "BSD-2-Clause"
+description = "Save, guess, judge, commit or rewind: turns Sage into a runtime for conversations."
+
+[features]
+engine = ["dep:sage"]
+vulkan = ["engine", "sage/vulkan"]
+
+[[bin]]
+name = "specter"
+required-features = ["engine"]
+
+[dependencies]
+sage = { path = "../sage", optional = true }
+sage-machine = { path = "../sage-machine" }
+# Arguments and tool definitions must keep the order the client gave them, or the prompt differs.
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }

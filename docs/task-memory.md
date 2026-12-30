@@ -104,3 +104,16 @@ sees only what passes through the conversation. Tried first on `filetasks.py`, 2
 
 The mistake it was made for is gone here (another file used in its place: 5 times without the rule, 0 with it), and no file was called missing that could be found. Two of the three misses wrote "X is missing" into the result file; the third added wrongly.
 The tasks were written around this mistake, so this is no general score. Because the rule came from reading the first sealed round, its result on the sealed `failure` tasks will be exploratory. Episodes: `evidence/task-memory/files-dev.tar.xz`.
+
+**Development pass of the new versions** (30 December, the workstation's Radeon 780M, 12 `fit` templates, 24 episodes a version, seed 101):
+
+| version | ended well | requests a task | model time a task |
+|---|---:|---:|---:|
+| stock | 19 (79 %) | 3.4 | 8.1 s |
+| ask3 | 21 (88 %) | 6.2 | 16.2 s |
+| catch | 20 (83 %) | 3.1 | 7.7 s |
+| catch+quote | 20 (83 %) | 4.2 | 9.4 s |
+| facts3 | 20 (83 %) | 6.4 | 17.7 s |
+
+Only 4 of the 24 tasks came out differently between versions, so this does not rank them. What it shows: `ask3` helps where a part was left out and `catch` where the model believed a false "OK"; they won different tasks. Asking costs twice the time and never
+turned a finished task into a failure. `facts3` is no better than `ask3`: twice the model answered DONE under facts that said otherwise. Episodes: `evidence/task-memory/dev3.tar.xz`.

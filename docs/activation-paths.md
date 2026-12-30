@@ -1,5 +1,7 @@
 # Which paths did we find inside Bonsai? Start here
 
+**Newer, 30 December 2026:** all 32 layers and the six task operations are mapped in [profiler](profiler.md), sections 5 and 6; [Socrates](socrates.md) is the debugger.
+
 30 December 2026. For whoever looks at this next, Sol first. One page over [the atlas](task-atlas.md) (Sol's design and runs), [the neuron map](neuron-map.md) and [Specter](sage-jit.md).
 
 ## The answer

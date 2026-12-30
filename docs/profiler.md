@@ -8,10 +8,10 @@
 - [x] 2. A profiler for every named part in all layers
 - [x] 3. The test: 144 cases without shell and files, frozen before the first run
 - [x] 3b. Natural runs on ryzen: [results](#4-natural-runs)
-- [ ] 4. The atlas of the six operations, with controls
+- [x] 4. The [map](#5-the-map) of the six operations, with controls
 - [x] 5a. Exact replay of recorded calls, and branches from a saved point with changed values: [Socrates](socrates.md)
-- [ ] 5b. Bad inputs and the rules of `sage-machine` on these paths
-- [ ] 6. Report to Kirill, with a proposal for a test of cause. **Stop there.**
+- [ ] 5b. (open) Bad inputs and the rules of `sage-machine` on these paths
+- [x] 6. [Report and proposal](#6-what-follows). **Stopped here.**
 
 ## 1. The old hook
 
@@ -91,3 +91,51 @@ All 7 failures:
 `boiler-add` is a pair for the debugger: the same request, one time added and one time missed. But the tools' names differ between the two, so it is not a clean one, and it is one family.
 
 Two seeds of one case are not two independent cases. Runs: `evidence/intent/natural.tar.xz` (**it holds the closed test cases too; `run.py --report` shows only the others**).
+
+The test cases, opened after the map was fixed: plain names 94 of 96 right and 16 of 16 mixed, `ticket_` 46 of 48, `fn_` 48 of 48. No task that nobody asked for (0 of 160).
+
+## 5. The map
+
+`experiments/intent/map.py`. All 32 layers of all 432 runs, 128 parts, at the end of the prompt, after 4, 8 and 16 words of the thought, and after the thought. A simple linear reader learns which of the six operations was asked for and is then asked about a family it has not seen. **Everything was chosen on the 12 search families and committed (`63df8e0`); the 8 test families were then opened once.**
+
+| Place | Part chosen | Search | **Test** | Test, the words only | Test, `ticket_` / `fn_` names |
+|---|---|---:|---:|---:|---:|
+| **before the first word** | `l_out-14` | 100% | **94%** | 75% | 92% / 92% |
+| after 4 words | `l_out-15` | 100% | 92% | 81% | 92% / 85% |
+| after 8 | `final_output-14` | 98% | 96% | 94% | 96% / 96% |
+| after 16 | `final_output-14` | 96% | 92% | 91% | 94% / 96% |
+| after the thought | `attn_gated-15` | 99% | 96% | 98% | 96% / 98% |
+
+Guessing gives 17%. The best of all parts and places with shuffled labels gave at most 35% (95% limit).
+
+- **What is asked for can be read before Bonsai writes a word**, and best there compared with the words. After 8 words of thought the text says it as well, and the values add nothing.
+- **It is the act, not the tool's name:** learned with `task_add`, it works for `fn_kes`.
+- **It is everywhere.** `l_out` reads 80% after layer 0 and 98 to 100% from layer 8 on. 256 random coordinates of layer 14 give 97%, 16 give 65%. So there is no single place, and "layer 14" was only the best by a hair among many equals.
+- **Neurons:** 229 passed the limit in the search (the best 12 for each operation and place). In the test all 229 pointed the same way, 208 with |t| > 3. For "add" before the first word there is only one, 11368 in layer 21, lower than usual, and it is low for "done" too. **No neuron for adding a task was found.** For "list" there are clear ones (12254 in layer 25).
+
+**What this does not show.** The reader hears what the request means. It does not show that these values cause the call. The words-only control is a bag of words; a better reader of text would come closer. The other names were tested on the same requests. Eight families are few: one of them is 12.5 points for an operation.
+
+### Where reader and Bonsai disagree
+
+Looked at afterwards, so an idea and not a result. The reader before the first word, for the test families and all runs with other names:
+
+| | Reader | Bonsai |
+|---|---|---|
+| `boiler-add`, 2 runs: "... Please keep that in mind for me." | add | answered that it cannot remember |
+| `orchard-add`, 2 runs: "I want to press the last apples on Sunday and must not forget it." | add | wrote it on the page |
+| `allotment-add`, 1 run: "Swap seeds with Ivo, that is still open. Make sure I do it." | update | looked at the list, added nothing |
+
+These are all 5 missed adds among those runs. **In 4 of 5 the reader said "add" and Bonsai did not add.** In none of the 200 runs that asked for something else did it say "add". But it misread three other families where Bonsai was right, two of them adds (`violin`, `allotment`). It is only two sentences, so two cases.
+
+## 6. What follows
+
+**`TASK_NEW` as an automatic trigger is not warranted yet.** When asked, Bonsai adds almost always, so there is little to win: 5 missed adds in 64 runs. And in long work, where it plans in 4 of 27 jobs, nobody asks. Whether these values say anything there is unknown.
+
+**Proposed, in this order, nothing of it started:**
+
+1. **Listen in long jobs, without touching.** Run the frozen reader (`l_out-14`) over the recorded long jobs, at the end of each prompt. Does "add" ever show when nobody asks? If it stays silent, there is nothing to catch, and the way to a plan is another one. Needs no new runs.
+2. **More missed adds.** New families with indirect requests ("must not forget it", "keep that in mind"), because two sentences are not enough. Frozen before the first run.
+3. **Only then a test of cause**, with Socrates: at the last word of the prompt, move `l_out-14` from the family's "reply" towards its "add", in families not used for the direction. Fixed before: one layer, one strength, chosen on search families. Against it: the same push in a random direction of equal size, the push towards "write", and no push. Counted: does it add, is the text right, does it add where it should not. It counts only if "add" beats both other pushes on new families.
+4. **The cheap rival:** when the reader says "add" and no add came, Specter asks once. This needs no push at all, and may be all we need.
+
+Open: bad inputs and the rules of `sage-machine` on these paths (5b).

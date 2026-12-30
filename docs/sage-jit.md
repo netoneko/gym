@@ -131,3 +131,20 @@ A server for `/v1/chat/completions` on this machine, one request at a time, no s
 - Guesses that were taken back are in the reply's extra field `specter`.
 
 Tried so far only on the 0.8B Qwen on the processor, with made-up command output (`experiments/specter/ask.py`): it held three stops of three, once each. **The review changed no outcome there:** the job was already finished, and the small model did not look again, it only repeated its answer. Whether the sentence makes Bonsai look is the question for level 3.
+
+### Bonsai, 20 new jobs, three rounds each (30 December 2026)
+
+The measures were fixed in `experiments/specter/run.py` before the runs. Both arms come from one run: the files at the first held stop, and at the end.
+
+| | |
+|---|---:|
+| Right without the review | 38 of 60 |
+| Right with the review | **38 of 60** |
+| Wrong stops held | 8: saved **0**, looked again 2 |
+| Right stops held | 37: spoiled **0**, looked again 9 |
+| Time from the held turn on | 632 of 3,601 s |
+| Ended without an answer after 15 turns | 15, 14 of them wrong |
+
+**The review sentence does not help.** In 45 reviews it never changed a file. It costs time and brings nothing, so `ReviewStops` should stay off outside experiments. The machinery works: every held stop was reviewed once and went on.
+This is about one sentence at one moment. Whether the model can be reached another way is open: [activation-paths](activation-paths.md).
+Conversations: `evidence/specter/review-new-jobs.tar.xz`. The 20 jobs have now been looked at and are no longer new.

@@ -24,3 +24,10 @@
 
 The [old prompt](netbsd-rerun.md), with both rules on (`MEOW_CATCH=python+tasks`). **Run 1 does not count**: after 42 seconds meow ended it at the second broken call in a row, its default, raised to five since. Both rules did fire: the first call was a task
 list, and Python in `bash` went to the `python` tool. The model searched a "not found" page four times, because `curl -s` does not say so, and looked for "x86_64" where NetBSD says "amd64".
+
+**Run 2**: 60 requests, 581 seconds, no answer. The first command was `uname -a`, which says Linux, and from then on the 9B looked for *NetBSD for Linux*. The homepage's table with `NetBSD-11.1-amd64.iso` was on its screen twice; it passed over it, because it
+does not say Linux. Near the end it concluded that "NetBSD does not have a native Linux distribution", and kept looking.
+
+- `MEOW_CATCH=python` fired seven times, and each time the next call went to the `python` tool. `MEOW_CATCH=tasks` got a list of one item, the request itself, which was never looked at again. The list only helps if the parts are real parts.
+- 22 of the 60 commands mention Linux. No command was sent twice, so again nothing for the rule against repeats.
+- The first summary was not a summary but a tool call written out as text, so everything found before it was lost. meow should refuse such a summary and ask again.

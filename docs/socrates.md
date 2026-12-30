@@ -72,6 +72,16 @@ A thought is closed after 256 words, as in the recordings, but the words that cl
 
 Starting takes 7.5 s on ryzen, 4 s with `--no-hash`, which then does not check the model; a decision of 60 words 4 to 5 s. The context is 4,096 words.
 
+### On the yoga, under Akuma
+
+`socrates` in a shell on the yoga. He uses the GPU there (HIP), with the 225 files of the search cases in `/root/socrates/runs`. **The GPU has one owner at a time, so the Bonsai server has to be stopped first**; the command says how.
+
+The session with the breakpoints stopped at the same words as on ryzen and wrote the same. The values differ a little (9261 was 0.3045 instead of 0.3036), because the two GPUs compute differently. A decision of 53 words took 1.4 s, on ryzen 2.0.
+
+`--no-mmap` is needed: with the model file mapped, Akuma could not supply one of its pages and the program died (signal 11, "no PTE" inside the mapping). llama-server there runs with `--load-mode none` for the same reason.
+
+Built in an Alpine 3.25 root on ryzen, llama.cpp a5c906e23, with the yoga's own `variants/q2p/libggml-hip.so.1`: `socrates` f93075d4, `libllama.so.1` a1bf75d2, `libggml-base.so.1` 96da0a18 (md5).
+
 ## Two first looks, no findings
 
 - Everything that layer 23 passes on set to 0 for the word `</think>`: the odds of the next word moved by 5.6 bits, Bonsai wrote `</think>` once more, then made the right call.

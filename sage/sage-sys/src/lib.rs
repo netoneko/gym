@@ -22,7 +22,7 @@ struct NativeSession {
 
 unsafe extern "C" {
     fn sage_backend_init() -> i32;
-    fn sage_model_load(path: *const c_char, gpu_layers: i32) -> *mut NativeModel;
+    fn sage_model_load(path: *const c_char, gpu_layers: i32, mapped: bool) -> *mut NativeModel;
     fn sage_model_free(model: *mut NativeModel);
     fn sage_vocab_size(model: *const NativeModel) -> i32;
     fn sage_tokenize(
@@ -170,10 +170,19 @@ pub struct Model {
 impl Model {
     /// Load a local GGUF using llama.cpp. Use zero GPU layers for CPU inference.
     pub fn load(path: &Path, gpu_layers: i32) -> Result<Self> {
+        Self::open(path, gpu_layers, true)
+    }
+
+    /// Reads the file into memory instead of mapping it, for systems that cannot serve a mapping of this size.
+    pub fn load_unmapped(path: &Path, gpu_layers: i32) -> Result<Self> {
+        Self::open(path, gpu_layers, false)
+    }
+
+    fn open(path: &Path, gpu_layers: i32, mapped: bool) -> Result<Self> {
         initialize()?;
         let path = CString::new(path.as_os_str().as_encoded_bytes()).map_err(|_| Error::Path)?;
         // SAFETY: path is NUL-terminated and is only read during this call.
-        let raw = NonNull::new(unsafe { sage_model_load(path.as_ptr(), gpu_layers) })
+        let raw = NonNull::new(unsafe { sage_model_load(path.as_ptr(), gpu_layers, mapped) })
             .ok_or(Error::Model)?;
         // SAFETY: raw is the live model just returned by the shim.
         let vocab_size = unsafe { sage_vocab_size(raw.as_ptr()) };

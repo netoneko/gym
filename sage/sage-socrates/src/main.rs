@@ -13,7 +13,7 @@ use std::{
     time::{Instant, SystemTime, UNIX_EPOCH},
 };
 
-const USAGE: &str = "Usage: socrates MODEL TRACES [--journal FILE] [--json] [--again JOURNAL] [--gpu-layers N] [--threads N] [--ctx N] [--no-hash]\n\
+const USAGE: &str = "Usage: socrates MODEL TRACES [--journal FILE] [--json] [--again JOURNAL] [--gpu-layers N] [--threads N] [--ctx N] [--no-hash] [--no-mmap]\n\
 Commands come from the terminal or standard input. --again repeats a journal's commands and compares every result.";
 
 /// Results without times, which differ from run to run.
@@ -126,6 +126,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         return Err(USAGE.into());
     };
     let (mut journal, mut again, mut as_json, mut hash, mut layers) = (None, None, false, true, 0);
+    let mut mapped = true;
     let mut config = Config {
         context: 4096,
         ..Config::default()
@@ -135,6 +136,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         match flag.as_str() {
             "--json" => as_json = true,
             "--no-hash" => hash = false,
+            "--no-mmap" => mapped = false,
             "--journal" => journal = Some(value()?),
             "--again" => again = Some(value()?),
             "--gpu-layers" => layers = value()?.parse()?,
@@ -165,7 +167,12 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
         Ok(())
     };
-    let model = Model::load(path.as_ref(), layers)?;
+    let load = if mapped {
+        Model::load
+    } else {
+        Model::load_unmapped
+    };
+    let model = load(path.as_ref(), layers)?;
     let mut socrates = Socrates::new(&model, config, traces.into(), model_sha.clone())?;
     let time = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
     keep(

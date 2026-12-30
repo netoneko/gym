@@ -103,10 +103,11 @@ bool read_tap(ggml_tensor * tensor, bool ask, void * data) noexcept {
 }
 }
 
-extern "C" llama_model * sage_model_load(const char * path, int32_t gpu_layers) noexcept {
+extern "C" llama_model * sage_model_load(const char * path, int32_t gpu_layers, bool mapped) noexcept {
     try {
         auto params = llama_model_default_params();
         params.n_gpu_layers = gpu_layers;
+        if (!mapped) params.load_mode = LLAMA_LOAD_MODE_NONE;
         std::unique_ptr<llama_model, decltype(&llama_model_free)> model(
             llama_model_load_from_file(path, params), llama_model_free);
         if (!model || llama_model_has_encoder(model.get()) || !llama_model_has_decoder(model.get())) {

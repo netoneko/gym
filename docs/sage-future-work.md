@@ -326,6 +326,44 @@ A client of llama-server can only approximate these; Sage owns the loop. All are
 **Middleware.** Rules between the model and the client, each switched on by the tools the client lists. A rule may add a turn or hold a call back. How to structure them is open. The first added turn: if there is a tool for a task list, "start by
 building a list of tasks" with that tool's name follows the request, because the 9B ignored the same advice in the system prompt in both of the first Malice Mizer runs. In meow for now as `MEOW_CATCH=tasks`.
 
+```
+        client (meow)                        Sage (runtime)
+ ┌────────────────────────┐      ┌───────────────────────────────────┐
+ │ the request            │      │            MIDDLEWARE             │
+ │ + tool list:           │      │                                   │
+ │   bash python tasks    │─────>│ 1. BEFORE the model               │
+ └────────────────────────┘      │    client has a task tool?        │
+             ^                   │    add a turn: "Start by building │
+             │                   │    a list of tasks"               │
+             │                   │    output says a file is missing? │
+             │                   │    add a note to it               │
+             │                   │                 │                 │
+             │                   │                 v                 │
+             │                   │          ┌─────────────┐          │
+             │                   │   ┌─────>│  the model  │          │
+             │                   │   │      └──────┬──────┘          │
+             │                   │   │             │ reply           │
+             │                   │   │             v                 │
+             │                   │   │  2. AFTER the model           │
+             │                   │   │  ┌─────────────────────────┐  │
+             │                   │   │  │ Python inside bash?     │  │
+             │                   │   │  │ same call, no effect?   │  │
+             │                   │   │  │ stopped, tasks open?    │  │
+             │                   │   │  └───┬─────────────────┬───┘  │
+             │                   │   │  yes │              no │      │
+             │                   │   │      v                 │      │
+             │                   │   │  hold it back,         │      │
+             │                   │   └─ say why, try again    │      │
+             │                   │                            │      │
+             │                   └────────────────────────────┼──────┘
+             │                                                │
+             │      good reply + the held-back turns          │
+             └────────────────────────────────────────────────┘
+```
+
+The client runs the call and returns its output with the whole conversation, held-back turns included; then it starts again at 1. The task-list turn is added once a request. "Try again" has a limit (three times for open tasks), after which the
+reply goes through as it is. None of this is in Sage yet: meow has the task list, the Python rule and the question about open tasks; the rules for repeats and missing files are in the runner of [the task memory experiment](task-memory.md).
+
 **Hold back the model's own bad calls.** The runtime reads a tool call before the client does, and every request lists the client's tools. So a call that should not run is never sent: the runtime answers it itself and the model writes another.
 The client sees only the good one. First uses: Python source inside a `bash` command when the list has a `python` tool ("call the python tool to execute Python"), and an identical call repeated without effect. If the list has no better tool, the call goes through.
 The runtime then has turns the client does not know. It sends them along in an extra field of the reply: meow keeps a reply as it came and returns it with the next request, so the turns come back by themselves, the prompt can be

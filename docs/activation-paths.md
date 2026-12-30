@@ -62,7 +62,7 @@ How many examples there are, at the end of the prompt, with kinds of job in brac
 
 ## What asking again did
 
-Not finished when this was written. At 19:27 Bonsai had been asked to check itself at 21 wrong stops: 8 with one wording, 13 with two others each. None was saved; one right job was spoiled. **This says that asking in words does not help. It says nothing about reaching the paths directly.** Numbers follow in [sage-jit](sage-jit.md).
+Bonsai was asked to check itself at 24 wrong stops: 8 on new jobs with one sentence, 16 on known jobs with two other wordings each. **One was saved,** by both wordings, and there Bonsai had already written that something was missing. One right job was spoiled. **Asking in words hardly helps. It says nothing about reaching the paths directly.** Numbers: [sage-jit](sage-jit.md).
 
 ## Open questions
 

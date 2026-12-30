@@ -148,3 +148,21 @@ The measures were fixed in `experiments/specter/run.py` before the runs. Both ar
 **The review sentence does not help.** In 45 reviews it never changed a file. It costs time and brings nothing, so `ReviewStops` should stay off outside experiments. The machinery works: every held stop was reviewed once and went on.
 This is about one sentence at one moment. Whether the model can be reached another way is open: [activation-paths](activation-paths.md).
 Conversations: `evidence/specter/review-new-jobs.tar.xz`. The 20 jobs have now been looked at and are no longer new.
+
+### Two other checks, on the known jobs (30 December 2026)
+
+`experiments/specter/checks.py`: 27 old atlas jobs, two rounds, stock server on the yoga, no Specter. At the first stop the box was copied, and each check went on from the same state as a message from the user. The jobs were known, so this could only choose a check for a later test, not prove one.
+
+| | "Check every part with commands" | The facts: what really changed, next to the request |
+|---|---:|---:|
+| Wrong stops | 16 | 16 |
+| looked again | 16 | 11 |
+| changed files | 3 | 2 |
+| **saved** | **1** | **1** |
+| Right stops | 38 | 38 |
+| **spoiled** | **0** | **1** (`multi-1`) |
+
+- **Neither is worth building in.** Right without a check: 38 of 54. With the first 39, with the facts 38.
+- **Both saved the same run** (`false_success-1`, round 12). There Bonsai had already written that a file was missing, and stopped anyway. In the other 15 its answer was not corrected. One case, so an observation and no rule.
+- Some of the wrong stops are arguable: "archive" as copy or move, `booklet.txt` for `booklet`.
+- Conversations: `evidence/specter/two-checks-known-jobs.tar.xz`.

@@ -1,0 +1,382 @@
+processing request...
+Find three Malice Mizer songs on YouTube. Give me a link to each video and, next to it, a link to a page with the lyrics of that same song.
+Start by building a list of tasks: call the tasks tool with every part of the request. Then do them one by one and mark each when it is done.
+executing tasks with arguments {'list': '[Task: Find three Malice Mizer songs on YouTube\nTask: Get YouTube video links for each song\nTask: Find lyric pages for each song\nTask: Format and present the results]'}
+4 open of 4
+Exit status: 0
+executing python with arguments {'code': 'import requests\nimport re\nfrom bs4 import BeautifulSoup\n\n# Search for Malice Mizer songs on YouTube\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer+songs"\nheaders = {\'User-Agent\': \'Mozilla/5.0\'}\n\nresponse = requests.get(url, headers=headers)\nsoup = BeautifulSoup(response.text, \'html.parser\')\n\n# Find video results\nvideo_results = []\nfor item in soup.find_all(\'div\', class_=\'yt-simple-endpoint-render\'):\n    if \'thumbnail\' in item.get(\'data\', {}):\n        video_results.append(item)\n\nprint(f"Found {len(video_results)} potential video results")\nfor i, item in enumerate(video_results[:3]):\n    thumbnail = item.get(\'data\', {}).get(\'thumbnail\')\n    video_url = thumbnail.split(\'vid=\')[1].split(\'&\')[0] if \'vid=\' in thumbnail else None\n    if video_url:\n        print(f"Video {i+1}: {video_url}")'}
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    from bs4 import BeautifulSoup
+ModuleNotFoundError: No module named 'bs4'
+Exit status: 1
+executing bash with arguments {'command': 'apk add python3-bs4 2>/dev/null || pip install beautifulsoup4 2>/dev/null'}
+
+Exit status: 127
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer+songs" | head -200'}
+<!DOCTYPE html><html style="font-size: 62.5%;font-family: Roboto, Arial, sans-serif;" lang="en" darker-dark-theme darker-dark-theme-deprecate system-icons color-version="v2_0" typography typography-spacing><head><script data-id="_gd" nonce="LP8wVHfj2p8HX47ZSOLTvg">window.WIZ_global_data = {"AfY8Hf":false,"DzwJrb":false,"FL1an":false,"HiPsbb":0,"MUE6Ne":"youtube_web","MuJWjd":false,"T7yGsc":"%.@.null,100,3]","TSDtV":"%.@.[[null,[[45935580,null,null,null,null,null,\"QAOss\",[\"[null,100,3]\"]],[45862259,null,false,null,null,null,\"sZycyd\"],[45935060,null,null,null,null,null,\"HKkTWb\",[\"[null,10,3]\"]],[45935059,null,null,null,null,null,\"G3rbrf\",[\"[null,1000,2]\"]],[45935061,null,null,null,null,null,\"HttdG\",[\"[null,1,3]\"]],[45824912,131072,null,null,null,null,\"b2C2B\"],[45936016,null,false,null,null,null,\"UMhm5c\"],[45905662,null,false,null,null,null,\"BMcMgb\"]],\"\"]]]","UUFaWc":"%.@.null,1000,2]","cfb2h":"youtube.web-front-end-critical_20261221.08_p0","gTCm1":true,"hsFLT":"%.@.null,10,3]","nQyAE":{},"oxN3nb":{"1":false,"0":false,"899588437":false,"772657768":true,"513659523":false,"568333945":true,"651175828":false,"722764542":false,"748402145":false,"748402146":false,"748402147":true,"1602613185":true,"68572433":false,"861377723":false,"861377724":false,"869336903":false,"1904398745":false,"882674507":false,"869336904":true,"869336905":true,"386066704":true,"1329341681":false,"283953155":true,"995371348":false,"582785864":true,"408176738":false,"1014124192":false,"262854461":false,"955500419":false,"281223213":true,"683749201":false,"1797454991":false,"1240557993":false,"1587166691":false},"u4g7r":"%.@.null,1,3]","xnI9P":false,"xwAfE":true,"yFnxrf":2486};</script><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta http-equiv="origin-trial" content="ApvK67ociHgr2egd6c2ZjrfPuRs8BHcvSggogIOPQNH7GJ3cVlyJ1NOq/COCdj0+zxskqHt9HgLLETc8qqD+vwsAAABteyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJQcml2YWN5U2FuZGJveEFkc0FQSXMiLCJleHBpcnkiOjE2
+[... 1373597 of 1377597 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div><div class="video-skeleton"><div class="video-details"><div class="thumbnail skeleton-bg-color"></div><div class="details flex-1"><div class="video-title text-shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div><div class="video-skeleton"><div class="video-details"><div class="thumbnail skeleton-bg-color"></div><div class="details flex-1"><div class="video-title text-shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div></div><div id="info-container"><div id="primary-info" class="skeleton-light-border-bottom"><div id="title" class="text-shell skeleton-bg-color"></div><div id="info"><div id="count" class="text-shell skeleton-bg-color"></div><div class="flex-1"></div><div id="menu"><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div></div></div></div><div id="secondary-info" class="skeleton-light-border-bottom"><div id="top-row"><div id="video-owner" class="flex-1"><div id="channel-icon" class="skeleton-bg-color"></div><div id="upload-info" class="flex-1"><div id="owner-name" class="text-shell skeleton-bg-color"></div><div id="published-date" class="text-shell skeleton-bg-color"></div></div></div><div id="subscribe-button" class="skeleton-bg-color"></div></div></div></div></div></div><script nonce="LP8wVHfj2p8HX47ZSOLTvg">if (window.ytcsi) {window.ytcsi.tick('gcc', null, '');}</script><script nonce="LP8wVHfj2p8HX47ZSOLTvg">ytcfg.set({"CSI_SERVICE_NAME": 'youtube', "TIMING_INFO": {"GetSearch_rid": '0xda90957b9d9a0286',"yt_ad": '1',}})</script><script nonce="LP8wVHfj2p8HX47ZSOLTvg">if (window.ytcsi) {ytcsi.infoGel({serverTimeMs:  491.0 }, '');}</script></body></html>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer+The+Rite+of+Spring" | grep -o \'videoId=[^"]*\' | head -10'}
+
+Exit status: 0
+Not run: /bin/bash: -c: line 1: unexpected EOF while looking for matching `''
+Send one corrected call.
+Exit status: 2
+Not run: /bin/bash: -c: line 1: unexpected EOF while looking for matching `''
+Send one corrected call.
+Exit status: 2
+Not run: call the python tool to execute Python. It takes the source as it is, without shell quotes.
+Exit status: 2
+executing python with arguments {'code': 'import re\nimport urllib.request\n\nurl = "https://www.youtube.com/results?search_query=Malice+Mizer"\nreq = urllib.request.Request(url)\nreq.add_header("User-Agent", "Mozilla/5.0")\nresponse = urllib.request.urlopen(req)\nhtml = response.read().decode("utf-8")\n\n# Find embedded video URLs\npattern = r"https://www\\.youtube\\.com/embed/([a-zA-Z0-9_-]+)"\nmatches = re.findall(pattern, html)\nprint("Video IDs:", matches[:10])'}
+Video IDs: []
+Exit status: 0
+Not run: the arguments are not valid JSON (Unterminated string starting at: line 1 column 9 (char 8))
+Send one corrected call.
+Exit status: 2
+Not run: call the python tool to execute Python. It takes the source as it is, without shell quotes.
+Exit status: 2
+executing python with arguments {'code': "import re\nimport urllib.request\n\n# Try searching for specific Malice Mizer songs\nsongs = ['The Rite of Spring', 'The End', 'Crimson', 'The Dying of the Light', 'The Last Day', 'The Rite of Spring (Live)', 'Crimson (Live)', 'The End (Live)']\n\nfor song in songs[:3]:\n    url = f'https://www.youtube.com/results?search_query=Malice+Mizer+{song}'\n    req = urllib.request.Request(url)\n    req.add_header('User-Agent', 'Mozilla/5.0')\n    try:\n        response = urllib.request.urlopen(req, timeout=10)\n        html = response.read().decode('utf-8')\n        \n        # Find embedded video URLs\n        pattern = r'https://www\\.youtube\\.com/embed/([a-zA-Z0-9_-]+)'\n        matches = re.findall(pattern, html)\n        if matches:\n            print(f'Song: {song}')\n            print(f'Video ID: {matches[0]}')\n            print()\n    except Exception as e:\n        print(f'Error searching for {song}: {e}')\n        print()"}
+Error searching for The Rite of Spring: URL can't contain control characters. '/results?search_query=Malice+Mizer+The Rite of Spring' (found at least ' ')
+
+Error searching for The End: URL can't contain control characters. '/results?search_query=Malice+Mizer+The End' (found at least ' ')
+Exit status: 0
+executing python with arguments {'code': "import re\nimport urllib.request\nimport urllib.parse\n\n# Try searching for specific Malice Mizer songs\nsongs = ['The Rite of Spring', 'The End', 'Crimson', 'The Dying of the Light', 'The Last Day', 'The Rite of Spring (Live)', 'Crimson (Live)', 'The End (Live)']\n\nfor song in songs[:3]:\n    encoded_query = urllib.parse.quote(song)\n    url = f'https://www.youtube.com/results?search_query=Malice+Mizer+{encoded_query}'\n    req = urllib.request.Request(url)\n    req.add_header('User-Agent', 'Mozilla/5.0')\n    try:\n        response = urllib.request.urlopen(req, timeout=10)\n        html = response.read().decode('utf-8')\n        \n        # Find embedded video URLs\n        pattern = r'https://www\\.youtube\\.com/embed/([a-zA-Z0-9_-]+)'\n        matches = re.findall(pattern, html)\n        if matches:\n            print(f'Song: {song}')\n            print(f'Video ID: {matches[0]}')\n            print()\n    except Exception as e:\n        print(f'Error searching for {song}: {e}')\n        print()"}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer+The+Rite+of+Spring" 2>/dev/null | head -100'}
+<!DOCTYPE html><html style="font-size: 62.5%;font-family: Roboto, Arial, sans-serif;" lang="en" darker-dark-theme darker-dark-theme-deprecate system-icons color-version="v2_0" typography typography-spacing><head><script data-id="_gd" nonce="OZDZDzmwQNL8MlFYuqD98g">window.WIZ_global_data = {"AfY8Hf":false,"DzwJrb":false,"FL1an":false,"HiPsbb":0,"MUE6Ne":"youtube_web","MuJWjd":false,"T7yGsc":"%.@.null,100,3]","TSDtV":"%.@.[[null,[[45935580,null,null,null,null,null,\"QAOss\",[\"[null,100,3]\"]],[45862259,null,false,null,null,null,\"sZycyd\"],[45935060,null,null,null,null,null,\"HKkTWb\",[\"[null,10,3]\"]],[45935059,null,null,null,null,null,\"G3rbrf\",[\"[null,1000,2]\"]],[45935061,null,null,null,null,null,\"HttdG\",[\"[null,1,3]\"]],[45824912,131072,null,null,null,null,\"b2C2B\"],[45936016,null,false,null,null,null,\"UMhm5c\"],[45905662,null,false,null,null,null,\"BMcMgb\"]],\"\"]]]","UUFaWc":"%.@.null,1000,2]","cfb2h":"youtube.web-front-end-critical_20261221.08_p0","gTCm1":true,"hsFLT":"%.@.null,10,3]","nQyAE":{},"oxN3nb":{"1":false,"0":false,"899588437":false,"772657768":true,"513659523":false,"568333945":true,"651175828":false,"722764542":false,"748402145":false,"748402146":false,"748402147":true,"1602613185":true,"68572433":false,"861377723":false,"861377724":false,"869336903":false,"1904398745":false,"882674507":false,"869336904":true,"869336905":true,"386066704":true,"1329341681":false,"283953155":true,"995371348":false,"582785864":true,"408176738":false,"1014124192":false,"262854461":false,"955500419":false,"281223213":true,"683749201":false,"1797454991":false,"1240557993":false,"1587166691":false},"u4g7r":"%.@.null,1,3]","xnI9P":false,"xwAfE":true,"yFnxrf":2486};</script><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta http-equiv="origin-trial" content="ApvK67ociHgr2egd6c2ZjrfPuRs8BHcvSggogIOPQNH7GJ3cVlyJ1NOq/COCdj0+zxskqHt9HgLLETc8qqD+vwsAAABteyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJQcml2YWN5U2FuZGJveEFkc0FQSXMiLCJleHBpcnkiOjE2
+[... 1412763 of 1416763 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div><div class="video-skeleton"><div class="video-details"><div class="thumbnail skeleton-bg-color"></div><div class="details flex-1"><div class="video-title text-shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div><div class="video-skeleton"><div class="video-details"><div class="thumbnail skeleton-bg-color"></div><div class="details flex-1"><div class="video-title text-shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div></div><div id="info-container"><div id="primary-info" class="skeleton-light-border-bottom"><div id="title" class="text-shell skeleton-bg-color"></div><div id="info"><div id="count" class="text-shell skeleton-bg-color"></div><div class="flex-1"></div><div id="menu"><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div></div></div></div><div id="secondary-info" class="skeleton-light-border-bottom"><div id="top-row"><div id="video-owner" class="flex-1"><div id="channel-icon" class="skeleton-bg-color"></div><div id="upload-info" class="flex-1"><div id="owner-name" class="text-shell skeleton-bg-color"></div><div id="published-date" class="text-shell skeleton-bg-color"></div></div></div><div id="subscribe-button" class="skeleton-bg-color"></div></div></div></div></div></div><script nonce="OZDZDzmwQNL8MlFYuqD98g">if (window.ytcsi) {window.ytcsi.tick('gcc', null, '');}</script><script nonce="OZDZDzmwQNL8MlFYuqD98g">ytcfg.set({"CSI_SERVICE_NAME": 'youtube', "TIMING_INFO": {"GetSearch_rid": '0xfd843b4cd0537e8f',"yt_ad": '1',}})</script><script nonce="OZDZDzmwQNL8MlFYuqD98g">if (window.ytcsi) {ytcsi.infoGel({serverTimeMs:  456.0 }, '');}</script></body></html>
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer+The+End" 2>/dev/null | grep -o \'video-thumb\' | head -10'}
+
+Exit status: 0
+executing bash with arguments {'command': 'curl -s "https://www.youtube.com/results?search_query=Malice+Mizer+video" 2>/dev/null | grep -oE \'https://www\\.youtube\\.com/embed/([a-zA-Z0-9_-]+)\' | head -20'}
+
+Exit status: 0
+Not run: call the python tool to execute Python. It takes the source as it is, without shell quotes.
+Exit status: 2
+executing bash with arguments {'command': 'curl -s "https://api.youtube.com/v3/search?q=Malice+Mizer&key=YOUR_API_KEY" 2>&1 | head -50'}
+
+Exit status: 0
+executing bash with arguments {'command': 'which yt-dlp || apk add yt-dlp 2>/dev/null || echo "yt-dlp not available"'}
+(  1/134) Installing libattr (2.5.2-r2)
+(  2/134) Installing attr (2.5.2-r2)
+(  3/134) Installing ca-certificates (20261020-r0)
+(  4/134) Installing libSvtAv1Enc (4.3.1-r0)
+(  5/134) Installing aom-libs (3.15.3-r0)
+(  6/134) Installing libxau (1.0.12-r0)
+(  7/134) Installing libmd (1.3.0-r0)
+(  8/134) Installing libbsd (0.12.2-r0)
+(  9/134) Installing libxdmcp (1.1.5-r1)
+( 10/134) Installing libxcb (1.17.0-r2)
+( 11/134) Installing libx11 (1.8.14-r0)
+( 12/134) Installing hwdata-pci (0.413-r0)
+( 13/134) Installing libpciaccess (0.19-r0)
+( 14/134) Installing libdrm (2.4.134-r0)
+( 15/134) Installing libxext (1.3.7-r0)
+( 16/134) Installing libxfixes (6.0.2-r0)
+( 17/134) Installing wayland-libs-client (1.26.0-r0)
+( 18/134) Installing libva (2.24.1-r0)
+( 19/134) Installing libvdpau (1.5-r4)
+( 20/134) Installing libvpl (2.17.0-r0)
+( 21/134) Installing ffmpeg-libavutil (9.1-r0)
+( 22/134) Installing libdav1d (1.5.5-r0)
+( 23/134) Installing libhwy (1.4.0-r1)
+( 24/134) Installing lcms2 (2.19.1-r0)
+( 25/134) Installing libjxl (0.12.0-r1)
+( 26/134) Installing lame-libs (3.100-r5)
+( 27/134) Installing opus (1.6.1-r0)
+( 28/134) Installing rav1e-libs (0.8.1-r0)
+( 29/134) Installing libgomp (15.2.0-r9)
+( 30/134) Installing soxr (0.1.3-r7)
+( 31/134) Installing ffmpeg-libswresample (9.1-r0)
+( 32/134) Installing libogg (1.3.6-r0)
+( 33/134) Installing libtheora (1.2.0-r1)
+( 34/134) Installing libvorbis (1.3.7-r2)
+( 35/134) Installing libvpx (1.17.0-r0)
+( 36/134) Installing libsharpyuv (1.6.0-r0)
+( 37/134) Installing libwebp (1.6.0-r0)
+( 38/134) Installing libwebpmux (1.6.0-r0)
+( 39/134) Installing x264-libs (0.164.3108-r1)
+( 40/134) Installing numactl (2.0.19-r0)
+( 41/134) Installing x265-libs (4.2-r0)
+( 42/134) Installing xvidcore (1.3.7-r2)
+( 43/134) Installing ffmpeg-libavcodec (9.1-r0)
+( 44/134) Installing alsa-lib (<address>-r0)
+( 45/134) Installing libpng (1.6.59-r0)
+( 46/134) Installing freetype (2.14.3-r0)
+( 47/134) Installing fontconfig (2.18.4-r0)
+( 48/134) Installing fribidi (1
+[... 1951 of 5951 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+/134) Installing libsndfile (1.2.2-r3)
+( 96/134) Installing speexdsp (1.2.1-r2)
+( 97/134) Installing tdb-libs (1.4.15-r1)
+( 98/134) Installing libpulse (17.0-r10)
+( 99/134) Installing sndio-libs (1.11.0-r0)
+(100/134) Installing libjpeg-turbo (3.1.3-r0)
+(101/134) Installing json-c (0.19-r1)
+(102/134) Installing v4l-utils-libs (1.32.0-r1)
+(103/134) Installing ffmpeg-libavdevice (9.1-r0)
+(104/134) Installing ffmpeg (9.1-r0)
+(105/134) Installing py3-brotli (1.2.1-r0)
+(106/134) Installing py3-brotli-pyc (1.2.1-r0)
+(107/134) Installing py3-mutagen (1.48.0-r0)
+(108/134) Installing py3-mutagen-pyc (1.48.0-r0)
+(109/134) Installing gmp (6.3.0-r4)
+(110/134) Installing py3-pycryptodomex (3.24.2-r0)
+(111/134) Installing py3-pycryptodomex-pyc (3.24.2-r0)
+(112/134) Installing py3-cparser (3.0-r1)
+(113/134) Installing py3-cparser-pyc (3.0-r1)
+(114/134) Installing py3-cffi (2.1.1-r0)
+(115/134) Installing py3-cffi-pyc (2.1.1-r0)
+(116/134) Installing py3-cryptography (50.0.0-r0)
+(117/134) Installing py3-cryptography-pyc (50.0.0-r0)
+(118/134) Installing py3-jeepney (0.9.0-r1)
+(119/134) Installing py3-jeepney-pyc (0.9.0-r1)
+(120/134) Installing py3-secretstorage (3.5.0-r1)
+(121/134) Installing py3-secretstorage-pyc (3.5.0-r1)
+(122/134) Installing py3-websockets (17.4-r0)
+(123/134) Installing py3-websockets-pyc (17.4-r0)
+(124/134) Installing libatomic (15.2.0-r9)
+(125/134) Installing icu-data-en (78.3-r0)
+  Executing icu-data-en-78.3-r0.post-install
+(126/134) Installing icu-libs (78.3-r0)
+(127/134) Installing simdutf (9.4.0-r0)
+(128/134) Installing deno (2.9.8-r0)
+(129/134) Installing yt-dlp-ejs-rt-deno (0.9.0-r0)
+(130/134) Installing yt-dlp-ejs (0.9.0-r0)
+(131/134) Installing yt-dlp-ejs-pyc (0.9.0-r0)
+(132/134) Installing yt-dlp-core (2026.12.12-r0)
+(133/134) Installing yt-dlp-core-pyc (2026.12.12-r0)
+(134/134) Installing yt-dlp (2026.12.12-r0)
+Executing busybox-1.38.0-r9.trigger
+Executing ca-certificates-20261020-r0.trigger
+Executing glib-2.90.2-r0.trigger
+OK: 333.0 MiB in 186 packages
+Exit status: 0
+executing bash with arguments {'command': 'yt-dlp --search-term "Malice Mizer" --limit 10 2>&1 | head -100'}
+Usage: yt-dlp [OPTIONS] URL [URL...]
+
+yt-dlp: error: no such option: --search-term
+Exit status: 0
+executing bash with arguments {'command': 'yt-dlp --help 2>&1 | head -30'}
+Usage: yt-dlp [OPTIONS] URL [URL...]
+
+Options:
+
+  General Options:
+    -h, --help                      Print this help text and exit
+    --version                       Print program version and exit
+    -U, --update                    Check if updates are available. You
+                                    installed yt-dlp from a manual build or with
+                                    a package manager; Use that to update
+    --no-update                     Do not check for updates (default)
+    --update-to [CHANNEL]@[TAG]     Upgrade/downgrade to a specific version.
+                                    CHANNEL can be a repository as well. CHANNEL
+                                    and TAG default to "stable" and "latest"
+                                    respectively if omitted; See "UPDATE" for
+                                    details. Supported channels: stable,
+                                    nightly, master
+    -i, --ignore-errors             Ignore download and postprocessing errors.
+                                    The download will be considered successful
+                                    even if the postprocessing fails
+    --no-abort-on-error             Continue with next video on download errors;
+                                    e.g. to skip unavailable videos in a
+                                    playlist (default)
+    --abort-on-error                Abort downloading of further videos if an
+                                    error occurs (Alias: --no-ignore-errors)
+    --list-extractors               List all supported extractors and exit
+    --extractor-descriptions        Output descriptions of all supported
+                                    extractors and exit
+    --use-extractors NAMES          Extractor names to use separated by commas.
+                                    You can also use regexes, "all", "default"
+Exit status: 0
+executing bash with arguments {'command': 'yt-dlp --help 2>&1 | grep -i search'}
+--default-search PREFIX         Use this prefix for unqualified URLs. E.g.
+                                    "gvsearch2:python" downloads two videos from
+                                    google videos for the search term "python".
+                                    possible instead of searching
+    --plugin-dirs DIR               Path to an additional directory to search
+                                    Use "default" to search the default plugin
+    --no-plugin-dirs                Clear plugin directories to search,
+Exit status: 0
+executing bash with arguments {'command': 'yt-dlp --search "Malice Mizer" --limit 10 2>&1'}
+Usage: yt-dlp [OPTIONS] URL [URL...]
+
+yt-dlp: error: no such option: --search
+Exit status: 2
+executing bash with arguments {'command': 'yt-dlp --no-check-certificate "https://www.youtube.com/results?search_query=Malice+Mizer" 2>&1 | head -100'}
+[youtube:search_url] Extracting URL: https://www.youtube.com/results?search_query=Malice+Mizer
+[download] Downloading playlist: Malice Mizer
+[youtube:search_url] query "Malice Mizer": Downloading web client config
+[youtube:search_url] query "Malice Mizer" page 1: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 2: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 3: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 4: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 5: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 6: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 7: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 8: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 9: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 10: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 11: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 12: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 13: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 14: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 15: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 16: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 17: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 18: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 19: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 20: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 21: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 22: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 23: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 24: Downloading API JSON
+[youtube:search_url] query "Malice Mizer" page 25: Downloading API 
+[... 9964 of 13964 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+9.mp4
+
+[download]   0.0% of    7.88MiB at  Unknown B/s ETA Unknown
+[download]   0.0% of    7.88MiB at  Unknown B/s ETA Unknown
+[download]   0.1% of    7.88MiB at  Unknown B/s ETA Unknown
+[download]   0.2% of    7.88MiB at  Unknown B/s ETA Unknown
+[download]   0.4% of    7.88MiB at   26.65MiB/s ETA 00:00  
+[download]   0.8% of    7.88MiB at   45.82MiB/s ETA 00:00
+[download]   1.6% of    7.88MiB at   77.16MiB/s ETA 00:00
+[download]   3.2% of    7.88MiB at  117.90MiB/s ETA 00:00
+[download]   6.3% of    7.88MiB at   85.00MiB/s ETA 00:00
+[download]  12.7% of    7.88MiB at   71.82MiB/s ETA 00:00
+[download]  25.4% of    7.88MiB at   55.83MiB/s ETA 00:00
+[download]  50.8% of    7.88MiB at   17.25MiB/s ETA 00:00
+[download] 100.0% of    7.88MiB at   17.76MiB/s ETA 00:00
+[download] 100% of    7.88MiB in 00:00:00 at 11.89MiB/s  
+[download] Destination: MALICE MIZER『エーゲ海に捧ぐ』 [Lb6lPzNMXtw].f251.webm
+
+[download]   0.0% of    4.76MiB at  Unknown B/s ETA Unknown
+[download]   0.1% of    4.76MiB at  Unknown B/s ETA Unknown
+[download]   0.1% of    4.76MiB at    6.48MiB/s ETA 00:00  
+[download]   0.3% of    4.76MiB at   12.12MiB/s ETA 00:00
+[download]   0.6% of    4.76MiB at   21.55MiB/s ETA 00:00
+[download]   1.3% of    4.76MiB at   36.90MiB/s ETA 00:00
+[download]   2.6% of    4.76MiB at   29.51MiB/s ETA 00:00
+[download]   5.2% of    4.76MiB at   45.94MiB/s ETA 00:00
+[download]  10.5% of    4.76MiB at   81.10MiB/s ETA 00:00
+[download]  21.0% of    4.76MiB at   45.01MiB/s ETA 00:00
+[download]  42.0% of    4.76MiB at   22.21MiB/s ETA 00:00
+[download]  83.9% of    4.76MiB at   32.21MiB/s ETA 00:00
+[download] 100.0% of    4.76MiB at   20.90MiB/s ETA 00:00
+[download] 100% of    4.76MiB in 00:00:00 at 12.08MiB/s  
+[Merger] Merging formats into "MALICE MIZER『エーゲ海に捧ぐ』 [Lb6lPzNMXtw].webm"
+Deleting original file MALICE MIZER『エーゲ海に捧ぐ』 [Lb6lPzNMXtw].f399.mp4 (pass -k to keep)
+Deleting original file MALICE MIZER『エーゲ海に捧ぐ』 [Lb6lPzNMXtw].f251.webm (pass -k to keep)
+[download] Downloading item 2 of 105
+Exit status: 0
+executing bash with arguments {'command': 'yt-dlp --no-download "https://www.youtube.com/results?search_query=Malice+Mizer+The+Rite+of+Spring" 2>&1 | grep -E "(video|embed|title)" | head -50'}
+[youtube:tab] PLQD3Hj30Mg0elC1l0mTwuRH_syoP4Msqi: Redownloading playlist API JSON with unavailable videos
+Exit status: 143
+executing bash with arguments {'command': 'yt-dlp --no-download --print-search-query --print-playlist-url "https://www.youtube.com/results?search_query=Malice+Mizer+The+Rite+of+Spring" 2>&1'}
+Usage: yt-dlp [OPTIONS] URL [URL...]
+
+yt-dlp: error: no such option: --print-search-query
+Exit status: 2
+executing bash with arguments {'command': 'yt-dlp --version 2>&1'}
+2026.12.12
+Exit status: 0
+executing bash with arguments {'command': 'yt-dlp --help 2>&1 | grep -i "search\\|list"'}
+playlist (default)
+    --list-extractors               List all supported extractors and exit
+                                    default,-generic. Use --list-extractors for
+                                    a list of extractor names. (Alias: --ies)
+    --default-search PREFIX         Use this prefix for unqualified URLs. E.g.
+                                    "gvsearch2:python" downloads two videos from
+                                    google videos for the search term "python".
+                                    possible instead of searching
+    --plugin-dirs DIR               Path to an additional directory to search
+                                    Use "default" to search the default plugin
+    --no-plugin-dirs                Clear plugin directories to search,
+    --flat-playlist                 Do not extract a playlist's URL result
+    --no-flat-playlist              Fully extract the videos of a playlist
+                                    defined aliases are listed in the --help
+    --list-impersonate-targets      List available clients to impersonate.
+    -I, --playlist-items ITEM_SPEC  Comma-separated playlist_index of the items
+                                    playlist of size 15 will download the items
+    --no-playlist                   Download only the video, if the URL refers
+                                    to a video and a playlist
+    --yes-playlist                  Download the playlist, if the URL refers to
+                                    a video and a playlist
+    --download-archive FILE         Download only videos not listed in the
+    --skip-playlist-after-errors N  Number of allowed failures until the rest of
+                                    the playlist is skipped
+    --playlist-random               Download playlist videos in random order
+    --lazy-playlist                 Process entries in the playlist as they are
+                                    --playlist-random and --playlist-reverse
+    --no-lazy-playlist              Process videos in the playlist only after
+                                    the entire playlist is parsed (default)
+    --write-playlist-metafiles      Write playlist metadata in addition to the
+    --no-write-playlist-metafiles   Do not write playlist metadata when using
+    --list-thumbnails               List available thumbnails of each video.
+    --no-simulate                   Download the video even if printing/listing
+                                    a playlist, the whole playlist information
+    -F, --list-formats              List available formats of each video.
+    --list-subs                     List available subtitles of each video.
+                                    langs all,-live_chat. Use --list-subs for a
+                                    list of available language tags
+                                    provider) identifier, use --ap-list-mso for
+                                    a list of available MSOs
+    --ap-list-mso                   List all supported multiple-system operators
+    --concat-playlist POLICY        Concatenate videos in a playlist. One of
+                                    semicolon ";" delimited list of NAME=VALUE.
+                                    "playlist" (at end of playlist). This option
+    --hls-split-discontinuity       Split HLS playlists to different formats at
+    --no-hls-split-discontinuity    Do not split HLS playlists into different
+Exit status: 0
+executing bash with arguments {'command': 'curl -sL "https://www.youtube.com/results?search_query=Malice+Mizer+The+Rite+of+Spring" 2>&1 | head -200'}
+<!DOCTYPE html><html style="font-size: 62.5%;font-family: Roboto, Arial, sans-serif;" lang="en" darker-dark-theme darker-dark-theme-deprecate system-icons color-version="v2_0" typography typography-spacing><head><script data-id="_gd" nonce="2igxDSev6qogjX-VSqO9BQ">window.WIZ_global_data = {"AfY8Hf":false,"DzwJrb":false,"FL1an":false,"HiPsbb":0,"MUE6Ne":"youtube_web","MuJWjd":false,"T7yGsc":"%.@.null,100,3]","TSDtV":"%.@.[[null,[[45935580,null,null,null,null,null,\"QAOss\",[\"[null,100,3]\"]],[45862259,null,false,null,null,null,\"sZycyd\"],[45935060,null,null,null,null,null,\"HKkTWb\",[\"[null,10,3]\"]],[45935059,null,null,null,null,null,\"G3rbrf\",[\"[null,1000,2]\"]],[45935061,null,null,null,null,null,\"HttdG\",[\"[null,1,3]\"]],[45824912,131072,null,null,null,null,\"b2C2B\"],[45936016,null,false,null,null,null,\"UMhm5c\"],[45905662,null,false,null,null,null,\"BMcMgb\"]],\"\"]]]","UUFaWc":"%.@.null,1000,2]","cfb2h":"youtube.web-front-end-critical_20261221.08_p0","gTCm1":true,"hsFLT":"%.@.null,10,3]","nQyAE":{},"oxN3nb":{"1":false,"0":false,"899588437":false,"772657768":true,"513659523":false,"568333945":true,"651175828":false,"722764542":false,"748402145":false,"748402146":false,"748402147":true,"1602613185":true,"68572433":false,"861377723":false,"861377724":false,"869336903":false,"1904398745":false,"882674507":false,"869336904":true,"869336905":true,"386066704":true,"1329341681":false,"283953155":true,"995371348":false,"582785864":true,"408176738":false,"1014124192":false,"262854461":false,"955500419":false,"281223213":true,"683749201":false,"1797454991":false,"1240557993":false,"1587166691":false},"u4g7r":"%.@.null,1,3]","xnI9P":false,"xwAfE":true,"yFnxrf":2486};</script><meta http-equiv="X-UA-Compatible" content="IE=edge"/><meta http-equiv="origin-trial" content="ApvK67ociHgr2egd6c2ZjrfPuRs8BHcvSggogIOPQNH7GJ3cVlyJ1NOq/COCdj0+zxskqHt9HgLLETc8qqD+vwsAAABteyJvcmlnaW4iOiJodHRwczovL3lvdXR1YmUuY29tOjQ0MyIsImZlYXR1cmUiOiJQcml2YWN5U2FuZGJveEFkc0FQSXMiLCJleHBpcnkiOjE2
+[... 1351870 of 1355870 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div><div class="video-skeleton"><div class="video-details"><div class="thumbnail skeleton-bg-color"></div><div class="details flex-1"><div class="video-title text-shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div><div class="video-skeleton"><div class="video-details"><div class="thumbnail skeleton-bg-color"></div><div class="details flex-1"><div class="video-title text-shell skeleton-bg-color"></div><div class="video-meta text-shell skeleton-bg-color"></div></div></div></div></div><div id="info-container"><div id="primary-info" class="skeleton-light-border-bottom"><div id="title" class="text-shell skeleton-bg-color"></div><div id="info"><div id="count" class="text-shell skeleton-bg-color"></div><div class="flex-1"></div><div id="menu"><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div><div class="menu-button skeleton-bg-color"></div></div></div></div><div id="secondary-info" class="skeleton-light-border-bottom"><div id="top-row"><div id="video-owner" class="flex-1"><div id="channel-icon" class="skeleton-bg-color"></div><div id="upload-info" class="flex-1"><div id="owner-name" class="text-shell skeleton-bg-color"></div><div id="published-date" class="text-shell skeleton-bg-color"></div></div></div><div id="subscribe-button" class="skeleton-bg-color"></div></div></div></div></div></div><script nonce="2igxDSev6qogjX-VSqO9BQ">if (window.ytcsi) {window.ytcsi.tick('gcc', null, '');}</script><script nonce="2igxDSev6qogjX-VSqO9BQ">ytcfg.set({"CSI_SERVICE_NAME": 'youtube', "TIMING_INFO": {"GetSearch_rid": '0x3897bb0f52b7a05c',"yt_ad": '1',}})</script><script nonce="2igxDSev6qogjX-VSqO9BQ">if (window.ytcsi) {ytcsi.infoGel({serverTimeMs:  387.0 }, '');}</script></body></html>
+Exit status: 0
+Not run: call the python tool to execute Python. It takes the source as it is, without shell quotes.
+Exit status: 2
+executing python with arguments {'code': "import requests\nimport re\nimport time\n\n# Try searching for Malice Mizer videos\nurl = 'https://www.youtube.com/results?search_query=Malice+Mizer+The+Rite+of+Spring'\nresponse = requests.get(url, timeout=10)\nprint(f'Status: {response.status_code}')\nprint(f'Content length: {len(response.content)}')\n\n# Look for youtube.com/embed patterns\nembeds = re.findall(r'https://www\\.youtube\\.com/embed/([a-zA-Z0-9_-]+)', response.text)\nprint(f'Found {len(embeds)} embed links')\nfor embed in embeds:\n    print(f'  - {embed}')\n\n# Also look for video URLs\nvideo_urls = re.findall(r'https://www\\.youtube\\.com/watch\\?v=([a-zA-Z0-9_-]+)', response.text)\nprint(f'Found {len(video_urls)} video URLs')\nfor url in video_urls:\n    print(f'  - {url}')"}
+Status: 200
+Content length: 1386479
+Found 0 embed links
+Found 0 video URLs
+Exit status: 0
+executing bash with arguments {'command': 'curl -sL "https://www.google.com/search?q=Malice+Mizer+The+Rite+of+Spring+video" 2>&1 | head -300'}
+<!DOCTYPE html><html dir="rtl" lang="iw"><head><title>Google Search</title><style>body{background-color:#fff}</style><script nonce="LpjSWR5qBlWyWTvP9_UpxQ">window.google = window.google || {};window.google.c = window.google.c || {cap:0};</script></head><body><noscript><style>table,div,span,p{display:none}</style><meta content="0;url=/httpservice/retry/enablejs?sei=R2Q0a8yxNa7AhbIPw4eewAM" http-equiv="refresh"><div style="display:block">&#1497;&#1513; &#1500;&#1500;&#1495;&#1493;&#1509; &#1506;&#1500; <a href="/httpservice/retry/enablejs?sei=R2Q0a8yxNa7AhbIPw4eewAM">&#1499;&#1488;&#1503;</a> &#1488;&#1501; &#1500;&#1488; &#1502;&#1493;&#1506;&#1489;&#1512;&#1497;&#1501; &#1500;&#1491;&#1507; &#1492;&#1504;&#1499;&#1493;&#1503; &#1514;&#1493;&#1498; &#1502;&#1505;&#1508;&#1512; &#1513;&#1504;&#1497;&#1493;&#1514;.</div></noscript><script nonce="LpjSWR5qBlWyWTvP9_UpxQ">(function(){var sctm=false;(function(){sctm&&google.tick("load","pbsst");}).call(this);})();</script><script nonce="LpjSWR5qBlWyWTvP9_UpxQ">//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjogMywic291cmNlcyI6WyIiXSwic291cmNlc0NvbnRlbnQiOlsiICJdLCJuYW1lcyI6WyJjbG9zdXJlRHluYW1pY0J1dHRvbiJdLCJtYXBwaW5ncyI6IkFBQUE7QUFBQTtBQUFBO0FBQUE7QUFBQTtBQUFBO0FBQUEifQ==
+(function(){var S=function(R,K,Z,r,q,e,O,m,Q,D){for(Q=73;Q!=69;)if(Q==18)D=r,Q=3;else{if(Q==44)return D;if(Q==73)Q=38;else if(Q==K){a:{if(O=(m=F.trustedTypes,r),!m||!m.createPolicy){D=O;break a}try{O=m.createPolicy(e,{createHTML:k,createScript:k,createScriptURL:k})}catch(P){if(F.console)F.console[q](P.message)}D=O}Q=44}else Q==38?Q=(Z>>R&7)==R?18:3:Q==3&&(Q=(Z+6&31)<Z&&(Z-K^11)>=Z?K:44)}},F=this||self,k=function(R){return S.call(this,1,5,3,R)};(0,eval)(function(R,K){return(K=S(1,5,26,null,"error","ks"))&&R.eval(K.createScript("1"))===1?function(Z){return K.createScript(Z)}:function(Z){return""+Z}}(F)(Array(Math.random()*7824|0).join("\n")+['//# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjogMywic29
+[... 91485 of 95485 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+oUTCString()+"; path=/")),window.td?R():Q(),ss_cgi||document.cookie.indexOf("SG_SS=")<0?T(a):U(S()))},function(a){X(a);V("bset")})}function V(a){sctm&&google.tick("load",a)};navigator||(C.navigator={});typeof navigator.sendBeacon!=="function"&&(navigator.sendBeacon=function(a){(new Image).src=a});window.onerror=function(a,b,c,h,e){a="?emsg="+(e instanceof Error?e.message:a)+"&srcpg=sgs&jsr=1&jsel=3";typeof dgl!=="undefined"&&dgl||navigator.sendBeacon("/gen_204"+a);navigator.sendBeacon("/httpservice/retry/jserror"+a)};if(sclm){var Y;window.td=(Y=window.td)!=null?Y:{};performance&&performance.timing&&(window.td.ns=performance.timing.navigationStart,window.td.rs=performance.timing.responseStart)}V("sst");var Z;window.sgs&&ussv&&sp?(V("ssst"),Z=window.sgs(sp).then(function(a){V("sset");r&&(window.td?R():Q(),la(a));return!0},function(){return!1})):Z=Promise.resolve(!1);Z.then(function(a){a||ma()}).catch(function(a){X(a)});}).call(this);})();</script><script nonce="LpjSWR5qBlWyWTvP9_UpxQ">(function(){var cssId='yvlrue';var eid='R2Q0a8yxNa7AhbIPw4eewAM';(function(){setTimeout(function(){document.getElementById(cssId).setAttribute("style","");navigator.sendBeacon("/gen_204?cad=sg_trbl&ei="+eid,"")},2E3);}).call(this);})();</script><style>div{font-family:sans-serif;color:#545454;background-color:#fff}a{color:#1558d6;font-size:inherit;text-decoration:none}a:visited{color:#681da8}</style><div id="yvlrue" style="display:none">&#1488;&#1501; &#1495;&#1497;&#1508;&#1493;&#1513; Google &#1500;&#1488; &#1506;&#1493;&#1489;&#1491;, &#1488;&#1508;&#1513;&#1512;&nbsp;<a href="/search?q=Malice+Mizer+The+Rite+of+Spring+video&amp;sca_esv=4267c4adabd5cfeb&amp;ie=UTF-8&amp;sxsrf=AKL5yDjxJaqE0nkfBVSp8W_0kL0BVrKXww:1798595655882&amp;emsg=SG_REL&amp;sei=R2Q0a8yxNa7AhbIPw4eewAM">&#1500;&#1500;&#1495;&#1493;&#1509; &#1499;&#1488;&#1503;</a> &#1488;&#1493; &#1500;&#1513;&#1500;&#1493;&#1495;&nbsp;<a href="https://support.google.com/websearch">&#1502;&#1513;&#1493;&#1489;</a>.</div></body></html>
+Exit status: 0
+executing bash with arguments {'command': 'curl -sL "https://www.youtube.com/results?search_query=Malice+Mizer" 2>&1 | grep -o \'https://www\\.youtube\\.com/results\\?search_query=.*\' | head -5'}
+
+Exit status: 0
+executing bash with arguments {'command': 'yt-dlp --list-search-results --print-search-results "https://www.youtube.com/results?search_query=Malice+Mizer" 2>&1'}
+Usage: yt-dlp [OPTIONS] URL [URL...]
+
+yt-dlp: error: no such option: --list-search-results
+Exit status: 2
+executing bash with arguments {'command': 'yt-dlp --dump-json --no-download "https://www.youtube.com/results?search_query=Malice+Mizer" 2>&1 | head -200'}
+{"id": "L0_fUEOz3dY", "title": "MALICE MIZER - \u6708\u4e0b\u306e\u591c\u60f3\u66f2 -Gekka No Yasoukyoku- (OFFICIAL MUSIC VIDEO)", "formats": [{"format_id": "sb2", "format_note": "storyboard", "ext": "mhtml", "protocol": "mhtml", "acodec": "none", "vcodec": "none", "url": "https://i.ytimg.com/sb/L0_fUEOz3dY/storyboard3_L0/default.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiOztnVBQ==&sigh=rs$AOn4CLBOKSLQrR9TNUxLPHE8adkkq8syeg", "width": 48, "height": 27, "fps": 0.4291845493562232, "rows": 10, "columns": 10, "fragments": [{"url": "https://i.ytimg.com/sb/L0_fUEOz3dY/storyboard3_L0/default.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiOztnVBQ==&sigh=rs$AOn4CLBOKSLQrR9TNUxLPHE8adkkq8syeg", "duration": 233.0}], "audio_ext": "none", "video_ext": "none", "vbr": 0, "abr": 0, "tbr": null, "resolution": "48x27", "aspect_ratio": 1.78, "filesize_approx": null, "http_headers": {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/<address> Safari/537.36", "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-us,en;q=0.5", "Sec-Fetch-Mode": "navigate"}, "format": "sb2 - 48x27 (storyboard)"}, {"format_id": "sb1", "format_note": "storyboard", "ext": "mhtml", "protocol": "mhtml", "acodec": "none", "vcodec": "none", "url": "https://i.ytimg.com/sb/L0_fUEOz3dY/storyboard3_L1/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiOztnVBQ==&sigh=rs$AOn4CLAEcmTPXX2slTNHfjJARtdO0BdKdg", "width": 60, "height": 45, "fps": 0.5064377682403434, "rows": 10, "columns": 10, "fragments": [{"url": "https://i.ytimg.com/sb/L0_fUEOz3dY/storyboard3_L1/M0.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiOztnVBQ==&sigh=rs$AOn4CLAEcmTPXX2slTNHfjJARtdO0BdKdg", "duration": 197.45762711864407}, {"url": "https://i.ytimg.com/sb/L0_fUEOz3dY/storyboard3_L1/M1.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiOztnVBQ==&sigh=rs$AOn4CLAEcmTPXX2slTNHfjJARtdO0BdKdg", "duration": 35.54237288135593}], "audio_ext": "none", "video_ext": "none", "vbr": 0
+[... 5802625 of 5806625 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+ 134.101, "filesize_approx": 5002319, "width": null, "language": null, "language_preference": -1, "preference": null, "ext": "webm", "vcodec": "none", "acodec": "opus", "dynamic_range": null, "container": "webm_dash", "url": "https://rr4---sn-nhpax-ua8k.googlevideo.com/videoplayback?expire=1798617335&ei=l2Q0a7KXA7WQmLAPt4ShsAk&ip=<address>&id=o-AJKxcT-Ml5XT19UYEwqxO3bTS4Lkig5pri1BIzV_NHJf&itag=251&source=youtube&requiressl=yes&xpc=EgVo2aDSNQ%3D%3D&cps=260&met=1798595735%2C&mh=d1&mm=31%2C29&mn=sn-nhpax-ua8k%2Csn-u1ua85-5i&ms=au%2Crdu&mv=m&mvi=4&pcm2cms=yes&pl=45&rms=au%2Cau&pcm2=no&initcwndbps=3206750&bui=AZIlyCiE7TvadifY98zuzxXgxTrVFceLRR8M7S401n4RhzkOm1hpIL9dV26JbYQlr8c9y5Omhf84J1zo&vprv=1&svpuc=1&mime=audio%2Fwebm&ns=uWn6bw9sM8OS_iNBGwjlYx0b&rqh=1&gir=yes&clen=5002325&dur=298.421&lmt=1788454519904911&mt=1798595202&fvip=1&epbp=1&keepalive=yes&lmw=1&fexp=51565115%2C52338435&c=TVHTML5&sefc=1&txp=5308224&n=37Fxjm-f3pYVqw&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Cbui%2Cvprv%2Csvpuc%2Cmime%2Cns%2Crqh%2Cgir%2Cclen%2Cdur%2Clmt&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpcm2cms%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRQIhANlVLwrtLcpdXFUf1h3JAjNZFUAxZNuR7AA8v1CtPztLAiB8cnNVA9hFXkTkUzjpFZ-afVwjqzZaKC6M2j6wWn1snQ%3D%3D&sig=AE0s2JYwRAIgX91Odi-9ra7x9wwPLQhr1QZVi9098iIn3J534pIB-AUCIAvLjZE5tNPnHQ5Bj1aGw8YkkwCrJiD1OX0mIDJVoyEa", "available_at": 1798595735, "downloader_options": {"http_chunk_size": 10485760}, "protocol": "https", "audio_ext": "webm", "video_ext": "none", "vbr": 0, "abr": 134.101, "resolution": "audio only", "aspect_ratio": null, "http_headers": {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/<address> Safari/537.36", "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-us,en;q=0.5", "Sec-Fetch-Mode": "navigate"}, "format": "251 - audio only (medium)"}], "format": "399 - 1628x1080 (10
+Exit status: 143
+Not run: call the python tool to execute Python. It takes the source as it is, without shell quotes.
+Exit status: 2
+Not run: call the python tool to execute Python. It takes the source as it is, without shell quotes.
+Exit status: 2
+Not run: call the python tool to execute Python. It takes the source as it is, without shell quotes.
+Exit status: 2
+executing bash with arguments {'command': 'yt-dlp --dump-json "https://www.youtube.com/results?search_query=Malice+Mizer" 2>&1'}
+{"id": "L0_fUEOz3dY", "title": "MALICE MIZER - \u6708\u4e0b\u306e\u591c\u60f3\u66f2 -Gekka No Yasoukyoku- (OFFICIAL MUSIC VIDEO)", "formats": [{"format_id": "sb2", "format_note": "storyboard", "ext": "mhtml", "protocol": "mhtml", "acodec": "none", "vcodec": "none", "url": "https://i.ytimg.com/sb/L0_fUEOz3dY/storyboard3_L0/default.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiOztnVBQ==&sigh=rs$AOn4CLBOKSLQrR9TNUxLPHE8adkkq8syeg", "width": 48, "height": 27, "fps": 0.4291845493562232, "rows": 10, "columns": 10, "fragments": [{"url": "https://i.ytimg.com/sb/L0_fUEOz3dY/storyboard3_L0/default.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiOztnVBQ==&sigh=rs$AOn4CLBOKSLQrR9TNUxLPHE8adkkq8syeg", "duration": 233.0}], "audio_ext": "none", "video_ext": "none", "vbr": 0, "abr": 0, "tbr": null, "resolution": "48x27", "aspect_ratio": 1.78, "filesize_approx": null, "http_headers": {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/<address> Safari/537.36", "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-us,en;q=0.5", "Sec-Fetch-Mode": "navigate"}, "format": "sb2 - 48x27 (storyboard)"}, {"format_id": "sb1", "format_note": "storyboard", "ext": "mhtml", "protocol": "mhtml", "acodec": "none", "vcodec": "none", "url": "https://i.ytimg.com/sb/L0_fUEOz3dY/storyboard3_L1/M$M.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiOztnVBQ==&sigh=rs$AOn4CLAEcmTPXX2slTNHfjJARtdO0BdKdg", "width": 60, "height": 45, "fps": 0.5064377682403434, "rows": 10, "columns": 10, "fragments": [{"url": "https://i.ytimg.com/sb/L0_fUEOz3dY/storyboard3_L1/M0.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiOztnVBQ==&sigh=rs$AOn4CLAEcmTPXX2slTNHfjJARtdO0BdKdg", "duration": 197.45762711864407}, {"url": "https://i.ytimg.com/sb/L0_fUEOz3dY/storyboard3_L1/M1.jpg?sqp=-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBgiOztnVBQ==&sigh=rs$AOn4CLAEcmTPXX2slTNHfjJARtdO0BdKdg", "duration": 35.54237288135593}], "audio_ext": "none", "video_ext": "none", "vbr": 0
+[... 6443881 of 6447881 characters cut: use grep, sed -n or head/tail to read the part you need ...]
+65116%2C52227522&c=TVHTML5&sefc=1&txp=5308224&n=n8o2R6eD5fVasQ&sparams=expire%2Cei%2Cip%2Cid%2Citag%2Csource%2Crequiressl%2Cxpc%2Cpcm2%2Cbui%2Cvprv%2Csvpuc%2Cmime%2Cns%2Crqh%2Cgir%2Cclen%2Cdur%2Clmt&lsparams=cps%2Cmet%2Cmh%2Cmm%2Cmn%2Cms%2Cmv%2Cmvi%2Cpl%2Crms%2Cinitcwndbps&lsig=APaTxxMwRQIhAMqZyTkbn5ud72-F6S7D0M6LoarDhxpHb_xlLzQuHavRAiBpswsuH6KmoMO6aUqEHYIbVxyjKMXy-o6u4KRhqR1e_w%3D%3D&sig=AE0s2JYwRAIgS9sgTHuNCUuQuQrdbt1-OL1xVieM1x8Sbk8NYKFQhQMCIHLGBMj5KCWpu0C309jezJpKk6CeVAnaeb4_AO5IPhfT", "available_at": 1798595888, "downloader_options": {"http_chunk_size": 10485760}, "protocol": "https", "audio_ext": "webm", "video_ext": "none", "vbr": 0, "abr": 134.101, "resolution": "audio only", "aspect_ratio": null, "http_headers": {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/<address> Safari/537.36", "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "Accept-Language": "en-us,en;q=0.5", "Sec-Fetch-Mode": "navigate"}, "format": "251 - audio only (medium)"}], "format": "399 - 1628x1080 (1080p)+251 - audio only (medium)", "format_id": "399+251", "ext": "webm", "protocol": "https+https", "language": null, "format_note": "1080p+medium", "filesize_approx": 19327465, "tbr": 518.153, "width": 1628, "height": 1080, "resolution": "1628x1080", "fps": 30, "dynamic_range": "SDR", "vcodec": "av01.0.08M.08", "vbr": 384.052, "stretched_ratio": null, "aspect_ratio": 1.51, "acodec": "opus", "abr": 134.101, "asr": 48000, "audio_channels": 2, "_filename": "MALICE MIZER\u300eAegean \u30a8\u30fc\u30b2\uff5e\u904e\u304e\u53bb\u308a\u3057\u98a8\u3068\u5171\u306b\uff5e\u300f [Q_ppmUp6NEg].webm", "filename": "MALICE MIZER\u300eAegean \u30a8\u30fc\u30b2\uff5e\u904e\u304e\u53bb\u308a\u3057\u98a8\u3068\u5171\u306b\uff5e\u300f [Q_ppmUp6NEg].webm", "_type": "video", "_version": {"version": "2026.12.12", "current_git_head": null, "release_git_head": "0a046790f7f0bbf3b8e8e5d518ed3e1d4f7beb2e", "repository": "yt-dlp/yt-dlp"}}
+Exit status: 143
+executing bash with arguments {'command': 'yt-dlp --dump-json "https://www.youtube.com/results?search_query=Malice+Mizer" 2>&1 | grep -o \'"id": "[^"]*"\' | head -20'}
+ended with status 124
+seconds 900

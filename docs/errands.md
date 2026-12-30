@@ -25,6 +25,17 @@
 - Neither run 1 nor run 2 sent the same command twice, so the rule against repeats would not have fired. The 9B loops by rewriting an idea.
 - None of the three used `tasks`, though the system prompt asks for it. Nearly all Python went through `bash`, where quotes broke it.
 
+With `MEOW_CATCH=python+tasks` (data, not a test of the rules; run 3 and these also allow five broken calls in a row in place of one):
+
+| run | time | result |
+|---|---|---|
+| r1 | 784 s, 60 requests | no answer; looked for lyrics of "The Rapture" and "I Am a Robot", songs that do not exist |
+| r2 | 573 s | **three real videos with their right titles** (*Mayonaka ni Kawashita Yakusoku*, *Uruwashiki Kamen no Shoutaijou*, *Beast of Blood*), three made-up lyrics links |
+| r3 | 900 s, the limit | no answer; printed `yt-dlp`'s 6 MB description of a video, twice |
+
+- r2 is the best of the six and still fails: the lyrics addresses on `azlyrics.com` are built from the titles. AZLyrics answers any address with a page asking for access and status 200, so a check of the status alone would have passed them.
+- All three began with a list and did not tick anything off as they went. r2 sent its list as JSON, which `tasks` did not understand, and, when asked about open tasks at the end, answered `[x] [x] [x] [x] [x] [x]`.
+
 ## A download link for NetBSD
 
 The [old prompt](netbsd-rerun.md), with both rules on (`MEOW_CATCH=python+tasks`). **Run 1 does not count**: after 42 seconds meow ended it at the second broken call in a row, its default, raised to five since. Both rules did fire: the first call was a task

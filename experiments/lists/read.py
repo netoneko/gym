@@ -1,6 +1,6 @@
 """read.py OUT: does a list help? The measures were written before the main runs (docs/plan-lists.md).
 
-Main: share of parts right, `given` minus `free`, jobs of 7 and 14 parts, mean over the seeds of a job first. 95% by drawing jobs again, p by flipping the sign of jobs.
+Main: share of parts right, `given` minus `free`, jobs of 7 and 20 parts, mean over the seeds of a job first. 95% by drawing jobs again, p by flipping the sign of jobs.
 Everything else is second: the other pairs, whole jobs right, one-part and three-part jobs, turns, seconds, stopping early, what the list says against what is true."""
 import json, random, sys
 from collections import defaultdict

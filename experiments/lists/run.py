@@ -11,9 +11,9 @@ sys.path[:0] = ['../task-management', '../atlas']
 from episode import BASH, DECODE_ERROR, http, write_json
 from sandbox import Box
 from tasks import Typed, parse
-from run import CONTEXT, OUTPUT, SETTINGS, call_bash
+from run import CONTEXT, SETTINGS as OLD, call_bash
 import jobs
-ARMS = ('bash', 'free', 'given', 'text'); TURNS = 60; SEEDS = (11, 12, 13)
+ARMS = ('bash', 'free', 'given', 'text'); TURNS = 100; OUTPUT = 1024; SETTINGS = dict(OLD, max_tokens=OUTPUT); SEEDS = (11, 12, 13)
 BASE = 'You are a command-line assistant on Linux. Bash runs commands in /testbed and returns their combined output and exit status. Work on the user’s request and report the result briefly.'
 HAVE = 'Your checklist for this request is already made. Use the task tools, which are separate from Bash, to update it as you finish each part.'
 

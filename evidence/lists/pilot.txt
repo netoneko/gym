@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/media/akuma/scratchpad/gym-profiler/experiments/lists/read.py", line 9, in <module>
+    from run import ARMS
+  File "/media/akuma/scratchpad/gym-profiler/experiments/lists/run.py", line 14, in <module>
+    from run import CONTEXT, SETTINGS as OLD, call_bash
+ImportError: cannot import name 'CONTEXT' from partially initialized module 'run' (most likely due to a circular import) (/media/akuma/scratchpad/gym-profiler/experiments/lists/run.py)

@@ -4,7 +4,7 @@
 
 ## Jobs
 
-23 new ones: 4 of one part, 4 of three, 6 of seven, 9 of fourteen (or more, see "After the pilot"). A job is plain sentences, one part each. 28 kinds of small shell work, made from fixed seeds, no kind twice in a job; two jobs are chains in which each part needs the one before; three have a part that cannot be done, because its file is not there. Every part has a hidden test. Every test failed before the reference and held after it, in the sandbox.
+23 new ones: 4 of one part, 4 of three, 6 of seven, 9 of twenty. A job is plain sentences, one part each. 27 kinds of small shell work, made from fixed seeds, no kind twice in a job; two jobs are chains in which each part needs the one before; three have a part that cannot be done, because its file is not there. Every part has a hidden test. Every test failed before the reference and held after it, in the sandbox.
 
 The kinds of parts recur between jobs, so the jobs are not fully independent.
 
@@ -17,7 +17,7 @@ The kinds of parts recur between jobs, so the jobs are not fully independent.
 | `given` | yes, **the list is there** | it is made; update it | plain, then the list: the same sentences |
 | `text` | no | says nothing of lists | plain, then the same sentences numbered |
 
-3 seeds. 60 turns at most, 12,288 words of context, no compaction. One job and seed runs in all arms on the same machine, in turning order.
+3 seeds. 100 turns at most, 1,024 words an answer, 12,288 words of context, no compaction. One job and seed runs in all arms on the same machine, in turning order.
 
 ## Measures
 
@@ -31,3 +31,7 @@ Only 1 is a test. The rest is described, with its intervals.
 ## What would count against lists
 
 No difference in 1, or `text` doing as well as `given`. If nearly everything is right in all arms, the jobs are too easy and the answer is "not for work like this", not "never".
+
+## After the pilot, before the main run
+
+Three pilot jobs (6, 12 and 20 parts, one seed, all arms), not used again. Changed because of them: the longest jobs have 20 parts instead of 14, since most parts came out right; the part "take away the write permission" is gone, since it failed almost everywhere and measures `chmod`; 100 turns instead of 60 (`free` ran out) and 1,024 words an answer instead of 512 (one final report was cut off). All of it applies to every arm. The failed parts were read one by one and were Bonsai's own mistakes. The pilot's results: `evidence/lists/pilot.txt`.

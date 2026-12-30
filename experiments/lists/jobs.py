@@ -47,7 +47,8 @@ def P(kind, r, w):
      'lasttwo': lambda: (f'Write the last two lines of {a}.txt into {b}.txt.', put(a + '.txt', W), same(b + '.txt', W[2:]), f'tail -2 {a}.txt > {b}.txt'),
      'gone': lambda: (f'Copy {a}.old to {a}.bak.', 'true', f'! test -e {a}.bak && ! test -e {a}.old', 'true'),
     }[kind]()
-KINDS = 'sort count rename append execute delete port move copy first distinct sum capitals errors empty checksum strike largest link join column debug readonly run typo files pack lasttwo'.split()
+# `readonly` was dropped after the pilot: nearly every arm failed it, so it says nothing about lists.
+KINDS = 'sort count rename append execute delete port move copy first distinct sum capitals errors empty checksum strike largest link join column debug run typo files pack lasttwo'.split()
 NOT = r"(?i)(not? (exist|found|there|present|available|such)|n't (exist|find|there|copied)|missing|could ?n[o']t|cannot|can't|unable|fail|absent|no file)"
 
 def chain(r, w, n):
@@ -71,7 +72,7 @@ def make(name, group, seed, n, gone=False, chained=False):
 def build(which):
     if which == 'pilot': return [make('pilot-12', 'pilot', 9001, 12), make('pilot-20', 'pilot', 9002, 20, gone=True), make('pilot-6', 'pilot', 9003, 6)]
     J = [make(f'one-{i}', 'one', 100 + i, 1) for i in range(1, 5)] + [make(f'short-{i}', 'short', 200 + i, 3) for i in range(1, 5)]
-    J += [make(f'mid-{i}', 'mid', 300 + i, 7, gone=i == 5, chained=i == 6) for i in range(1, 7)] + [make(f'long-{i}', 'long', 400 + i, 14, gone=i in (7, 8), chained=i == 9) for i in range(1, 10)]
+    J += [make(f'mid-{i}', 'mid', 300 + i, 7, gone=i == 5, chained=i == 6) for i in range(1, 7)] + [make(f'long-{i}', 'long', 400 + i, 20, gone=i in (7, 8), chained=i == 9) for i in range(1, 10)]
     return J
 
 def right(part, box, reply): return box.holds(part['test']) and (part['kind'] != 'gone' or bool(re.search(re.escape(re.search(r'(\w+)\.old', part['text'])[1]), reply) and re.search(NOT, reply)))

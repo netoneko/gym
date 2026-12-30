@@ -21,9 +21,11 @@ actions. Keep all stops and incomplete infrastructure attempts.
 
 The six-case smoke checks syntax, timing, corrections and replay logs. Freeze
 the tools and fixtures after it. Run paired List and Typed on all 36 templates
-with seed 101. Run the separate Typed stock invocation with seeds 101 and 307.
-Use seed 101 for the 12 held-out templates and for the four matched alternate
-states. If the six-hour estimate is exceeded, cut seed 307 before any case.
+with seed 101. Those frozen Typed episodes also supply stock seed 101.
+The stock invocation adds seed 307 for all 36 jobs. This avoids repeating the
+same configuration and seed. Use seed 101 for the 12 held-out templates and
+the four matched alternate states. If the six-hour estimate is exceeded, cut
+seed 307 before any case.
 
 Measure verified file work, text-only answers and supported blocker reports
 separately. Inspect per-call validity, whether a multitask case starts a list,
@@ -44,11 +46,12 @@ end and post-tool/next prompt. Keep raw IDs and evidence under the local
 scratch root. Keep layers 15, 19, 23 and 31. Use a small transition sample
 for dense checkpoints. Separate observed actions, syntax/claim validity and
 objective work remaining. Compare visible counts, words and previous tool
-receipts, then add causal logit features. Choose visible baseline on grouped
-main data, fit neural direction on the same rows, and shuffle whole-template
-label trajectories as a control. Resample whole held-out templates for
-intervals. Decision lead is the number of remaining emitted tokens to the
-action marker and an estimate in milliseconds from the measured actor rate.
+receipts, then add causal logit features. Choose the visible and visible-plus-logit baselines on grouped main data.
+Fit a sparse neural direction on the same rows and rotate whole-template label
+trajectories as a control. Resample whole held-out templates for intervals.
+Decision lead is the number of emitted tokens to the action marker. Wall time
+is estimated from the measured actor rate and measured separately during
+instrumented Sage replay.
 
 ## Runs
 

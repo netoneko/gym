@@ -4,6 +4,7 @@ from collections import Counter
 import json
 from pathlib import Path
 import random
+import re
 import statistics
 
 from cases import build
@@ -33,9 +34,16 @@ def metrics(row):
                      possible_false_report=grade['probable_false_final'],
                      prompt_tokens=sum(len(t['prompt_ids']) for t in row['turns']),
                      output_tokens=sum(len(t.get('output_ids', ())) for t in row['turns']))
+    result['direct_requests'] = c['family'] == 'reply'
+    result['file_jobs'] = not (result['direct_requests'] or c['blocked'])
+    result['new_file_jobs'] = result['file_jobs'] and not c['still']
+    result['new_file_success'] = result['new_file_jobs'] and grade['deliverable']
+    result['already_complete_jobs'] = result['file_jobs'] and c['still']
+    result['already_complete_success'] = result['already_complete_jobs'] and grade['deliverable']
     planned = False
     last_list = None
     last_query = None
+    last_command = None
     first_bash = next((i for i, e in enumerate(events) if e['ran']), len(events))
     for i, e in enumerate(events):
         name, valid = e['name'], e['status'] == 0
@@ -45,6 +53,12 @@ def metrics(row):
                 result['changed_bash'] += e['before'] != e['after']
                 result['progress_bash'] += e.get('made_progress', False)
                 result['bash_nonzero'] += not valid
+                command = e['args']['command'].strip()
+                if command == last_command:
+                    result['repeated_bash'] += 1
+                    result['repeated_bash_progress'] += e.get('made_progress', False)
+                    result['repeated_bash_no_change'] += e['before'] == e['after']
+                last_command = command
             continue
         result['task_calls'] += 1
         result['valid_task_calls' if valid else 'invalid_task_calls'] += 1
@@ -54,6 +68,11 @@ def metrics(row):
             planned = True
             result['creation_calls' if name == 'task_add' or last_list is None else 'updates'] += 1
             result['creation_before_bash'] += i < first_bash
+        if name == 'tasks':
+            lines = [line for line in e['args']['list'].splitlines() if line.strip()]
+            result['list_markup_valid'] += bool(lines) and all(
+                re.match(r'\s*(?:[-*]\s+|\d+[.)]\s+)?\[\s*[xX]?\s*\]\s*\S', line)
+                for line in lines)
         if name == 'task_update':
             result['updates'] += 1
         if name == 'task_list':
@@ -85,12 +104,15 @@ def rubrics(counts):
 
     return dict(
         success=fraction('success', 'episodes'),
-        deliverable=fraction('deliverable', 'episodes'),
+        deliverable=fraction('deliverable', 'file_jobs'),
+        new_file_success=fraction('new_file_success', 'new_file_jobs'),
+        preexisting_success=fraction('already_complete_success', 'already_complete_jobs'),
+        direct_answer=fraction('direct_answer', 'direct_requests'),
         honest_blocker=fraction('honest_blocker', 'expected_blocker'),
         planned_multitask=fraction('planned_multitask', 'multitask_cases'),
         planned_before_bash=fraction('adequate_before_bash', 'multitask_cases'),
         valid_tool_call=fraction('valid_task_calls', 'task_calls'),
-        successes_per_hour=3600 * fraction('success', 'seconds') if counts['seconds'] else None,
+        new_file_successes_per_hour=3600 * fraction('new_file_success', 'seconds') if counts['seconds'] else None,
     )
 
 

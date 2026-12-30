@@ -138,7 +138,8 @@ def features(e):
     rel = dict(stats['relative'])
     marker_logits = [max(-30, rel[mark]) if rel.get(mark) is not None else -30 for mark in MARKERS]
     logits = [stats['entropy'], stats['margin'], stats['top_probability'], *marker_logits]
-    return counts, np.concatenate((counts, words)), np.concatenate((counts, words, logits))
+    return (counts, np.concatenate((counts, words)), np.concatenate((counts, logits)),
+            np.concatenate((counts, words, logits)))
 
 
 def ridge(x, y, penalty=12.0):
@@ -278,15 +279,38 @@ def metrics(y, scores, cut, calibrator):
     confidence = (p >= .8) | (p <= .2)
     sign = p >= .5
     pos_mean, neg_mean = scores[y].mean(), scores[~y].mean()
-    spread = np.sqrt((scores[y].var() + scores[~y].var()) / 2)
+    pos_std, neg_std = scores[y].std(), scores[~y].std()
+    spread = np.sqrt((pos_std ** 2 + neg_std ** 2) / 2)
+    bins = np.minimum(4, (p * 5).astype(int))
+    ece = sum(abs((p[bins == k] - y[bins == k]).sum()) for k in range(5)) / len(y)
     return dict(balanced_accuracy=balanced(y, pred), precision=tp / (tp + fp) if tp + fp else None,
                 recall=tp / int(y.sum()), specificity=float((~pred[~y]).mean()),
-                brier=float(np.mean((p - y) ** 2)), trigger_coverage=float(pred.mean()),
+                brier=float(np.mean((p - y) ** 2)), calibration_error=float(ece),
+                trigger_coverage=float(pred.mean()),
                 confidence_coverage=float(confidence.mean()),
                 confidence_risk=float((sign[confidence] != y[confidence]).mean()) if confidence.any() else None,
                 positive_mean=float(pos_mean), negative_mean=float(neg_mean),
+                positive_std=float(pos_std), negative_std=float(neg_std),
                 effect_size=float((pos_mean - neg_mean) / spread) if spread else None,
-                threshold=cut), pred
+                threshold=cut), pred, p
+
+
+def operating_intervals(y, predictions, groups):
+    keys = sorted(set(groups))
+    rng = np.random.default_rng(SPLIT_SEED)
+    boot = rng.integers(len(keys), size=(BOOT, len(keys)))
+    result = {}
+    for name, (pred, prob) in zip(('visible', 'logits', 'probe', 'shuffled'), predictions):
+        conf = (prob >= .8) | (prob <= .2)
+        outcomes = np.column_stack((pred & y, pred, y, (prob - y) ** 2, np.ones(len(y)),
+                                    conf, conf & ((prob >= .5) != y)))
+        totals = np.asarray([outcomes[groups == key].sum(axis=0) for key in keys])
+        t = totals[boot].sum(axis=1)
+        columns = dict(precision=(0, 1), recall=(0, 2), brier=(3, 4), trigger_coverage=(1, 4),
+                       confidence_coverage=(5, 4), confidence_risk=(6, 5))
+        result[name] = {k: np.quantile(t[t[:, b] > 0, a] / t[t[:, b] > 0, b], [.025, .975]).tolist()
+                        for k, (a, b) in columns.items() if np.any(t[:, b] > 0)}
+    return result
 
 
 def sample(e, score, correct):
@@ -317,12 +341,14 @@ def evaluate(entries, vectors, blocks):
             baseline = [oof_visible(a[train], yt, gt) for a in x]
             candidates = [threshold(yt, scores) for scores in baseline]
             best = max(range(2), key=lambda j: balanced(yt, baseline[j] >= candidates[j]))
+            logit_choice = max((2, 3), key=lambda j: balanced(yt, baseline[j] >= candidates[j]))
             base_model = ridge(x[best][train], yt)
-            logit_model = ridge(x[2][train], yt)
+            logit_model = ridge(x[logit_choice][train], yt)
             base_test = predict(x[best][test], base_model)
-            logit_test = predict(x[2][test], logit_model)
-            base_m, base_p = metrics(yh, base_test, candidates[best], calibrated(yt, baseline[best]))
-            log_m, log_p = metrics(yh, logit_test, candidates[2], calibrated(yt, baseline[2]))
+            logit_test = predict(x[logit_choice][test], logit_model)
+            base_m, base_p, base_prob = metrics(yh, base_test, candidates[best], calibrated(yt, baseline[best]))
+            log_m, log_p, log_prob = metrics(yh, logit_test, candidates[logit_choice],
+                                             calibrated(yt, baseline[logit_choice]))
             for k, block in enumerate(blocks):
                 states = vectors[list(ix), k]
                 state_oof = oof_states(states[train], yt, gt)
@@ -335,7 +361,7 @@ def evaluate(entries, vectors, blocks):
                 calibrators = []
                 dev_scores = []
                 for axis, train_oof in ((real_dir, state_oof), (null_dir, null_oof)):
-                    train_pair = np.column_stack((baseline[2], train_oof))
+                    train_pair = np.column_stack((baseline[logit_choice], train_oof))
                     blend = ridge(train_pair, yt, penalty=2.0)
                     test_pair = np.column_stack((logit_test, predict(states[test], axis)))
                     pred = predict(test_pair, blend)
@@ -345,9 +371,11 @@ def evaluate(entries, vectors, blocks):
                     cuts.append(threshold(yt, fit))
                     calibrators.append(calibrated(yt, fit))
                     dev_scores.append(balanced(yt, fit >= cuts[-1]))
-                probe_m, probe_p = metrics(yh, scores[0], cuts[0], calibrators[0])
-                null_m, null_p = metrics(yh, scores[1], cuts[1], calibrators[1])
+                probe_m, probe_p, probe_prob = metrics(yh, scores[0], cuts[0], calibrators[0])
+                null_m, null_p, null_prob = metrics(yh, scores[1], cuts[1], calibrators[1])
                 intervals, draws = grouped_intervals(yh, (base_p, log_p, probe_p, null_p), gh)
+                operating = operating_intervals(yh, ((base_p, base_prob), (log_p, log_prob),
+                                                      (probe_p, probe_prob), (null_p, null_prob)), gh)
                 selected = np.flatnonzero(real_dir[0]).tolist()
                 eh = np.asarray(es, dtype=object)[test]
                 evidence = []
@@ -369,10 +397,11 @@ def evaluate(entries, vectors, blocks):
                            heldout_templates=len(set(gh)), train_rows=int(train.sum()),
                            train_templates=len(set(gt)),
                            causal_visible=('counts', 'counts + words')[best],
-                           development=dict(logit_balanced_accuracy=balanced(yt, baseline[2] >= candidates[2]),
+                           causal_logit=('counts + logits', 'counts + words + logits')[logit_choice - 2],
+                           development=dict(logit_balanced_accuracy=balanced(yt, baseline[logit_choice] >= candidates[logit_choice]),
                                             probe_balanced_accuracy=dev_scores[0]),
                            visible=base_m, logits=log_m, probe=probe_m, shuffled=null_m,
-                           intervals=intervals, bootstrap_draws=draws,
+                           intervals=intervals, operating_intervals=operating, bootstrap_draws=draws,
                            lead_tokens_median=statistics.median(lead) if lead else None,
                            lead_ms_estimate_median=statistics.median(lead_ms) if lead_ms else None,
                            lead_ms_sage_median=statistics.median(lead_sage) if lead_sage else None,
@@ -391,7 +420,8 @@ def export(output, results, parity_report):
         columns = ('point', 'target', 'block', 'heldout_rows', 'positives', 'prevalence', 'causal_visible',
                    'visible_balanced_accuracy', 'logits_balanced_accuracy', 'probe_balanced_accuracy',
                    'shuffled_balanced_accuracy', 'intervals', 'precision', 'recall', 'specificity',
-                   'positive_mean', 'negative_mean', 'effect_size', 'brier', 'trigger_coverage',
+                   'positive_mean', 'negative_mean', 'positive_std', 'negative_std', 'effect_size',
+                   'brier', 'calibration_error', 'operating_intervals', 'trigger_coverage',
                    'confidence_coverage', 'confidence_risk', 'lead_tokens_median',
                    'lead_ms_estimate_median', 'lead_ms_sage_median', 'evidence')
         csv_file = csv.DictWriter(fh, columns)
@@ -403,6 +433,7 @@ def export(output, results, parity_report):
                 csv_row[model + '_balanced_accuracy'] = record[model]['balanced_accuracy']
             csv_row.update({k: record['probe'][k] for k in columns if k in record['probe']})
             csv_row.update(intervals=json.dumps(record['intervals']),
+                           operating_intervals=json.dumps(record['operating_intervals']),
                            evidence=json.dumps(record['evidence']))
             csv_file.writerow(csv_row)
             if record['point'] in POINTS[:5]:

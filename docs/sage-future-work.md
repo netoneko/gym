@@ -332,6 +332,7 @@ rebuilt exactly, and Sage need not remember conversations or survive its own res
 
 - And One, *Bodypop* (2006): "Military Fashion Show", "Enjoy the Unknown". Listened to while the held-out set was sealed.
 - Ashbury Heights, "Derrick Is a Strange Machine". Listened to while Sage v0 was being built.
+- Ashbury Heights, "Crescendo". Listened to while the 9B looked for three Malice Mizer songs.
 
 Not reproduced in Gym either.
 

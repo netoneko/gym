@@ -5,11 +5,13 @@ here=$(cd "$(dirname "$0")" && pwd); root=$1; policy=$3; context=$4; name=$3-$4-
 [ -e "$d/end" ] && exit 0
 case $context in 4096) at=3000 list=2500 ;; 12288) at=9000 list=7500 ;; none) at=0 list=0 ;; *) exit 2 ;; esac
 rm -rf "$d"; mkdir -p "$d/box" "$d/agent"; cp -a "$root/." "$d/box/"
+# the repository names a target Alpine's Rust does not have; meow does not pass the environment on, so cargo itself says it
+printf '#!/bin/sh\nCARGO_BUILD_TARGET=x86_64-alpine-linux-musl exec /usr/bin/cargo.real "$@"\n' > "$d/cargo"; mv "$d/box/usr/bin/cargo" "$d/box/usr/bin/cargo.real"; mv "$d/cargo" "$d/box/usr/bin/cargo"; chmod 755 "$d/box/usr/bin/cargo"
 for f in ../../tbench/meow.py ../../tbench/automaton.py ../../tbench/pyimports.py ../../oofbox/agent/system.txt ../../oofbox/agent/prove.txt policy.py ../dask/bridge.py; do cp "$here/$f" "$d/agent/"; done
 python3 "$here/../dask/bridge.py" out "$d/agent/door" 8080 "${GYM_HOST:-192.168.1.183}" & door=$!
 start=$(date +%s)
 timeout -k 5 $((${LIMIT:-900} + 30)) nice -n 10 bwrap --bind "$d/box" / --bind "$d/agent" /agent --dev /dev --proc /proc --tmpfs /tmp --unshare-all --uid 0 --gid 0 --die-with-parent --chdir /work --clearenv \
-  --setenv PATH /usr/sbin:/usr/bin:/sbin:/bin --setenv HOME /root --setenv CARGO_BUILD_TARGET x86_64-alpine-linux-musl --setenv POLICY "$policy" --setenv LIST_CHARS $list --setenv OPENAI_API_KEY none --setenv OPENAI_HOST http://127.0.0.1:8080 \
+  --setenv PATH /usr/sbin:/usr/bin:/sbin:/bin --setenv HOME /root --setenv POLICY "$policy" --setenv LIST_CHARS $list --setenv OPENAI_API_KEY none --setenv OPENAI_HOST http://127.0.0.1:8080 \
   --setenv OPENAI_BASE_PATH v1/chat/completions --setenv OPENAI_MODEL local --setenv MEOW_SYSTEM /agent/system.txt --setenv MEOW_LOG /agent/turns.jsonl --setenv MEOW_MAX_REQUESTS 80 --setenv MEOW_THINK any:256 --setenv MEOW_TOOL_TIMEOUT 60 \
   --setenv MEOW_TOOL_MAX_CHARS 4000 --setenv MEOW_COMPACT_AT $at --setenv MEOW_SYNTAX_RETRIES 80 \
   sh -c "python3 /agent/bridge.py in /agent/door 8080 & sleep 1; timeout ${LIMIT:-900} python3 -u /agent/policy.py < /agent/prove.txt; echo ended \$?" > "$d/text.txt" 2>&1

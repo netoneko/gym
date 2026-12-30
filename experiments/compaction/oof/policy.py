@@ -35,8 +35,8 @@ def install(API, policy):
             for m in msgs[first + 1:last]:
                 for call in m.get('tool_calls') or []:
                     try:
-                        command = '\n'.join(map(str, json.loads(call['function']['arguments']).values()))
-                    except (ValueError, AttributeError):
+                        command = '\n'.join(str(v) for k, v in json.loads(call['function']['arguments']).items() if k != 'timeout')
+                    except (ValueError, AttributeError, TypeError):
                         command = call['function']['arguments']
                     new = line(command, results.get(call['id'], ''))
                     head = new.split(' -> ')[0]
@@ -55,6 +55,5 @@ if __name__ == '__main__':
     main = 'if __name__ == "__main__":'
     assert source.count(main) == 1
     sys.path.insert(0, HERE)
-    import builtins
-    builtins.install_policy = install
-    exec(compile(source.replace(main, 'install_policy(API, %r)\n%s' % (os.environ['POLICY'], main)), 'meow.py', 'exec'), globals())
+    # its own namespace: meow.py uses names like `line` at the top level
+    exec(compile(source.replace(main, 'install_policy(API, %r)\n%s' % (os.environ['POLICY'], main)), 'meow.py', 'exec'), {'__name__': '__main__', '__file__': os.path.join(HERE, 'meow.py'), 'install_policy': install})

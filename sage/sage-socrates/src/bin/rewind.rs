@@ -1,5 +1,5 @@
 #![forbid(unsafe_code)]
-//! In: `{"id": .., "prompt": [ids], "output": [ids], "at": [0, 12, ..], "seeds": [from, to]}` a line. Out: a line for each try.
+//! In: `{"id": .., "prompt": [ids], "output": [ids], "at": [0, 12, ..], "seeds": [from, to]}` a line, and maybe `"put": [" Also,", ..]`: words of ours to write at that place. Out: a line for each try.
 
 use sage::{Config, Model};
 use sage_socrates::rewind::Rewind;
@@ -44,11 +44,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let (prompt, output) = (ids("prompt")?, ids("output")?);
         let [from, to]: [u64; 2] = serde_json::from_value(row["seeds"].clone())?;
         for at in serde_json::from_value::<Vec<usize>>(row["at"].clone())? {
-            for mut one in rewind.from(&prompt, &output, at, from..to)? {
-                one["id"] = row["id"].clone();
-                println!("{one}");
+            // Without words of ours, or with each of them in turn.
+            for put in row["put"]
+                .as_array()
+                .cloned()
+                .unwrap_or_else(|| vec![Value::Null])
+            {
+                let mut given = output
+                    .get(..at)
+                    .ok_or("the turn is not that long")?
+                    .to_vec();
+                given.extend(model.tokenize(put.as_str().unwrap_or(""), false, false)?);
+                for mut one in rewind.from(&prompt, &given, given.len(), from..to)? {
+                    one["id"] = row["id"].clone();
+                    one["at"] = at.into();
+                    one["put"] = put.clone();
+                    println!("{one}");
+                }
+                io::stdout().flush()?;
             }
-            io::stdout().flush()?;
         }
     }
     Ok(())

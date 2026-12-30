@@ -37,3 +37,13 @@ If at least one of the two open rewinds also turns on a single word (48 tries on
 Arm 3 does as well as arm 2 (then it is more thinking, not the comma); lists are made but jobs are not done better; needless lists rise as much as useful ones; or the reminder does the same for less. Any of these is reported as the result.
 
 Jobs, not tries, are the unit for intervals: 12 jobs can show a large effect only.
+
+## Added at 23:20 the same day: which word?
+
+Kirill's idea: not only ", then", but "also", "now", "therefore", and after that the dictionary: which words turn a thought toward a tool, toward more thinking, toward the end? Later the same on Mistral and LFM3: do small models turn on the same words?
+
+**C. Words, exploratory, old jobs** (`experiments/intent/words.py`): after the last full stop of `multi-2` (a list was lost there) and `order-3` (none was ever there): nothing, 12 words of going on (Also, Now, Therefore, Then, Next, First, But, So, Wait, Hmm, However, Finally), 3 plain ones (Blue, Table, Seven); 16 tries each, seeds not used before. With 32 rows some will look good by luck. What it may do is choose at most two words as further arms of B, which is run on new jobs. Arms 1 to 4 stay.
+
+**D. The dictionary:** the words Bonsai itself finds likely at such a place, each forced, with the same count. Then each word has a place on three axes: tool, more thinking, end.
+
+**E. Other models:** each one with its own prompt format, its own thoughts and its own places; the comparison is of *what a word does* (the order of the words on the three axes), not of vectors. Vectors of two models can only be compared through a map that is fitted on other text, against shuffled pairs and an untrained model. Words with the same effect in two models would also follow from the same training text; that alone is not a Platonic form.

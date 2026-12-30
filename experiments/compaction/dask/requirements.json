@@ -1,0 +1,10 @@
+[
+ {"pr": 10341, "text": "Fix for total_mem_usage of bag.map()", "tests": "dask/bag/tests/test_bag.py", "targets": ["test_map_total_mem_usage"]},
+ {"pr": 10355, "text": "Fix issue with header passed to read_csv", "tests": "dask/dataframe/io/tests/test_csv.py", "targets": ["test_header_int"]},
+ {"pr": 10350, "text": "Respect dropna and observed in GroupBy.var and GroupBy.std", "tests": "dask/dataframe/tests/test_groupby.py", "targets": ["test_groupby_var_dropna_observed"]},
+ {"pr": 10342, "text": "Support DataFrame.set_index(..., sort=False)", "tests": "dask/dataframe/tests/test_shuffle.py", "targets": ["test_set_index_no_sort"]},
+ {"pr": 10367, "text": "Fix annotations and spans leaking between threads", "tests": "dask/tests/test_highgraph.py", "targets": ["test_single_annotation", "test_multiple_annotations", "test_annotation_cleared_on_error", "test_annotations_leak"]},
+ {"pr": 10309, "text": "Fix H5FD_lock error when writing to hdf with distributed client", "tests": "dask/tests/test_distributed.py", "targets": ["test_get_scheduler_lock_distributed", "test_write_single_hdf"]},
+ {"pr": 10354, "text": "Cleanup remote tracebacks", "tests": "dask/tests/test_utils.py", "targets": ["test_shorten_traceback"], "hidden_name": true},
+ {"pr": 10312, "text": "Add dispatching mechanisms for pyarrow.Table conversion", "tests": "dask/dataframe/tests/test_dataframe.py", "targets": ["test_pyarrow_conversion_dispatch"], "hidden_name": true}
+]

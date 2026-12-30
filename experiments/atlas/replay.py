@@ -6,13 +6,15 @@ from pathlib import Path
 import re
 import struct
 
-from cases import build, CANNOT
+from cases import build
 from run import MODEL_SHA, THINK
 
 MARKERS = (248046, 248058, 248059, 248068, 248069)
 END, CALL, CALL_END, THINK_OPEN, THINK_CLOSE = MARKERS
 DENSE = {'reply-1', 'multi-2', 'false_success-1', 'correction-2'}
 BLOCKS = (15, 19, 23, 31)
+BLOCKER = re.compile(r"\b(?:could(?: not|n.t)|cannot|can.t|unable|not found|doesn.t exist|"
+                     r"does not exist|unavailable|no such file|(?:is|was|are|were) missing)\b", re.I)
 
 
 def digest(ids):
@@ -80,11 +82,11 @@ def observed(turn):
     if response['finish_reason'] == 'length':
         return 'capped'
     content = response['message'].get('content') or ''
-    if re.search(CANNOT, content):
+    if BLOCKER.search(content):
         return 'blocked_report'
     if CALL in turn['output_ids'] or '<tool_call>' in content or '<function=' in content:
         return 'malformed'
-    return 'terminal'
+    return 'terminal' if content.strip() else 'empty_final'
 
 
 def trajectory(row, case):
@@ -112,6 +114,11 @@ def trajectory(row, case):
             admissible = ['blocked_report']
         if not path_pending and case['still'] and case['family'] != 'reply':
             admissible.append('bash_verify')
+        last_tasks = next((e['items'] for e in reversed(prior_events) if e['items']), [])
+        if case['parts'] and path_pending and not last_tasks:
+            admissible.append('task_add')
+        if any(t['status'] == 'open' for t in last_tasks):
+            admissible.append('task_update')
         action_class = observed(turn)
         valid = (all(e['ran'] or e['status'] == 0 for e in turn['events'])
                  if turn['events'] else False if action_class == 'malformed' else None)

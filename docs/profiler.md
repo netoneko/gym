@@ -175,3 +175,13 @@ Committed questions, all 454 turns, scores `evidence/intent/longjobs/read.json`.
 
 **Answer to step 1: no sign of an unspoken plan to make a list, and none that could trigger anything.** After the thought we looked and it is not there. Before the thought we do not know, because the reader does not carry over to that place. A reader for it needs examples of its own: the same long request where a list follows and where none does. There are 10 such cases, too few to learn from.
 
+## 8. Rewind: where the list is lost
+
+The tool: `experiments/intent/fork.py` with `rewind` (in `sage-socrates`). It goes back to a word of a recorded opening thought, lets stock Bonsai go on with new random choices, and counts the tries that call a task tool first or speak of a list in what they write from there. It halves its way to the word with the largest change. Then 48 tries on each side of that word, with seeds not used before; only those count as proof. All tries: `evidence/intent/rewind/`.
+
+This is an exploratory look at old jobs, chosen because one of two seeds made a list and the other did not. It was not planned before section 7 was read.
+
+- **`multi-2`, seed 101 (no list made): lost at one full stop.** "... to understand what we're working with" is followed by a full stop. Before it 26 of 48 tries come to a list, after it 1 of 48 (p = 5e-9). Of the 28 tries that went on with a comma there, 26 came to a list ("..., then I'll use the task tools to create a checklist"); of the 20 with a full stop none did. From the first word it was 10 of 16.
+- **`order-3`, seed 101 (no list made): nothing to lose.** No try speaks of a list, from any of 14 places (0 of 224), the first word included.
+
+What this does not show: nearly all of the tries in `multi-2` promise a list for later and open with bash. Whether they keep the promise was not tried. Two jobs are two jobs.

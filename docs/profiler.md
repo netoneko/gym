@@ -129,7 +129,7 @@ These are all 5 missed adds among those runs. **In 4 of 5 the reader said "add" 
 
 ## 6. What follows
 
-**`TASK_NEW` as an automatic trigger is not warranted yet.** When asked, Bonsai adds almost always, so there is little to win: 5 missed adds in 64 runs. And in long work, where it plans in 4 of 27 jobs, nobody asks. Whether these values say anything there is unknown.
+**`TASK_NEW` as an automatic trigger is not warranted yet.** When asked, Bonsai adds almost always, so there is little to win: 5 missed adds in 64 runs. And in long work it plans in 4 of 27 jobs, although the system text there asks for a list when a request has several parts. (This page first said that nobody asks there. That was wrong.) Whether these values say anything there is unknown.
 
 **Proposed, in this order, nothing of it started:**
 
@@ -139,3 +139,17 @@ These are all 5 missed adds among those runs. **In 4 of 5 the reader said "add" 
 4. **The cheap rival:** when the reader says "add" and no add came, Specter asks once. This needs no push at all, and may be all we need.
 
 Open: bad inputs and the rules of `sage-machine` on these paths (5b).
+
+## 7. Long jobs, step 1: listening only
+
+84 recorded jobs of the typed arm, 454 turns. What the reader is asked was committed before the first look (`experiments/intent/longjobs.py`, `a0fd4c9`). [The brief](gymvm-brief.md) sets the order.
+
+### What the thoughts say (Sol, blind)
+
+Sol read all 454 thoughts without knowing what Bonsai did next or what any reader said. Labels, sheet and notes: `evidence/intent/longjobs/`. One reader, no second one; Sol was unsure of 45. **Written down before the reader's results were there.**
+
+- **Bonsai does what its thought says.** In 444 turns the thought names a next step, and in 443 it was the first act.
+- **It sees the parts, but does not think of the list.** Of 63 opening turns with several parts, all 63 thoughts spell the parts out. Only 9 speak of a list. Of those 9, 8 jobs got one; of the 54 others, 2.
+- **Hardly anything is dropped in the open:** 5 of 454 thoughts speak of recording or updating a task and turn away.
+
+So the list is not lost between thought and act. If it is lost, then before or while the thought forms. That is where the reader has to hear something, at the end of the prompt or in the first words.

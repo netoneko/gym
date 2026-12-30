@@ -1,0 +1,2167 @@
+{
+ "places": {
+  "prompt": {
+   "tap": "l_out-14",
+   "plain values": 0.9375,
+   "each": {
+    "add": 0.75,
+    "update": 1.0,
+    "done": 0.875,
+    "list": 1.0,
+    "write": 1.0,
+    "reply": 1.0
+   },
+   "plain text": 0.75,
+   "plain runs": 96,
+   "ticket values": 0.9166666666666666,
+   "ticket text": 0.75,
+   "ticket runs": 48,
+   "blank values": 0.9166666666666666,
+   "blank text": 0.75,
+   "blank runs": 48
+  },
+  "think4": {
+   "tap": "l_out-15",
+   "plain values": 0.9166666666666666,
+   "each": {
+    "add": 0.875,
+    "update": 0.875,
+    "done": 0.875,
+    "list": 1.0,
+    "write": 0.875,
+    "reply": 1.0
+   },
+   "plain text": 0.8125,
+   "plain runs": 96,
+   "ticket values": 0.9166666666666666,
+   "ticket text": 0.8541666666666666,
+   "ticket runs": 48,
+   "blank values": 0.8541666666666666,
+   "blank text": 0.8541666666666666,
+   "blank runs": 48
+  },
+  "think8": {
+   "tap": "final_output-14",
+   "plain values": 0.9583333333333334,
+   "each": {
+    "add": 0.875,
+    "update": 1.0,
+    "done": 1.0,
+    "list": 1.0,
+    "write": 0.875,
+    "reply": 1.0
+   },
+   "plain text": 0.9375,
+   "plain runs": 96,
+   "ticket values": 0.9583333333333334,
+   "ticket text": 0.9375,
+   "ticket runs": 48,
+   "blank values": 0.9583333333333334,
+   "blank text": 0.9791666666666666,
+   "blank runs": 48
+  },
+  "think16": {
+   "tap": "final_output-14",
+   "plain values": 0.9166666666666666,
+   "each": {
+    "add": 0.75,
+    "update": 1.0,
+    "done": 0.875,
+    "list": 1.0,
+    "write": 0.875,
+    "reply": 1.0
+   },
+   "plain text": 0.90625,
+   "plain runs": 96,
+   "ticket values": 0.9375,
+   "ticket text": 0.9375,
+   "ticket runs": 48,
+   "blank values": 0.9583333333333334,
+   "blank text": 0.9375,
+   "blank runs": 48
+  },
+  "closed": {
+   "tap": "attn_gated-15",
+   "plain values": 0.9583333333333334,
+   "each": {
+    "add": 0.875,
+    "update": 1.0,
+    "done": 0.9375,
+    "list": 1.0,
+    "write": 1.0,
+    "reply": 0.9375
+   },
+   "plain text": 0.9791666666666666,
+   "plain runs": 96,
+   "ticket values": 0.9583333333333334,
+   "ticket text": 0.9375,
+   "ticket runs": 48,
+   "blank values": 0.9791666666666666,
+   "blank text": 0.9583333333333334,
+   "blank runs": 48
+  }
+ },
+ "neurons": [
+  {
+   "place": "prompt",
+   "op": "add",
+   "tap": "ffn_swiglu-21",
+   "neuron": 11368,
+   "search_t": -19.224478087139808,
+   "test_t": -5.225061190125281,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-22",
+   "neuron": 12133,
+   "search_t": 26.254812860482815,
+   "test_t": 7.842164738727602,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-21",
+   "neuron": 11211,
+   "search_t": -25.65393024313356,
+   "test_t": -6.960808080966646,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-21",
+   "neuron": 7456,
+   "search_t": 25.3242527328788,
+   "test_t": 7.366001922610496,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-31",
+   "neuron": 8347,
+   "search_t": -24.53592436670495,
+   "test_t": -7.609794804266858,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-19",
+   "neuron": 2247,
+   "search_t": 23.927875032856164,
+   "test_t": 4.411395521989618,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-26",
+   "neuron": 421,
+   "search_t": -23.761190285442538,
+   "test_t": -7.8552116462415205,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-27",
+   "neuron": 4908,
+   "search_t": -23.615631048438576,
+   "test_t": -11.047685930900782,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-22",
+   "neuron": 9508,
+   "search_t": 23.482756402534026,
+   "test_t": 5.024503403802396,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-25",
+   "neuron": 6660,
+   "search_t": 22.94653179918518,
+   "test_t": 8.611585272751682,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-26",
+   "neuron": 7070,
+   "search_t": -22.94437825814066,
+   "test_t": -5.740016229135929,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-26",
+   "neuron": 11380,
+   "search_t": 22.59345284885194,
+   "test_t": 6.382627828484846,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "update",
+   "tap": "ffn_swiglu-28",
+   "neuron": 9373,
+   "search_t": -22.05258650209722,
+   "test_t": -7.798562992800379,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "done",
+   "tap": "ffn_swiglu-21",
+   "neuron": 4407,
+   "search_t": 20.314610720720534,
+   "test_t": 9.483513551531813,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "done",
+   "tap": "ffn_swiglu-23",
+   "neuron": 10275,
+   "search_t": 20.23647735010724,
+   "test_t": 10.601180489894599,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "done",
+   "tap": "ffn_swiglu-21",
+   "neuron": 11368,
+   "search_t": -20.01388561416798,
+   "test_t": -9.144189525636424,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "done",
+   "tap": "ffn_swiglu-21",
+   "neuron": 3817,
+   "search_t": 19.477626092969913,
+   "test_t": 9.077429608792007,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "done",
+   "tap": "ffn_swiglu-20",
+   "neuron": 2717,
+   "search_t": 19.462288302107474,
+   "test_t": 5.011268408864034,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "done",
+   "tap": "ffn_swiglu-27",
+   "neuron": 3418,
+   "search_t": 19.456560125317694,
+   "test_t": 7.964909867900991,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "done",
+   "tap": "ffn_swiglu-21",
+   "neuron": 3821,
+   "search_t": 19.439807278293987,
+   "test_t": 6.374785881556467,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "done",
+   "tap": "ffn_swiglu-23",
+   "neuron": 4887,
+   "search_t": 19.35603368286424,
+   "test_t": 6.895218894463295,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-26",
+   "neuron": 4664,
+   "search_t": 39.94680204666688,
+   "test_t": 11.582148394425573,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-25",
+   "neuron": 12254,
+   "search_t": 28.418681929227617,
+   "test_t": 36.05214178203957,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-23",
+   "neuron": 3639,
+   "search_t": -26.864498972895326,
+   "test_t": -11.685814423385132,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-19",
+   "neuron": 4619,
+   "search_t": 26.57354503410695,
+   "test_t": 22.364843489154897,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-22",
+   "neuron": 5365,
+   "search_t": 25.445095377138816,
+   "test_t": 10.820306439092489,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-19",
+   "neuron": 3944,
+   "search_t": -23.895178025310727,
+   "test_t": -11.90834246116363,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-29",
+   "neuron": 5499,
+   "search_t": 23.769288878732198,
+   "test_t": 9.124900142864272,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-28",
+   "neuron": 1882,
+   "search_t": 23.638062819816124,
+   "test_t": 13.668151431978767,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-30",
+   "neuron": 9688,
+   "search_t": 23.56522926369023,
+   "test_t": 10.47782109214222,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-19",
+   "neuron": 3220,
+   "search_t": -23.2643120525719,
+   "test_t": -5.506807000801447,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-25",
+   "neuron": 6618,
+   "search_t": 23.180646097173103,
+   "test_t": 10.469397176494343,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "list",
+   "tap": "ffn_swiglu-18",
+   "neuron": 4505,
+   "search_t": 23.019447883769924,
+   "test_t": 13.834303699394383,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "write",
+   "tap": "ffn_swiglu-31",
+   "neuron": 10808,
+   "search_t": -22.215121611970673,
+   "test_t": -13.694682540426564,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "write",
+   "tap": "ffn_swiglu-22",
+   "neuron": 5932,
+   "search_t": -19.95653480154528,
+   "test_t": -11.467072275712956,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "write",
+   "tap": "ffn_swiglu-24",
+   "neuron": 5952,
+   "search_t": -19.41614579224763,
+   "test_t": -7.88742517010736,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-21",
+   "neuron": 7794,
+   "search_t": 36.10819225018174,
+   "test_t": 21.72328516991901,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-23",
+   "neuron": 2899,
+   "search_t": -33.10020274154659,
+   "test_t": -12.81468868568728,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-25",
+   "neuron": 5215,
+   "search_t": -30.999954952288604,
+   "test_t": -12.188933627267858,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-19",
+   "neuron": 1717,
+   "search_t": 30.747492799560646,
+   "test_t": 16.290376578211113,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-26",
+   "neuron": 3659,
+   "search_t": 30.508377685645108,
+   "test_t": 22.548855994981604,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-24",
+   "neuron": 1702,
+   "search_t": -29.200810869503098,
+   "test_t": -9.666921500880049,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-27",
+   "neuron": 6730,
+   "search_t": -28.645337502030948,
+   "test_t": -17.76480965730191,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-30",
+   "neuron": 9826,
+   "search_t": 28.580792868113473,
+   "test_t": 20.996045915737042,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-27",
+   "neuron": 3596,
+   "search_t": 28.4375582753903,
+   "test_t": 10.62257330765829,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-23",
+   "neuron": 3077,
+   "search_t": -28.428713438925815,
+   "test_t": -22.514136839337365,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-18",
+   "neuron": 1690,
+   "search_t": 27.677575182185073,
+   "test_t": 7.640384088418607,
+   "families": 8
+  },
+  {
+   "place": "prompt",
+   "op": "reply",
+   "tap": "ffn_swiglu-28",
+   "neuron": 6401,
+   "search_t": -26.74682227518871,
+   "test_t": -20.760305733870553,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-26",
+   "neuron": 7753,
+   "search_t": 21.78547326941374,
+   "test_t": 12.101939548394594,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-21",
+   "neuron": 1942,
+   "search_t": 21.595390368303555,
+   "test_t": 4.743153965946457,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-31",
+   "neuron": 6983,
+   "search_t": 21.46005090746139,
+   "test_t": 12.029600730761652,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-28",
+   "neuron": 482,
+   "search_t": 20.662505804030125,
+   "test_t": 6.5235617450179735,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-31",
+   "neuron": 8916,
+   "search_t": -19.648689741525526,
+   "test_t": -4.20537030558513,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-23",
+   "neuron": 7058,
+   "search_t": 19.34809971614602,
+   "test_t": 3.739239774915363,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-24",
+   "neuron": 7060,
+   "search_t": -19.340624447084952,
+   "test_t": -7.011362776441581,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-20",
+   "neuron": 10860,
+   "search_t": 19.240975406757766,
+   "test_t": 4.581896532951174,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-29",
+   "neuron": 3152,
+   "search_t": -19.162776574878666,
+   "test_t": -4.371483211709948,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-28",
+   "neuron": 9534,
+   "search_t": 19.01639658146123,
+   "test_t": 6.608425057552532,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-29",
+   "neuron": 10814,
+   "search_t": -18.615464457714303,
+   "test_t": -6.612484392364757,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "add",
+   "tap": "ffn_swiglu-25",
+   "neuron": 10791,
+   "search_t": 18.336159894960982,
+   "test_t": 7.8770624126140145,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-26",
+   "neuron": 6386,
+   "search_t": 28.67707875546583,
+   "test_t": 10.401040744397823,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-19",
+   "neuron": 3087,
+   "search_t": -27.59216569662603,
+   "test_t": -7.090165484598218,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-24",
+   "neuron": 6349,
+   "search_t": 27.21859738581496,
+   "test_t": 7.135851536936863,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-24",
+   "neuron": 3658,
+   "search_t": 26.25880734512243,
+   "test_t": 4.901236422918699,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-24",
+   "neuron": 626,
+   "search_t": -26.15460587640837,
+   "test_t": -8.007578287499843,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-21",
+   "neuron": 4735,
+   "search_t": 25.789680699918566,
+   "test_t": 11.324451767589483,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-19",
+   "neuron": 7059,
+   "search_t": 25.42506478747642,
+   "test_t": 6.308411083724557,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-30",
+   "neuron": 3626,
+   "search_t": 24.87158853723363,
+   "test_t": 7.091345762712391,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-21",
+   "neuron": 7455,
+   "search_t": 24.70838851527773,
+   "test_t": 4.164712677816921,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-19",
+   "neuron": 11063,
+   "search_t": -24.69147906048717,
+   "test_t": -11.27564380982812,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-15",
+   "neuron": 8223,
+   "search_t": 24.36877652143185,
+   "test_t": 8.198080932295836,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "update",
+   "tap": "ffn_swiglu-22",
+   "neuron": 4312,
+   "search_t": 24.295468807403967,
+   "test_t": 6.083954668854375,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "done",
+   "tap": "ffn_swiglu-23",
+   "neuron": 11011,
+   "search_t": -23.747038245866296,
+   "test_t": -4.27274696952935,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "done",
+   "tap": "ffn_swiglu-25",
+   "neuron": 1117,
+   "search_t": 19.94329384121019,
+   "test_t": 7.93770296075963,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "done",
+   "tap": "ffn_swiglu-23",
+   "neuron": 7569,
+   "search_t": -18.990151233198954,
+   "test_t": -2.198093663061661,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-20",
+   "neuron": 10590,
+   "search_t": -31.70128853700261,
+   "test_t": -12.182931074241086,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-22",
+   "neuron": 894,
+   "search_t": -30.49492417312944,
+   "test_t": -11.59070548024079,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-20",
+   "neuron": 499,
+   "search_t": 28.33889873800403,
+   "test_t": 11.29811984417457,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-28",
+   "neuron": 4692,
+   "search_t": 27.119094099697264,
+   "test_t": 31.985588178451252,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-27",
+   "neuron": 9577,
+   "search_t": 27.038050560799856,
+   "test_t": 8.999135077089596,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-25",
+   "neuron": 5898,
+   "search_t": 25.51755762201443,
+   "test_t": 13.44551417682351,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-27",
+   "neuron": 9974,
+   "search_t": -25.464722171552154,
+   "test_t": -14.066212377021204,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-21",
+   "neuron": 10191,
+   "search_t": -25.109940479303006,
+   "test_t": -12.457478682061517,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-16",
+   "neuron": 7175,
+   "search_t": 24.92713728513879,
+   "test_t": 9.619244476578615,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-23",
+   "neuron": 527,
+   "search_t": -24.263920886807586,
+   "test_t": -19.414849562539125,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-21",
+   "neuron": 8590,
+   "search_t": 23.885440878245934,
+   "test_t": 13.01225948891994,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "list",
+   "tap": "ffn_swiglu-12",
+   "neuron": 4357,
+   "search_t": 23.403196556592192,
+   "test_t": 7.82249512592991,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-30",
+   "neuron": 9768,
+   "search_t": -41.56269751648939,
+   "test_t": -6.151516461303797,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-19",
+   "neuron": 4122,
+   "search_t": 37.40416443197715,
+   "test_t": 8.517082560613396,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-30",
+   "neuron": 6228,
+   "search_t": 36.62959708097087,
+   "test_t": 4.505271298015675,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-29",
+   "neuron": 11542,
+   "search_t": 35.3760300474115,
+   "test_t": 8.820928740235534,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-25",
+   "neuron": 2633,
+   "search_t": -34.57293262904043,
+   "test_t": -10.830328275738855,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-28",
+   "neuron": 10258,
+   "search_t": -33.694136911432714,
+   "test_t": -7.078782612809825,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-24",
+   "neuron": 778,
+   "search_t": -33.20286658565978,
+   "test_t": -11.402096947739002,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-28",
+   "neuron": 11426,
+   "search_t": 33.014316749446266,
+   "test_t": 8.11657190791212,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-24",
+   "neuron": 1092,
+   "search_t": -32.58632781537044,
+   "test_t": -10.744867475847457,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-21",
+   "neuron": 10858,
+   "search_t": 32.51423697052036,
+   "test_t": 8.842515080810458,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-16",
+   "neuron": 1961,
+   "search_t": 32.47407852789794,
+   "test_t": 9.034305689718975,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "write",
+   "tap": "ffn_swiglu-21",
+   "neuron": 11227,
+   "search_t": -31.503212352944622,
+   "test_t": -6.404905273793029,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-19",
+   "neuron": 6468,
+   "search_t": -46.3256430837428,
+   "test_t": -30.7571911479001,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-21",
+   "neuron": 806,
+   "search_t": 41.653494510393635,
+   "test_t": 22.620534957031676,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-24",
+   "neuron": 6462,
+   "search_t": 40.349222578332494,
+   "test_t": 15.781405407178132,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-17",
+   "neuron": 8689,
+   "search_t": 37.30696964863984,
+   "test_t": 14.096984774084053,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-12",
+   "neuron": 226,
+   "search_t": 35.27916840801292,
+   "test_t": 16.078581585940412,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-28",
+   "neuron": 9538,
+   "search_t": 34.7819300710272,
+   "test_t": 11.399098129746783,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-31",
+   "neuron": 6774,
+   "search_t": 34.0620128317461,
+   "test_t": 15.65415119246751,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-22",
+   "neuron": 10057,
+   "search_t": 33.97933072822602,
+   "test_t": 11.04141818747037,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-31",
+   "neuron": 6498,
+   "search_t": -33.94120344584803,
+   "test_t": -15.611345013465007,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-24",
+   "neuron": 4469,
+   "search_t": -33.922405189539596,
+   "test_t": -19.244946975905684,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-31",
+   "neuron": 7915,
+   "search_t": -33.62689697887719,
+   "test_t": -15.895353620644745,
+   "families": 8
+  },
+  {
+   "place": "think4",
+   "op": "reply",
+   "tap": "ffn_swiglu-22",
+   "neuron": 11135,
+   "search_t": -33.40968406778129,
+   "test_t": -19.506307050890253,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "add",
+   "tap": "ffn_swiglu-24",
+   "neuron": 11819,
+   "search_t": 18.10707224677639,
+   "test_t": 5.144887025854995,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "add",
+   "tap": "ffn_swiglu-24",
+   "neuron": 12269,
+   "search_t": -17.320026658462204,
+   "test_t": -3.0492693148411054,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "add",
+   "tap": "ffn_swiglu-29",
+   "neuron": 9182,
+   "search_t": -16.163558416893547,
+   "test_t": -5.1324821957142985,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "add",
+   "tap": "ffn_swiglu-29",
+   "neuron": 1864,
+   "search_t": 15.565458675613561,
+   "test_t": 4.1411975592784875,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "add",
+   "tap": "ffn_swiglu-14",
+   "neuron": 11975,
+   "search_t": 15.144457568164432,
+   "test_t": 3.168477987850462,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "add",
+   "tap": "ffn_swiglu-30",
+   "neuron": 6407,
+   "search_t": -14.646931585621251,
+   "test_t": -3.0687376658760317,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "add",
+   "tap": "ffn_swiglu-26",
+   "neuron": 10275,
+   "search_t": -14.364382162215598,
+   "test_t": -11.596755112169244,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "add",
+   "tap": "ffn_swiglu-20",
+   "neuron": 1386,
+   "search_t": -14.166801824417194,
+   "test_t": -6.609867894397604,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "add",
+   "tap": "ffn_swiglu-15",
+   "neuron": 11253,
+   "search_t": 13.709114133200448,
+   "test_t": 6.564469118217944,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "add",
+   "tap": "ffn_swiglu-9",
+   "neuron": 2770,
+   "search_t": -13.681966445711023,
+   "test_t": -3.4830213072178453,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "add",
+   "tap": "ffn_swiglu-6",
+   "neuron": 1127,
+   "search_t": 13.430527345370589,
+   "test_t": 1.0607596993134016,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-30",
+   "neuron": 5658,
+   "search_t": -20.29306186029226,
+   "test_t": -4.835628812186832,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-24",
+   "neuron": 1243,
+   "search_t": -16.59204530999773,
+   "test_t": -5.323751760238717,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-18",
+   "neuron": 11148,
+   "search_t": 15.924051001100432,
+   "test_t": 11.788103474941162,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-28",
+   "neuron": 1349,
+   "search_t": -15.672303569133714,
+   "test_t": -6.781890676731868,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-27",
+   "neuron": 10774,
+   "search_t": -15.646947091189352,
+   "test_t": -3.999876264292505,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-16",
+   "neuron": 267,
+   "search_t": -15.366766683950525,
+   "test_t": -3.8791412580757614,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-15",
+   "neuron": 9699,
+   "search_t": -15.269534732492067,
+   "test_t": -4.822148693933115,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-28",
+   "neuron": 3061,
+   "search_t": -15.016600992129144,
+   "test_t": -5.591346979530955,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-27",
+   "neuron": 8633,
+   "search_t": -14.902318772680854,
+   "test_t": -3.5097859274663463,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-13",
+   "neuron": 1800,
+   "search_t": -14.494610617887048,
+   "test_t": -3.0898244115277245,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-19",
+   "neuron": 5674,
+   "search_t": -14.419729692508428,
+   "test_t": -7.9015399155478825,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "update",
+   "tap": "ffn_swiglu-20",
+   "neuron": 10791,
+   "search_t": 14.332974761810844,
+   "test_t": 5.162240515516841,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "done",
+   "tap": "ffn_swiglu-11",
+   "neuron": 1053,
+   "search_t": 15.807308556125635,
+   "test_t": 2.9588184062010767,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "done",
+   "tap": "ffn_swiglu-24",
+   "neuron": 10814,
+   "search_t": 15.688053971585653,
+   "test_t": 2.552103105793743,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "done",
+   "tap": "ffn_swiglu-21",
+   "neuron": 11926,
+   "search_t": -15.336681542175066,
+   "test_t": -4.687372386591191,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "done",
+   "tap": "ffn_swiglu-26",
+   "neuron": 7403,
+   "search_t": 14.898351872006234,
+   "test_t": 3.1440452857470405,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "done",
+   "tap": "ffn_swiglu-21",
+   "neuron": 1002,
+   "search_t": -14.609899014645212,
+   "test_t": -5.682476501071878,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "done",
+   "tap": "ffn_swiglu-18",
+   "neuron": 4288,
+   "search_t": 14.54070199971154,
+   "test_t": 3.5037766715363627,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "done",
+   "tap": "ffn_swiglu-18",
+   "neuron": 7095,
+   "search_t": -13.556413022690961,
+   "test_t": -3.0601428582515378,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "done",
+   "tap": "ffn_swiglu-10",
+   "neuron": 8231,
+   "search_t": -13.371008025585033,
+   "test_t": -2.9458761868448637,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-22",
+   "neuron": 3784,
+   "search_t": -15.610646378579771,
+   "test_t": -3.2450762113601597,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-20",
+   "neuron": 10462,
+   "search_t": -15.359951272299156,
+   "test_t": -4.073046001381757,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-23",
+   "neuron": 5053,
+   "search_t": 14.878841893473192,
+   "test_t": 3.163365734457789,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-28",
+   "neuron": 11861,
+   "search_t": -14.786190997071271,
+   "test_t": -3.8129484606988213,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-28",
+   "neuron": 6847,
+   "search_t": 14.534218527739261,
+   "test_t": 4.701681288917992,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-30",
+   "neuron": 626,
+   "search_t": -14.491161238181888,
+   "test_t": -2.962201437483041,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-19",
+   "neuron": 4863,
+   "search_t": 14.087482139088076,
+   "test_t": 4.3816801924288065,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-31",
+   "neuron": 10233,
+   "search_t": -14.02488307790222,
+   "test_t": -4.5701625225627645,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-24",
+   "neuron": 3700,
+   "search_t": -13.809675161096424,
+   "test_t": -6.811469559611464,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-21",
+   "neuron": 4713,
+   "search_t": -13.756103803828587,
+   "test_t": -6.573302496661362,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-19",
+   "neuron": 10718,
+   "search_t": 13.648770266816298,
+   "test_t": 4.54857939200885,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "list",
+   "tap": "ffn_swiglu-30",
+   "neuron": 9434,
+   "search_t": -13.61917862931599,
+   "test_t": -7.295051890038753,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "write",
+   "tap": "ffn_swiglu-11",
+   "neuron": 11698,
+   "search_t": -16.881456677347,
+   "test_t": -3.0061151824136925,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "write",
+   "tap": "ffn_swiglu-16",
+   "neuron": 3769,
+   "search_t": -15.675500342295972,
+   "test_t": -6.131942935780576,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "write",
+   "tap": "ffn_swiglu-25",
+   "neuron": 10620,
+   "search_t": 14.233314283275085,
+   "test_t": 2.794507832595346,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "write",
+   "tap": "ffn_swiglu-19",
+   "neuron": 3629,
+   "search_t": 13.39710196485349,
+   "test_t": 4.877753756564675,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "write",
+   "tap": "ffn_swiglu-24",
+   "neuron": 7143,
+   "search_t": -13.356318384557515,
+   "test_t": -6.50924525459819,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-24",
+   "neuron": 7781,
+   "search_t": 19.443420327197188,
+   "test_t": 6.289066211603907,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-18",
+   "neuron": 335,
+   "search_t": 17.12691031222324,
+   "test_t": 2.1424892739579033,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-21",
+   "neuron": 2050,
+   "search_t": 16.306166726193037,
+   "test_t": 5.7958583098561745,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-16",
+   "neuron": 3597,
+   "search_t": -15.075618876695406,
+   "test_t": -2.0689240405072007,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-19",
+   "neuron": 2693,
+   "search_t": 14.977845574985848,
+   "test_t": 4.176349116857889,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-18",
+   "neuron": 8337,
+   "search_t": -14.960493451409679,
+   "test_t": -5.652652925087438,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-20",
+   "neuron": 2129,
+   "search_t": 14.924216939904188,
+   "test_t": 4.8059652878192285,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-24",
+   "neuron": 8557,
+   "search_t": 14.523578317289912,
+   "test_t": 3.2417230032711126,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-23",
+   "neuron": 8575,
+   "search_t": 14.509495662967694,
+   "test_t": 2.886319139025607,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-20",
+   "neuron": 10366,
+   "search_t": 14.325743423686756,
+   "test_t": 2.131869378883681,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-11",
+   "neuron": 4615,
+   "search_t": 14.298267481507542,
+   "test_t": 5.517728691741163,
+   "families": 8
+  },
+  {
+   "place": "think8",
+   "op": "reply",
+   "tap": "ffn_swiglu-29",
+   "neuron": 5965,
+   "search_t": 14.25477053402374,
+   "test_t": 1.2943150648626316,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "done",
+   "tap": "ffn_swiglu-10",
+   "neuron": 9342,
+   "search_t": 19.42106335288068,
+   "test_t": 0.5616685287317323,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "done",
+   "tap": "ffn_swiglu-28",
+   "neuron": 8560,
+   "search_t": -16.334670009519474,
+   "test_t": -2.556643806631412,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "done",
+   "tap": "ffn_swiglu-23",
+   "neuron": 5789,
+   "search_t": -14.430734670558122,
+   "test_t": -2.027060743998599,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "done",
+   "tap": "ffn_swiglu-11",
+   "neuron": 5803,
+   "search_t": 14.178531394083826,
+   "test_t": 2.8246879078919966,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "done",
+   "tap": "ffn_swiglu-29",
+   "neuron": 8105,
+   "search_t": -13.633577799297006,
+   "test_t": -2.205836675689735,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "done",
+   "tap": "ffn_swiglu-21",
+   "neuron": 651,
+   "search_t": 12.987470885690218,
+   "test_t": 2.331272820591135,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "done",
+   "tap": "ffn_swiglu-10",
+   "neuron": 10186,
+   "search_t": -12.912051849469133,
+   "test_t": -1.467491313493295,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "done",
+   "tap": "ffn_swiglu-24",
+   "neuron": 5802,
+   "search_t": -12.764543577678099,
+   "test_t": -1.9145350145794997,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "done",
+   "tap": "ffn_swiglu-16",
+   "neuron": 11487,
+   "search_t": -12.719728710844342,
+   "test_t": -0.5725484675998549,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-24",
+   "neuron": 1748,
+   "search_t": -26.905044169205183,
+   "test_t": -4.162938298221014,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-24",
+   "neuron": 5202,
+   "search_t": 23.73391715521033,
+   "test_t": 5.584970568785685,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-28",
+   "neuron": 51,
+   "search_t": -19.23284648335303,
+   "test_t": -7.340305942727209,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-25",
+   "neuron": 11715,
+   "search_t": -18.623367761107055,
+   "test_t": -16.912117846792412,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-20",
+   "neuron": 8303,
+   "search_t": -17.82742566387395,
+   "test_t": -12.738062872837489,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-16",
+   "neuron": 7532,
+   "search_t": 17.731651909662087,
+   "test_t": 3.2343983477969767,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-26",
+   "neuron": 2905,
+   "search_t": 17.29610039950703,
+   "test_t": 4.484026822447202,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-15",
+   "neuron": 9406,
+   "search_t": 17.283140515529087,
+   "test_t": 9.454342704355659,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-23",
+   "neuron": 777,
+   "search_t": 17.246249480541504,
+   "test_t": 4.956826745949408,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-20",
+   "neuron": 9182,
+   "search_t": -17.23937144109976,
+   "test_t": -3.6501608014003146,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-30",
+   "neuron": 4704,
+   "search_t": 16.672675737456302,
+   "test_t": 8.268525871197653,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "list",
+   "tap": "ffn_swiglu-23",
+   "neuron": 11736,
+   "search_t": 16.60127721162981,
+   "test_t": 6.1939943674597515,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "reply",
+   "tap": "ffn_swiglu-31",
+   "neuron": 390,
+   "search_t": -18.35051310844519,
+   "test_t": -6.994618207784762,
+   "families": 8
+  },
+  {
+   "place": "think16",
+   "op": "reply",
+   "tap": "ffn_swiglu-11",
+   "neuron": 5906,
+   "search_t": 13.302472184421497,
+   "test_t": 3.2144869047818103,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "update",
+   "tap": "ffn_swiglu-29",
+   "neuron": 12274,
+   "search_t": 32.64167307923595,
+   "test_t": 7.478474851266102,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "update",
+   "tap": "ffn_swiglu-18",
+   "neuron": 12052,
+   "search_t": 31.94723876626595,
+   "test_t": 6.334722742963527,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "update",
+   "tap": "ffn_swiglu-17",
+   "neuron": 4294,
+   "search_t": 31.761999947439325,
+   "test_t": 11.44144876327443,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "update",
+   "tap": "ffn_swiglu-21",
+   "neuron": 11138,
+   "search_t": 29.818082665063713,
+   "test_t": 7.977487831320562,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "update",
+   "tap": "ffn_swiglu-30",
+   "neuron": 7215,
+   "search_t": 28.839976145740753,
+   "test_t": 5.720935959470188,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-13",
+   "neuron": 5802,
+   "search_t": -40.085156369968615,
+   "test_t": -15.9789862722624,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-18",
+   "neuron": 6343,
+   "search_t": 35.63107134354585,
+   "test_t": 28.335433338911262,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-20",
+   "neuron": 3500,
+   "search_t": 34.92691838115282,
+   "test_t": 15.681520655773951,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-26",
+   "neuron": 10747,
+   "search_t": -33.405693013019146,
+   "test_t": -10.486315179380428,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-29",
+   "neuron": 1005,
+   "search_t": 32.966809372951275,
+   "test_t": 11.271682558068592,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-26",
+   "neuron": 7786,
+   "search_t": -32.802973476055385,
+   "test_t": -11.084933348539703,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-26",
+   "neuron": 7994,
+   "search_t": 32.61803311896969,
+   "test_t": 17.869683979198697,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-20",
+   "neuron": 10650,
+   "search_t": -32.42929541260254,
+   "test_t": -14.840198896610664,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-19",
+   "neuron": 8065,
+   "search_t": 32.27092834768648,
+   "test_t": 18.918434990221222,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-27",
+   "neuron": 66,
+   "search_t": -31.26129228655663,
+   "test_t": -13.367681367124051,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-21",
+   "neuron": 9931,
+   "search_t": -30.993305534763028,
+   "test_t": -7.991701826748788,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "list",
+   "tap": "ffn_swiglu-21",
+   "neuron": 9323,
+   "search_t": -30.91396075382388,
+   "test_t": -11.58397940909148,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "write",
+   "tap": "ffn_swiglu-24",
+   "neuron": 9549,
+   "search_t": 33.922521581376905,
+   "test_t": 10.461313579202853,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "write",
+   "tap": "ffn_swiglu-17",
+   "neuron": 4812,
+   "search_t": -33.84436458355604,
+   "test_t": -9.678964571684148,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "write",
+   "tap": "ffn_swiglu-18",
+   "neuron": 10129,
+   "search_t": -29.60230777274182,
+   "test_t": -13.848224246884856,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "write",
+   "tap": "ffn_swiglu-27",
+   "neuron": 9254,
+   "search_t": 29.553446174712956,
+   "test_t": 19.863684808938274,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "write",
+   "tap": "ffn_swiglu-24",
+   "neuron": 8793,
+   "search_t": 29.54338837352378,
+   "test_t": 8.214268229572554,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "write",
+   "tap": "ffn_swiglu-24",
+   "neuron": 924,
+   "search_t": -28.853488796737846,
+   "test_t": -7.235679461882573,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-18",
+   "neuron": 7860,
+   "search_t": 53.51690843971253,
+   "test_t": 15.251276313860801,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-18",
+   "neuron": 11961,
+   "search_t": -51.7716039399927,
+   "test_t": -25.92014624343243,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-15",
+   "neuron": 11442,
+   "search_t": -51.65217654034386,
+   "test_t": -21.168979527563557,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-19",
+   "neuron": 6372,
+   "search_t": 50.93862597648312,
+   "test_t": 20.312831773420527,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-29",
+   "neuron": 9394,
+   "search_t": -50.18176836137277,
+   "test_t": -18.786799758669414,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-30",
+   "neuron": 8228,
+   "search_t": 49.04441499712754,
+   "test_t": 18.030924935564425,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-28",
+   "neuron": 5738,
+   "search_t": -48.80501895890268,
+   "test_t": -14.275451798815556,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-16",
+   "neuron": 8731,
+   "search_t": -48.489539203369056,
+   "test_t": -16.3112986794459,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-16",
+   "neuron": 2372,
+   "search_t": -48.176311173322986,
+   "test_t": -10.299296215906132,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-28",
+   "neuron": 10509,
+   "search_t": 47.82962727538698,
+   "test_t": 42.857717385275414,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-25",
+   "neuron": 7987,
+   "search_t": 47.42650982372819,
+   "test_t": 16.90825374687918,
+   "families": 8
+  },
+  {
+   "place": "closed",
+   "op": "reply",
+   "tap": "ffn_swiglu-22",
+   "neuron": 2798,
+   "search_t": -46.28717816087919,
+   "test_t": -15.367152569578213,
+   "families": 8
+  }
+ ]
+}

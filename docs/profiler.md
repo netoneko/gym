@@ -153,3 +153,25 @@ Sol read all 454 thoughts without knowing what Bonsai did next or what any reade
 - **Hardly anything is dropped in the open:** 5 of 454 thoughts speak of recording or updating a task and turn away.
 
 So the list is not lost between thought and act. If it is lost, then before or while the thought forms. That is where the reader has to hear something, at the end of the prompt or in the first words.
+
+### What the frozen reader hears
+
+Committed questions, all 454 turns, scores `evidence/intent/longjobs/read.json`. The numbers are AUC: 0.5 is a coin, 1 is perfect.
+
+| | Before the first word | After 4 words | 8 | 16 | After the thought |
+|---|---:|---:|---:|---:|---:|
+| 1. `add`: turns that begin with `task_add` (24) against bash (321) | 0.79 | 0.66 | 0.78 | 0.68 | **0.96** |
+| `reply`: answers against bash | 0.77 | 0.41 | 0.50 | 0.53 | **1.00** |
+| `done`: `task_update` against bash (here a task is finished with it) | 0.80 | 0.76 | 0.63 | 0.63 | **0.92** |
+| `update`: the same turns | 0.40 | 0.46 | 0.57 | 0.48 | 0.33 |
+| 2. `add`, opening turns: several parts (36 templates) against others (12) | 0.39 | 0.75 | 0.62 | 0.36 | 0.81 |
+| 3. `add`, several parts: list made (10) against not (53) | 0.69 | 0.62 | 0.64 | 0.47 | **0.92** |
+| `add` is the first of the six, no list made | 0 of 53 | 6 | 6 | 1 | **0 of 53** |
+
+1. **After the thought the reader works in these jobs too**, with bash and another system text, which it never saw. By the rule fixed beforehand (0.75 there) the rest may be read.
+2. **After the thought there is no hidden "add".** Where no list was made, `add` was never the strongest of the six; where one was made, in 7 of 10. This agrees with Sol's labels: the thought has already gone another way.
+3. **Before the first word this reader cannot answer.** It calls every opening turn with several parts `update`, also the 10 where a list followed. So it is out of its depth there, and its silence is not a finding. Several parts do not raise `add` either (0.39, interval 0.20 to 0.57).
+4. The values after 4 to 16 words jump about. With five places and five questions some reach 0.75 by luck.
+
+**Answer to step 1: no sign of an unspoken plan to make a list, and none that could trigger anything.** After the thought we looked and it is not there. Before the thought we do not know, because the reader does not carry over to that place. A reader for it needs examples of its own: the same long request where a list follows and where none does. There are 10 such cases, too few to learn from.
+

@@ -203,3 +203,22 @@ Asked afterwards, from the grades of the same 84 jobs, 63 of them with several p
 p = 0.07, and this is not cause and effect: the kinds of job differ, and Bonsai chose. The fairer look is the same job with a list under one seed and without under the other. There are four: `order-1` right both times, `independent-1`, `multi-2` and `order-3` wrong both times. **The list changed no outcome.** Two of the six failures with a list ran into the turn limit; the list itself costs turns.
 
 So nothing here says that more lists would mean more finished work. That has to be tested before anything is built to bring lists about: the same new jobs, with a list and without by our choice and not Bonsai's, and with enough turns for both.
+
+## 9. Where this stands, 30 December 2026, late evening
+
+**Known**
+- After the thought, the reader tells what Bonsai is about to do, in the short cases and in the long jobs (`add` against bash 0.96).
+- Bonsai does what its thought says (443 of 444). It names the parts of a long request (63 of 63) and rarely thinks of a list (9 of 63).
+- There is no hidden `add` after the thought where no list was made (0 of 53).
+- In three of four old jobs without a list, one was possible from the first word; chance decided. In one of the four it hung on a single full stop, in the other two on no single word. In the fourth no try spoke of a list (0 of 320).
+- The same turns give the same values on ryzen and on the yoga under Akuma (cosine 0.9999, worst word 0.998), so runs can be shared.
+
+**Not known**
+- Whether anything about a list can be heard before the first word. This reader cannot hear there.
+- Whether Bonsai keeps the promise "then I'll make a checklist".
+- **Whether a list helps.** In the four pairs we have, it changed no outcome. This comes first; without it there is no reason to bring lists about.
+- Whether single words (also, now, therefore, ...) turn a thought. Running.
+
+**Limits:** one model, old jobs, four rewound jobs picked for their difference, one labeller, several looks at the same data after the fact. No steering has been done in the long jobs.
+
+**Running:** the words (section C of the [plan](plan-finish-the-sentence.md)); the reader at every word of all 454 turns, the yoga's half done.

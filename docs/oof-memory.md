@@ -32,9 +32,20 @@ A fault counts when the report names it *and* the log shows it. The same fault i
 
 No memory policy repairs this. A check of each claim against the evidence might: change one thing, predict what comes out, look.
 
+## Graded a second time
+
+GLM (glm-5.3-flash) graded the eight reports from the logs, in a new random order, without names and without the first grades. The same real faults in **6 of 8**.
+
+| Report | First grade | GLM | |
+|---|---|---|---|
+| `list-12288-3` | G | B, G | It describes the unreadable file, but not that the program makes it. A matter of strictness |
+| `forget-12288-1` | A, G | none | G: it shows two crashes without naming the cause, again strictness. **A stands:** GLM saw no output for `echo "abc"`, because the log prepared for it left out lines that had appeared before. The full log has `oof 1` |
+
+With GLM's reading, corrected for A, it is own 4, list 4, only the request 1. **The conclusion stays: the list and the own summary do equally well.** GLM counts 16 false claims, the first grader 13.
+
 ## Weak spots, to attack first
 
-- **The grading was not fully blind.** The grader had seen the length of five reports next to their names before, and the 18th report was graded with its name known. The other seven grades were written down before the names were matched (`grades.json`, `order.json`). A second grader should do it again from the logs.
+- **The grading was not fully blind.** The grader had seen the length of five reports next to their names before, and the 18th report was graded with its name known. The other seven grades were written down before the names were matched (`grades.json`, `order.json`). A second, blind grading is above.
 - Strict grading: a fault named but not shown does not count (A and F in one report, C in another). Report `list-12288-3` describes the crash of fault B, but not that the program itself makes the file unreadable, and got no point for B.
 - Three runs per cell, one program, one model, no fixed seeds.
 - The own summaries grow to about 5,000 tokens, the list is held to 2,500 characters at 3,000 tokens. The policies do not have the same room.

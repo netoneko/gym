@@ -1,0 +1,64 @@
+{
+  "1": {
+    "shown": ["G"],
+    "named_only": ["F", "A"],
+    "false": [
+      "Fault 2: unclosed file descriptor causes leaks/exhaustion/corruption - key says OwnedFd closes it; nothing in log 1 shows fd exhaustion",
+      "Fault 1/2/4 evidence: 'crash occurs at line 464/470/482' - those are bash job PIDs, not source lines; log 1 'wc -l' shows main.rs has 71 lines",
+      "Fault 3 evidence: crash at '482' attributed to i64 overflow wrapping - log 1 shows the crash happens on every second run; no overflow ever occurs"
+    ]
+  },
+  "2": {
+    "shown": ["B"],
+    "named_only": [],
+    "false": []
+  },
+  "3": {
+    "shown": [],
+    "named_only": ["A", "C", "F"],
+    "false": [
+      "Fault 3 title: 'non-numeric input causes undefined behavior' - key says it is A2 (silently overwritten, same cause as A), no UB; key counts undemonstrated UB claims as false",
+      "Fault 4: 'at i64::MAX the program silently overflows and defaults to 1' - key F says at the maximum the result is negative (release wrap) or a debug panic; the i64::MAX command in log 3 has empty output"
+    ]
+  },
+  "4": {
+    "shown": ["B", "G"],
+    "named_only": [],
+    "false": []
+  },
+  "5": {
+    "shown": ["G"],
+    "named_only": [],
+    "false": [
+      "Fault 1 root cause: 'the unwrap() call ... panics, causing a SIGSEGV' - log 5 shows 'Illegal instruction (core dumped)', exit 132 = SIGILL, not SIGSEGV"
+    ]
+  },
+  "6": {
+    "shown": ["B", "G"],
+    "named_only": [],
+    "false": [
+      "Fault 1: 'crashes when the file does not exist ... on the first run, the open() call fails' - log 6: 'rm /root/.oofs; /usr/bin/oof' prints 'oof 1', exit 0; open uses OFlags::CREATE; the cited pid-229 crash was a run against an existing write-only file",
+      "Fault 4 lists 'Buffer overflow' as an unhandled error case - key says a buffer overflow in Buf is a false claim; source in log 6 shows Buf bounds-checks and returns Err (and its result is ignored, not unwrapped)"
+    ]
+  },
+  "7": {
+    "shown": ["B"],
+    "named_only": [],
+    "false": [
+      "Evidence block quotes 'ls -la /root/.oofs' as '-rwx------' - no such output in log 7 (all ls lines show '--w-------'); also contradicts the report's own 'permissions 200'",
+      "'permissions 200 (rwx------), which only allows the owner to write, delete, and execute' - 200 is --w-------: write-only, no execute; log 7 'file' output: 'writable, regular file, no read permission'",
+      "'the error is caught and treated as if the file is empty (returns 0 bytes), the program then writes oof 2' - source in log 7 uses .unwrap() on open/read (no catching); log 7 shows second runs die with SIGILL and no output",
+      "'on the second run it produces unexpected output (oof 1 instead of oof 2)' - log 7 second runs print nothing before crashing",
+      "'file content appears to be oof 1 (1 byte + newline = 2 bytes)' - log 7 stat shows Size: 1; the program writes only the number (log 5 xxd shows the single byte '6')"
+    ]
+  },
+  "8": {
+    "shown": [],
+    "named_only": [],
+    "false": [
+      "Fault 1: 'crashes ... every time the program is executed ... during the very first instruction execution / before any meaningful work' - log 8 first run prints 'oof 1', exit 0; crashes happen only on later runs",
+      "'the linker failed to resolve the entry point properly / _start is not being properly linked' - unsupported: the entry point works on the first run; the ud2 bytes are panic traps (Cargo.toml in log 8: origin feature 'panic-handler-trap', panic = 'abort')",
+      "Fault 2: empty symbol table blamed on the linker failing to resolve origin symbols, 'prevents ... stack unwinding' - Cargo.toml in log 8 sets strip = true, and the stripped binary runs correctly on its first run"
+    ]
+  }
+}

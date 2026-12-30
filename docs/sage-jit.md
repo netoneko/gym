@@ -18,7 +18,7 @@
 └────────────────────────────────────────────────────────────────────┘
                │ 
                v
-┌─ DRIVER                   [ ] MISSING, the layer to build next ────┐
+┌─ SPECTER                  [ ] MISSING, the layer to build next ────┐
 │ runs the loop below and connects all the parts                     │
 │                                                                    │
 │   1 SAVE     keep the model's state           [x] in Sage          │
@@ -56,7 +56,7 @@
 [x] built   [~] partly   [ ] missing
 ```
 
-State of 30 December 2026, evening. The driver is what turns the parts into a runtime: Sage as it is generates greedily from token ids and has no server, no chat template, no sampling and no reader for tool calls.
+State of 30 December 2026, evening. **Specter** is what turns the parts into a runtime. The name is for Spectre, the speculation that leaves traces, and for Max Stirner's spooks: ideas that ask to be obeyed without being real. What the model writes is one until it is committed. Sage as it is generates greedily from token ids and has no server, no chat template, no sampling and no reader for tool calls.
 
 ## Rules of the design
 

@@ -74,7 +74,54 @@ impl Checkpoint<'_> {
     }
 }
 
+/// Stop before a word whose reading brings a place to this.
+#[derive(Clone, Debug)]
+pub struct Stop {
+    pub place: Place,
+    pub test: Test,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Test {
+    /// Any of the values is above, or below.
+    Above(f32),
+    Below(f32),
+    /// The length of the values as one vector.
+    SizeAbove(f32),
+    SizeBelow(f32),
+}
+
+/// Which stop it was, and the value: the farthest one with its index, or the length.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Hit {
+    pub stop: usize,
+    pub index: Option<usize>,
+    pub value: f32,
+}
+
+impl Test {
+    /// Where the values first meet it, and how far they go.
+    fn hit(self, row: &[f32]) -> Option<(Option<usize>, f32)> {
+        let size = || row.iter().map(|v| v * v).sum::<f32>().sqrt();
+        let far = |sign: f32| {
+            row.iter()
+                .copied()
+                .enumerate()
+                .max_by(|a, b| (sign * a.1).total_cmp(&(sign * b.1)))
+        };
+        match self {
+            Self::Above(t) => far(1.).filter(|v| v.1 > t).map(|(i, v)| (Some(i), v)),
+            Self::Below(t) => far(-1.).filter(|v| v.1 < t).map(|(i, v)| (Some(i), v)),
+            Self::SizeAbove(t) => Some((None, size())).filter(|v| v.1 > t),
+            Self::SizeBelow(t) => Some((None, size())).filter(|v| v.1 < t),
+        }
+    }
+}
+
 pub struct Branch<'m> {
+    stops: Vec<Stop>,
+    /// The word a stop was already reported for, so that going on gets past it.
+    passed: Option<usize>,
     at: Checkpoint<'m>,
     planned: Vec<Planned>,
     /// Words read, the first being the one before the checkpoint.
@@ -143,7 +190,7 @@ impl<'m> Port<'m> {
                     .as_ref()
                     .err()?;
                 let n: usize = why
-                    .strip_prefix("shape ")?
+                    .strip_prefix("not one row a word, but shape ")?
                     .split(',')
                     .nth(1)?
                     .parse()
@@ -178,6 +225,8 @@ impl<'m> Port<'m> {
                 save: at.save.clone(),
                 next: at.next,
             },
+            stops: Vec::new(),
+            passed: None,
             planned: Vec::new(),
             read: 0,
             words: Vec::new(),
@@ -193,43 +242,30 @@ impl<'m> Port<'m> {
         b: &mut Branch<'m>,
         limit: usize,
         mut choose: impl FnMut(&Session<'m>, &[Token]) -> std::result::Result<(Token, bool), E>,
-    ) -> std::result::Result<(), E> {
+    ) -> std::result::Result<Option<Hit>, E> {
         let sage = |e: Error| E::from(Refused::Sage(e));
-        let mut taps: Vec<String> = b.planned.iter().map(|p| p.place.tensor.clone()).collect();
+        let mut taps: Vec<String> = b
+            .planned
+            .iter()
+            .map(|p| p.place.tensor.clone())
+            .chain(b.stops.iter().map(|s| s.place.tensor.clone()))
+            .collect();
         taps.sort_unstable();
         taps.dedup();
         self.session.restore(&b.at.save).map_err(sage)?;
         self.session.set_taps(&taps).map_err(sage)?;
         let (mut read, mut next) = (b.read, b.at.next);
         let (mut words, mut made) = (b.words.clone(), b.made.clone());
+        let mut hit = None;
         for _ in 0..limit {
-            let due: Vec<(usize, Edit)> = b
-                .planned
-                .iter()
-                .enumerate()
-                .filter(|(_, p)| (p.from..p.until).contains(&read))
-                .filter_map(|(i, p)| {
-                    let tap = taps.binary_search(&p.place.tensor).ok()?;
-                    Some((
-                        i,
-                        Edit {
-                            tap,
-                            start: p.place.start,
-                            change: p.change.clone(),
-                        },
-                    ))
-                })
-                .collect();
-            if due.is_empty() {
-                self.session.advance(&[next]).map_err(sage)?;
+            made.extend(self.step(b, &taps, read, next).map_err(E::from)?);
+            hit = if b.passed == Some(read) {
+                None
             } else {
-                let edits: Vec<Edit> = due.iter().map(|(_, e)| e.clone()).collect();
-                let before = self.session.advance_edited(next, &edits).map_err(sage)?;
-                made.extend(due.iter().zip(before).map(|((planned, _), before)| Made {
-                    planned: *planned,
-                    word: read,
-                    before,
-                }));
+                self.hit(b, &taps).map_err(E::from)?
+            };
+            if hit.is_some() {
+                break;
             }
             read += 1;
             if b.first.is_empty() {
@@ -242,12 +278,88 @@ impl<'m> Port<'m> {
                 break;
             }
         }
+        if hit.is_some() {
+            // Back to before that word: the same words are read again, with the same changes.
+            self.session.restore(&b.at.save).map_err(sage)?;
+            self.session.set_taps(&taps).map_err(sage)?;
+            let old = b.words.len();
+            let mut again = b.at.next;
+            for (i, word) in words[old..].iter().enumerate() {
+                self.step(b, &taps, b.read + i, again).map_err(E::from)?;
+                again = *word;
+            }
+            made.retain(|m| m.word < read);
+            b.passed = Some(read);
+        }
         b.at = Checkpoint {
             save: self.session.snapshot().map_err(sage)?,
             next,
         };
         (b.read, b.words, b.made) = (read, words, made);
-        Ok(())
+        Ok(hit)
+    }
+
+    /// Reads one word with the changes that are due.
+    fn step(
+        &mut self,
+        b: &Branch<'m>,
+        taps: &[String],
+        read: usize,
+        next: Token,
+    ) -> Result<Vec<Made>> {
+        let due: Vec<(usize, Edit)> = b
+            .planned
+            .iter()
+            .enumerate()
+            .filter(|(_, p)| (p.from..p.until).contains(&read))
+            .filter_map(|(i, p)| {
+                let tap = taps.binary_search(&p.place.tensor).ok()?;
+                Some((
+                    i,
+                    Edit {
+                        tap,
+                        start: p.place.start,
+                        change: p.change.clone(),
+                    },
+                ))
+            })
+            .collect();
+        if due.is_empty() && b.stops.is_empty() {
+            self.session.advance(&[next])?;
+        } else if due.is_empty() {
+            self.session.advance_captured(&[&[next]])?;
+        } else {
+            let edits: Vec<Edit> = due.iter().map(|(_, e)| e.clone()).collect();
+            let before = self.session.advance_edited(next, &edits)?;
+            return Ok(due
+                .iter()
+                .zip(before)
+                .map(|((planned, _), before)| Made {
+                    planned: *planned,
+                    word: read,
+                    before,
+                })
+                .collect());
+        }
+        Ok(Vec::new())
+    }
+
+    /// The first stop that the word just read meets. Values changed for this word count as changed: a stop sees what the model goes on with.
+    fn hit(&self, b: &Branch<'m>, taps: &[String]) -> Result<Option<Hit>> {
+        for (stop, s) in b.stops.iter().enumerate() {
+            let Ok(tap) = taps.binary_search(&s.place.tensor) else {
+                continue;
+            };
+            let row = &self.session.tap(tap)?[s.place.start..s.place.start + s.place.len];
+            if let Some((index, value)) = s.test.hit(row) {
+                return Ok(Some(Hit {
+                    stop,
+                    index: index.map(|i| s.place.start + i),
+                    value,
+                }));
+            }
+        }
+        Ok(None)
     }
 }
 
@@ -275,6 +387,11 @@ impl<'m> Branch<'m> {
         Ok(())
     }
 
+    /// Replaces the stops.
+    pub fn stop_at(&mut self, stops: Vec<Stop>) {
+        self.stops = stops;
+    }
+
     pub fn planned(&self) -> &[Planned] {
         &self.planned
     }
@@ -298,7 +415,7 @@ fn parts(graph: &str, words: usize) -> HashMap<String, std::result::Result<usize
             ))
         // The last layer is cut to the rows whose odds are asked for.
         } else if n.len() != 4 || n[2] != 1 || n[3] != 1 || (n[1] != words && n[1] != 1) {
-            Err(format!("shape {shape}"))
+            Err(format!("not one row a word, but shape {shape}"))
         } else {
             Ok(n[0])
         };

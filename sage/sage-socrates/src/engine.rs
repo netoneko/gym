@@ -1,5 +1,5 @@
 use crate::{
-    command::{Command, Place, Point, Selector, HELP, MOST},
+    command::{Break, Command, Place, Point, Selector, HELP, MOST},
     listing,
     store::{self, Store},
 };
@@ -47,6 +47,8 @@ struct Branch<'m> {
     model: debug::Branch<'m>,
     names: Vec<String>,
     ended: Option<&'static str>,
+    /// The breakpoint it stands at.
+    paused: Option<Value>,
     rules: Rules,
     seconds: f64,
 }
@@ -80,6 +82,7 @@ pub struct Socrates<'m> {
     branch: Option<Branch<'m>>,
     /// The branch without changes, and the limit it was run with.
     stock: Option<(usize, Branch<'m>)>,
+    breaks: Vec<Break>,
     seed: Option<u64>,
 }
 
@@ -128,12 +131,18 @@ impl<'m> Socrates<'m> {
             changes: Vec::new(),
             branch: None,
             stock: None,
+            breaks: Vec::new(),
             seed: None,
         })
     }
 
     pub fn ask(&mut self, command: &Command) -> Result<Value> {
         match command {
+            Command::Runs(text) => {
+                let runs = self.runs(text)?;
+                let shown: Vec<_> = runs.iter().take(40).collect();
+                Ok(json!({"runs": runs.len(), "names": shown}))
+            }
             Command::Load { trace, turn } => {
                 let trace = self.open(trace, *turn)?;
                 let checked = self.model_sha.is_some() && self.manifest()?.is_some();
@@ -194,12 +203,35 @@ impl<'m> Socrates<'m> {
                 self.stock = None;
                 Ok(json!({"seed": seed.map_or_else(|| json!("greedy"), |s| json!(s))}))
             }
+            Command::Break(None) => Ok(
+                json!({"breakpoints": self.breaks.iter().map(ToString::to_string).collect::<Vec<_>>()}),
+            ),
+            Command::Break(Some(b)) => {
+                if let Break::Value(at, _) = b {
+                    self.place(at)?;
+                }
+                self.breaks.push(b.clone());
+                Ok(json!({"breakpoint": self.breaks.len(), "stops_at": b.to_string()}))
+            }
+            Command::Unbreak(n) => {
+                match n {
+                    None => self.breaks.clear(),
+                    Some(n) if (1..=self.breaks.len()).contains(n) => {
+                        drop(self.breaks.remove(n - 1))
+                    }
+                    Some(n) => return Err(format!("there is no breakpoint {n}").into()),
+                }
+                Ok(
+                    json!({"breakpoints": self.breaks.iter().map(ToString::to_string).collect::<Vec<_>>()}),
+                )
+            }
             Command::Run(n) => {
                 let mut b = match self.branch.take() {
                     Some(b) if b.ended.is_none() => b,
                     _ => self.fresh(&self.changes)?,
                 };
-                self.go(&mut b, *n)?;
+                let breaks = self.breaks.clone();
+                self.go(&mut b, *n, &breaks)?;
                 let told = self.told(&b);
                 self.branch = Some(b);
                 told
@@ -250,6 +282,26 @@ impl<'m> Socrates<'m> {
         Ok(m["model_sha256"].as_str().map(str::to_owned))
     }
 
+    /// Names of the runs that may be opened.
+    fn runs(&self, text: &str) -> Result<Vec<String>> {
+        let mut out = Vec::new();
+        for entry in fs::read_dir(&self.traces)? {
+            let file = entry?.file_name().to_string_lossy().into_owned();
+            let Some(name) = file
+                .strip_suffix(".json")
+                .filter(|n| *n != "manifest" && n.contains(text))
+            else {
+                continue;
+            };
+            let run: Value = serde_json::from_str(&fs::read_to_string(self.traces.join(&file))?)?;
+            if run["split"] != "test" {
+                out.push(name.to_owned());
+            }
+        }
+        out.sort();
+        Ok(out)
+    }
+
     fn open(&self, name: &str, turn: usize) -> Result<Trace> {
         if name.contains("..") || name.starts_with('/') {
             return Err("a trace is named inside the trace folder".into());
@@ -259,9 +311,16 @@ impl<'m> Socrates<'m> {
                 return Err("these runs were recorded with another model".into());
             }
         }
-        let run: Value = serde_json::from_str(&fs::read_to_string(
-            self.traces.join(format!("{name}.json")),
-        )?)?;
+        let text =
+            fs::read_to_string(self.traces.join(format!("{name}.json"))).map_err(|e| {
+                match e.kind() {
+                    std::io::ErrorKind::NotFound => {
+                        format!("no recorded run is called {name}; `runs` lists them")
+                    }
+                    _ => format!("{name}: {e}"),
+                }
+            })?;
+        let run: Value = serde_json::from_str(&text)?;
         // Looking at one would spoil the last test.
         if run["split"] == "test" {
             return Err("this run belongs to the test and stays closed".into());
@@ -390,6 +449,7 @@ impl<'m> Socrates<'m> {
             model: self.port.branch(&here.point),
             names: Vec::new(),
             ended: None,
+            paused: None,
             rules: Rules {
                 seed: self.seed,
                 random: self.seed.unwrap_or(0),
@@ -406,12 +466,25 @@ impl<'m> Socrates<'m> {
     }
 
     /// Goes on for up to `n` words, or to the end of an action or an answer.
-    fn go(&mut self, b: &mut Branch<'m>, n: usize) -> Result<()> {
+    fn go(&mut self, b: &mut Branch<'m>, n: usize, breaks: &[Break]) -> Result<()> {
         let start = Instant::now();
         let offset = self.here()?.offset;
-        let (model, close, close_all) = (self.port.model(), self.close, &self.close_all);
-        let (mut rules, mut ended) = (b.rules.clone(), None);
-        self.port.go(&mut b.model, n, |session, words| {
+        // The place in the list, for the stops that Sage watches.
+        let (mut numbers, mut stops) = (Vec::new(), Vec::new());
+        for (i, one) in breaks.iter().enumerate() {
+            if let Break::Value(at, test) = one {
+                stops.push(debug::Stop {
+                    place: self.place(at)?,
+                    test: *test,
+                });
+                numbers.push(i);
+            }
+        }
+        b.model.stop_at(stops);
+        let (model, close, call, close_all) =
+            (self.port.model(), self.close, self.call, &self.close_all);
+        let (mut rules, mut ended, mut paused) = (b.rules.clone(), None, None);
+        let hit = self.port.go(&mut b.model, n, |session, words| {
             let word = rules.choose(session, close_all)?;
             rules.thinking &= word != close;
             rules.thought += usize::from(rules.thinking);
@@ -431,10 +504,71 @@ impl<'m> Socrates<'m> {
             } else {
                 None
             };
-            Ok::<_, Error>((word, ended.is_some()))
+            if ended.is_none() {
+                for (i, one) in breaks.iter().enumerate() {
+                    let value = match one {
+                        Break::Close if word == close => Value::Null,
+                        Break::Call if word == call => Value::Null,
+                        Break::Text(text) => {
+                            // Only when this word completes it, so that going on gets past it.
+                            let mut all = words.to_vec();
+                            let before =
+                                String::from_utf8_lossy(&model.detokenize(&all, false, true)?)
+                                    .matches(text.as_str())
+                                    .count();
+                            all.push(word);
+                            if String::from_utf8_lossy(&model.detokenize(&all, false, true)?)
+                                .matches(text.as_str())
+                                .count()
+                                == before
+                            {
+                                continue;
+                            }
+                            Value::Null
+                        }
+                        Break::Odds(limit) => {
+                            let odds = softmax(session.logits()?);
+                            let mut order: Vec<usize> = (0..odds.len()).collect();
+                            order.select_nth_unstable_by(4, |&a, &b| odds[b].total_cmp(&odds[a]));
+                            order.truncate(5);
+                            order.sort_unstable_by(|&a, &b| odds[b].total_cmp(&odds[a]));
+                            if odds[order[0]] >= f64::from(*limit) {
+                                continue;
+                            }
+                            let mut best = Vec::new();
+                            for i in order {
+                                best.push(json!([
+                                    String::from_utf8_lossy(&model.detokenize(
+                                        &[Token::try_from(i)?],
+                                        false,
+                                        true
+                                    )?),
+                                    odds[i]
+                                ]));
+                            }
+                            json!({"best": best})
+                        }
+                        _ => continue,
+                    };
+                    paused = Some(
+                        json!({"breakpoint": i + 1, "stops_at": one.to_string(), "value": value}),
+                    );
+                    break;
+                }
+            }
+            Ok::<_, Error>((word, ended.is_some() || paused.is_some()))
         })?;
         b.rules = rules;
         b.ended = ended;
+        b.paused = match hit {
+            Some(h) => {
+                let n = numbers[h.stop];
+                Some(
+                    json!({"breakpoint": n + 1, "stops_at": breaks[n].to_string(), "value": {"index": h.index, "is": h.value}, "before": self.text(&[b.model.at().next()])?}),
+                )
+            }
+            None => paused,
+        };
         b.seconds += start.elapsed().as_secs_f64();
         Ok(())
     }
@@ -474,7 +608,7 @@ impl<'m> Socrates<'m> {
         };
         Ok(
             json!({"action": action, "calls": calls, "text": reply.text, "written": self.text(&b.model.words)?, "words": b.model.words, "read": b.model.read,
-            "applied": b.applied(), "state": store.show(), "stopped": b.ended.unwrap_or("limit"), "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds}),
+            "applied": b.applied(), "state": store.show(), "stopped": b.ended.unwrap_or(if b.paused.is_some() { "breakpoint" } else { "limit" }), "paused": b.paused, "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds}),
         )
     }
 
@@ -487,7 +621,7 @@ impl<'m> Socrates<'m> {
         let limit = if ended { MOST } else { length };
         if self.stock.as_ref().is_none_or(|(l, _)| *l != limit) {
             let mut b = self.fresh(&[])?;
-            self.go(&mut b, limit)?;
+            self.go(&mut b, limit, &[])?;
             self.stock = Some((limit, b));
         }
         let (Some(b), Some((_, s))) = (&self.branch, &self.stock) else {

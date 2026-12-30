@@ -1,7 +1,10 @@
 //! What Socrates can be told. A program can build these itself; the prompt reads them from text.
 
+use sage::debug::Test;
 #[derive(Clone, Debug, PartialEq)]
 pub enum Command {
+    /// The recorded runs whose name has this in it.
+    Runs(String),
     Load {
         trace: String,
         turn: usize,
@@ -28,6 +31,10 @@ pub enum Command {
     },
     /// None is greedy.
     Seed(Option<u64>),
+    /// None lists them.
+    Break(Option<Break>),
+    /// One by its number, or all.
+    Unbreak(Option<usize>),
     Run(usize),
     Reset,
     Compare,
@@ -57,6 +64,35 @@ pub enum Place {
     Range(usize, usize),
     Head(usize),
     All,
+}
+
+/// Where a run stops by itself.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Break {
+    /// After the word that ends the thought, or begins a call.
+    Close,
+    Call,
+    /// As soon as this is in what the branch wrote.
+    Text(String),
+    /// Before a word whose best choice has less than this chance.
+    Odds(f32),
+    /// Before a word whose reading brings a place to this.
+    Value(Selector, Test),
+}
+
+impl std::fmt::Display for Break {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Close => f.write_str("thinking_close"),
+            Self::Call => f.write_str("tool_marker"),
+            Self::Text(t) => write!(f, "text {t}"),
+            Self::Odds(p) => write!(f, "odds < {p}"),
+            Self::Value(at, Test::Above(v)) => write!(f, "{at} > {v}"),
+            Self::Value(at, Test::Below(v)) => write!(f, "{at} < {v}"),
+            Self::Value(at, Test::SizeAbove(v)) => write!(f, "{at} size > {v}"),
+            Self::Value(at, Test::SizeBelow(v)) => write!(f, "{at} size < {v}"),
+        }
+    }
 }
 
 impl std::fmt::Display for Selector {
@@ -116,6 +152,7 @@ impl Selector {
 }
 
 pub const HELP: &str = "\
+runs [TEXT]                    the recorded runs, or those with TEXT in the name
 load TRACE [TURN]              open a recorded run; TURN counts from 0
 seek POINT                     prompt_end, thinking_close, tool_marker, action_start, end, or a number of words
 verify                         does this model give the recorded words the recorded odds?
@@ -124,6 +161,12 @@ set SELECTOR VALUE [for N]     change it when the next word is read; `for N`: th
 scale SELECTOR FACTOR [for N]
 patch SELECTOR TRACE[:TURN] POINT [for N]    take the values from another run
 seed N | seed greedy           how to choose words; greedy at the start
+break                          the breakpoints; `unbreak N` or `unbreak all` removes them
+break SELECTOR > VALUE         stop before a word that brings any of these values above it; also <
+break SELECTOR size > VALUE    the same for their length together: a whole layer; also <
+break odds < 0.6               stop where the best next word has less chance than this
+break text TEXT                stop as soon as this is written
+break thinking_close           or tool_marker
 run [N]                        go on to the first complete action, or N words; again to continue
 reset                          drop all changes, back to the point
 compare                        this branch against the same one without changes
@@ -156,6 +199,38 @@ impl Command {
                 .ok_or_else(|| format!("{s} is no finite number"))
         };
         Ok(match (name, &words[1..]) {
+            ("runs", []) => Self::Runs(String::new()),
+            ("runs", [t]) => Self::Runs((*t).into()),
+            ("break", []) => Self::Break(None),
+            ("break", ["thinking_close"]) => Self::Break(Some(Break::Close)),
+            ("break", ["tool_marker"]) => Self::Break(Some(Break::Call)),
+            ("break", ["text", _, ..]) => {
+                let text = line
+                    .trim_start()
+                    .strip_prefix("break")
+                    .unwrap_or_default()
+                    .trim_start();
+                Self::Break(Some(Break::Text(
+                    text.strip_prefix("text").unwrap_or_default().trim().into(),
+                )))
+            }
+            ("break", ["odds", "<", p]) => match float(p)? {
+                p if p > 0. && p <= 1. => Self::Break(Some(Break::Odds(p))),
+                _ => return Err("odds are between 0 and 1".into()),
+            },
+            ("break", [s, how @ .., v]) => {
+                let (at, v) = (Selector::read(s)?, float(v)?);
+                let test = match how {
+                    [">"] => Test::Above(v),
+                    ["<"] => Test::Below(v),
+                    ["size", ">"] => Test::SizeAbove(v),
+                    ["size", "<"] => Test::SizeBelow(v),
+                    _ => return Err("break SELECTOR [size] > VALUE, or <".into()),
+                };
+                Self::Break(Some(Break::Value(at, test)))
+            }
+            ("unbreak", ["all"]) => Self::Unbreak(None),
+            ("unbreak", [n]) => Self::Unbreak(Some(number(n)?)),
             ("load", [t]) => Self::Load {
                 trace: (*t).into(),
                 turn: 0,
@@ -266,6 +341,11 @@ mod tests {
             "set layer1.l-out[3] 0",
             "load",
             "seed x",
+            "break odds < 7",
+            "break layer1.l_out[3] = 2",
+            "break layer1.l_out[3] > much",
+            "break text",
+            "unbreak",
             "inspect layerx.l_out[0]",
         ] {
             assert!(Command::read(line).is_err(), "{line}");

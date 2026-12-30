@@ -2,6 +2,7 @@
 
 30 December 2026. Brief: [socrates-brief](socrates-brief.md). He is to Sage what jdb was to the JVM: he opens one recorded decision, looks inside, changes a value, lets the model go on, and compares.
 
+    socrates> runs bakery
     socrates> load bakery-add-plain-1
     socrates> seek thinking_close
     socrates> set layer23.l_out[*] 0
@@ -30,6 +31,23 @@ The port is an interface inside the program, no network. Specter can use the sam
 - Refused: parts and places that are not there, parts that are not one row a word (such as `new_state`, the running memory), numbers that are not finite.
 - A branch has its own copy of the tasks and gets its own receipts. No shell, no files.
 - Runs of the sealed test cases are not opened.
+
+## Breakpoints
+
+| Stop | |
+|---|---|
+| `break layer23.ffn_swiglu[9261] > 0.3` | before a word that brings this neuron above 0.3; `<` for below |
+| `break layer23.ffn_swiglu[*] > 20` | the same for any value of the layer; it names the farthest one |
+| `break layer23.l_out[*] size > 80` | the length of the whole row, so the layer as one |
+| `break odds < 0.6` | where the best next word has less chance than this; it shows the best five |
+| `break text task_done` | as soon as the branch has written this |
+| `break thinking_close`, `break tool_marker` | after this word is chosen |
+
+`break` lists them, `unbreak N` or `unbreak all` removes them, `run` goes on.
+
+At a value, Sage goes back to **before** the word that made it: `inspect` shows the value, and a `set` or `scale` now still changes it. Going on passes the same word once. Values that are changed there count as changed. `compare` runs the unchanged branch without breakpoints. A row has some neurons that are always large (11776 in layer 23 reached 16 on "The"), so `[*] >` needs a high limit.
+
+A watched run is slower, about 1.5 times on ryzen.
 
 ## What is exact, and what is not
 

@@ -306,7 +306,10 @@ fn edits_reach_the_model_once_and_an_empty_one_changes_nothing() {
 #[test]
 #[ignore = "requires SAGE_TEST_MODEL"]
 fn branches_go_on_alike_and_only_changes_part_them() {
-    use sage::{debug::Port, debug::Refused, Change, Error};
+    use sage::{
+        debug::{Port, Refused, Stop, Test},
+        Change, Error,
+    };
     let path = std::env::var_os("SAGE_TEST_MODEL").expect("set SAGE_TEST_MODEL");
     let model = Model::load(std::path::Path::new(&path), 0).unwrap();
     let text = model
@@ -344,6 +347,55 @@ fn branches_go_on_alike_and_only_changes_part_them() {
     let mut again = probe.branch(&at);
     probe.go(&mut again, 12, greedy).unwrap();
     assert_eq!(again.words, stock.words);
+    // A stop: before the word that makes the value, once, and nothing is lost by it.
+    let one = probe.place("l_out-5", 7, 1).unwrap();
+    let mut slow = probe.branch(&at);
+    let mut values = Vec::new();
+    for _ in 0..12 {
+        values.push(probe.row(slow.at(), "l_out-5").unwrap()[7]);
+        probe.go(&mut slow, 1, greedy).unwrap();
+    }
+    assert_eq!(slow.words, stock.words);
+    let top = (0..12)
+        .max_by(|&a, &b| values[a].total_cmp(&values[b]))
+        .unwrap();
+    let limit = values
+        .iter()
+        .enumerate()
+        .filter(|v| v.0 != top)
+        .map(|v| *v.1)
+        .fold(f32::MIN, f32::max);
+    let mut b = probe.branch(&at);
+    b.plan(place.clone(), Change::Scale(9, 1.), 12).unwrap();
+    b.stop_at(vec![Stop {
+        place: one,
+        test: Test::Above(limit),
+    }]);
+    let hit = probe.go(&mut b, 12, greedy).unwrap().unwrap();
+    assert_eq!((hit.stop, hit.index, hit.value), (0, Some(7), values[top]));
+    assert_eq!((b.read, b.words.len(), b.made.len()), (top, top, top));
+    assert_eq!(probe.row(b.at(), "l_out-5").unwrap()[7], values[top]);
+    assert_eq!(probe.go(&mut b, 12 - top, greedy).unwrap(), None);
+    assert_eq!(
+        (&b.words, &b.first, b.made.len()),
+        (&stock.words, &stock.first, 12)
+    );
+    // The same without any change, and by the length of the whole row.
+    let mut b = probe.branch(&at);
+    b.stop_at(vec![
+        Stop {
+            place: probe.place("l_out-5", 0, 1024).unwrap(),
+            test: Test::SizeAbove(1e9),
+        },
+        Stop {
+            place: probe.place("l_out-5", 7, 1).unwrap(),
+            test: Test::Above(limit),
+        },
+    ]);
+    let hit = probe.go(&mut b, 12, greedy).unwrap().unwrap();
+    assert_eq!((hit.stop, hit.value, b.read), (1, values[top], top));
+    assert_eq!(probe.go(&mut b, 12 - top, greedy).unwrap(), None);
+    assert_eq!((&b.words, &b.first), (&stock.words, &stock.first));
     // Refused.
     assert!(matches!(
         probe.place("l_out-5", 1 << 20, 1),

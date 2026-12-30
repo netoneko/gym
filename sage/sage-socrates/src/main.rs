@@ -35,8 +35,8 @@ fn plain(mut v: Value) -> Value {
 
 fn short(v: &Value) -> String {
     let s = v.as_str().map_or_else(|| v.to_string(), str::to_owned);
-    if s.chars().count() > 900 {
-        format!("{} ...", s.chars().take(900).collect::<String>())
+    if s.chars().count() > 2000 {
+        format!("{} ...", s.chars().take(2000).collect::<String>())
     } else {
         s
     }
@@ -58,6 +58,26 @@ fn branch(v: &Value, mark: &str) -> String {
     for a in v["applied"].as_array().into_iter().flatten() {
         out += &format!("\n{mark}  changed {}", listing::change(a));
     }
+    if let Some(at) = v["paused"]["stops_at"].as_str() {
+        out += &format!("\n{mark}  breakpoint {}: {at}", v["paused"]["breakpoint"]);
+        if let Some(word) = v["paused"]["before"].as_str() {
+            out += &format!(", before {word:?} is read");
+        }
+        let value = &v["paused"]["value"];
+        if let Some(is) = value["is"].as_f64() {
+            out += &value["index"].as_u64().map_or_else(
+                || format!(", size {is:.4}"),
+                |i| format!(", [{i}] = {is:.4}"),
+            );
+        }
+        for b in value["best"].as_array().into_iter().flatten() {
+            out += &format!(
+                "\n{mark}    {:>5.1}% {:?}",
+                100. * b[1].as_f64().unwrap_or(0.),
+                b[0].as_str().unwrap_or("")
+            );
+        }
+    }
     out + &format!(
         "\n{mark}  {} words, {:.1} s, {}, stopped at: {}",
         v["words"].as_array().map_or(0, Vec::len),
@@ -70,6 +90,12 @@ fn branch(v: &Value, mark: &str) -> String {
 fn print(command: &Command, v: &Value) -> String {
     match command {
         Command::Help => short(&v["help"]),
+        Command::Runs(_) => {
+            let names = v["names"].as_array().into_iter().flatten().map(short).collect::<Vec<_>>();
+            let more = v["runs"].as_u64().unwrap_or(0) - names.len() as u64;
+            let rest = if more > 0 { format!("\nand {more} more; `runs TEXT` for fewer") } else { String::new() };
+            format!("{}{rest}", names.join("\n"))
+        }
         Command::Show => v["listing"].as_str().unwrap_or_default().to_owned(),
         Command::Run(_) => format!("written: {}\n{}", short(&v["written"]), branch(v, "")),
         Command::Compare => format!(

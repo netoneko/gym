@@ -92,5 +92,67 @@ count on the same rows for the first-six comparison.
 Sources, task IDs and fixture licenses are in the [errand collection
 report](errands-collected.md) and [preflight](../experiments/errands/collect/PREFLIGHT.md).
 The planner and scorer are under `experiments/telemetry/`. Token plans
-and per-turn results stay local. The run ledger records commands;
-only counts and scores are reported here.
+and per-turn results stay local. The run ledger records commands.
+Only counts and scores are reported here.
+
+The development planner takes `errands/` and the archived
+`replay/plan.json`. The frozen planner takes `collect/runs/` and a
+matching local CPU `llama-server` for templates and tokenization.
+Run each resulting token plan through Sage on Vulkan and pass its
+label file and corresponding statistics to the scorer.
+
+```bash
+sage "$model" --turns --blocks 15 --threads 4 --ctx 12288 \
+  --batch 512 --ubatch 512 --gpu-layers 99 < "$scratch/frozen-input.jsonl" > "$scratch/frozen-stats.jsonl"
+experiments/telemetry/sage-score.py "$scratch/dev-labels.jsonl" "$scratch/dev-stats.jsonl" \
+  --frozen "$scratch/frozen-labels.jsonl" "$scratch/frozen-stats.jsonl"
+```
+
+## Measurements on Ryzen
+
+The [pinned-model smoke](runs/20261230T131703Z-sage-pinned-bonsai-7.md)
+loaded the 9B in the sandbox on CPU. The
+[parity and timing run](runs/20261230T132143Z-sage-stats-bonsai-parity-63392.md)
+used the Radeon 780M on the host, with four threads, context 2,048,
+batch 256, microbatch 128 and auto flash attention. All four modes
+matched 64 IDs on each of three existing prompts and on every timing
+repeat. Eight interleaved repeats used the 435-token `nl-12333` prompt.
+
+| Median | Sage v0 | Stats off | Logits | Logits and blocks 15, 19 |
+|---|---:|---:|---:|---:|
+| Prefill, ms | 1,956 | 1,887 | 1,854 | 1,985 |
+| Decode, tokens/s | 24.33 | 24.46 | 22.41 | 21.40 |
+
+Off-mode paired decode changes ranged from −0.12% to +4.17%. The
+disabled path was within the run-to-run variation. The measured enabled
+cost includes measuring the first decision. The block mode also
+evaluates the last emitted token, with throughput still divided by
+the 63 continuation decisions for comparison. No energy or monetary
+cost was measured.
+
+The [Qwen CPU model tests](runs/20261230T132541Z-sage-stats-qwen-model-tests-2.md)
+passed, including residual capture, reset and snapshot continuation.
+A [full-context on run](runs/20261230T132815Z-sage-stats-qwen-edge-on-29.md)
+matched [all 17 off IDs](runs/20261230T132813Z-sage-stats-qwen-edge-off-8.md).
+A [two-turn replay](runs/20261230T132817Z-sage-stats-qwen-raw-50.md)
+wrote five vectors (20,480 bytes). Each first coordinate matched its
+named readout. The model-free arithmetic tests, workspace format,
+tests and Clippy passed, including the Gym probe feature and
+[72-row real-model probe smoke](runs/20261230T132539Z-sage-stats-gym-probe-8.md).
+
+### Development replay
+
+[48 replay turns](runs/20261230T132557Z-sage-stats-dev-replay-68894.md)
+used 22,412 prefilled IDs in 81 wall seconds. Of those, 40 turns had
+eligible outcomes, 12 positive. All eight runs contributed pairs.
+The [whole-development count rerun](runs/20261230T132718Z-sage-stats-dev-score-67822.md)
+gave AUC 0.718 on 344 turns, with shifted mean 0.502 and 95th percentile
+0.596. The first-six results had only 40 within-run pairs.
+
+| Measure | Count AUC on same rows | AUC | Shifted mean / 95th percentile |
+|---|---:|---:|---:|
+| Count | 0.575 | 0.575 | 0.508 / 0.775 |
+| Count + entropy | 0.575 | 0.675 | 0.512 / 0.775 |
+| Count + margin | 0.575 | 0.550 | 0.506 / 0.775 |
+| Count + movement | 0.575 | 0.500 | 0.514 / 0.775 |
+| Count + all three | 0.575 | 0.575 | 0.519 / 0.775 |

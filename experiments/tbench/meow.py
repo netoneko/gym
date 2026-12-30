@@ -496,6 +496,9 @@ class Meow:
         # MEOW_SYNTAX_RETRIES: corrected calls allowed after a rejected one, before the task ends
         self._retries = int(os.getenv("MEOW_SYNTAX_RETRIES") or 1)
         self._rejected = 0  # rejections in a row
+        # MEOW_ASKS: with the tasks tool, how often in a row a model that stops with open tasks is asked to go on (0 = never)
+        self._asks = int(os.getenv("MEOW_ASKS") or 3)
+        self._asked = 0
 
     def done(self):
         return self._done
@@ -524,7 +527,17 @@ class Meow:
 
     def run_tools(self, tool_calls):
         if len(tool_calls) == 0:
+            tasks = self.find_tool("tasks")
+            left = tasks.open() if tasks else []
+            if left and self._asked < self._asks:
+                self._asked += 1
+                self._in.put({"role": "user", "content": "You stopped, but this is still open on your task list:\n"
+                              + "\n".join(f"- {t}" for t in left)
+                              + "\nGo on with it. If it is done, mark it done and give the full answer. If it cannot be done, say why."})
+                return
             self._done = True
+        else:
+            self._asked = 0
 
         for tool_call in tool_calls:
             if self.reject(tool_call):
@@ -725,6 +738,31 @@ class WriteTextTool(Tool):
         return f"wrote {n} bytes to {path}\nExit status: 0"
 
 
+class TasksTool(Tool):
+    """The model's own task list. It always sends the whole list, so there is nothing to merge."""
+    def __init__(self):
+        self._name = "tasks"
+        self._about = ("Your task list. Send the whole list every time, one task a line: "
+                       "start a line with [x] when that task is done and with [ ] when it is open.")
+        self._params = {"list": {"type": "string"}}
+        self._required = ["list"]
+        self.items = []  # (done, text)
+
+    def output_so_far(self):
+        return ""
+
+    def run(self, list: str):
+        self.items = []
+        for line in list.splitlines():
+            m = re.match(r"\s*(?:[-*]\s+|\d+[.)]\s+)?(?:\[\s*([xX]?)\s*\])?\s*(.*)", line)
+            if m.group(2).strip():
+                self.items.append((bool(m.group(1)), m.group(2).strip()))
+        return f"{len(self.open())} open of {len(self.items)}\nExit status: 0"
+
+    def open(self):
+        return [text for done, text in self.items if not done]
+
+
 class RequestCap(Exception):
     """MEOW_MAX_REQUESTS reached: the session ends (the worker loop would otherwise retry forever)."""
 
@@ -774,8 +812,8 @@ if __name__ == "__main__":
     shell_name, shell = find_shell(shell_env=os.getenv("SHELL", "/bin/sh"),
                                    path_env=os.getenv("PATH", "/usr/local/bin:/usr/bin:/bin"),
                                    shell_options=["bash", "zsh", "sh"])
-    # MEOW_TOOLS: any of bash, python and write joined with +, e.g. bash+write; bash alone by default
-    makers = {"bash": lambda: BashTool(name=shell_name, shell=shell), "python": PythonTool, "write": WriteTextTool}
+    # MEOW_TOOLS: any of bash, python, write and tasks joined with +, e.g. bash+write; bash alone by default
+    makers = {"bash": lambda: BashTool(name=shell_name, shell=shell), "python": PythonTool, "write": WriteTextTool, "tasks": TasksTool}
     tools = [makers[t]() for t in (os.getenv("MEOW_TOOLS") or "bash").split("+")]
     endpoint = {k: os.getenv(k) for k in ("OPENAI_HOST", "OPENAI_MODEL", "OPENAI_BASE_PATH") if os.getenv(k)}
     api = API(OPENAI_API_KEY=os.getenv("OPENAI_API_KEY"), MEOW_LOG=os.getenv("MEOW_LOG"),

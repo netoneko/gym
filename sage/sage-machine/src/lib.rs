@@ -4,6 +4,8 @@
 //! The machine sees steps and what really came of them. It never sees whether the work is right, and it
 //! prescribes nothing: it holds a step back, says why, and after `Limits` lets it through as it is.
 
+pub mod intent;
+
 use std::collections::VecDeque;
 
 /// How often the machine may interfere. All bounded, so it can delay a reply but never swallow one.

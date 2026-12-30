@@ -320,8 +320,7 @@ fn run() -> Result<(), Box<dyn Error>> {
     };
     let prompt_tokens = batches.iter().map(Vec::len).sum::<usize>();
     if args.count == 0
-        || prompt_tokens.saturating_add(args.count - usize::from(reporter.blocks().is_empty()))
-            > args.config.context as usize
+        || prompt_tokens.saturating_add(args.count - 1) > args.config.context as usize
     {
         return Err("requested generation does not fit in the context or has zero length".into());
     }
@@ -350,8 +349,14 @@ fn run() -> Result<(), Box<dyn Error>> {
         }
         let end = step + 1 == args.count || (!args.ignore_eog && model.is_eog(token)?);
         let close = !thinking && args.think_end == Some(token);
+        let capture = !reporter.blocks().is_empty()
+            && (close || end)
+            && prompt_tokens + step < args.config.context as usize;
+        if end && !capture {
+            break;
+        }
         let step_start = Instant::now();
-        if !reporter.blocks().is_empty() && (close || end) {
+        if capture {
             session.advance_captured(&[&[token]])?;
             if close {
                 turn.capture(&session, &reporter, Point::Thinking)?;
@@ -360,7 +365,7 @@ fn run() -> Result<(), Box<dyn Error>> {
             if end {
                 turn.capture(&session, &reporter, Point::End)?;
             }
-        } else if !end {
+        } else {
             session.advance(&[token])?;
         }
         if end {

@@ -22,8 +22,8 @@ sage "$model" --turns --blocks 15 --ctx 12288 --gpu-layers 99 < turns-ids.jsonl
 
 `--stats` appends the statistics line after the usual token IDs and
 timing line. Without `--blocks` it measures only logits. With blocks,
-Sage evaluates the last generated token to get the end state, so leave
-room for it in the context. It takes the thinking state just after
+Sage evaluates the last generated token to get the end state when the
+context has room. With a full context the end state is null. It takes the thinking state just after
 the first `</think>` token, if present. Override the ID with
 `--think-end ID` for models that use a different marker. `--turns`
 accepts one JSON object per line with `prompt` (IDs to append) and

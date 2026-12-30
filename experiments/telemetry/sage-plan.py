@@ -37,12 +37,14 @@ def old_prefixes(path):
 
 
 def local_prefix(record, port):
+    local = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
     def ask(endpoint, body):
         req = urllib.request.Request(
             f"http://127.0.0.1:{port}/{endpoint}", json.dumps(body).encode(),
             {"Content-Type": "application/json"},
         )
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with local.open(req, timeout=60) as resp:
             return json.load(resp)
 
     request = record["request"]

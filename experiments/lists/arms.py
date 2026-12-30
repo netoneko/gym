@@ -1,4 +1,4 @@
-"""run.py PHASE OUT --server URL --part K/N [--seeds ..]: does a list help? Four arms on the same jobs and seeds, stock Bonsai.
+"""arms.py PHASE OUT --server URL --part K/N [--seeds ..]: does a list help? Four arms on the same jobs and seeds, stock Bonsai.
 
 bash   only bash; the system text says nothing of lists
 free   the task tools and the old system text: make a checklist first, update it. The list starts empty; making it is Bonsai's choice

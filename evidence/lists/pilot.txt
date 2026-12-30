@@ -1,6 +1,18 @@
-Traceback (most recent call last):
-  File "/media/akuma/scratchpad/gym-profiler/experiments/lists/read.py", line 9, in <module>
-    from run import ARMS
-  File "/media/akuma/scratchpad/gym-profiler/experiments/lists/run.py", line 14, in <module>
-    from run import CONTEXT, SETTINGS as OLD, call_bash
-ImportError: cannot import name 'CONTEXT' from partially initialized module 'run' (most likely due to a circular import) (/media/akuma/scratchpad/gym-profiler/experiments/lists/run.py)
+
+== pilot
+  bash   runs   3  parts 0.872  whole   0  turns  20.3  words   1994  s   90  answered with parts missing   3  stops {'assistant': 3}
+  free   runs   3  parts 0.872  whole   0  turns  43.0  words   3147  s  149  answered with parts missing   2  stops {'assistant': 2, 'turn_limit': 1}
+  given  runs   3  parts 0.917  whole   1  turns  25.3  words   2660  s  126  answered with parts missing   2  stops {'assistant': 3}
+  text   runs   3  parts 0.783  whole   0  turns  19.3  words   1981  s   94  answered with parts missing   2  stops {'assistant': 2, 'output_limit': 1}
+  given - free: parts +0.044 [+0.000, +0.083] p=0.500 jobs better 2 worse 0 of 3
+                whole +0.333 [+0.000, +1.000] p=1.000 jobs better 1 worse 0 of 3
+  given - bash: parts +0.044 [+0.000, +0.083] p=0.500 jobs better 2 worse 0 of 3
+                whole +0.333 [+0.000, +1.000] p=1.000 jobs better 1 worse 0 of 3
+  given - text: parts +0.133 [+0.083, +0.167] p=0.250 jobs better 3 worse 0 of 3
+                whole +0.333 [+0.000, +1.000] p=1.000 jobs better 1 worse 0 of 3
+  text - bash: parts -0.089 [-0.167, +0.000] p=0.500 jobs better 0 worse 2 of 3
+               whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 3
+  free - bash: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 3
+               whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 3
+  free: a list made in 3 of 3
+  given: last state of the task against the truth {('open', 'right'): 35, ('open', 'wrong'): 2, ('blocked', 'right'): 1}

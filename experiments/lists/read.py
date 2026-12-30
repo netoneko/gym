@@ -6,7 +6,7 @@ import json, random, sys
 from collections import defaultdict
 from itertools import product
 from pathlib import Path
-from run import ARMS
+from arms import ARMS
 R = [json.loads(p.read_text()) for p in sorted(Path(sys.argv[1]).glob('*.json'))]; R = [r for r in R if r.get('complete')]; rng = random.Random(5)
 words = lambda r: sum(len(t['output_ids']) for t in r['turns'])
 def by_job(Q, arm, f): D = defaultdict(list); [D[r['case']].append(f(r)) for r in Q if r['arm'] == arm]; return {k: sum(v) / len(v) for k, v in D.items()}

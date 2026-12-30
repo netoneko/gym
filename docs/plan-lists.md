@@ -1,6 +1,6 @@
 # Plan: does a list help?
 
-31 December 2026, written while the pilot (three other jobs, one seed) ran and before any main run. Asked for by [the grammar brief](gymvm-grammar-brief.md), 5A. Files: `experiments/lists/{jobs,run,read}.py`, frozen in `frozen.sha256`.
+31 December 2026, written while the pilot (three other jobs, one seed) ran and before any main run. Asked for by [the grammar brief](gymvm-grammar-brief.md), 5A. Files: `experiments/lists/{jobs,arms,read}.py`, frozen in `frozen.sha256`.
 
 ## Jobs
 

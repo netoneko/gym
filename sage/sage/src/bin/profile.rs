@@ -17,7 +17,7 @@ use std::{
 
 const USAGE: &str =
     "Usage: sage-profile MODEL [--taps l_out,ffn_swiglu] [--layers all|0,5] [--watch FILE] \
-[--raw FILE] [--max-mib N] [--ctx N] [--threads N] [--gpu-layers N] [--list]\n\
+[--raw FILE] [--max-mib N] [--ctx N] [--threads N] [--gpu-layers N] [--no-mmap] [--list]\n\
 --watch reads only chosen coordinates: a JSON array of [\"ffn_swiglu-23\", 9261]. --list prints the graph's named nodes.";
 
 struct Args {
@@ -29,6 +29,7 @@ struct Args {
     config: Config,
     gpu_layers: i32,
     list: bool,
+    mapped: bool,
 }
 
 fn args() -> Result<Args, Box<dyn Error>> {
@@ -44,9 +45,14 @@ fn args() -> Result<Args, Box<dyn Error>> {
         config: Config::default(),
         gpu_layers: 0,
         list: false,
+        mapped: true,
     };
     a.config.context = 8192;
     while let Some(flag) = args.next() {
+        if flag == "--no-mmap" {
+            a.mapped = false;
+            continue;
+        }
         if flag == "--list" {
             a.list = true;
             continue;
@@ -154,7 +160,12 @@ fn ids(row: &Value, key: &str) -> Result<Vec<Token>, Box<dyn Error>> {
 
 fn main() -> Result<(), Box<dyn Error>> {
     let mut a = args()?;
-    let model = Model::load(a.model.as_ref(), a.gpu_layers)?;
+    let load = if a.mapped {
+        Model::load
+    } else {
+        Model::load_unmapped
+    };
+    let model = load(a.model.as_ref(), a.gpu_layers)?;
     if a.list || a.taps.iter().any(|t| t.ends_with('*')) {
         let nodes = nodes(&model, a.config)?;
         if a.list {

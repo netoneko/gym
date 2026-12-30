@@ -25,6 +25,10 @@ impl Default for Limits {
 }
 
 /// Which rules are on. Each can be measured alone.
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "independent switches, one for each rule"
+)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Rules {
     pub list_first: bool,

@@ -72,7 +72,7 @@ Pure Rust, no dependencies, no model. `judge(step)` says commit or rewind with a
 | Rule | Held | Where the run got nothing new, or was not right |
 |---|---:|---:|
 | Repeat, 54 errands | 295 of 1,592 calls | 295 |
-| Repeat, 72 small jobs | 3 of 232 calls | 3 |
+| Repeat, 72 small jobs | 3 of 282 calls | 3 |
 | "Done" before anything ran | 4 | 4, all in runs that failed |
 | Stop with open tasks | 2 | 2 |
 | Review before a stop | 62 | 13; the other 49 stops were right |

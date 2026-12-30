@@ -291,6 +291,9 @@ class API:
         summary = self._summary_text(self._post(body, "compact"))
         instruction = dict(msgs[first_user])
         instruction["content"] = f"{instruction['content']}\n\nProgress so far (summary of earlier steps):\n{summary}"
+        items = next((t.items for t in self._tools if t.name() == "tasks"), [])
+        if items:  # the list was in the turns that are gone
+            instruction["content"] += "\n\nYour task list:\n" + "\n".join(f"[{'x' if done else ' '}] {text}" for done, text in items)
         last = {k: v for k, v in msgs[last_asst].items() if k != "reasoning_content"}
         self._messages = msgs[:first_user] + [instruction, last] + msgs[last_asst + 1:]
         self._compactions += 1
@@ -489,6 +492,9 @@ def guess_results(command, so_far):
 PYTHON_SOURCE = re.compile(r"\bpython[\d.]*(?:\s+-[a-zA-Z]+)*\s+(?:-[a-zA-Z]*c\b|(?:-\s*)?<<)|\.py\s*<<|<<[^\n]*>\s*\S+\.py\b")
 
 
+START_LIST = "Start by building a list of tasks: call the tasks tool with every part of the request. Then do them one by one and mark each when it is done."
+
+
 class Meow:
     def __init__(self, api=None, _in=None, out=None, tools=None):
         self._api = api
@@ -500,8 +506,10 @@ class Meow:
         # MEOW_SYNTAX_RETRIES: corrected calls allowed after a rejected one, before the task ends
         self._retries = int(os.getenv("MEOW_SYNTAX_RETRIES") or 1)
         self._rejected = 0  # rejections in a row
-        # MEOW_CATCH=python: Python source inside a bash command is not run; the model is sent to the python tool
-        self._catch = os.getenv("MEOW_CATCH") == "python"
+        # MEOW_CATCH: rules joined with +, each used only if its tool is there. python: Python source inside a bash command
+        # is not run; the model is sent to the python tool. tasks: a turn after the request asks for a task list first.
+        self._catch = (os.getenv("MEOW_CATCH") or "").split("+")
+        self._start_list = "tasks" in self._catch
         # MEOW_ASKS: with the tasks tool, how often in a row a model that stops with open tasks is asked to go on (0 = never)
         self._asks = int(os.getenv("MEOW_ASKS") or 3)
         self._asked = 0
@@ -517,6 +525,11 @@ class Meow:
         except QueueEmpty as e:
             return False # ignoring empty
         self._out.put(prompt)
+        if self._start_list and prompt.get("role") == "user" and self.find_tool("tasks"):
+            self._api._messages.append(prompt)
+            prompt = {"role": "user", "content": START_LIST}
+            self._out.put(prompt)
+        self._start_list = False
         try:
             message = self._api.message(prompt)
         except RequestCap:
@@ -594,7 +607,7 @@ class Meow:
     def catch_python(self, tool_call):
         """Answers a bash call that carries Python source with a pointer to the python tool, instead of running it."""
         func = tool_call["function"]
-        if not self._catch or func["name"] == "python" or not self.find_tool("python"):
+        if "python" not in self._catch or func["name"] == "python" or not self.find_tool("python"):
             return False
         try:
             command = json.loads(func.get("arguments") or "{}").get("command")

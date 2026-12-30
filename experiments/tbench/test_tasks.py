@@ -4,7 +4,7 @@ import meow
 
 
 class Api:
-    def __init__(self, *replies): self.replies, self.seen, self._syntax = list(replies), [], ""
+    def __init__(self, *replies): self.replies, self.seen, self._syntax, self._messages = list(replies), [], "", []
     def message(self, m): self.seen.append(m); return self.replies.pop(0)
     def _log(self, *a): pass
     def observe(self, *a): pass
@@ -58,6 +58,23 @@ class TasksTests(unittest.TestCase):
             made = [{"bash": lambda: meow.BashTool(), "python": meow.PythonTool}[t]() for t in tools]
             self.assertIn(said, play(made, bash, STOP).seen[1]["content"])
         del meow.os.environ["MEOW_CATCH"]
+
+    def test_a_list_is_asked_for_first(self):
+        for on, tools, n in (("python+tasks", [meow.TasksTool()], 1), ("tasks", [], 0), ("", [meow.TasksTool()], 0)):
+            meow.os.environ["MEOW_CATCH"] = on
+            api = play(tools, call("[ ] two"), call("[x] two"), STOP) if tools else play(tools, STOP)
+            self.assertEqual(sum(m["content"] == meow.START_LIST for m in api.seen), n)
+            self.assertEqual(api._messages, [{"role": "user", "content": "go"}] * n)
+        del meow.os.environ["MEOW_CATCH"]
+
+    def test_the_list_survives_a_summary(self):
+        t = meow.TasksTool()
+        t.run("[x] one\n[ ] two")
+        api = meow.API(tools=[t])
+        api._post = lambda body, kind: {"content": "so far"}
+        api._messages = [{"role": "user", "content": "go"}, {"role": "assistant", "content": "a"}, {"role": "tool", "content": "b"}, {"role": "assistant", "content": "c"}]
+        api._summarize()
+        self.assertTrue(api._messages[0]["content"].endswith("so far\n\nYour task list:\n[x] one\n[ ] two"))
 
 
 if __name__ == "__main__":

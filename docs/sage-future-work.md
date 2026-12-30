@@ -323,6 +323,9 @@ A client of llama-server can only approximate these; Sage owns the loop. All are
 - **A thinking budget for each decision**: more before a stop than before the next `ls`.
 - **A limit on every reply.** Two endless ones of over 10,000 tokens cost ten minutes in the fifty tasks.
 
+**Middleware.** Rules between the model and the client, each switched on by the tools the client lists. A rule may add a turn or hold a call back. How to structure them is open. The first added turn: if there is a tool for a task list, "start by
+building a list of tasks" with that tool's name follows the request, because the 9B ignored the same advice in the system prompt in both of the first Malice Mizer runs. In meow for now as `MEOW_CATCH=tasks`.
+
 **Hold back the model's own bad calls.** The runtime reads a tool call before the client does, and every request lists the client's tools. So a call that should not run is never sent: the runtime answers it itself and the model writes another.
 The client sees only the good one. First uses: Python source inside a `bash` command when the list has a `python` tool ("call the python tool to execute Python"), and an identical call repeated without effect. If the list has no better tool, the call goes through.
 The runtime then has turns the client does not know. It sends them along in an extra field of the reply: meow keeps a reply as it came and returns it with the next request, so the turns come back by themselves, the prompt can be

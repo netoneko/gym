@@ -29,3 +29,17 @@ Found afterwards (`looks.py`), with the tries of the [temperature study](warm.md
 **So there are two failures, and they need two repairs.** The first can be caught without a model: Sage sees that a command writes over an input no command has read, and holds it back (the input guard, already on the list). The second is not cured by going back, by temperature, or by looking.
 
 Tables `evidence/trace/right-or-wrong.txt`, `looked-first.txt`. The recordings are 1.5 GB and stay on the machine.
+
+## The temperature tries, as a second look (added the same day)
+
+The 336 tries of the [temperature study](warm.md), all from the same seven jobs, so not an independent test. Five jobs had places with both right and wrong tries.
+
+| | At the close of the last thought | At the begin of the last call |
+|---|---:|---:|
+| Number of looks | 0.67 | 0.67 [0.54, 0.81] |
+| Five cheap signs | 0.64 | 0.63 |
+| Best layer | 0.65 | 0.73 [0.59, 0.88] (layer 14) |
+
+At the call the layers are ahead this time, by less than the intervals are wide; most of it comes from `chain-2`, 0.79 against 0.57. With the number of looks held equal the best is 0.58, and shuffled labels reach 0.66 (`evidence/trace/same-looks-warm.txt`). **The decision stays**: activations are not needed for the recovery runtime.
+
+**Correction:** the sandbox had no `awk` ([oofs](../agents/oofs.md)); 32 of the 400 and 27 of the 336 tries ran into that, most of them in `chain-2`. So part of what tells right from wrong there may be "tried `awk`".

@@ -1,0 +1,25 @@
+Same as with nothing kept: results, and the whole state at the point and on the branch
+  off2     53 of 53 rows 
+  exact    77 of 77 rows 
+  aligned  53 of 53 rows 
+  the hunt itself, with the program of that day: 72 of 77 rows
+
+Seconds in Socrates, a journal each
+                                       off     off2    exact  aligned
+  chain-3-plain-22--glm                26.1     26.3     18.4     18.7
+  chain-3-plain-22--glm-edit           56.0              52.4         
+  chain-7-expect-22--glm               44.9     45.1     36.0     32.0
+  chain-7-expect-22--glm-edit          35.5     34.3     24.7     25.0
+  chain-7-expect-22--unguided          45.3     45.2     45.2     37.9
+
+off2 / off, 4 journals: total -0.6%; mean of journals -0.6% [-2.3, +0.6]; faster in 2
+
+exact / off, 5 journals: total -15.0%; mean of journals -18.1% [-27.9, -7.0]; faster in 5
+
+aligned / off, 4 journals: total -25.2%; mean of journals -26.0% [-29.3, -19.7]; faster in 4
+
+Totals      load     seek      run    other   words read  exact partly evicted  reading saving restoring  kept MB most  state MB most  RSS MB most  GPU MB most
+  off        18.7     68.7    118.9      1.6       11227      0      0       0     86.5    0.7       0.0             0             72          488         3262
+  off2       14.7     59.9     75.7      0.6        9707      0      0       0     73.8    0.6       0.0             0             72          488         3262
+  exact      18.8     38.9    117.6      1.5        7391      7      0       0     57.0    0.5       0.0           276             72          620         3251
+  aligned    14.8     23.0     75.1      0.6        4783      6      3       0     37.1    0.6       0.0           343             72          674         3215

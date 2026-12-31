@@ -1,0 +1,21 @@
+
+== pilot
+  plain  runs   3  parts 0.810  whole   1  turns  18.7  words   2400  s  101  stops {'assistant': 3}
+         chains: printed after writing 16 of 16, wrong at first 8, mended 4
+  care   runs   3  parts 0.958  whole   2  turns  28.0  words   3854  s  162  stops {'assistant': 3}
+         chains: printed after writing 16 of 16, wrong at first 3, mended 2
+  look   runs   3  parts 0.708  whole   2  turns  30.7  words   3269  s  144  stops {'assistant': 3}
+         chains: printed after writing 16 of 16, wrong at first 10, mended 3
+  expect runs   3  parts 1.000  whole   3  turns  29.7  words   4194  s  178  stops {'assistant': 3}
+         chains: printed after writing 16 of 16, wrong at first 4, mended 4
+  expect - care: parts +0.042 [+0.000, +0.125] p=1.000 jobs better 1 worse 0 of 3
+      whole +0.333 [+0.000, +1.000] p=1.000 jobs better 1 worse 0 of 3
+  expect - look: parts +0.292 [+0.000, +0.875] p=1.000 jobs better 1 worse 0 of 3
+      whole +0.333 [+0.000, +1.000] p=1.000 jobs better 1 worse 0 of 3
+  expect - plain: parts +0.190 [+0.000, +0.500] p=0.500 jobs better 2 worse 0 of 3
+      whole +0.667 [+0.000, +1.000] p=0.500 jobs better 2 worse 0 of 3
+  look - care: parts -0.250 [-0.875, +0.125] p=1.000 jobs better 1 worse 1 of 3
+      whole +0.000 [-1.000, +1.000] p=1.000 jobs better 1 worse 1 of 3
+  care - plain: parts +0.149 [+0.000, +0.375] p=0.500 jobs better 2 worse 0 of 3
+      whole +0.333 [+0.000, +1.000] p=1.000 jobs better 1 worse 0 of 3
+  hardest parts: swap 2/4, butlast 6/8, top 6/8, even 6/8, reverse 3/4, port 3/4, twice 7/8

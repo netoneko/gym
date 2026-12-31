@@ -310,6 +310,10 @@ impl<'m> Socrates<'m> {
                 self.branch = Some(b);
                 told
             }
+            Command::Tokens(text) => {
+                Ok(json!({"tokens": self.port.model().tokenize(text, false, true)?}))
+            }
+            Command::Text(ids) => Ok(json!({"text": self.text(ids)?})),
             Command::Count(text) => {
                 let tokens = self.port.model().tokenize(text, false, true)?;
                 Ok(json!({"tokens": tokens.len(), "can_be_forced": tokens.len() <= FORCED}))

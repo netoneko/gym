@@ -48,6 +48,9 @@ pub enum Command {
     Answer(Vec<String>),
     /// How many tokens a text is, before it is forced.
     Count(String),
+    /// A text as tokens, and tokens as a text; marks are read as marks.
+    Tokens(String),
+    Text(Vec<sage::Token>),
     Reset,
     Compare,
     Show,
@@ -184,6 +187,7 @@ break text TEXT                stop as soon as this is written
 break thinking_close           or tool_marker
 run [N]                        go on to the first complete action, or N words; again to continue
 next                           after an action: give the tool's answer; then inspect, set or run
+tokens TEXT, text LIST         a JSON text as a list of tokens, and back
 answer LIST                    after shell commands: what each gave, a JSON list of texts; then inspect, set or run
 run all                        through all actions to the final answer, at most 12
 reset                          drop all changes, back to the point
@@ -288,6 +292,20 @@ impl Command {
             }
             ("force", [_, ..]) => Self::Force(spelled(line, "force")),
             ("count", [_, ..]) => Self::Count(spelled(line, "count")),
+            ("tokens", [_, ..]) => {
+                let text = line.trim_start().strip_prefix("tokens").unwrap_or_default();
+                Self::Tokens(
+                    serde_json::from_str(text)
+                        .map_err(|e| format!("tokens takes a JSON text: {e}"))?,
+                )
+            }
+            ("text", [_, ..]) => {
+                let ids = line.trim_start().strip_prefix("text").unwrap_or_default();
+                Self::Text(
+                    serde_json::from_str(ids)
+                        .map_err(|e| format!("text takes a JSON list of tokens: {e}"))?,
+                )
+            }
             ("answer", [_, ..]) => {
                 let text = line.trim_start().strip_prefix("answer").unwrap_or_default();
                 Self::Answer(
@@ -407,6 +425,9 @@ mod tests {
             "count",
             "answer",
             "answer done",
+            "tokens x",
+            "text [\"a\"]",
+            "text",
             "answer [1]",
             "inspect layerx.l_out[0]",
         ] {

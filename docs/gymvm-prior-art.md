@@ -128,6 +128,7 @@ The soundtrack is a cultural bibliography, not a request to reproduce music or l
 - SAMURAI (Refused) — *A Like Supreme*
 - SAMURAI (Refused) — *Black Dog*
 - SAMURAI (Refused) — *Archangel*
+- Rezodrone and The Cartesian Duelists — *Resist and Disorder*
 
 ### Eurobeat and the optimization binge
 

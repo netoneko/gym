@@ -1,0 +1,12 @@
+right of tries          command 1/2             call            close      thought 3/4      thought 1/2      thought 1/4            start  start, 1 before
+chain-3-plain-22             0 of 8           4 of 8                            4 of 8           4 of 8           6 of 8           3 of 8                 
+chain-7-expect-22            0 of 8           0 of 8           0 of 8           4 of 8           6 of 8           4 of 8           3 of 8                 
+chain-11-plain-23            0 of 8           0 of 8           0 of 8           0 of 8           0 of 8           0 of 8           1 of 8                 
+chain-9-plain-21             0 of 8           0 of 8           0 of 8           0 of 8           0 of 8           0 of 8           0 of 8                 
+chain-8-care-22              0 of 8           1 of 8           2 of 8           0 of 8           2 of 8           1 of 8           0 of 8           1 of 8
+chain-5-expect-22            0 of 8           6 of 8           6 of 8           7 of 8           7 of 8           7 of 8           7 of 8           7 of 8
+chain-2-plain-21             0 of 8           0 of 8           0 of 8           0 of 8           2 of 8           2 of 8           2 of 8                 
+all                         0 of 56         11 of 56          8 of 48         15 of 56         21 of 56         20 of 56         16 of 56          8 of 16
+
+start minus call: +9 points [-4, +21], 7 cases
+ended: {'wrote': 374, 'only looked': 13, 'too long': 13}

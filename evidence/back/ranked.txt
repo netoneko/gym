@@ -1,0 +1,9 @@
+chain-3-plain-22 rank ['thought 1/2', 'thought 1/4', 'start', 'thought 3/4'] {'ranked_spread': 96, 'best_only': 99, 'start': 93, 'mid': 99, 'call': 99, 'half': 0}
+chain-7-expect-22 rank ['thought 1/4', 'thought 1/2', 'start', 'call'] {'ranked_spread': 92, 'best_only': 99, 'start': 93, 'mid': 100, 'call': 0, 'half': 0}
+chain-11-plain-23 rank ['thought 1/2', 'thought 1/4', 'thought 3/4', 'start'] {'ranked_spread': 12, 'best_only': 0, 'start': 50, 'mid': 0, 'call': 0, 'half': 0}
+chain-9-plain-21 rank ['thought 1/2', 'thought 1/4', 'start', 'thought 3/4'] {'ranked_spread': 0, 'best_only': 0, 'start': 0, 'mid': 0, 'call': 0, 'half': 0}
+chain-8-care-22 rank ['thought 1/2', 'thought 1/4', 'start', 'thought 3/4'] {'ranked_spread': 34, 'best_only': 79, 'start': 0, 'mid': 79, 'call': 50, 'half': 0}
+chain-5-expect-22 rank ['thought 1/2', 'thought 1/4', 'start', 'thought 3/4'] {'ranked_spread': 100, 'best_only': 100, 'start': 100, 'mid': 100, 'call': 100, 'half': 0}
+chain-2-plain-21 rank ['thought 1/2', 'thought 1/4', 'thought 3/4', 'start'] {'ranked_spread': 58, 'best_only': 79, 'start': 79, 'mid': 79, 'call': 0, 'half': 0}
+mean of 7 {'ranked_spread': 56, 'best_only': 65, 'start': 59, 'mid': 65, 'call': 36, 'half': 0}
+close vs call, runs that have both: {'chain-7-expect-22': (0, 0), 'chain-11-plain-23': (0, 0), 'chain-9-plain-21': (0, 0), 'chain-8-care-22': (2, 1), 'chain-5-expect-22': (6, 6), 'chain-2-plain-21': (0, 0)}

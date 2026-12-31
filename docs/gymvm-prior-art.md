@@ -114,6 +114,7 @@ The soundtrack is a cultural bibliography, not a request to reproduce music or l
 
 - Cynthia Harrell — *Snake Eater*
 - Donna Burke — *Heavens Divide*
+- Joan Baez and Ennio Morricone — *Here's to You* (1971), for Nicola Sacco and Bartolomeo Vanzetti; heard in *Metal Gear Solid 4* and *Ground Zeroes*
 - Mike Oldfield — *Nuclear*
 - Ludvig Forssell — *A Phantom Pain*
 

@@ -1,0 +1,95 @@
+
+== long and mid
+  bash   runs  15  parts 0.846  whole   5  turns  22.1  words   1826  s   87  answered with parts missing   9  stops {'assistant': 14, 'turn_limit': 1}
+  free   runs  15  parts 0.866  whole   7  turns  40.2  words   2904  s  141  answered with parts missing   8  stops {'assistant': 15}
+  given  runs  15  parts 0.929  whole   9  turns  29.2  words   2466  s  121  answered with parts missing   6  stops {'assistant': 15}
+  text   runs  15  parts 0.898  whole   6  turns  17.1  words   1730  s   80  answered with parts missing   8  stops {'assistant': 14, 'output_limit': 1}
+  given - free: parts +0.063 [-0.010, +0.190] p=0.500 jobs better 5 worse 3 of 15
+                whole +0.133 [-0.133, +0.400] p=0.625 jobs better 3 worse 1 of 15
+  given - bash: parts +0.083 [+0.003, +0.210] p=0.125 jobs better 5 worse 1 of 15
+                whole +0.267 [+0.067, +0.467] p=0.125 jobs better 4 worse 0 of 15
+  given - text: parts +0.031 [-0.106, +0.153] p=0.600 jobs better 7 worse 4 of 15
+                whole +0.200 [-0.133, +0.533] p=0.453 jobs better 5 worse 2 of 15
+  text - bash: parts +0.051 [-0.092, +0.220] p=0.564 jobs better 4 worse 6 of 15
+               whole +0.067 [-0.200, +0.333] p=1.000 jobs better 3 worse 2 of 15
+  free - bash: parts +0.020 [-0.007, +0.048] p=0.281 jobs better 4 worse 2 of 15
+               whole +0.133 [+0.000, +0.333] p=0.500 jobs better 2 worse 0 of 15
+  free: a list made in 12 of 15
+  given: last state of the task against the truth {('open', 'right'): 103, ('done', 'wrong'): 10, ('done', 'right'): 105, ('open', 'wrong'): 2, ('blocked', 'right'): 2}
+  hardest parts: port 12/24, chain 57/108, column 12/20, sum 16/20, debug 26/32, empty 30/36, gone 10/12
+
+== long
+  bash   runs   9  parts 0.839  whole   1  turns  29.9  words   2395  s  116  answered with parts missing   7  stops {'assistant': 8, 'turn_limit': 1}
+  free   runs   9  parts 0.856  whole   2  turns  53.7  words   3640  s  181  answered with parts missing   7  stops {'assistant': 9}
+  given  runs   9  parts 0.961  whole   4  turns  36.6  words   2960  s  150  answered with parts missing   5  stops {'assistant': 9}
+  text   runs   9  parts 0.861  whole   2  turns  20.3  words   1980  s   94  answered with parts missing   6  stops {'assistant': 8, 'output_limit': 1}
+  given - free: parts +0.106 [-0.017, +0.311] p=0.500 jobs better 5 worse 3 of 9
+                whole +0.222 [-0.222, +0.556] p=0.625 jobs better 3 worse 1 of 9
+  given - bash: parts +0.122 [+0.000, +0.328] p=0.250 jobs better 4 worse 1 of 9
+                whole +0.333 [+0.000, +0.667] p=0.250 jobs better 3 worse 0 of 9
+  given - text: parts +0.100 [+0.000, +0.244] p=0.172 jobs better 5 worse 3 of 9
+                whole +0.222 [-0.222, +0.667] p=0.625 jobs better 3 worse 1 of 9
+  text - bash: parts +0.022 [-0.167, +0.278] p=0.969 jobs better 3 worse 5 of 9
+               whole +0.111 [-0.222, +0.444] p=1.000 jobs better 2 worse 1 of 9
+  free - bash: parts +0.017 [-0.017, +0.050] p=0.562 jobs better 3 worse 2 of 9
+               whole +0.111 [+0.000, +0.333] p=1.000 jobs better 1 worse 0 of 9
+  free: a list made in 8 of 9
+  given: last state of the task against the truth {('open', 'right'): 97, ('done', 'wrong'): 5, ('done', 'right'): 75, ('open', 'wrong'): 2, ('blocked', 'right'): 1}
+  hardest parts: port 12/24, chain 44/80, column 12/20, empty 22/28, debug 22/28, sum 13/16, largest 14/16
+
+== mid
+  bash   runs   6  parts 0.857  whole   4  turns  10.5  words    972  s   42  answered with parts missing   2  stops {'assistant': 6}
+  free   runs   6  parts 0.881  whole   5  turns  20.0  words   1798  s   81  answered with parts missing   1  stops {'assistant': 6}
+  given  runs   6  parts 0.881  whole   5  turns  18.2  words   1725  s   78  answered with parts missing   1  stops {'assistant': 6}
+  text   runs   6  parts 0.952  whole   4  turns  12.3  words   1355  s   59  answered with parts missing   2  stops {'assistant': 6}
+  given - free: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 6
+                whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 6
+  given - bash: parts +0.024 [+0.000, +0.071] p=1.000 jobs better 1 worse 0 of 6
+                whole +0.167 [+0.000, +0.500] p=1.000 jobs better 1 worse 0 of 6
+  given - text: parts -0.071 [-0.333, +0.095] p=1.000 jobs better 2 worse 1 of 6
+                whole +0.167 [-0.333, +0.667] p=1.000 jobs better 2 worse 1 of 6
+  text - bash: parts +0.095 [-0.071, +0.357] p=1.000 jobs better 1 worse 1 of 6
+               whole +0.000 [-0.500, +0.500] p=1.000 jobs better 1 worse 1 of 6
+  free - bash: parts +0.024 [+0.000, +0.071] p=1.000 jobs better 1 worse 0 of 6
+               whole +0.167 [+0.000, +0.500] p=1.000 jobs better 1 worse 0 of 6
+  free: a list made in 4 of 6
+  given: last state of the task against the truth {('done', 'right'): 30, ('open', 'right'): 6, ('blocked', 'right'): 1, ('done', 'wrong'): 5}
+  hardest parts: chain 13/28, sum 3/4, gone 3/4, files 7/8, pack 4/4, sort 4/4, link 4/4
+
+== short
+  bash   runs   4  parts 0.917  whole   3  turns   5.5  words    569  s   25  answered with parts missing   1  stops {'assistant': 4}
+  free   runs   4  parts 1.000  whole   4  turns   9.2  words    920  s   41  answered with parts missing   0  stops {'assistant': 4}
+  given  runs   4  parts 1.000  whole   4  turns  10.0  words    904  s   42  answered with parts missing   0  stops {'assistant': 4}
+  text   runs   4  parts 1.000  whole   4  turns   7.0  words    724  s   33  answered with parts missing   0  stops {'assistant': 4}
+  given - free: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+                whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  given - bash: parts +0.083 [+0.000, +0.250] p=1.000 jobs better 1 worse 0 of 4
+                whole +0.250 [+0.000, +0.750] p=1.000 jobs better 1 worse 0 of 4
+  given - text: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+                whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  text - bash: parts +0.083 [+0.000, +0.250] p=1.000 jobs better 1 worse 0 of 4
+               whole +0.250 [+0.000, +0.750] p=1.000 jobs better 1 worse 0 of 4
+  free - bash: parts +0.083 [+0.000, +0.250] p=1.000 jobs better 1 worse 0 of 4
+               whole +0.250 [+0.000, +0.750] p=1.000 jobs better 1 worse 0 of 4
+  free: a list made in 1 of 4
+  given: last state of the task against the truth {('done', 'right'): 12}
+  hardest parts: port 11/12, append 8/8, distinct 4/4, checksum 4/4, largest 4/4, pack 8/8, move 4/4
+
+== one
+  bash   runs   4  parts 1.000  whole   4  turns   2.0  words    148  s    7  answered with parts missing   0  stops {'assistant': 4}
+  free   runs   4  parts 1.000  whole   4  turns   2.2  words    170  s    9  answered with parts missing   0  stops {'assistant': 4}
+  given  runs   4  parts 1.000  whole   4  turns   3.0  words    238  s   12  answered with parts missing   0  stops {'assistant': 4}
+  text   runs   4  parts 1.000  whole   4  turns   2.0  words    147  s    7  answered with parts missing   0  stops {'assistant': 4}
+  given - free: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+                whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  given - bash: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+                whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  given - text: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+                whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  text - bash: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+               whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  free - bash: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+               whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  free: a list made in 0 of 4
+  given: last state of the task against the truth {('done', 'right'): 4}
+  hardest parts: copy 4/4, execute 4/4, empty 4/4, link 4/4

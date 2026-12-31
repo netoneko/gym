@@ -1,0 +1,95 @@
+
+== long and mid
+  bash   runs  45  parts 0.846  whole  17  turns  19.7  words   1721  s   80  answered with parts missing  26  stops {'assistant': 43, 'output_limit': 1, 'turn_limit': 1}
+  free   runs  45  parts 0.890  whole  24  turns  38.6  words   2817  s  134  answered with parts missing  21  stops {'assistant': 45}
+  given  runs  45  parts 0.892  whole  22  turns  30.4  words   2616  s  126  answered with parts missing  22  stops {'assistant': 44, 'context': 1}
+  text   runs  45  parts 0.891  whole  20  turns  18.1  words   1807  s   83  answered with parts missing  24  stops {'assistant': 43, 'output_limit': 2}
+  given - free: parts +0.002 [-0.032, +0.046] p=0.969 jobs better 3 worse 5 of 15
+                whole -0.044 [-0.178, +0.089] p=0.766 jobs better 3 worse 4 of 15
+  given - bash: parts +0.046 [+0.012, +0.092] p=0.023 jobs better 7 worse 1 of 15
+                whole +0.111 [+0.022, +0.222] p=0.125 jobs better 4 worse 0 of 15
+  given - text: parts +0.001 [-0.063, +0.053] p=0.984 jobs better 7 worse 3 of 15
+                whole +0.044 [-0.133, +0.244] p=0.844 jobs better 3 worse 3 of 15
+  text - bash: parts +0.045 [-0.024, +0.144] p=0.480 jobs better 4 worse 7 of 15
+               whole +0.067 [-0.156, +0.267] p=0.703 jobs better 5 worse 3 of 15
+  free - bash: parts +0.045 [+0.017, +0.080] p=0.006 jobs better 9 worse 1 of 15
+               whole +0.156 [+0.022, +0.289] p=0.094 jobs better 6 worse 1 of 15
+  free: a list made in 40 of 45
+  given: last state of the task against the truth {('open', 'right'): 271, ('done', 'wrong'): 66, ('done', 'right'): 316, ('open', 'wrong'): 7, ('blocked', 'right'): 6}
+  hardest parts: chain 120/324, port 37/72, column 41/60, debug 78/96, empty 90/108, gone 31/36, sum 53/60
+
+== long
+  bash   runs  27  parts 0.828  whole   3  turns  25.3  words   2095  s   99  answered with parts missing  22  stops {'assistant': 25, 'output_limit': 1, 'turn_limit': 1}
+  free   runs  27  parts 0.870  whole   8  turns  48.9  words   3381  s  165  answered with parts missing  19  stops {'assistant': 27}
+  given  runs  27  parts 0.889  whole   7  turns  38.3  words   3138  s  156  answered with parts missing  19  stops {'assistant': 26, 'context': 1}
+  text   runs  27  parts 0.887  whole   7  turns  21.9  words   2059  s   98  answered with parts missing  19  stops {'assistant': 25, 'output_limit': 2}
+  given - free: parts +0.019 [-0.022, +0.081] p=0.922 jobs better 3 worse 4 of 9
+                whole -0.037 [-0.259, +0.185] p=1.000 jobs better 3 worse 3 of 9
+  given - bash: parts +0.061 [+0.011, +0.130] p=0.094 jobs better 5 worse 1 of 9
+                whole +0.148 [+0.000, +0.296] p=0.250 jobs better 3 worse 0 of 9
+  given - text: parts +0.002 [-0.098, +0.078] p=1.000 jobs better 5 worse 2 of 9
+                whole +0.000 [-0.259, +0.296] p=1.000 jobs better 1 worse 2 of 9
+  text - bash: parts +0.059 [-0.037, +0.217] p=0.828 jobs better 3 worse 5 of 9
+               whole +0.148 [-0.185, +0.444] p=0.562 jobs better 4 worse 1 of 9
+  free - bash: parts +0.043 [+0.019, +0.069] p=0.023 jobs better 7 worse 1 of 9
+               whole +0.185 [-0.000, +0.407] p=0.250 jobs better 4 worse 1 of 9
+  free: a list made in 25 of 27
+  given: last state of the task against the truth {('open', 'right'): 231, ('done', 'wrong'): 53, ('done', 'right'): 246, ('open', 'wrong'): 7, ('blocked', 'right'): 3}
+  hardest parts: chain 84/240, port 37/72, column 41/60, empty 66/84, debug 66/84, sum 42/48, gone 21/24
+
+== mid
+  bash   runs  18  parts 0.873  whole  14  turns  11.4  words   1159  s   50  answered with parts missing   4  stops {'assistant': 18}
+  free   runs  18  parts 0.921  whole  16  turns  23.2  words   1972  s   89  answered with parts missing   2  stops {'assistant': 18}
+  given  runs  18  parts 0.897  whole  15  turns  18.6  words   1833  s   81  answered with parts missing   3  stops {'assistant': 18}
+  text   runs  18  parts 0.897  whole  13  turns  12.4  words   1428  s   61  answered with parts missing   5  stops {'assistant': 18}
+  given - free: parts -0.024 [-0.071, +0.000] p=1.000 jobs better 0 worse 1 of 6
+                whole -0.056 [-0.167, +0.000] p=1.000 jobs better 0 worse 1 of 6
+  given - bash: parts +0.024 [+0.000, +0.056] p=0.500 jobs better 2 worse 0 of 6
+                whole +0.056 [+0.000, +0.167] p=1.000 jobs better 1 worse 0 of 6
+  given - text: parts -0.000 [-0.063, +0.048] p=1.000 jobs better 2 worse 1 of 6
+                whole +0.111 [-0.111, +0.389] p=0.750 jobs better 2 worse 1 of 6
+  text - bash: parts +0.024 [-0.032, +0.111] p=1.000 jobs better 1 worse 2 of 6
+               whole -0.056 [-0.222, +0.111] p=1.000 jobs better 1 worse 2 of 6
+  free - bash: parts +0.048 [+0.000, +0.127] p=0.500 jobs better 2 worse 0 of 6
+               whole +0.111 [+0.000, +0.222] p=0.500 jobs better 2 worse 0 of 6
+  free: a list made in 15 of 18
+  given: last state of the task against the truth {('done', 'right'): 70, ('open', 'right'): 40, ('blocked', 'right'): 3, ('done', 'wrong'): 13}
+  hardest parts: chain 36/84, gone 10/12, sum 11/12, files 23/24, pack 12/12, sort 12/12, link 12/12
+
+== short
+  bash   runs  12  parts 0.917  whole   9  turns   5.3  words    571  s   39  answered with parts missing   3  stops {'assistant': 12}
+  free   runs  12  parts 1.000  whole  12  turns  11.5  words   1006  s   45  answered with parts missing   0  stops {'assistant': 12}
+  given  runs  12  parts 0.917  whole   9  turns   9.1  words    822  s   38  answered with parts missing   3  stops {'assistant': 12}
+  text   runs  12  parts 1.000  whole  12  turns   6.1  words    653  s   29  answered with parts missing   0  stops {'assistant': 12}
+  given - free: parts -0.083 [-0.111, -0.028] p=0.250 jobs better 0 worse 3 of 4
+                whole -0.250 [-0.333, -0.083] p=0.250 jobs better 0 worse 3 of 4
+  given - bash: parts -0.000 [-0.111, +0.139] p=1.000 jobs better 1 worse 2 of 4
+                whole -0.000 [-0.333, +0.417] p=1.000 jobs better 1 worse 2 of 4
+  given - text: parts -0.083 [-0.111, -0.028] p=0.250 jobs better 0 worse 3 of 4
+                whole -0.250 [-0.333, -0.083] p=0.250 jobs better 0 worse 3 of 4
+  text - bash: parts +0.083 [+0.000, +0.250] p=1.000 jobs better 1 worse 0 of 4
+               whole +0.250 [+0.000, +0.750] p=1.000 jobs better 1 worse 0 of 4
+  free - bash: parts +0.083 [+0.000, +0.250] p=1.000 jobs better 1 worse 0 of 4
+               whole +0.250 [+0.000, +0.750] p=1.000 jobs better 1 worse 0 of 4
+  free: a list made in 7 of 12
+  given: last state of the task against the truth {('done', 'right'): 30, ('open', 'right'): 3, ('done', 'wrong'): 3}
+  hardest parts: port 30/36, append 24/24, distinct 12/12, checksum 12/12, largest 12/12, pack 24/24, move 12/12
+
+== one
+  bash   runs  12  parts 1.000  whole  12  turns   2.0  words    143  s    7  answered with parts missing   0  stops {'assistant': 12}
+  free   runs  12  parts 1.000  whole  12  turns   2.1  words    161  s    9  answered with parts missing   0  stops {'assistant': 12}
+  given  runs  12  parts 1.000  whole  12  turns   3.0  words    229  s   12  answered with parts missing   0  stops {'assistant': 12}
+  text   runs  12  parts 1.000  whole  12  turns   2.2  words    154  s    8  answered with parts missing   0  stops {'assistant': 12}
+  given - free: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+                whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  given - bash: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+                whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  given - text: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+                whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  text - bash: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+               whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  free - bash: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+               whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 4
+  free: a list made in 0 of 12
+  given: last state of the task against the truth {('done', 'right'): 12}
+  hardest parts: copy 12/12, execute 12/12, empty 12/12, link 12/12

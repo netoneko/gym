@@ -11,10 +11,17 @@ class Warm(Lab):
     def play(self, *a): self.ask(f'choice {self.choice[0]} {self.choice[1]}'); return super().play(*a)
 def load(f): return [json.loads(x) for x in Path(f).read_text().splitlines()]
 def key(r): return r['case'], r['turn'], r['at'], r['seed']
+def again(a, b):
+    """The same words, up to where the sandbox answered otherwise: `ls -la` shows the time of day."""
+    if a['ids'] == b['ids']: return True, 'to the end'
+    for n, (x, y) in enumerate(zip(a['turns'], b['turns'])):
+        if x['written'] != y['written']: return False, f'other words in turn {n}'
+        if x['commands'] != y['commands']: return True, f'until the sandbox gave another answer in turn {n}'
+    return False, 'other words'
 def run(out, stock):
     lab = Warm(out); place = [lab.case(p['case']).at(p['turn'], p['at']) for p in P]; old = {key(t['recipe']): t for t in load(stock)}; lab.set(STOCK)
     for i in (0, 5, 10):
-        t = lab.play(place[i], 1, None, 4); same = t['ids'] == old[P[i]['case'], P[i]['turn'], P[i]['at'], 1]['ids']; print('stock again', P[i]['case'], P[i]['name'], same, flush=True)
+        t = lab.play(place[i], 1, None, 4); same, how = again(old[P[i]['case'], P[i]['turn'], P[i]['at'], 1], t); print('stock again', P[i]['case'], P[i]['name'], same, how, flush=True)
         if not same: sys.exit('the new program gives other words')
     for seed in SEEDS:
         for x in place:

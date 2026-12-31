@@ -20,3 +20,5 @@ The setting holds from the place to the end of the try, also for later commands.
 **Guess, before:** `hot` within 5 points of stock; `wide` finds repairs in places where stock has none, but breaks more elsewhere, so within 10 points in all; `cold` makes good places better and bad ones worse.
 
 **What is active there.** At the place itself, exactly the same with any temperature: it only acts on the choice after the layers have finished. Differences begin with the first other token, and are then also differences of text. These tries are recorded with the others, see [plan-trace.md](plan-trace.md).
+
+**Changed on 31 December, 23:40, before the first try of any arm.** The check with the first three stock tries stopped the run: one had other words. Not from the new program; the old one gives the same other words. Bonsai had run `ls -la`, which shows the time of day, so it read something else than an hour before. The check now asks for the same words up to the first answer of the sandbox that differs. 29 of the 400 stock tries have such a listing. They stay in: the clock is another for each arm, which adds noise and favours none.

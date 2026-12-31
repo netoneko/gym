@@ -1,6 +1,6 @@
 # How far back must one go to repair a decision? (31 December)
 
-Plan, frozen before: [plan-back.md](plan-back.md). Seven failed runs, 50 places, 8 seeds each, 400 tries on ryzen, nothing forced. Three tries made twice gave the same words. **Exploratory: runs chosen because they failed.** Right means the first write of the file is right, not that the whole job is.
+Plan, frozen before: [plan-back.md](plan-back.md). Seven failed runs, 50 places, 8 seeds each, 400 tries on ryzen, nothing forced. Three tries made twice gave the same words. That does not hold for 29 others: Bonsai ran `ls -la` or the like there, which shows the time of day, and another time gives other words. **Exploratory: runs chosen because they failed.** Right means the first write of the file is right, not that the whole job is.
 
 | Went back to | Right |
 |---|---:|

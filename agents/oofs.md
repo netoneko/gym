@@ -13,6 +13,7 @@ Counted by hand; `oof-rs-nostd` keeps the user's count, not mine.
 - **Charged the sentence to the receipt.** The step timing counted the changed system prompt as new text. Fixed before freezing. *Now:* time an arm that changes nothing first; it must cost nothing.
 - **A first look that would have taken all evening.** `would.py` was stopped after 8 places. *Now:* time one place, multiply, then start.
 - **Let GLM think up to the limit.** The first message used 6,000 words and did nothing. *Now:* one message with the real settings before the harness is built around it.
+- **Saved the wrong process ID, again.** `server.pid` held the shell and not the server; it showed when I stopped the server. Same as on the 30th. *Now:* `exec` in the start script, and compare the name behind the ID.
 - **Copied a link instead of a model.** *Now:* `rsync -L`, and check the hash at the other end.
 
 ## 2026-12-30

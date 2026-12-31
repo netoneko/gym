@@ -1,16 +1,16 @@
 
 == chain, whole runs
-  stock  runs   9  s    86  parts 1.000  whole   9  turns  16.0  calls  15.0  words   1970  read   1200 in  6.7 s  cats 4.1, just written 3.0  observed 0 bytes in 0.1 ms  silent write then cat 7.1% of time  stops {'assistant': 9}
-  prompt runs   9  s    96  parts 0.886  whole   7  turns  15.9  calls  14.9  words   2209  read   1379 in  7.2 s  cats 2.0, just written 1.2  observed 0 bytes in 0.1 ms  silent write then cat 2.4% of time  stops {'assistant': 9}
-  fusion runs   8  s   109  parts 0.766  whole   5  turns  14.9  calls  14.0  words   2475  read   1615 in  8.3 s  cats 2.0, just written 0.9  observed 853 bytes in 7.4 ms  silent write then cat 2.3% of time  stops {'assistant': 7, 'context': 1}
-  quiet  runs   8  s   109  parts 0.929  whole   7  turns  15.5  calls  14.5  words   2482  read   1696 in  9.0 s  cats 1.5, just written 0.5  observed 924 bytes in 7.7 ms  silent write then cat 1.2% of time  stops {'assistant': 8}
-  fusion / stock: time +14.1% [-3.0%, +36.3%] p=0.224 jobs faster 3 slower 5 of 8
-      parts -23.4 [-46.8, -6.2] p=0.245 jobs worse 3 better 0 of 8
-  prompt / stock: time +9.7% [-2.5%, +25.4%] p=0.222 jobs faster 4 slower 5 of 9
-      parts -11.4 [-30.4, +0.0] p=0.498 jobs worse 2 better 0 of 9
-  fusion / prompt: time +2.0% [-18.7%, +25.7%] p=0.878 jobs faster 3 slower 5 of 8
-      parts -10.6 [-35.4, +9.8] p=0.502 jobs worse 2 better 2 of 8
-  quiet / stock: time +17.8% [-4.8%, +54.6%] p=0.311 jobs faster 3 slower 5 of 8
-      parts -7.1 [-21.4, +0.0] p=1.000 jobs worse 1 better 0 of 8
-  fusion / quiet: time -3.2% [-31.6%, +29.5%] p=0.921 jobs faster 3 slower 5 of 8
-      parts -16.2 [-36.3, +0.0] p=0.509 jobs worse 2 better 0 of 8
+  stock  runs  11  s   103  parts 0.838  whole   9  turns  17.9  calls  16.9  words   2372  read   1308 in  7.5 s  cats 4.1, just written 3.1  observed 0 bytes in 0.1 ms  silent write then cat 5.7% of time  stops {'assistant': 11}
+  prompt runs  10  s   103  parts 0.798  whole   7  turns  16.4  calls  15.4  words   2376  read   1417 in  7.4 s  cats 1.8, just written 1.1  observed 0 bytes in 0.1 ms  silent write then cat 2.0% of time  stops {'assistant': 10}
+  fusion runs  11  s   123  parts 0.762  whole   6  turns  17.6  calls  16.7  words   2787  read   1815 in  9.4 s  cats 1.8, just written 0.8  observed 1025 bytes in 8.8 ms  silent write then cat 1.5% of time  stops {'assistant': 10, 'context': 1}
+  quiet  runs  11  s   115  parts 0.877  whole   9  turns  16.4  calls  15.4  words   2608  read   1800 in  9.4 s  cats 1.5, just written 0.5  observed 940 bytes in 8.2 ms  silent write then cat 1.1% of time  stops {'assistant': 11}
+  fusion / stock: time +14.8% [-0.7%, +33.9%] p=0.122 jobs faster 4 slower 7 of 11
+      parts -7.7 [-32.2, +18.3] p=0.567 jobs worse 4 better 2 of 11
+  prompt / stock: time +5.2% [-8.2%, +21.3%] p=0.537 jobs faster 5 slower 5 of 10
+      parts -10.2 [-27.4, +0.0] p=0.494 jobs worse 2 better 0 of 10
+  fusion / prompt: time +8.1% [-12.2%, +29.9%] p=0.466 jobs faster 3 slower 7 of 10
+      parts -6.0 [-28.5, +14.9] p=0.653 jobs worse 3 better 3 of 10
+  quiet / stock: time +9.3% [-7.1%, +37.3%] p=0.514 jobs faster 6 slower 5 of 11
+      parts +3.9 [-15.6, +27.3] p=1.000 jobs worse 1 better 1 of 11
+  fusion / quiet: time +5.1% [-21.5%, +32.5%] p=0.734 jobs faster 4 slower 7 of 11
+      parts -11.6 [-33.6, +11.9] p=0.437 jobs worse 4 better 1 of 11

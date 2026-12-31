@@ -5,27 +5,33 @@ chain-11-plain-23    swap     unguided  tries         8   1122   324         0  
 chain-3-plain-22     invents  glm-edit  right         4    384   159        16    5518   103  turn 0+176 (0 back) forced ['Let me see what pigeon.txt contains first'] ['force Let me see what pigeon.txt contains first']; unchanged was wrong
 chain-3-plain-22     invents  glm       right         2    210   143         8    8455   115  turn 0+176 (0 back)
 chain-3-plain-22     invents  unguided  right         6   1110    97         0       0     0  turn 0+80 (0 back)
+chain-5-expect-22    twice    glm-edit  tries         8    704   749        47   26270   455  
 chain-7-expect-22    invents  glm-edit  right         2    170    87        11    2355    51  turn 0+176 (0 back) forced ['Look at nutmeg.txt first.'] ['force Look at nutmeg.txt first.']; unchanged was wrong
 chain-7-expect-22    invents  glm       right         3    352   139        13    5155    96  turn 0+176 (0 back)
 chain-7-expect-22    invents  unguided  right         3    474    45         0       0     0  turn 0+112 (0 back)
+chain-8-care-22      twice    glm-edit  messages      8    654   877        60   49347   744  
 chain-8-care-22      twice    glm       tries         8    646   329        28   15314   251  
+chain-8-care-22      twice    unguided  right         5    416    65         0       0     0  turn 1+32 (3 back)
 chain-9-plain-21     swap     glm-edit  tries         8    572   807        41   35622   526  
 chain-9-plain-21     swap     glm       tries         8    463   961        53   43218   654  
 chain-9-plain-21     swap     unguided  tries         8    317   599         0       0     0  
 
 arm: cases right, tries, tries right, Bonsai words, seconds, GLM words read and written
-  unguided  2 of 4  tries 25  right 2  words 3023  s 1065  GLM 0 and 0
+  unguided  3 of 5  tries 30  right 3  words 3439  s 1131  GLM 0 and 0
   glm       2 of 5  tries 29  right 2  words 2187  s 2061  GLM 2239836 and 92023
-  glm-edit  2 of 4  tries 22  right 2  words 2589  s 1512  GLM 1656703 and 54947
+  glm-edit  2 of 6  tries 38  right 2  words 3947  s 3138  GLM 4557519 and 130564
 
-changed tries, against the same place and seed unchanged: {('force', 'wrong', 'unchanged wrong'): 9, ('force', 'right', 'unchanged wrong'): 2}
+changed tries, against the same place and seed unchanged: {('force', 'wrong', 'unchanged wrong'): 21, ('force', 'right', 'unchanged wrong'): 2}
 commands to Socrates: times, seconds, refused
-  seek        68  1051.5 0
-  load        34   664.4 0
-  run        102   527.2 0
-  force       21     4.9 9
-  unbreak     26     4.1 0
-  seed        82     3.3 0
-  reset       15     0.9 0
-  show         5     0.1 0
-  break        4     0.1 0
+  seek        89  1278.7 0
+  load        46   759.7 0
+  run        145   669.8 0
+  force       40    11.1 16
+  unbreak     41     6.1 0
+  seed       104     5.3 0
+  compare      1     3.3 0
+  reset       27     1.2 0
+  set          5     0.6 0
+  inspect      3     0.6 0
+  break        5     0.3 0
+  show         6     0.1 0

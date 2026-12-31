@@ -1,6 +1,6 @@
 # Reading a receipt before it is there: nothing to gain on these jobs (31 December)
 
-Brief: two known receipts, `OK` and `FAILED`, both read while the command runs. What can be saved is at most the time the command runs, and at most the time the receipt takes to read. Both were measured on ryzen before anything was built (`experiments/dogfood/overlap.py`, `evidence/binary/overlap-ryzen.txt`).
+[Brief](briefs/binary-receipts-brief.md): two known receipts, `OK` and `FAILED`, both read while the command runs. What can be saved is at most the time the command runs, and at most the time the receipt takes to read. Both were measured on ryzen before anything was built (`experiments/dogfood/overlap.py`, `evidence/binary/overlap-ryzen.txt`).
 
 | | |
 |---|---:|

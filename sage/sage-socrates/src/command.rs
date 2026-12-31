@@ -33,6 +33,8 @@ pub enum Command {
     Force(String),
     /// None is greedy.
     Seed(Option<u64>),
+    /// Temperature, and the share of the odds that may be chosen from. That share is cut off first.
+    Choice(f32, f32),
     /// None lists them.
     Break(Option<Break>),
     /// One by its number, or all.
@@ -173,6 +175,7 @@ patch SELECTOR TRACE[:TURN] POINT [for N]    take the values from another run
 force TEXT                     put these words there as if the model had written them, at most 8 tokens; \\n and \\s are a line end and a space
 count TEXT                     how many tokens that is
 seed N | seed greedy           how to choose words; greedy at the start
+choice T P                     temperature, and top_p, which is cut off before it; 0.7 0.8 as in the recorded runs at the start
 break                          the breakpoints; `unbreak N` or `unbreak all` removes them
 break SELECTOR > VALUE         stop before a word that brings any of these values above it; also <
 break SELECTOR size > VALUE    the same for their length together: a whole layer; also <
@@ -292,6 +295,10 @@ impl Command {
                         .map_err(|e| format!("answer takes a JSON list of texts: {e}"))?,
                 )
             }
+            ("choice", [t, p]) => match (float(t)?, float(p)?) {
+                (t, p) if t > 0. && p > 0. && p <= 1. => Self::Choice(t, p),
+                _ => return Err("a temperature above 0, and a share above 0 and up to 1".into()),
+            },
             ("seed", ["greedy"]) => Self::Seed(None),
             ("seed", [n]) => Self::Seed(Some(n.parse().map_err(|_| format!("{n} is no seed"))?)),
             ("run", []) => Self::Run(MOST),
@@ -388,6 +395,9 @@ mod tests {
             "set layer1.l-out[3] 0",
             "load",
             "seed x",
+            "choice 0 0.8",
+            "choice 1 1.5",
+            "choice 1",
             "break odds < 7",
             "break layer1.l_out[3] = 2",
             "break layer1.l_out[3] > much",

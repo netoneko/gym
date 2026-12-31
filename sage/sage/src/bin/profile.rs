@@ -1,7 +1,10 @@
 //! Replays exact token IDs and writes down what named parts of the model hold.
 //!
 //! In: a JSON object a line, `{"id": .., "prompt": [ids], "output": [ids], "at": [0, 4, ..]}`. `at` counts consumed output tokens; 0 is the end of the
-//! prompt; without `at` every token is read. A line starts from an empty session.
+//! prompt; without `at` every token is read. A line starts from an empty session, or from the kept end of the prompt if the line before had the same.
+//! `"together": [[a, b], ..]`: these output tokens are read at once, as a tool's answer is; between them nothing can be recorded.
+//! `--odds` adds, after each token: the entropy (nats), the distance of the two best log odds, the log odds of the token that follows in `output`;
+//! and a digest of the whole state before the last token.
 //! Out: a header line, then a line for each input line. The values go to `--raw`: little-endian F32, by place and then by tap.
 #![forbid(unsafe_code)]
 
@@ -17,7 +20,7 @@ use std::{
 
 const USAGE: &str =
     "Usage: sage-profile MODEL [--taps l_out,ffn_swiglu] [--layers all|0,5] [--watch FILE] \
-[--raw FILE] [--max-mib N] [--ctx N] [--threads N] [--gpu-layers N] [--no-mmap] [--list]\n\
+[--raw FILE] [--max-mib N] [--ctx N] [--threads N] [--gpu-layers N] [--no-mmap] [--odds] [--list]\n\
 --watch reads only chosen coordinates: a JSON array of [\"ffn_swiglu-23\", 9261]. --list prints the graph's named nodes.";
 
 struct Args {
@@ -30,6 +33,25 @@ struct Args {
     gpu_layers: i32,
     list: bool,
     mapped: bool,
+    odds: bool,
+}
+
+/// Entropy in nats, the distance of the two best log odds, and the log odds of `next`.
+fn measures(logits: &[f32], next: Option<Token>) -> [f64; 3] {
+    let top = f64::from(logits.iter().copied().fold(f32::NEG_INFINITY, f32::max));
+    let sum: f64 = logits.iter().map(|l| (f64::from(*l) - top).exp()).sum();
+    let (mut entropy, mut best) = (0., [f64::NEG_INFINITY; 2]);
+    for l in logits {
+        let log = f64::from(*l) - top - sum.ln();
+        entropy -= log.exp() * log;
+        if log > best[0] {
+            best = [log, best[0]];
+        } else if log > best[1] {
+            best[1] = log;
+        }
+    }
+    let next = next.map_or(f64::NAN, |t| f64::from(logits[t as usize]) - top - sum.ln());
+    [entropy, best[0] - best[1], next]
 }
 
 fn args() -> Result<Args, Box<dyn Error>> {
@@ -46,11 +68,16 @@ fn args() -> Result<Args, Box<dyn Error>> {
         gpu_layers: 0,
         list: false,
         mapped: true,
+        odds: false,
     };
     a.config.context = 8192;
     while let Some(flag) = args.next() {
         if flag == "--no-mmap" {
             a.mapped = false;
+            continue;
+        }
+        if flag == "--odds" {
+            a.odds = true;
             continue;
         }
         if flag == "--list" {
@@ -190,6 +217,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let mut buffer = Vec::<u8>::new();
     let mut out = io::stdout().lock();
     let mut told = false;
+    let mut kept: Option<(Vec<Token>, sage::Snapshot)> = None;
     for line in io::stdin().lock().lines() {
         let row: Value = serde_json::from_str(&line?)?;
         let (prompt, output) = (ids(&row, "prompt")?, ids(&row, "output")?);
@@ -198,14 +226,40 @@ fn main() -> Result<(), Box<dyn Error>> {
             None => None,
         };
         let wanted = |i: usize| !a.taps.is_empty() && at.as_ref().is_none_or(|at| at.contains(&i));
-        session.reset()?;
+        let together: Vec<(usize, usize)> = match row.get("together") {
+            Some(v) => serde_json::from_value(v.clone())?,
+            None => Vec::new(),
+        };
+        if together.iter().any(|&(a, b)| a >= b || b > output.len())
+            || together.windows(2).any(|w| w[0].1 > w[1].0)
+        {
+            return Err("`together` holds ranges of the output, in order".into());
+        }
         let (start, first) = (Instant::now(), written);
         let (mut places, mut tops, mut odds) = (Vec::new(), Vec::new(), Vec::new());
         let mut prefill = 0.;
-        let mut stopped = false;
+        let (mut stopped, mut digest) = (false, None);
+        let (mut entropy, mut margin, mut chosen) = (Vec::new(), Vec::new(), Vec::new());
+        let (mut from, mut read) = (0, Vec::new());
         for i in 0..=output.len() {
-            let step: &[Token] = if i == 0 { &prompt } else { &output[i - 1..i] };
-            if wanted(i) && !stopped {
+            if together.iter().any(|&(a, b)| a < i && i < b) {
+                continue;
+            }
+            let step: &[Token] = if i == 0 { &prompt } else { &output[from..i] };
+            from = i;
+            read.push(i);
+            if i == 0 && !wanted(0) && kept.as_ref().is_some_and(|(p, _)| *p == prompt) {
+                if let Some((_, save)) = &kept {
+                    session.restore(save)?;
+                }
+            } else if i == 0 && !wanted(0) {
+                session.reset()?;
+                session.advance(step)?;
+                kept = Some((prompt.clone(), session.snapshot()?));
+            } else if wanted(i) && !stopped {
+                if i == 0 {
+                    session.reset()?;
+                }
                 session.advance_captured(&[step])?;
                 buffer.clear();
                 if a.watch.is_empty() {
@@ -240,6 +294,15 @@ fn main() -> Result<(), Box<dyn Error>> {
                 prefill = start.elapsed().as_secs_f64() * 1000.;
             }
             let top = session.greedy(false)?;
+            if a.odds {
+                let [e, m, c] = measures(session.logits()?, output.get(i).copied());
+                entropy.push(e);
+                margin.push(m);
+                chosen.push(c);
+                if i + 1 == output.len() {
+                    digest = Some(format!("{:016x}", session.snapshot()?.digest()));
+                }
+            }
             tops.push(top);
             odds.push(session.logits()?[top as usize]);
         }
@@ -256,12 +319,16 @@ fn main() -> Result<(), Box<dyn Error>> {
                     "context": a.config.context, "micro_batch": a.config.micro_batch, "gpu_layers": a.gpu_layers})
             )?;
         }
-        writeln!(
-            out,
-            "{}",
-            json!({"id": row["id"], "prompt_tokens": prompt.len(), "output_tokens": output.len(), "at": places, "offset": first,
-                "bytes": written - first, "budget_spent": stopped, "top": tops, "top_logit": odds, "prefill_ms": prefill, "decode_ms": decode})
-        )?;
+        let mut line = json!({"id": row["id"], "prompt_tokens": prompt.len(), "output_tokens": output.len(), "at": places, "offset": first,
+                "bytes": written - first, "budget_spent": stopped, "top": tops, "top_logit": odds, "prefill_ms": prefill, "decode_ms": decode});
+        if a.odds {
+            line["read"] = json!(read);
+            line["entropy"] = json!(entropy);
+            line["margin"] = json!(margin);
+            line["chosen"] = json!(chosen);
+            line["digest"] = json!(digest);
+        }
+        writeln!(out, "{line}")?;
         out.flush()?;
     }
     Ok(())

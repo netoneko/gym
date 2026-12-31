@@ -67,6 +67,8 @@ struct Branch<'m> {
 #[derive(Clone)]
 pub(crate) struct Rules {
     seed: Option<u64>,
+    /// Temperature and top_p.
+    choice: (f32, f32),
     random: u64,
     pub(crate) thinking: bool,
     pub(crate) thought: usize,
@@ -94,7 +96,11 @@ pub struct Socrates<'m> {
     stock: Option<(usize, Branch<'m>)>,
     breaks: Vec<Break>,
     seed: Option<u64>,
+    choice: (f32, f32),
 }
+
+/// Temperature and top_p of the recorded runs.
+const CHOICE: (f32, f32) = (0.7, 0.8);
 
 /// Turns in one `run all`, as in the recorded runs.
 const TURNS: usize = 12;
@@ -155,6 +161,7 @@ impl<'m> Socrates<'m> {
             stock: None,
             breaks: Vec::new(),
             seed: None,
+            choice: CHOICE,
         })
     }
 
@@ -243,6 +250,12 @@ impl<'m> Socrates<'m> {
                 let words = self.force(&mut b, text);
                 self.branch = Some(b);
                 Ok(json!({"forced": self.text(&words?)?, "then": "run"}))
+            }
+            Command::Choice(temperature, top_p) => {
+                self.choice = (*temperature, *top_p);
+                self.branch = None;
+                self.stock = None;
+                Ok(json!({"temperature": temperature, "top_p": top_p}))
             }
             Command::Seed(seed) => {
                 self.seed = *seed;
@@ -536,6 +549,7 @@ impl<'m> Socrates<'m> {
             events: Vec::new(),
             rules: Rules {
                 seed: self.seed,
+                choice: self.choice,
                 random: self.seed.unwrap_or(0),
                 thinking: closed.is_none(),
                 thought: closed.unwrap_or(here.offset),
@@ -954,6 +968,7 @@ impl Rules {
     pub(crate) fn seeded(seed: u64, thought: usize) -> Self {
         Self {
             seed: Some(seed),
+            choice: CHOICE,
             random: seed,
             thinking: true,
             thought,
@@ -979,9 +994,9 @@ impl Rules {
         z = (z ^ (z >> 27)).wrapping_mul(0x94d0_49bb_1331_11eb);
         let u = ((z ^ (z >> 31)) >> 40) as f32 / (1u64 << 24) as f32;
         let s = Sampling {
-            temperature: 0.7,
+            temperature: self.choice.0,
             top_k: 20,
-            top_p: 0.8,
+            top_p: self.choice.1,
             min_p: 0.,
             seed: 0,
             max_tokens: 0,

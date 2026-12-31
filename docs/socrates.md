@@ -53,6 +53,8 @@ A watched run is slower, about 1.5 times on ryzen.
 
 `experiments/dogfood/lab.py` (its head shows how): `explore` runs one place with many seeds, goes on through Bonsai's looks at files until it writes, and gives every forced try an unchanged twin. Before anything runs, **Diogenes** tries to pass the judge without doing the work: nothing, a look, an empty file, a copy, another input. Where he succeeds, the place is refused. Of the eight failed runs that is `chain-1-look-21`, 17 of its 41 turns; the other seven have none. `python3 lab.py check` shows it, `python3 lab_test.py` tests all this without a model.
 
+`choice T P` sets temperature and top_p; at the start 0.7 and 0.8, as in the recorded runs. top_p is cut off first, so where the best token has that share alone, the temperature changes nothing.
+
 ## Shell jobs, and forced words
 
 Runs of the `look` and `lists` kind open too, after `experiments/dogfood/convert.py`, with `--ctx 12288`. Socrates shows the command a branch decides on and **never runs it**; `next` refuses, as there is no receipt. Whoever asks him has to run it in a sandbox. `answer ["OUTPUT\nExit status: 0"]`, a JSON list with one text for each command, then gives the branch what the sandbox said, in the server's words, and it goes on. On the 168 `look` runs that made the recorded words at all 3,998 places. These runs were kept without the odds of their words, so `verify` has nothing to compare.

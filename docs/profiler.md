@@ -34,7 +34,7 @@ It read the last token of at most eight layers, either what leaves a layer or it
 | `ffn_swiglu` | the neurons after the gate | 12,288 | 32 |
 | `ffn_out` | what the feed-forward part adds | 4,096 | 32 |
 
-Read after any chosen word, or after every word. `--watch` reads single chosen places only. `--max-mib` ends the recording, and the index says so. A place inside the prompt can be read by moving the rest into `output`.
+Read after any chosen word, or after every word. `--watch` reads single chosen places only. `--max-mib` ends the recording, and the index says so. `--odds` adds entropy, distance of the two best, log odds of the token that follows, and a digest of the state at the end; `"together"` reads a tool's answer at once, as the live run did. A place inside the prompt can be read by moving the rest into `output`.
 
 **Listening changes nothing.** Six recorded turns, 390 next words, Radeon 780M:
 

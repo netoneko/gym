@@ -118,6 +118,16 @@ The soundtrack is a cultural bibliography, not a request to reproduce music or l
 - Mike Oldfield — *Nuclear*
 - Ludvig Forssell — *A Phantom Pain*
 
+### Cyberpunk 2077
+
+- US CRACKS (Namakopuri) — *PONPON SHIT*
+- SAMURAI (Refused) — *Chippin' In*
+- SAMURAI (Refused) — *Never Fade Away*
+- SAMURAI (Refused) — *The Ballad of Buck Ravers*
+- SAMURAI (Refused) — *A Like Supreme*
+- SAMURAI (Refused) — *Black Dog*
+- SAMURAI (Refused) — *Archangel*
+
 ### Eurobeat and the optimization binge
 
 - Dave Rodgers — *Deja Vu*

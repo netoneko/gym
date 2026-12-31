@@ -435,3 +435,71 @@ fn branches_go_on_alike_and_only_changes_part_them() {
         Err(Refused::Sage(Error::Edit))
     );
 }
+
+#[test]
+#[ignore = "requires SAGE_TEST_MODEL"]
+fn a_kept_state_is_the_state_that_would_have_been_read() {
+    use sage::{
+        debug::{Port, Refused, Reuse},
+        Change,
+    };
+    let model = Model::load(&model_path(), 0).unwrap();
+    // Small batches, so that a short text has several.
+    let config = Config {
+        batch: 8,
+        micro_batch: 8,
+        ..Config::default()
+    };
+    let text = model
+        .tokenize(
+            "One, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve,",
+            true,
+            false,
+        )
+        .unwrap();
+    assert!(text.len() > 20);
+    let other = [&text[..18], &text[..3]].concat();
+    let mut stock = Port::new(&model, config).unwrap();
+    let texts = [&text[..], &text[..19], &other, &text[..2], &text, &other];
+    let want: Vec<u64> = texts
+        .iter()
+        .map(|t| stock.checkpoint(t).unwrap().digest())
+        .collect();
+    let greedy = |s: &Session<'_>, _: &[i32]| Ok::<_, Refused>((s.greedy(false)?, false));
+    let at = stock.checkpoint(&text).unwrap();
+    let mut b = stock.branch(&at);
+    stock.go(&mut b, 6, greedy).unwrap();
+    let size = stock.spent().last;
+    // Room for all, for about two, and for none.
+    for (reuse, limit) in [
+        (Reuse::Exact, usize::MAX),
+        (Reuse::Aligned, usize::MAX),
+        (Reuse::Aligned, size * 5 / 2),
+        (Reuse::Exact, 0),
+    ] {
+        let mut port = Port::new(&model, config).unwrap();
+        port.reuse(reuse, limit);
+        for (t, want) in texts.iter().zip(&want) {
+            let at = port.checkpoint(t).unwrap();
+            assert_eq!((at.digest(), at.next()), (*want, t[t.len() - 1]));
+            // What a changed branch does stays in that branch.
+            let mut changed = port.branch(&at);
+            let place = port.place("l_out-5", 0, 9).unwrap();
+            changed.plan(place, Change::Set(vec![40.; 9]), 2).unwrap();
+            port.go(&mut changed, 3, greedy).unwrap();
+        }
+        let at = port.checkpoint(&text).unwrap();
+        let mut again = port.branch(&at);
+        port.go(&mut again, 6, greedy).unwrap();
+        assert_eq!((&again.words, &again.first), (&b.words, &b.first));
+        assert_eq!(again.at().digest(), b.at().digest());
+        let s = port.spent();
+        match (reuse, limit) {
+            (_, 0) => assert_eq!((s.exact, s.partly, s.kept), (0, 0, 0)),
+            (Reuse::Exact, _) => assert_eq!((s.exact, s.partly), (3, 0)),
+            (_, usize::MAX) => assert!(s.exact == 3 && s.partly >= 2 && s.evicted == 0),
+            _ => assert!(s.evicted > 0 && s.bytes <= limit),
+        }
+        assert!(port.checkpoint(&[]).is_err());
+    }
+}

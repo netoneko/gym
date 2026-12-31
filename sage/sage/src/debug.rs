@@ -3,8 +3,9 @@
 //! A [`Checkpoint`] is a text whose last word is still to be read. So a change made to that word's row is used by everything computed after it. A
 //! [`Branch`] goes on from a checkpoint; how words are chosen and when it ends is up to the caller. What the words mean is not known here.
 
-use crate::{Change, Config, Edit, Error, Model, Session, Snapshot, Token};
-use std::{collections::HashMap, fmt};
+pub use crate::keep::Reuse;
+use crate::{keep::Keep, Change, Config, Edit, Error, Model, Session, Snapshot, Token};
+use std::{collections::HashMap, fmt, rc::Rc, time::Instant};
 
 /// Why a part or a place cannot be used.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -62,8 +63,10 @@ pub struct Made {
     pub before: Vec<f32>,
 }
 
+#[derive(Clone)]
 pub struct Checkpoint<'m> {
-    save: Snapshot<'m>,
+    /// Never changed, so branches and the kept ones share it.
+    save: Rc<Snapshot<'m>>,
     next: Token,
 }
 
@@ -72,6 +75,33 @@ impl Checkpoint<'_> {
     pub fn next(&self) -> Token {
         self.next
     }
+
+    /// A number for the whole state with its odds: equal states have equal ones.
+    pub fn digest(&self) -> u64 {
+        self.save.digest()
+    }
+}
+
+/// What checkpoints have cost since the port was opened.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Spent {
+    pub asked: usize,
+    /// Found whole, and found in part.
+    pub exact: usize,
+    pub partly: usize,
+    pub evicted: usize,
+    /// Words read.
+    pub words: usize,
+    /// Seconds for reading, saving and restoring.
+    pub reading: f64,
+    pub saving: f64,
+    pub restoring: f64,
+    /// Kept now, in number and bytes, and the most bytes there were.
+    pub kept: usize,
+    pub bytes: usize,
+    pub most: usize,
+    /// The size of the last state.
+    pub last: usize,
 }
 
 /// Stop before a word whose reading brings a place to this.
@@ -137,6 +167,10 @@ pub struct Port<'m> {
     model: &'m Model,
     session: Session<'m>,
     parts: HashMap<String, std::result::Result<usize, String>>,
+    batch: usize,
+    reuse: Reuse,
+    keep: Keep<Snapshot<'m>>,
+    spent: Spent,
 }
 
 impl<'m> Port<'m> {
@@ -148,7 +182,21 @@ impl<'m> Port<'m> {
             model,
             session: Session::with_taps(model, config, &none)?,
             parts: parts(&graph, ids.len()),
+            batch: config.batch.min(config.micro_batch) as usize,
+            reuse: Reuse::Off,
+            keep: Keep::new(0),
+            spent: Spent::default(),
         })
+    }
+
+    /// Keeps the states of checkpoints, up to `limit` bytes, to use them again. While one is made it takes its own size on top.
+    pub fn reuse(&mut self, reuse: Reuse, limit: usize) {
+        self.reuse = reuse;
+        self.keep = Keep::new(limit);
+    }
+
+    pub fn spent(&self) -> Spent {
+        self.spent
     }
 
     pub fn model(&self) -> &'m Model {
@@ -202,12 +250,75 @@ impl<'m> Port<'m> {
     /// Reads all but the last word of a text.
     pub fn checkpoint(&mut self, text: &[Token]) -> Result<Checkpoint<'m>> {
         let (&next, known) = text.split_last().ok_or(Error::EmptyInput)?;
+        self.spent.asked += 1;
+        if self.reuse != Reuse::Off {
+            if let Some(save) = self.keep.exact(known) {
+                self.spent.exact += 1;
+                return Ok(Checkpoint { save, next });
+            }
+        }
+        let mut done = self.begin(known)?;
+        if self.reuse == Reuse::Aligned {
+            // The end of the last full batch, for texts that go on differently from there.
+            let full = known.len() / self.batch * self.batch;
+            if full > done && full < known.len() {
+                self.read(&known[done..full])?;
+                let save = self.save()?;
+                self.put(&known[..full], &save);
+                done = full;
+            }
+        }
+        self.read(&known[done..])?;
+        let save = self.save()?;
+        if self.reuse != Reuse::Off {
+            self.put(known, &save);
+        }
+        Ok(Checkpoint { save, next })
+    }
+
+    /// Goes to the longest beginning that is kept, or to nothing. How many words of the text are read then.
+    fn begin(&mut self, known: &[Token]) -> Result<usize> {
+        if self.reuse == Reuse::Aligned {
+            if let Some((n, save)) = self.keep.beginning(known, self.batch) {
+                let start = Instant::now();
+                match self.session.restore(&save) {
+                    Ok(()) => {
+                        self.spent.restoring += start.elapsed().as_secs_f64();
+                        self.spent.partly += 1;
+                        return Ok(n);
+                    }
+                    // Refused before anything was touched: read all of it.
+                    Err(Error::IncompatibleSnapshot) => self.keep.forget(&save),
+                    Err(e) => return Err(e.into()),
+                }
+            }
+        }
         self.session.reset()?;
-        self.session.advance(known)?;
-        Ok(Checkpoint {
-            save: self.session.snapshot()?,
-            next,
-        })
+        Ok(0)
+    }
+
+    fn read(&mut self, words: &[Token]) -> Result<()> {
+        let start = Instant::now();
+        self.session.advance(words)?;
+        self.spent.reading += start.elapsed().as_secs_f64();
+        self.spent.words += words.len();
+        Ok(())
+    }
+
+    fn save(&mut self) -> Result<Rc<Snapshot<'m>>> {
+        let start = Instant::now();
+        let save = Rc::new(self.session.snapshot()?);
+        self.spent.saving += start.elapsed().as_secs_f64();
+        self.spent.last = save.size_bytes();
+        Ok(save)
+    }
+
+    fn put(&mut self, known: &[Token], save: &Rc<Snapshot<'m>>) {
+        self.keep.put(known, save.clone(), save.size_bytes());
+        self.spent.evicted = self.keep.evicted;
+        self.spent.kept = self.keep.len();
+        self.spent.bytes = self.keep.bytes();
+        self.spent.most = self.spent.most.max(self.spent.bytes);
     }
 
     /// The part's values when the checkpoint's word is read, with nothing changed.
@@ -221,10 +332,7 @@ impl<'m> Port<'m> {
 
     pub fn branch(&self, at: &Checkpoint<'m>) -> Branch<'m> {
         Branch {
-            at: Checkpoint {
-                save: at.save.clone(),
-                next: at.next,
-            },
+            at: at.clone(),
             stops: Vec::new(),
             passed: None,
             planned: Vec::new(),
@@ -292,7 +400,7 @@ impl<'m> Port<'m> {
             b.passed = Some(read);
         }
         b.at = Checkpoint {
-            save: self.session.snapshot().map_err(sage)?,
+            save: Rc::new(self.session.snapshot().map_err(sage)?),
             next,
         };
         (b.read, b.words, b.made) = (read, words, made);
@@ -308,7 +416,7 @@ impl<'m> Port<'m> {
         self.session.restore(&b.at.save)?;
         self.session.advance(&[&[b.at.next], rest].concat())?;
         b.at = Checkpoint {
-            save: self.session.snapshot()?,
+            save: Rc::new(self.session.snapshot()?),
             next: last,
         };
         for p in b.planned.iter_mut().filter(|p| p.until > b.read) {

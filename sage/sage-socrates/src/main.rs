@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 //! The prompt `socrates>`: reads commands, prints what comes back, and keeps a journal of everything.
 
-use sage::{Config, Model};
+use sage::{debug::Reuse, Config, Model};
 use sage_socrates::{listing, Command, Socrates};
 use serde_json::{json, Value};
 use std::{
@@ -13,8 +13,9 @@ use std::{
     time::{Instant, SystemTime, UNIX_EPOCH},
 };
 
-const USAGE: &str = "Usage: socrates MODEL TRACES [--journal FILE] [--json] [--again JOURNAL] [--gpu-layers N] [--threads N] [--ctx N] [--no-hash] [--no-mmap]\n\
-Commands come from the terminal or standard input. --again repeats a journal's commands and compares every result.";
+const USAGE: &str = "Usage: socrates MODEL TRACES [--journal FILE] [--json] [--again JOURNAL] [--gpu-layers N] [--threads N] [--ctx N] [--no-hash] [--no-mmap] [--reuse off|exact|aligned] [--reuse-mb N] [--digest]\n\
+Commands come from the terminal or standard input. --again repeats a journal's commands and compares every result.\n\
+--reuse keeps the states of places it has been to, in --reuse-mb of memory (1024). --digest adds a number for the whole state to every row, for comparing.";
 
 /// Results without times, which differ from run to run, and without the path, which follows from the calls and is not in older journals.
 fn plain(mut v: Value) -> Value {
@@ -145,6 +146,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
     let (mut journal, mut again, mut as_json, mut hash, mut layers) = (None, None, false, true, 0);
     let mut mapped = true;
+    let (mut reuse, mut most, mut digest) = (Reuse::Off, 1024, false);
     let mut config = Config {
         context: 4096,
         ..Config::default()
@@ -155,6 +157,16 @@ fn main() -> Result<(), Box<dyn Error>> {
             "--json" => as_json = true,
             "--no-hash" => hash = false,
             "--no-mmap" => mapped = false,
+            "--digest" => digest = true,
+            "--reuse-mb" => most = value()?.parse()?,
+            "--reuse" => {
+                reuse = match value()?.as_str() {
+                    "off" => Reuse::Off,
+                    "exact" => Reuse::Exact,
+                    "aligned" => Reuse::Aligned,
+                    other => return Err(format!("unknown way to reuse: {other}").into()),
+                }
+            }
             "--journal" => journal = Some(value()?),
             "--again" => again = Some(value()?),
             "--gpu-layers" => layers = value()?.parse()?,
@@ -192,10 +204,12 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
     let model = load(path.as_ref(), layers)?;
     let mut socrates = Socrates::new(&model, config, traces.into(), model_sha.clone())?;
+    socrates.reuse(reuse, most << 20);
     let time = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
     keep(
         json!({"socrates": 1, "started": time, "model_sha256": model_sha, "version": env!("CARGO_PKG_VERSION"),
-        "context": config.context, "micro_batch": config.micro_batch, "threads": config.threads, "gpu_layers": layers}),
+        "context": config.context, "micro_batch": config.micro_batch, "threads": config.threads, "gpu_layers": layers,
+        "reuse": format!("{reuse:?}").to_lowercase(), "reuse_mb": most}),
     )?;
 
     let asked = old.iter().filter(|r| r["command"].is_string()).count();
@@ -229,14 +243,23 @@ fn main() -> Result<(), Box<dyn Error>> {
             Ok(c) => socrates.ask(c).map_err(|e| e.to_string()),
             Err(e) => Err(e.clone()),
         };
-        let row = match &result {
+        let took = start.elapsed().as_secs_f64();
+        let mut row = match &result {
             Ok(v) => {
-                json!({"n": n, "command": line.trim(), "result": v, "took": start.elapsed().as_secs_f64()})
+                json!({"n": n, "command": line.trim(), "result": v, "took": took})
             }
             Err(e) => {
-                json!({"n": n, "command": line.trim(), "refused": e, "took": start.elapsed().as_secs_f64()})
+                json!({"n": n, "command": line.trim(), "refused": e, "took": took})
             }
         };
+        if reuse != Reuse::Off || again.is_some() {
+            let s = socrates.spent();
+            row["spent"] = json!({"asked": s.asked, "exact": s.exact, "partly": s.partly, "evicted": s.evicted, "words": s.words, "reading": s.reading,
+                "saving": s.saving, "restoring": s.restoring, "kept": s.kept, "bytes": s.bytes, "most": s.most, "last": s.last});
+        }
+        if digest {
+            row["digest"] = socrates.digest();
+        }
         keep(row.clone())?;
         if let Some(before) = old.iter().filter(|r| r["command"].is_string()).nth(n) {
             let equal = plain(before["result"].clone()) == plain(row["result"].clone())

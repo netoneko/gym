@@ -158,6 +158,21 @@ impl<'m> Socrates<'m> {
         })
     }
 
+    /// Keeps states of places it has been to, up to `limit` bytes.
+    pub fn reuse(&mut self, reuse: debug::Reuse, limit: usize) {
+        self.port.reuse(reuse, limit);
+    }
+
+    pub fn spent(&self) -> debug::Spent {
+        self.port.spent()
+    }
+
+    /// Numbers for the state at the point and where the branch stands, for comparing two ways of getting there.
+    pub fn digest(&self) -> Value {
+        json!({"point": self.here.as_ref().map(|h| format!("{:016x}", h.point.digest())),
+            "branch": self.branch.as_ref().map(|b| format!("{:016x}", b.model.at().digest()))})
+    }
+
     pub fn ask(&mut self, command: &Command) -> Result<Value> {
         match command {
             Command::Runs(text) => {

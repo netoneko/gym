@@ -372,6 +372,18 @@ impl Snapshot<'_> {
     pub fn size_bytes(&self) -> usize {
         self.native.len() + self.logits.len() * size_of::<f32>()
     }
+
+    /// A number for all of it: the memory's bytes, the logits and the position. For telling whether two states are the same.
+    pub fn digest(&self) -> u64 {
+        use std::hash::Hasher;
+        let mut h = std::hash::DefaultHasher::new();
+        h.write_u32(self.position);
+        h.write(&self.native);
+        for l in &self.logits {
+            h.write_u32(l.to_bits());
+        }
+        h.finish()
+    }
 }
 
 impl<'m> Session<'m> {

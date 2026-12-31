@@ -5,6 +5,7 @@
 pub use sage_sys::{Change, Config, Edit, Error, FlashAttention, Model, Result, Snapshot};
 
 pub mod debug;
+mod keep;
 pub mod reader;
 pub mod stats;
 

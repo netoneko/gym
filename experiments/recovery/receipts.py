@@ -19,7 +19,7 @@ class Journal:
             self.known[r['hash']] = r
         return r['hash']
 def check(folder):
-    """Every receipt has its own hash, its parent before it, and its blobs. The faults found."""
+    """Every receipt has its own hash, its parent before it, its blobs, and the files of the sandbox it names. The faults found."""
     d = Path(folder); seen, bad = set(), []
     for n, line in enumerate((d / 'receipts.jsonl').read_text().splitlines()):
         r = json.loads(line); h = r.pop('hash')
@@ -27,5 +27,7 @@ def check(folder):
         if r['parent'] is not None and r['parent'] not in seen: bad.append(f'{n}: no parent')
         for k, v in r.items():
             if k.endswith('_blob') and v is not None and (not (d / 'blobs' / v).exists() or digest((d / 'blobs' / v).read_bytes()) != v): bad.append(f'{n}: {k}')
+        for n2, v in (r.get('files') or {}).items():
+            if not (d / 'blobs' / v).exists() or digest((d / 'blobs' / v).read_bytes()) != v: bad.append(f'{n}: file {n2}')
         seen.add(h)
     return bad

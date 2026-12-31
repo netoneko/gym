@@ -3,18 +3,22 @@
   policies  every policy on every job to the end, under one cost; a smaller budget is read off the same run, as no policy looks at what is left
   twice     the same stock run two times: must be the same tokens
 OUT/rows.jsonl is added to and what is there is not done again; receipts are in OUT/receipts. Environment: SOCRATES (command, without the traces folder: {} stands for it), RAW (folder of the recorded runs, for the first prompt)."""
-import argparse, json, os, time
+import argparse, hashlib, json, os, time
 from pathlib import Path
-import live, prompts, recover, tasks
+import live, prompts, recover, tasks, world
 from receipts import Journal
 def main():
     a = argparse.ArgumentParser(); a.add_argument('mode'); a.add_argument('split'); a.add_argument('out', type=Path); a.add_argument('--seeds', type=int, nargs='+', default=[1, 2]); a.add_argument('--policies', nargs='+', default=['none', 'retry', 'random', 'ranked', 'rules']); a.add_argument('--cost', type=float); a.add_argument('--only', default=''); a = a.parse_args()
+    print('sandbox has', len(world.preflight()), 'tools', flush=True)
+    if a.split != 'smoke':
+        for l in Path('frozen.sha256').read_text().splitlines(): d, f = l.split(); assert hashlib.sha256(Path(f).read_bytes()).hexdigest() == d, f'{f} has changed'
+    if a.split == 'test': assert recover.REGISTRY['ranked_from'].startswith('dev'), 'the order must come from the dev matrix first'
     a.out.mkdir(parents=True, exist_ok=True); (a.out / 'traces').mkdir(exist_ok=True); rows = a.out / 'rows.jsonl'; done = {json.dumps(json.loads(l)['key']) for l in rows.open()} if rows.exists() else set()
     s = live.Socrates(os.environ['SOCRATES'].replace('{}', str(a.out / 'traces'))); first = prompts.template(s, os.environ['RAW']); J = Journal(a.out / 'receipts'); lim = recover.REGISTRY['limits']; stock = recover.REGISTRY['stock']
     def put(key, **r):
         with rows.open('a') as f: f.write(json.dumps(dict(key=key, **r)) + '\n')
         print(*key, ' '.join(f'{k}={v}' for k, v in r.items() if k in ('end', 'passed', 'final', 'cost', 'seconds', 'why', 'tried')), (r.get('failure') or {}).get('kind', ''), flush=True)
-    def about(st, L, job): c, t = L.used(); return dict(end=st.end, passed=''.join('01'[p] for p in st.turns[-1].passed), final=st.end == 'answered' and job.final(st.world), files_right=job.final(st.world), failure=st.failure, turns=len(st.turns), context=len(st.tokens), cost=round(c), seconds=round(t, 1), ledger={k: [v[0], round(v[1], 2)] for k, v in L.t.items()})
+    def about(st, L, job): c, t = L.used(); return dict(end=st.end, passed=''.join('01'[p] for p in st.turns[-1].passed), final=st.end == 'answered' and job.final(st.world) and (L.cost is None or c <= L.cost), absent=sorted({x for t in st.turns for x in t.absent}), files_right=job.final(st.world), failure=st.failure, turns=len(st.turns), context=len(st.tokens), cost=round(c), seconds=round(t, 1), ledger={k: [v[0], round(v[1], 2)] for k, v in L.t.items()})
     for seed in a.seeds:
         for j in tasks.build(a.split):
             if a.only not in j['id']: continue

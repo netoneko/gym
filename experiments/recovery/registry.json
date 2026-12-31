@@ -13,5 +13,6 @@
   "R7": {"place": "turn",    "choice": [0.7, 0.8],  "inject": "plan", "why": "another way to do it"}},
  "plan": {
   "text": "Do this part with a short python3 script instead of shell filters: read the file into a list of lines, build the new list, write it, then print the new file."},
- "ranked": {"unread input": ["R5", "R2", "R0"], "wrong output": ["RF", "R1", "R7", "R6", "R4", "R0"], "repeats": ["RF", "R7", "R4", "R6", "R2", "R0"], "never written": ["RF", "R2", "R6", "R0"], "unknown": ["RF", "R0"]},
+ "ranked_from": "hand, before any data; only for the smoke jobs",
+ "ranked": {"unread input": ["R5", "R2", "R0"], "wrong output": ["RF", "R1", "R7", "R6", "R4", "R0"], "repeats": ["RF", "R7", "R4", "R6", "R2", "R0"], "never written": ["RF", "R2", "R6", "R0"], "missing tool": ["R6", "R7", "R2", "R0"], "unknown": ["RF", "R0"]},
  "limits": {"writes": 3, "turns": 60}}

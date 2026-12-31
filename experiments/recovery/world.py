@@ -50,10 +50,18 @@ def call(world, args):
     t = args.get('timeout', 10)
     if type(t) is not int or t < 1: return 'Invalid bash timeout', 2, []
     out, status = world.run(args['command'], timeout=min(t, 10), watch=True); return out, status, world.opened
-def unread(ops, inputs, read):
-    """Inputs that a command wrote over or removed before anything had read them."""
+TOOLS = 'awk bash cat chmod cmp comm cp cut date diff dd echo env expr find fold grep head join ls md5sum mkdir mv nl od paste perl printf python3 rev rm sed seq sh sort split stat tac tail tee test touch tr uniq wc xargs'.split()
+def preflight():
+    """Every usual tool must start in the sandbox, or nothing is run: a missing one is our fault and not Bonsai's."""
+    w = World(); out, _ = w.run('for t in ' + ' '.join(TOOLS) + '; do command -v $t >/dev/null || echo $t; done; echo 1 | awk \'{print $1+1}\'; python3 -c "print(3)"; echo b | sed s/b/4/; perl -e "print 5"'); w.close()
+    assert out == '2\n3\n4\n5', f'the sandbox is broken: {out}'; return TOOLS
+def absent(output):
+    """Programs a command asked for that are not there. Names with odd signs are mistakes of quoting, not programs."""
+    return sorted(set(re.findall(r"(?:^|: )([A-Za-z][\w.+-]*): (?:command )?not found", output, re.M)) | set(re.findall(r"No module named '([\w.]+)'", output)))
+def unread(ops, inputs, read, edits=()):
+    """Inputs that a command emptied, replaced or removed before anything had read them. A file a part asks to edit may be added to unread; any other may not even be opened to write."""
     seen, bad = set(read), []
     for kind, f in ops:
         if kind == 'read': seen.add(f)
-        elif f in inputs and f not in seen and f not in bad and (kind != 'touch' or ('read', f) not in ops): bad.append(f)
+        elif f in inputs and f not in seen and f not in bad and (kind != 'touch' or (f not in edits and ('read', f) not in ops)): bad.append(f)
     return bad

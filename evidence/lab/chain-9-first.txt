@@ -1,0 +1,16 @@
+First real use of lab.py, 31 December: chain-9-plain-21, turn 15, token 48, seeds 1 to 16, nothing forced, ryzen vulkan c5f46b03
+Exploratory: a try-out of the tool, not an experiment.
+
+  5  wrote ['68', '288', '234', '164', '68', '310', '']; 0-1 looks before; seeds 1 2 9 13 15
+  2  wrote ['310', '288', '234', '164', '68', '68', '']; 1-1 looks before; seeds 3 7
+  2  wrote ['310', '68', '288', '234', '164', '68', '']; 1-1 looks before; seeds 6 16
+  2  wrote ['']; 1-1 looks before; seeds 12 14
+  1  wrote ['310', ' 288', ' 234', ' 164', '   68', '']; 1-1 looks before; seeds 4
+  1  wrote ['68', '310', '']; 0-0 looks before; seeds 5
+  1  wrote ['310', '68', '']; 1-1 looks before; seeds 8
+  1  wrote ['288', '234', '164', '68', '310', '']; 0-0 looks before; seeds 10
+  1  only looked; 4-4 looks before; seeds 11
+
+{'right': 0, 'tries': 16}
+looked first: 12 of 16
+seconds a try: [4.03, 4.15, 4.59, 8.1, 8.71, 8.9, 8.97, 9.19, 9.24, 9.67, 9.76, 9.8, 10.94, 11.0, 16.49, 28.37]

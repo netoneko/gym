@@ -1,0 +1,11 @@
+spread of one run around its job and arm, log scale: 0.38
+  care / plain: +21.0%, spread over jobs 0.24
+  look / plain: +9.6%, spread over jobs 0.42
+  expect / plain: +12.4%, spread over jobs 0.36
+  expect / look: +2.6%, spread over jobs 0.28
+  16 jobs x 3 seeds: 95% half-width if only the seeds spread, 15.1%
+  16 jobs x 6 seeds: 95% half-width if only the seeds spread, 10.7%
+  32 jobs x 3 seeds: 95% half-width if only the seeds spread, 10.7%
+  32 jobs x 6 seeds: 95% half-width if only the seeds spread, 7.5%
+  64 jobs x 3 seeds: 95% half-width if only the seeds spread, 7.5%
+  64 jobs x 6 seeds: 95% half-width if only the seeds spread, 5.3%

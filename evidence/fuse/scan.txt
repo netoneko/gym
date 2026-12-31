@@ -1,0 +1,18 @@
+look/runs.jsonl.xz
+  all            runs  168  turns  4939  pairs  873  cat turns   1659.5 s of   27834.2 s = 5.96%
+  arm care       runs   42  turns  1358  pairs  204  cat turns    399.0 s of    7408.3 s = 5.39%
+  arm expect     runs   42  turns  1235  pairs  212  cat turns    403.2 s of    7368.2 s = 5.47%
+  arm look       runs   42  turns  1292  pairs  279  cat turns    514.9 s of    7018.0 s = 7.34%
+  arm plain      runs   42  turns  1054  pairs  178  cat turns    342.4 s of    6039.6 s = 5.67%
+  group chain    runs  132  turns  4130  pairs  844  cat turns   1606.6 s of   24159.2 s = 6.65%
+  group mix      runs   36  turns   809  pairs   29  cat turns     53.0 s of    3675.0 s = 1.44%
+lists/runs.jsonl.xz
+  all            runs  276  turns  5301  pairs   60  cat turns    121.6 s of   21291.0 s = 0.57%
+  arm bash       runs   69  turns   976  pairs    5  cat turns      9.3 s of    4137.6 s = 0.22%
+  arm free       runs   69  turns  1899  pairs   38  cat turns     79.1 s of    6698.5 s = 1.18%
+  arm given      runs   69  turns  1514  pairs    8  cat turns     16.4 s of    6275.5 s = 0.26%
+  arm text       runs   69  turns   912  pairs    9  cat turns     16.9 s of    4179.4 s = 0.40%
+  group long     runs  108  turns  3626  pairs   20  cat turns     38.7 s of   13981.2 s = 0.28%
+  group mid      runs   72  turns  1180  pairs   37  cat turns     75.8 s of    5070.1 s = 1.49%
+  group one      runs   48  turns   111  pairs    0  cat turns      0.0 s of     427.9 s = 0.00%
+  group short    runs   48  turns   384  pairs    3  cat turns      7.1 s of    1811.9 s = 0.39%

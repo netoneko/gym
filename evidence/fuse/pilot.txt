@@ -1,0 +1,15 @@
+
+== pilot, whole runs
+  stock  runs  12  s    82  parts 0.811  whole   7  turns  15.1  calls  14.1  words   1854  read   1412 in  7.3 s  cats 3.0, just written 2.2  observed 0 bytes in 0.1 ms  silent write then cat 5.4% of time  stops {'assistant': 12}
+  prompt runs  12  s   127  parts 0.725  whole   6  turns  20.8  calls  19.9  words   2890  read   1711 in  9.1 s  cats 1.9, just written 1.2  observed 0 bytes in 0.1 ms  silent write then cat 1.7% of time  stops {'assistant': 10, 'context': 1, 'output_limit': 1}
+  fusion runs  12  s   109  parts 0.686  whole   4  turns  17.9  calls  17.0  words   2448  read   1932 in  9.8 s  cats 0.9, just written 0.6  observed 1265 bytes in 10.0 ms  silent write then cat 0.4% of time  stops {'context': 1, 'assistant': 11}
+  fusion / stock: time +23.3% [+12.0%, +37.6%] p=0.030 jobs faster 0 slower 6 of 6
+      parts -12.5 [-41.7, +8.3] p=0.758 jobs worse 2 better 1 of 6
+  prompt / stock: time +30.3% [-0.5%, +76.6%] p=0.218 jobs faster 2 slower 4 of 6
+      parts -8.6 [-38.9, +20.0] p=0.620 jobs worse 2 better 2 of 6
+  fusion / prompt: time -5.4% [-24.1%, +12.9%] p=0.691 jobs faster 2 slower 4 of 6
+      parts -3.9 [-24.2, +16.7] p=1.000 jobs worse 2 better 1 of 6
+  quiet / stock: time none
+      parts none
+  fusion / quiet: time none
+      parts none

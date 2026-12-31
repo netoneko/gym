@@ -1,0 +1,25 @@
+stock
+                        looked first   wrote at once
+chain-3-plain-22            21 of 23         0 of 23
+chain-7-expect-22           17 of 18         0 of 36
+chain-11-plain-23             1 of 6         0 of 41
+chain-9-plain-21             0 of 37         0 of 17
+chain-8-care-22               1 of 8         6 of 56
+chain-5-expect-22             7 of 8        40 of 56
+chain-2-plain-21              0 of 0         6 of 45
+all                        47 of 100       52 of 274
+same place, looked minus at once, points: chain-3 +91 (5 places), chain-7 +96 (4 places), chain-11 +17 (6 places), chain-9 +0 (5 places)
+mean of the 4 runs +51
+
+other temperatures
+                        looked first   wrote at once
+chain-3-plain-22            18 of 23         0 of 24
+chain-7-expect-22           31 of 34         0 of 14
+chain-11-plain-23            0 of 10         0 of 32
+chain-9-plain-21             0 of 38          0 of 5
+chain-8-care-22               1 of 3         7 of 45
+chain-5-expect-22             2 of 2        38 of 46
+chain-2-plain-21              2 of 4         7 of 38
+all                        54 of 114       52 of 204
+same place, looked minus at once, points: chain-3 +86 (6 places), chain-7 +90 (5 places), chain-11 +0 (4 places), chain-9 +0 (3 places), chain-8 +2 (2 places), chain-5 +21 (2 places), chain-2 +39 (4 places)
+mean of the 7 runs +34

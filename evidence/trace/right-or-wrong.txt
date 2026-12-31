@@ -1,0 +1,31 @@
+400 tries
+
+at the close: 181 tries, 92 right, 23 places with both, 6 jobs
+                           mean, interval         11    2    3    5    7    8
+entropy so far (raw)       0.41 [0.25, 0.56]  0.43 0.61 0.14 0.47 0.19 0.63
+smallest distance so far (raw) 0.32 [0.18, 0.44]  0.00 0.52 0.29 0.35 0.48 0.29
+log odds so far (raw)      0.51 [0.29, 0.70]  0.00 0.45 0.80 0.55 0.78 0.47
+tokens (raw)               0.74 [0.60, 0.89]  1.00 0.45 0.90 0.61 0.83 0.66
+looks (raw)                0.72 [0.57, 0.87]  1.00 0.50 0.91 0.50 0.82 0.59
+the five cheap signs       0.71 [0.55, 0.88]  1.00 0.45 0.93 0.53 0.78 0.55
+layer 2                    0.65 [0.43, 0.86]  1.00 0.48 0.88 0.40 0.86 0.26
+layer 8                    0.63 [0.46, 0.80]  0.71 0.48 0.90 0.53 0.85 0.29
+layer 14                   0.64 [0.47, 0.80]  0.57 0.67 0.91 0.55 0.83 0.29
+layer 20                   0.69 [0.47, 0.86]  0.86 0.67 0.94 0.60 0.86 0.18
+layer 26                   0.67 [0.44, 0.86]  0.86 0.70 0.94 0.53 0.85 0.16
+shuffled, 20 times: one layer mean 0.49, highest 0.68; best of the five layers, mean 0.56, highest 0.68
+
+at the call: 197 tries, 99 right, 25 places with both, 6 jobs
+                           mean, interval         11    2    3    5    7    8
+entropy so far (raw)       0.42 [0.26, 0.58]  0.57 0.61 0.12 0.49 0.12 0.61
+smallest distance so far (raw) 0.34 [0.19, 0.47]  0.00 0.52 0.30 0.38 0.53 0.32
+log odds so far (raw)      0.51 [0.29, 0.70]  0.00 0.45 0.80 0.53 0.80 0.48
+tokens (raw)               0.73 [0.58, 0.88]  1.00 0.45 0.90 0.58 0.83 0.63
+looks (raw)                0.72 [0.57, 0.88]  1.00 0.50 0.91 0.50 0.82 0.58
+the five cheap signs       0.72 [0.57, 0.88]  1.00 0.52 0.93 0.53 0.78 0.54
+layer 2                    0.65 [0.44, 0.86]  1.00 0.33 0.91 0.49 0.81 0.34
+layer 8                    0.66 [0.47, 0.83]  0.86 0.36 0.93 0.56 0.86 0.39
+layer 14                   0.66 [0.41, 0.88]  1.00 0.20 0.94 0.59 0.85 0.37
+layer 20                   0.65 [0.40, 0.89]  1.00 0.23 0.94 0.59 0.85 0.28
+layer 26                   0.66 [0.48, 0.84]  0.86 0.36 0.96 0.59 0.85 0.37
+shuffled, 20 times: one layer mean 0.51, highest 0.67; best of the five layers, mean 0.57, highest 0.67

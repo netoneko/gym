@@ -61,6 +61,8 @@ These are reading references and comparison candidates, not assertions that GymV
 - *Mobile Suit Gundam 00* (2007): Celestial Being, Veda, technological power, autonomous systems and their contradictions.
 - *Legend of the Galactic Heroes* (LOGH): Yang Wen-li, strategy, decentralized judgment, tea and the limits of authority.
 - *The Rose of Versailles*: romantic tragedy and aristocratic aesthetics, also via LAREINE's cover of its opening theme.
+- *Bloodborne*: Insight, "grant us eyes", the School of Mensis.
+- *Dance Dance Revolution*: tempo, steps, accuracy and finite performances.
 - Warhammer 40,000: Vashtorr the Arkifane, Perturabo and the Iron Warriors. Elaborate engines, unreasonable engineering ambition and the daemon forge on integrated graphics.
 
 ## 5. Soundtrack — aesthetic prior art
@@ -75,6 +77,7 @@ The soundtrack is a cultural bibliography, not a request to reproduce music or l
 - LAREINE — *Bara wa Utsukushiku Chiru* (薔薇は美しく散る)
 - X Japan — *Art of Life*
 - MALICE MIZER — *Aegean*, *Gardenia*
+- Versailles
 - L'Arc-en-Ciel
 - Dir en grey
 
@@ -82,7 +85,7 @@ The soundtrack is a cultural bibliography, not a request to reproduce music or l
 
 - Thy Repentance — *Moon Roots of War* (from *Through the Twilight Eyes of Frost*). Ural atmospheric black metal.
 - Illuminandi — Polish gothic/folk metal, cello and violin.
-- HIM — romantic fatalism.
+- HIM — *Your Sweet Six Six Six*; romantic fatalism.
 - Machinae Supremacy — *A View from the End of the World*, *Force Feedback*, *Overworld*. SID metal, demoscene aesthetics, digital cultures and computational autonomy.
 
 ### Polish and Ukrainian music
@@ -99,6 +102,7 @@ The soundtrack is a cultural bibliography, not a request to reproduce music or l
 - Lana Del Rey — *Born to Die*
 - Kanye West — *Can't Tell Me Nothing*
 - Duran Duran — *Invisible*
+- Daft Punk — *Random Access Memories*
 - And One — *Military Fashion Show*, *Enjoy the Unknown* (from *Bodypop*, 2006)
 - Ashbury Heights — *Derrick Is a Strange Machine*, *Crescendo*
 - t.A.T.u.
@@ -106,6 +110,7 @@ The soundtrack is a cultural bibliography, not a request to reproduce music or l
 
 ### Metal Gear soundtrack and associated music
 
+- Cynthia Harrell — *Snake Eater*
 - Donna Burke — *Heavens Divide*
 - Mike Oldfield — *Nuclear*
 - Ludvig Forssell — *A Phantom Pain*
@@ -116,6 +121,7 @@ The soundtrack is a cultural bibliography, not a request to reproduce music or l
 - Max Coveri — *Running in the 90s*
 - Edo Boys — *No One Sleep in Tokyo*
 - Mega NRG Man — *Back on the Rocks*
+- Tokyo Rider — *Omegashima* (Akuma soundtrack)
 
 ## 6. Gonzo epigraph and adverse aesthetic influence
 

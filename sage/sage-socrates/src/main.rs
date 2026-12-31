@@ -116,7 +116,7 @@ fn print(command: &Command, v: &Value) -> String {
             format!("{}{rest}", names.join("\n"))
         }
         Command::Show => v["listing"].as_str().unwrap_or_default().to_owned(),
-        Command::Run(_) | Command::RunAll | Command::Next => format!("written: {}\n{}", short(&v["written"]), branch(v, "")),
+        Command::Run(_) | Command::RunAll | Command::Next | Command::Answer(_) => format!("written: {}\n{}", short(&v["written"]), branch(v, "")),
         Command::Compare => format!(
             "{}\n{}\nsame words: {}{}, same calls: {}, same tasks: {}, first word's odds {:.4} bits apart",
             branch(&v["branch"], "branch  "), branch(&v["stock"], "stock   "), v["same_words"],

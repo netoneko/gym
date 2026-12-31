@@ -49,11 +49,15 @@ At a value, Sage goes back to **before** the word that made it: `inspect` shows 
 
 A watched run is slower, about 1.5 times on ryzen.
 
+## Many tries from one place
+
+`experiments/dogfood/lab.py` (its head shows how): `explore` runs one place with many seeds, goes on through Bonsai's looks at files until it writes, and gives every forced try an unchanged twin. Before anything runs, **Diogenes** tries to pass the judge without doing the work: nothing, a look, an empty file, a copy, another input. Where he succeeds, the place is refused. Of the eight failed runs that is `chain-1-look-21`, 17 of its 41 turns; the other seven have none. `python3 lab.py check` shows it, `python3 lab_test.py` tests all this without a model.
+
 ## Shell jobs, and forced words
 
-Runs of the `look` and `lists` kind open too, after `experiments/dogfood/convert.py`, with `--ctx 12288`. Socrates shows the command a branch decides on and **never runs it**; `next` refuses, as there is no receipt. Whoever asks him has to run it in a sandbox. These runs were kept without the odds of their words, so `verify` has nothing to compare.
+Runs of the `look` and `lists` kind open too, after `experiments/dogfood/convert.py`, with `--ctx 12288`. Socrates shows the command a branch decides on and **never runs it**; `next` refuses, as there is no receipt. Whoever asks him has to run it in a sandbox. `answer ["OUTPUT\nExit status: 0"]`, a JSON list with one text for each command, then gives the branch what the sandbox said, in the server's words, and it goes on. On the 168 `look` runs that made the recorded words at all 3,998 places. These runs were kept without the odds of their words, so `verify` has nothing to compare.
 
-`force TEXT` puts up to 8 words into a branch as if the model had written them, before the next `run`. Marks that end a thought, begin a call or end a turn are refused. `run` and `show` list what was forced, and where.
+`count TEXT` says how many tokens a text is. `force TEXT` puts up to 8 tokens into a branch as if the model had written them, before the next `run`. Marks that end a thought, begin a call or end a turn are refused. `run` and `show` list what was forced, and where.
 
 ## What is exact, and what is not
 

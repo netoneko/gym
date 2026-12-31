@@ -99,11 +99,11 @@ pub struct Socrates<'m> {
 /// Turns in one `run all`, as in the recorded runs.
 const TURNS: usize = 12;
 
-/// What the server puts between a call and the next thought.
+/// What the server puts between a call and the next thought. Its template trims each answer.
 fn answer(receipts: &[&str]) -> String {
     let all: String = receipts
         .iter()
-        .map(|r| format!("\n<tool_response>\n{r}\n</tool_response>"))
+        .map(|r| format!("\n<tool_response>\n{}\n</tool_response>", r.trim()))
         .collect();
     format!("<|im_end|>\n<|im_start|>user{all}<|im_end|>\n<|im_start|>assistant\n<think>\n")
 }
@@ -285,10 +285,21 @@ impl<'m> Socrates<'m> {
             }
             Command::Next => {
                 let mut b = self.branch.take().ok_or("run something first")?;
-                let done = self.next(&mut b);
+                let done = self.next(&mut b, None);
                 let told = done.and_then(|()| self.told(&b));
                 self.branch = Some(b);
                 told
+            }
+            Command::Answer(texts) => {
+                let mut b = self.branch.take().ok_or("run something first")?;
+                let done = self.next(&mut b, Some(texts));
+                let told = done.and_then(|()| self.told(&b));
+                self.branch = Some(b);
+                told
+            }
+            Command::Count(text) => {
+                let tokens = self.port.model().tokenize(text, false, true)?;
+                Ok(json!({"tokens": tokens.len(), "can_be_forced": tokens.len() <= FORCED}))
             }
             Command::RunAll => {
                 let mut b = match self.branch.take() {
@@ -538,12 +549,26 @@ impl<'m> Socrates<'m> {
         Ok(b)
     }
 
-    /// Hands over what the tools answered, in the words the server uses, and begins a turn.
-    fn next(&mut self, b: &mut Branch<'m>) -> Result<()> {
+    /// Hands over what the tools answered, in the words the server uses, and begins a turn. `given`: what real shell commands answered.
+    fn next(&mut self, b: &mut Branch<'m>, given: Option<&[String]>) -> Result<()> {
         if b.ended != Some("action") {
             return Err("there is no finished action to answer".into());
         }
-        let (calls, store, _, events) = self.calls(b)?;
+        let (mut calls, store, _, events) = self.calls(b)?;
+        if let Some(given) = given {
+            if self.trace()?.names[0] != "bash" {
+                return Err(
+                    "only shell commands are answered from outside; `next` answers the others"
+                        .into(),
+                );
+            }
+            if given.len() != calls.len() {
+                return Err(format!("{} commands, {} answers", calls.len(), given.len()).into());
+            }
+            for (c, g) in calls.iter_mut().zip(given) {
+                c["receipt"] = json!(g);
+            }
+        }
         let receipts: Vec<&str> = calls.iter().filter_map(|c| c["receipt"].as_str()).collect();
         if receipts.is_empty() {
             return Err("the call could not be read, so there is no answer to it".into());
@@ -573,9 +598,11 @@ impl<'m> Socrates<'m> {
     fn force(&mut self, b: &mut Branch<'m>, text: &str) -> Result<Vec<Token>> {
         let words = self.port.model().tokenize(text, false, true)?;
         if words.is_empty() || words.len() > FORCED {
-            return Err(
-                format!("that is {} words; 1 to {FORCED} can be forced", words.len()).into(),
-            );
+            return Err(format!(
+                "that is {} tokens; 1 to {FORCED} can be forced",
+                words.len()
+            )
+            .into());
         }
         for &w in &words {
             if w == self.close || w == self.call || self.port.model().is_eog(w)? {
@@ -595,7 +622,7 @@ impl<'m> Socrates<'m> {
     fn all(&mut self, b: &mut Branch<'m>, turns: usize, breaks: &[Break]) -> Result<()> {
         for _ in 0..turns {
             if b.ended == Some("action") {
-                self.next(b)?;
+                self.next(b, None)?;
             }
             self.go(b, MOST, breaks)?;
             if b.ended != Some("action") {
@@ -1087,12 +1114,23 @@ mod tests {
                 let ids = |t: &Value, k: &str| {
                     serde_json::from_value::<Vec<Token>>(t[k].clone()).unwrap()
                 };
-                let receipts: Vec<&str> = pair[0]["events"]
+                // Of a shell command the output and the status were kept, and the runner put them together.
+                let receipts: Vec<String> = pair[0]["events"]
                     .as_array()
                     .unwrap()
                     .iter()
-                    .filter_map(|e| e["receipt"].as_str())
+                    .filter_map(|e| {
+                        let shell = || {
+                            Some(format!(
+                                "{}\nExit status: {}",
+                                e["output"].as_str()?,
+                                e["status"]
+                            ))
+                        };
+                        e["receipt"].as_str().map(str::to_owned).or_else(shell)
+                    })
                     .collect();
+                let receipts: Vec<&str> = receipts.iter().map(String::as_str).collect();
                 let want = ids(pair[1], "prompt_ids");
                 let made = model.tokenize(&answer(&receipts), false, true).unwrap();
                 assert!(want.ends_with(&made), "{} {receipts:?}", run["case"]);

@@ -42,6 +42,10 @@ pub enum Command {
     RunAll,
     /// Hands the tool's answer over; the branch then stands at the end of the new prompt.
     Next,
+    /// What a sandbox said to the branch's shell commands, one text for each: Socrates runs none himself.
+    Answer(Vec<String>),
+    /// How many tokens a text is, before it is forced.
+    Count(String),
     Reset,
     Compare,
     Show,
@@ -166,7 +170,8 @@ inspect SELECTOR               the values at this point, before any change
 set SELECTOR VALUE [for N]     change it when the next word is read; `for N`: the next N words
 scale SELECTOR FACTOR [for N]
 patch SELECTOR TRACE[:TURN] POINT [for N]    take the values from another run
-force TEXT                     put these words there as if the model had written them, at most 8; \\n and \\s are a line end and a space
+force TEXT                     put these words there as if the model had written them, at most 8 tokens; \\n and \\s are a line end and a space
+count TEXT                     how many tokens that is
 seed N | seed greedy           how to choose words; greedy at the start
 break                          the breakpoints; `unbreak N` or `unbreak all` removes them
 break SELECTOR > VALUE         stop before a word that brings any of these values above it; also <
@@ -176,6 +181,7 @@ break text TEXT                stop as soon as this is written
 break thinking_close           or tool_marker
 run [N]                        go on to the first complete action, or N words; again to continue
 next                           after an action: give the tool's answer; then inspect, set or run
+answer LIST                    after shell commands: what each gave, a JSON list of texts; then inspect, set or run
 run all                        through all actions to the final answer, at most 12
 reset                          drop all changes, back to the point
 compare                        this branch against the same one without changes
@@ -183,7 +189,7 @@ show                           the path as a listing
 quit
 SELECTOR: layer23.ffn_swiglu[9261], [0..256], [*], layer3.attn_gated.head5";
 
-/// The most words that may be forced at once: a nudge, not an answer.
+/// The most tokens that may be forced at once: a nudge, not an answer.
 pub const FORCED: usize = 8;
 
 /// The most words one `run`, and one change, may last.
@@ -277,9 +283,14 @@ impl Command {
                     span,
                 }
             }
-            ("force", [_, ..]) => {
-                let text = line.trim_start().strip_prefix("force").unwrap_or_default();
-                Self::Force(text.trim().replace("\\n", "\n").replace("\\s", " "))
+            ("force", [_, ..]) => Self::Force(spelled(line, "force")),
+            ("count", [_, ..]) => Self::Count(spelled(line, "count")),
+            ("answer", [_, ..]) => {
+                let text = line.trim_start().strip_prefix("answer").unwrap_or_default();
+                Self::Answer(
+                    serde_json::from_str(text)
+                        .map_err(|e| format!("answer takes a JSON list of texts: {e}"))?,
+                )
             }
             ("seed", ["greedy"]) => Self::Seed(None),
             ("seed", [n]) => Self::Seed(Some(n.parse().map_err(|_| format!("{n} is no seed"))?)),
@@ -301,6 +312,12 @@ impl Command {
             _ => return Err(format!("not understood: {line}. Try help")),
         })
     }
+}
+
+/// The text after a command's name, with its marks for a line end and a space read.
+fn spelled(line: &str, name: &str) -> String {
+    let text = line.trim_start().strip_prefix(name).unwrap_or_default();
+    text.trim().replace("\\n", "\n").replace("\\s", " ")
 }
 
 fn number(s: &str) -> Result<usize, String> {
@@ -344,6 +361,14 @@ mod tests {
             Command::read(r"force \s\nSo"),
             Ok(Command::Force(" \nSo".into()))
         );
+        assert_eq!(
+            Command::read(r"count \sSo"),
+            Ok(Command::Count(" So".into()))
+        );
+        assert_eq!(
+            Command::read(r#"answer ["a  b\nExit status: 0"]"#),
+            Ok(Command::Answer(vec!["a  b\nExit status: 0".into()]))
+        );
     }
 
     #[test]
@@ -369,6 +394,10 @@ mod tests {
             "break text",
             "unbreak",
             "force",
+            "count",
+            "answer",
+            "answer done",
+            "answer [1]",
             "inspect layerx.l_out[0]",
         ] {
             assert!(Command::read(line).is_err(), "{line}");

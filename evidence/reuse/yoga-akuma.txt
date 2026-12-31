@@ -1,0 +1,36 @@
+Same as with nothing kept: results, and the whole state at the point and on the branch
+  off2     512 of 512 rows 
+  exact    512 of 512 rows 
+  aligned  512 of 512 rows 
+  the hunt itself, with the program of that day: 411 of 512 rows
+
+Seconds in Socrates, a journal each
+                                       off     off2    exact  aligned
+  chain-11-plain-23--glm              109.3    109.4     78.4     38.3
+  chain-11-plain-23--glm-edit         138.9    138.8     68.5     68.4
+  chain-11-plain-23--unguided         218.2    218.4    147.0     58.4
+  chain-3-plain-22--glm                18.5     18.5     12.8     12.8
+  chain-3-plain-22--glm-edit           27.7     27.7     25.3     25.3
+  chain-3-plain-22--unguided           48.5     48.5     46.0     38.1
+  chain-5-expect-22--glm-edit         185.8    185.8     92.7     50.2
+  chain-7-expect-22--glm               24.5     24.5     18.2     15.6
+  chain-7-expect-22--glm-edit          20.7     20.7     14.5     14.6
+  chain-7-expect-22--unguided          25.4     25.4     25.3     20.1
+  chain-8-care-22--glm                 43.9     44.0     37.5     26.9
+  chain-8-care-22--glm-edit            70.6     70.6     44.5     36.6
+  chain-8-care-22--unguided            42.3     42.3     31.7     23.9
+  chain-9-plain-21--glm               219.4    219.4    131.0     55.2
+  chain-9-plain-21--glm-edit          199.4    199.5    157.9     79.4
+  chain-9-plain-21--unguided          430.8    430.8    430.7    159.2
+
+off2 / off, 16 journals: total +0.0%; mean of journals +0.0% [-0.0, +0.1]; faster in 5
+
+exact / off, 16 journals: total -25.3%; mean of journals -26.6% [-34.1, -18.9]; faster in 16
+
+aligned / off, 16 journals: total -60.4%; mean of journals -50.1% [-59.3, -39.2]; faster in 16
+
+Totals      load     seek      run    other   words read  exact partly evicted  reading saving restoring  kept MB most  state MB most  RSS MB most  GPU MB most
+  off       560.0    936.8    320.8      6.2      279154      0      0       0   1488.1    6.9       0.0             0            239            0            0
+  off2      560.2    936.7    321.1      6.2      279154      0      0       0   1488.2    6.9       0.0             0            239            0            0
+  exact     483.1    552.6    320.2      6.2      192589     51      0      13   1030.3    4.3       0.0          1021            239            0            0
+  aligned   311.1     84.7    321.1      6.2       71757     51     53      31    388.0    6.1       0.7          1024            239            0            0

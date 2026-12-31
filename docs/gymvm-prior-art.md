@@ -119,6 +119,10 @@ The soundtrack is a cultural bibliography, not a request to reproduce music or l
 - Mike Oldfield — *Nuclear*
 - Ludvig Forssell — *A Phantom Pain*
 
+### Deus Ex: Human Revolution
+
+- Michael McCann — *Icarus*
+
 ### Cyberpunk 2077
 
 - US CRACKS (Namakopuri) — *PONPON SHIT*

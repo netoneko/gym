@@ -104,6 +104,7 @@ The soundtrack is a cultural bibliography, not a request to reproduce music or l
 - Lana Del Rey — *Born to Die*
 - Kanye West — *Can't Tell Me Nothing*
 - Duran Duran — *Invisible*
+- Karl Casey (White Bat Audio) — *Hackers*
 - Daft Punk — *Random Access Memories*
 - And One — *Military Fashion Show*, *Enjoy the Unknown* (from *Bodypop*, 2006)
 - Ashbury Heights — *Derrick Is a Strange Machine*, *Crescendo*

@@ -58,3 +58,5 @@ Counted by hand; `oof-rs-nostd` keeps the user's count, not mine.
 - **Reviewed a program without asking how it is used.** I listed the missing newline of `oof` as a fault. It is run as `git commit -am "$(oof)"`, and `$(...)` drops the newline. *Now:* ask for the caller first.
 - **Nearly ran out of disk during a merge gate.** Two kernel builds and a model downloading 350 MB of the same song at once: 1.3 GB left. *Now:* check free space against what is about to be written.
 - **Ran `ssh -V` against our own ssh client**, which has no `-V`: it took it for a host name and started to reconnect, up to ten times. *Now:* read the usage of our own tools, they are not OpenSSH.
+
+- **31 December, the clock in the sandbox.** I promised that a try is its recipe and can be made again word for word. Bonsai ran `ls -la`, which shows the time of day, so 29 of 400 tries cannot. My own check stopped the next study for it, and I first suspected the new program. Next time: a sandbox with a fixed clock. (Claude)

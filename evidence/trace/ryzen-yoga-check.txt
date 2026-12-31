@@ -1,0 +1,10 @@
+(109, 5, 4096) (109, 5, 4096)
+layer 2 cosine min 0.99996 median 0.99999 relative distance median 0.0041 max 0.0096
+layer 8 cosine min 0.99988 median 0.99997 relative distance median 0.0082 max 0.0161
+layer 14 cosine min 0.99924 median 0.99993 relative distance median 0.0122 max 0.0392
+layer 20 cosine min 0.99690 median 0.99990 relative distance median 0.0142 max 0.0798
+layer 26 cosine min 0.99839 median 0.99991 relative distance median 0.0138 max 0.0578
+for scale, different tokens: relative distance median 1.043
+chain-5-expect-22 same best 1.0 log odds differ median 0.0000 max 0.043 ms 10200 6123 196
+chain-7-expect-22 same best 1.0 log odds differ median 0.0010 max 0.022 ms 4158 741 25
+chain-9-plain-21 same best 1.0 log odds differ median 0.0000 max 0.076 ms 13491 5579 180

@@ -17,3 +17,5 @@ Stages A and B of the [activation brief](briefs/activation-rewind-brief.md). Wri
 Interval: jobs are drawn again. Twenty runs with right and wrong shuffled within places show what this much searching gives by luck.
 
 **With seven jobs this describes, it proves nothing in general.** If the direction does not beat the cheap signs in more than one layer and at both landmarks, activations are not the next step. If it does, new jobs are frozen before anything is built on it.
+
+**Changed on 31 December, before the recording: it is made on the yoga** (Akuma, HIP), while ryzen runs the temperature study (Kirill's wish). The tries are ryzen's; the yoga reads the same tokens. Three tries were recorded on both: the values after the five layers differ by 0.4 to 1.4% (median of the relative distance; at most 8%), against 104% between different tokens; the best token is the same at all 401 places, the log odds of the chosen differ by at most 0.08. So the state at the end is no longer ryzen's bit for bit. All tries that are compared are recorded on the same machine.

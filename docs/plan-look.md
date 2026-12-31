@@ -1,5 +1,7 @@
 # Plan: does looking at each result help?
 
+**Done: [look.md](look.md). The answer is no.**
+
 31 December 2026, written while the pilot (three other jobs, one seed) ran and before any main run. The question comes from [lists.md](lists.md): of 17 chain runs with the wrong command one came through, and that one had printed the file after the step. Files: `experiments/look/{look_jobs,look,look_read}.py`, frozen in `frozen.sha256`.
 
 ## Jobs

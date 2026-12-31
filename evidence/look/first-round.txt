@@ -1,0 +1,60 @@
+== all
+  plain  runs  14  parts 0.695  whole   5  turns  23.6  words   2966  s  134  stops {'assistant': 12, 'output_limit': 2}
+         chains: printed after writing 81 of 88, wrong at first 37, mended 11
+  care   runs  14  parts 0.732  whole   8  turns  31.0  words   3785  s  172  stops {'assistant': 11, 'context': 2, 'output_limit': 1}
+         chains: printed after writing 81 of 88, wrong at first 38, mended 15
+  look   runs  14  parts 0.652  whole   6  turns  30.6  words   3710  s  169  stops {'assistant': 13, 'context': 1}
+         chains: printed after writing 86 of 88, wrong at first 50, mended 13
+  expect runs  14  parts 0.798  whole   8  turns  27.9  words   3779  s  171  stops {'assistant': 14}
+         chains: printed after writing 82 of 88, wrong at first 40, mended 18
+  expect - care: parts +0.066 [-0.166, +0.295] p=0.609 jobs better 4 worse 4 of 14
+      whole +0.000 [-0.357, +0.357] p=1.000 jobs better 3 worse 3 of 14
+  expect - look: parts +0.147 [+0.008, +0.320] p=0.109 jobs better 5 worse 3 of 14
+      whole +0.143 [-0.214, +0.500] p=0.688 jobs better 4 worse 2 of 14
+  expect - plain: parts +0.103 [+0.009, +0.210] p=0.125 jobs better 5 worse 1 of 14
+      whole +0.214 [+0.000, +0.429] p=0.250 jobs better 3 worse 0 of 14
+  look - care: parts -0.080 [-0.268, +0.098] p=0.500 jobs better 2 worse 5 of 14
+      whole -0.143 [-0.500, +0.214] p=0.688 jobs better 2 worse 4 of 14
+  care - plain: parts +0.037 [-0.186, +0.242] p=0.625 jobs better 5 worse 2 of 14
+      whole +0.214 [-0.071, +0.500] p=0.375 jobs better 4 worse 1 of 14
+  hardest parts: swap 10/32, even 16/28, times 17/28, twice 22/36, top 26/40, nosmall 30/44, reverse 22/32
+
+== chain
+  plain  runs  11  parts 0.625  whole   3  turns  25.4  words   3344  s  150  stops {'assistant': 9, 'output_limit': 2}
+         chains: printed after writing 81 of 88, wrong at first 37, mended 11
+  care   runs  11  parts 0.659  whole   5  turns  34.1  words   4353  s  197  stops {'assistant': 8, 'context': 2, 'output_limit': 1}
+         chains: printed after writing 81 of 88, wrong at first 38, mended 15
+  look   runs  11  parts 0.557  whole   3  turns  31.4  words   3920  s  177  stops {'assistant': 10, 'context': 1}
+         chains: printed after writing 86 of 88, wrong at first 50, mended 13
+  expect runs  11  parts 0.750  whole   6  turns  26.5  words   3863  s  173  stops {'assistant': 11}
+         chains: printed after writing 82 of 88, wrong at first 40, mended 18
+  expect - care: parts +0.091 [-0.193, +0.364] p=0.609 jobs better 4 worse 3 of 11
+      whole +0.091 [-0.273, +0.455] p=1.000 jobs better 3 worse 2 of 11
+  expect - look: parts +0.193 [+0.023, +0.398] p=0.109 jobs better 5 worse 2 of 11
+      whole +0.273 [-0.091, +0.636] p=0.375 jobs better 4 worse 1 of 11
+  expect - plain: parts +0.125 [+0.011, +0.261] p=0.188 jobs better 4 worse 1 of 11
+      whole +0.273 [+0.000, +0.545] p=0.250 jobs better 3 worse 0 of 11
+  look - care: parts -0.102 [-0.341, +0.114] p=0.500 jobs better 2 worse 5 of 11
+      whole -0.182 [-0.545, +0.273] p=0.688 jobs better 2 worse 4 of 11
+  care - plain: parts +0.034 [-0.239, +0.295] p=0.750 jobs better 4 worse 2 of 11
+      whole +0.182 [-0.182, +0.545] p=0.625 jobs better 3 worse 1 of 11
+  hardest parts: swap 10/32, even 16/28, times 17/28, twice 22/36, top 26/40, nosmall 30/44, reverse 22/32
+
+== mix
+  plain  runs   3  parts 0.952  whole   2  turns  17.0  words   1580  s   73  stops {'assistant': 3}
+  care   runs   3  parts 1.000  whole   3  turns  19.7  words   1704  s   79  stops {'assistant': 3}
+  look   runs   3  parts 1.000  whole   3  turns  27.7  words   2939  s  139  stops {'assistant': 3}
+  expect runs   3  parts 0.976  whole   2  turns  33.0  words   3474  s  165  stops {'assistant': 3}
+  expect - care: parts -0.024 [-0.071, +0.000] p=1.000 jobs better 0 worse 1 of 3
+      whole -0.333 [-1.000, +0.000] p=1.000 jobs better 0 worse 1 of 3
+  expect - look: parts -0.024 [-0.071, +0.000] p=1.000 jobs better 0 worse 1 of 3
+      whole -0.333 [-1.000, +0.000] p=1.000 jobs better 0 worse 1 of 3
+  expect - plain: parts +0.024 [+0.000, +0.071] p=1.000 jobs better 1 worse 0 of 3
+      whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 3
+  look - care: parts +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 3
+      whole +0.000 [+0.000, +0.000] p=1.000 jobs better 0 worse 0 of 3
+  care - plain: parts +0.048 [+0.000, +0.143] p=1.000 jobs better 1 worse 0 of 3
+      whole +0.333 [+0.000, +1.000] p=1.000 jobs better 1 worse 0 of 3
+  hardest parts: strike 7/8, pack 7/8, column 11/12, copy 8/8, typo 8/8, join 4/4, append 8/8
+
+[exited with code 0]

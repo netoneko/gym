@@ -1,0 +1,352 @@
+[
+{
+"case": "chain-3-plain-22",
+"name": "command 1/2",
+"turn": 0,
+"at": 245,
+"back": 25
+},
+{
+"case": "chain-3-plain-22",
+"name": "call",
+"turn": 0,
+"at": 221,
+"back": 49
+},
+{
+"case": "chain-3-plain-22",
+"name": "thought 3/4",
+"turn": 0,
+"at": 165,
+"back": 105
+},
+{
+"case": "chain-3-plain-22",
+"name": "thought 1/2",
+"turn": 0,
+"at": 110,
+"back": 160
+},
+{
+"case": "chain-3-plain-22",
+"name": "thought 1/4",
+"turn": 0,
+"at": 55,
+"back": 215
+},
+{
+"case": "chain-3-plain-22",
+"name": "start",
+"turn": 0,
+"at": 0,
+"back": 270
+},
+{
+"case": "chain-7-expect-22",
+"name": "command 1/2",
+"turn": 0,
+"at": 295,
+"back": 26
+},
+{
+"case": "chain-7-expect-22",
+"name": "call",
+"turn": 0,
+"at": 270,
+"back": 51
+},
+{
+"case": "chain-7-expect-22",
+"name": "close",
+"turn": 0,
+"at": 239,
+"back": 82
+},
+{
+"case": "chain-7-expect-22",
+"name": "thought 3/4",
+"turn": 0,
+"at": 179,
+"back": 142
+},
+{
+"case": "chain-7-expect-22",
+"name": "thought 1/2",
+"turn": 0,
+"at": 119,
+"back": 202
+},
+{
+"case": "chain-7-expect-22",
+"name": "thought 1/4",
+"turn": 0,
+"at": 59,
+"back": 262
+},
+{
+"case": "chain-7-expect-22",
+"name": "start",
+"turn": 0,
+"at": 0,
+"back": 321
+},
+{
+"case": "chain-11-plain-23",
+"name": "command 1/2",
+"turn": 6,
+"at": 112,
+"back": 41
+},
+{
+"case": "chain-11-plain-23",
+"name": "call",
+"turn": 6,
+"at": 71,
+"back": 82
+},
+{
+"case": "chain-11-plain-23",
+"name": "close",
+"turn": 6,
+"at": 69,
+"back": 84
+},
+{
+"case": "chain-11-plain-23",
+"name": "thought 3/4",
+"turn": 6,
+"at": 51,
+"back": 102
+},
+{
+"case": "chain-11-plain-23",
+"name": "thought 1/2",
+"turn": 6,
+"at": 34,
+"back": 119
+},
+{
+"case": "chain-11-plain-23",
+"name": "thought 1/4",
+"turn": 6,
+"at": 17,
+"back": 136
+},
+{
+"case": "chain-11-plain-23",
+"name": "start",
+"turn": 6,
+"at": 0,
+"back": 153
+},
+{
+"case": "chain-9-plain-21",
+"name": "command 1/2",
+"turn": 15,
+"at": 130,
+"back": 40
+},
+{
+"case": "chain-9-plain-21",
+"name": "call",
+"turn": 15,
+"at": 91,
+"back": 79
+},
+{
+"case": "chain-9-plain-21",
+"name": "close",
+"turn": 15,
+"at": 89,
+"back": 81
+},
+{
+"case": "chain-9-plain-21",
+"name": "thought 3/4",
+"turn": 15,
+"at": 66,
+"back": 104
+},
+{
+"case": "chain-9-plain-21",
+"name": "thought 1/2",
+"turn": 15,
+"at": 44,
+"back": 126
+},
+{
+"case": "chain-9-plain-21",
+"name": "thought 1/4",
+"turn": 15,
+"at": 22,
+"back": 148
+},
+{
+"case": "chain-9-plain-21",
+"name": "start",
+"turn": 15,
+"at": 0,
+"back": 170
+},
+{
+"case": "chain-8-care-22",
+"name": "command 1/2",
+"turn": 1,
+"at": 48,
+"back": 22
+},
+{
+"case": "chain-8-care-22",
+"name": "call",
+"turn": 1,
+"at": 26,
+"back": 44
+},
+{
+"case": "chain-8-care-22",
+"name": "close",
+"turn": 1,
+"at": 24,
+"back": 46
+},
+{
+"case": "chain-8-care-22",
+"name": "thought 3/4",
+"turn": 1,
+"at": 18,
+"back": 52
+},
+{
+"case": "chain-8-care-22",
+"name": "thought 1/2",
+"turn": 1,
+"at": 12,
+"back": 58
+},
+{
+"case": "chain-8-care-22",
+"name": "thought 1/4",
+"turn": 1,
+"at": 6,
+"back": 64
+},
+{
+"case": "chain-8-care-22",
+"name": "start",
+"turn": 1,
+"at": 0,
+"back": 70
+},
+{
+"case": "chain-8-care-22",
+"name": "start, 1 before",
+"turn": 0,
+"at": 0,
+"back": 282
+},
+{
+"case": "chain-5-expect-22",
+"name": "command 1/2",
+"turn": 11,
+"at": 76,
+"back": 24
+},
+{
+"case": "chain-5-expect-22",
+"name": "call",
+"turn": 11,
+"at": 53,
+"back": 47
+},
+{
+"case": "chain-5-expect-22",
+"name": "close",
+"turn": 11,
+"at": 51,
+"back": 49
+},
+{
+"case": "chain-5-expect-22",
+"name": "thought 3/4",
+"turn": 11,
+"at": 38,
+"back": 62
+},
+{
+"case": "chain-5-expect-22",
+"name": "thought 1/2",
+"turn": 11,
+"at": 25,
+"back": 75
+},
+{
+"case": "chain-5-expect-22",
+"name": "thought 1/4",
+"turn": 11,
+"at": 12,
+"back": 88
+},
+{
+"case": "chain-5-expect-22",
+"name": "start",
+"turn": 11,
+"at": 0,
+"back": 100
+},
+{
+"case": "chain-5-expect-22",
+"name": "start, 1 before",
+"turn": 10,
+"at": 0,
+"back": 154
+},
+{
+"case": "chain-2-plain-21",
+"name": "command 1/2",
+"turn": 8,
+"at": 531,
+"back": 493
+},
+{
+"case": "chain-2-plain-21",
+"name": "call",
+"turn": 8,
+"at": 39,
+"back": 985
+},
+{
+"case": "chain-2-plain-21",
+"name": "close",
+"turn": 8,
+"at": 37,
+"back": 987
+},
+{
+"case": "chain-2-plain-21",
+"name": "thought 3/4",
+"turn": 8,
+"at": 27,
+"back": 997
+},
+{
+"case": "chain-2-plain-21",
+"name": "thought 1/2",
+"turn": 8,
+"at": 18,
+"back": 1006
+},
+{
+"case": "chain-2-plain-21",
+"name": "thought 1/4",
+"turn": 8,
+"at": 9,
+"back": 1015
+},
+{
+"case": "chain-2-plain-21",
+"name": "start",
+"turn": 8,
+"at": 0,
+"back": 1024
+}
+]

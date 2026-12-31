@@ -1,0 +1,7 @@
+runs 132 commands 4010 silent and ok 1302 nonzero 316 with output and ok 2392
+command seconds: n 183 median 0.016 p90 0.016 p99 0.032 max 0.032
+OK: 17 tokens, median 0.272 s, 0.269-0.275
+FAILED: 17 tokens, median 0.274 s, 0.271-0.275
+stock, silent: 21 tokens, median 0.275 s, 0.272-0.284
+stock, 5 lines: 40 tokens, median 0.358 s, 0.350-0.364
+whole turn, model time: median 3.93 s, mean 5.69

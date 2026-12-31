@@ -49,6 +49,8 @@ At a value, Sage goes back to **before** the word that made it: `inspect` shows 
 
 A watched run is slower, about 1.5 times on ryzen.
 
+**Going back is cheap.** Socrates keeps the states of places it has been to, in up to 1,024 MB beside the model, and does not read the same text twice: half the time on recorded hunts, and [no bit changed](reuse.md). `--reuse-mb N` sets the limit, `--reuse off` turns it off.
+
 ## Many tries from one place
 
 `experiments/dogfood/lab.py` (its head shows how): `explore` runs one place with many seeds, goes on through Bonsai's looks at files until it writes, and gives every forced try an unchanged twin. Before anything runs, **Diogenes** tries to pass the judge without doing the work: nothing, a look, an empty file, a copy, another input. Where he succeeds, the place is refused. Of the eight failed runs that is `chain-1-look-21`, 17 of its 41 turns; the other seven have none. `python3 lab.py check` shows it, `python3 lab_test.py` tests all this without a model.

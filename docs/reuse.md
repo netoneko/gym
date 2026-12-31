@@ -1,6 +1,6 @@
 # Socrates goes back without reading again (31 December)
 
-Plan: [plan-reuse.md](plan-reuse.md). Sixteen recorded hunts, each played again four ways on two machines. **`aligned` takes away 47% of the time on ryzen and 60% on the yoga, `exact` 20% and 25%, and no bit of any result changes.** The plan asked for 10% from `exact`. Reuse is still off unless asked for (`--reuse aligned`), until Kirill decides.
+Plan: [plan-reuse.md](plan-reuse.md). Sixteen recorded hunts, each played again four ways on two machines. **`aligned` takes away 47% of the time on ryzen and 60% on the yoga, `exact` 20% and 25%, and no bit of any result changes.** The plan asked for 10% from `exact`. **Since 31 December `aligned` with 1,024 MB is what Socrates does by itself** (Kirill's yes); `--reuse off` turns it off. In Sage's debug port it stays off unless the caller asks.
 
 | Against `off`, total time in Socrates | ryzen, Vulkan | yoga, Akuma, HIP |
 |---|---:|---:|

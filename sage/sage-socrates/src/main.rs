@@ -15,7 +15,7 @@ use std::{
 
 const USAGE: &str = "Usage: socrates MODEL TRACES [--journal FILE] [--json] [--again JOURNAL] [--gpu-layers N] [--threads N] [--ctx N] [--no-hash] [--no-mmap] [--reuse off|exact|aligned] [--reuse-mb N] [--digest]\n\
 Commands come from the terminal or standard input. --again repeats a journal's commands and compares every result.\n\
---reuse keeps the states of places it has been to, in --reuse-mb of memory (1024). --digest adds a number for the whole state to every row, for comparing.";
+The states of places it has been to are kept, in --reuse-mb of memory (1024): --reuse aligned, also for texts that begin the same, unless exact or off is asked for. --digest adds a number for the whole state to every row, for comparing.";
 
 /// Results without times, which differ from run to run, and without the path, which follows from the calls and is not in older journals.
 fn plain(mut v: Value) -> Value {
@@ -146,7 +146,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     };
     let (mut journal, mut again, mut as_json, mut hash, mut layers) = (None, None, false, true, 0);
     let mut mapped = true;
-    let (mut reuse, mut most, mut digest) = (Reuse::Off, 1024, false);
+    let (mut reuse, mut most, mut digest) = (Reuse::Aligned, 1024, false);
     let mut config = Config {
         context: 4096,
         ..Config::default()

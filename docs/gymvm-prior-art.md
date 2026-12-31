@@ -78,6 +78,8 @@ The soundtrack is a cultural bibliography, not a request to reproduce music or l
 - X Japan — *Art of Life*
 - MALICE MIZER — *Aegean*, *Gardenia*
 - Versailles
+- KAMIJO
+- JVM Roses Blood Symphony — *Kyōsōkyoku ~Tanbi Naru Kettō~* (協奏曲 ~耽美なる血統~, 2023). Moi dix Mois, Versailles, D and Matenrou Opera together; JVM is Japanese Visual Metal.
 - L'Arc-en-Ciel
 - Dir en grey
 

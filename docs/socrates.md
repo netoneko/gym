@@ -49,6 +49,12 @@ At a value, Sage goes back to **before** the word that made it: `inspect` shows 
 
 A watched run is slower, about 1.5 times on ryzen.
 
+## Shell jobs, and forced words
+
+Runs of the `look` and `lists` kind open too, after `experiments/dogfood/convert.py`, with `--ctx 12288`. Socrates shows the command a branch decides on and **never runs it**; `next` refuses, as there is no receipt. Whoever asks him has to run it in a sandbox. These runs were kept without the odds of their words, so `verify` has nothing to compare.
+
+`force TEXT` puts up to 8 words into a branch as if the model had written them, before the next `run`. Marks that end a thought, begin a call or end a turn are refused. `run` and `show` list what was forced, and where.
+
 ## What is exact, and what is not
 
 | | |

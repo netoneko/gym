@@ -29,6 +29,8 @@ pub enum Command {
         point: Point,
         span: usize,
     },
+    /// Words of ours, put there as if the model had written them.
+    Force(String),
     /// None is greedy.
     Seed(Option<u64>),
     /// None lists them.
@@ -164,6 +166,7 @@ inspect SELECTOR               the values at this point, before any change
 set SELECTOR VALUE [for N]     change it when the next word is read; `for N`: the next N words
 scale SELECTOR FACTOR [for N]
 patch SELECTOR TRACE[:TURN] POINT [for N]    take the values from another run
+force TEXT                     put these words there as if the model had written them, at most 8; \\n and \\s are a line end and a space
 seed N | seed greedy           how to choose words; greedy at the start
 break                          the breakpoints; `unbreak N` or `unbreak all` removes them
 break SELECTOR > VALUE         stop before a word that brings any of these values above it; also <
@@ -179,6 +182,9 @@ compare                        this branch against the same one without changes
 show                           the path as a listing
 quit
 SELECTOR: layer23.ffn_swiglu[9261], [0..256], [*], layer3.attn_gated.head5";
+
+/// The most words that may be forced at once: a nudge, not an answer.
+pub const FORCED: usize = 8;
 
 /// The most words one `run`, and one change, may last.
 pub const MOST: usize = 768;
@@ -271,6 +277,10 @@ impl Command {
                     span,
                 }
             }
+            ("force", [_, ..]) => {
+                let text = line.trim_start().strip_prefix("force").unwrap_or_default();
+                Self::Force(text.trim().replace("\\n", "\n").replace("\\s", " "))
+            }
             ("seed", ["greedy"]) => Self::Seed(None),
             ("seed", [n]) => Self::Seed(Some(n.parse().map_err(|_| format!("{n} is no seed"))?)),
             ("run", []) => Self::Run(MOST),
@@ -330,6 +340,10 @@ mod tests {
             })
         );
         assert_eq!(Command::read("run"), Ok(Command::Run(MOST)));
+        assert_eq!(
+            Command::read(r"force \s\nSo"),
+            Ok(Command::Force(" \nSo".into()))
+        );
     }
 
     #[test]
@@ -354,6 +368,7 @@ mod tests {
             "break layer1.l_out[3] > much",
             "break text",
             "unbreak",
+            "force",
             "inspect layerx.l_out[0]",
         ] {
             assert!(Command::read(line).is_err(), "{line}");

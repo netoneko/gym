@@ -15,6 +15,8 @@ pub fn names(set: &str) -> Option<[&'static str; 5]> {
             "ticket_show",
             "save_text",
         ],
+        // One real tool. Socrates shows its calls and never runs them.
+        "bash" => ["bash", "", "", "", ""],
         "blank" => ["fn_kes", "fn_dov", "fn_ral", "fn_mip", "fn_tus"],
         _ => return None,
     })
@@ -24,7 +26,7 @@ pub fn names(set: &str) -> Option<[&'static str; 5]> {
 pub fn schema(names: [&str; 5]) -> Vec<Value> {
     names
         .iter()
-        .map(|n| json!({"function": {"name": n, "parameters": {"properties": {"id": {"type": "integer"}, "text": {"type": "string"}, "status": {"type": "string"}}}}}))
+        .map(|n| json!({"function": {"name": n, "parameters": {"properties": {"id": {"type": "integer"}, "text": {"type": "string"}, "status": {"type": "string"}, "command": {"type": "string"}, "timeout": {"type": "integer"}}}}}))
         .collect()
 }
 

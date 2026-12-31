@@ -1,5 +1,5 @@
 use crate::{
-    command::{Break, Command, Place, Point, Selector, HELP, MOST},
+    command::{Break, Command, Place, Point, Selector, FORCED, HELP, MOST},
     listing,
     store::{self, Store},
 };
@@ -47,6 +47,8 @@ struct Planned {
 struct Branch<'m> {
     model: debug::Branch<'m>,
     names: Vec<String>,
+    /// What was put in from outside.
+    forced: Vec<Value>,
     ended: Option<&'static str>,
     /// The breakpoint it stands at.
     paused: Option<Value>,
@@ -217,6 +219,15 @@ impl<'m> Socrates<'m> {
                     *span,
                     &format!("from {} at {offset}", other.name),
                 )
+            }
+            Command::Force(text) => {
+                let mut b = match self.branch.take() {
+                    Some(b) if b.ended.is_none() => b,
+                    _ => self.fresh(&self.changes)?,
+                };
+                let words = self.force(&mut b, text);
+                self.branch = Some(b);
+                Ok(json!({"forced": self.text(&words?)?, "then": "run"}))
             }
             Command::Seed(seed) => {
                 self.seed = *seed;
@@ -391,7 +402,9 @@ impl<'m> Socrates<'m> {
             } else {
                 format!("{name}:{turn}")
             },
-            logprobs: serde_json::from_value(run["turns"][turn]["logprobs"].clone())?,
+            // Jobs of the `look` kind were kept without the odds; `verify` then says so.
+            logprobs: serde_json::from_value(run["turns"][turn]["logprobs"].clone())
+                .unwrap_or_default(),
             store: Store::read(&run["turns"][turn]["before"]).ok_or("no state of the tasks")?,
             names: store::names(run["names"].as_str().unwrap_or_default())
                 .ok_or("unknown tool names")?,
@@ -487,6 +500,7 @@ impl<'m> Socrates<'m> {
         let mut b = Branch {
             model: self.port.branch(&here.point),
             names: Vec::new(),
+            forced: Vec::new(),
             ended: None,
             paused: None,
             start: 0,
@@ -538,6 +552,28 @@ impl<'m> Socrates<'m> {
         (b.rules.thinking, b.rules.thought) = (true, 0);
         b.rules.closing.clear();
         Ok(())
+    }
+
+    /// Puts words into the branch. Only inside a turn, and none that end a turn, a thought or a call: that would be ours, not the model's.
+    fn force(&mut self, b: &mut Branch<'m>, text: &str) -> Result<Vec<Token>> {
+        let words = self.port.model().tokenize(text, false, true)?;
+        if words.is_empty() || words.len() > FORCED {
+            return Err(
+                format!("that is {} words; 1 to {FORCED} can be forced", words.len()).into(),
+            );
+        }
+        for &w in &words {
+            if w == self.close || w == self.call || self.port.model().is_eog(w)? {
+                return Err("a mark that ends or begins a part cannot be forced".into());
+            }
+        }
+        if !b.rules.closing.is_empty() {
+            return Err("the thought is just being closed".into());
+        }
+        self.port.append(&mut b.model, &words)?;
+        b.rules.thought += if b.rules.thinking { words.len() } else { 0 };
+        b.forced.push(json!({"text": self.text(&words)?, "words": words, "at": b.model.words.len() - words.len()}));
+        Ok(words)
     }
 
     /// Up to `turns` turns, to an answer or a breakpoint.
@@ -688,7 +724,7 @@ impl<'m> Socrates<'m> {
         };
         Ok(
             json!({"action": action, "calls": all, "path": path, "text": reply.text, "written": self.text(&b.model.words[b.start..])?, "words": b.model.words, "read": b.model.read,
-            "applied": b.applied(), "state": store.show(), "stopped": b.ended.unwrap_or(if b.paused.is_some() { "breakpoint" } else if b.start > 0 && b.start == b.model.words.len() { "the tool has answered" } else { "limit" }), "paused": b.paused, "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds}),
+            "applied": b.applied(), "forced": b.forced, "state": store.show(), "stopped": b.ended.unwrap_or(if b.paused.is_some() { "breakpoint" } else if b.start > 0 && b.start == b.model.words.len() { "the tool has answered" } else { "limit" }), "paused": b.paused, "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds}),
         )
     }
 
@@ -741,6 +777,11 @@ impl<'m> Socrates<'m> {
         let mut events = vec![(Some(Event::Think), None)];
         if b.ended == Some("action") || b.ended == Some("answer") {
             for call in reply.calls.iter().filter(|_| !reply.malformed) {
+                if t.names[0] == "bash" {
+                    // A real command: shown, never run here. Without a receipt `next` refuses.
+                    calls.push(json!({"op": call.name, "args": call.arguments, "receipt": null, "ok": null, "changed": null}));
+                    continue;
+                }
                 let op = t
                     .names
                     .iter()

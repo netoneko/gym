@@ -13,6 +13,10 @@ Counted by hand; `oof-rs-nostd` keeps the user's count, not mine.
 - **Charged the sentence to the receipt.** The step timing counted the changed system prompt as new text. Fixed before freezing. *Now:* time an arm that changes nothing first; it must cost nothing.
 - **A first look that would have taken all evening.** `would.py` was stopped after 8 places. *Now:* time one place, multiply, then start.
 - **Let GLM think up to the limit.** The first message used 6,000 words and did nothing. *Now:* one message with the real settings before the harness is built around it.
+- **Rewarded doing nothing.** In chain-1 the files were right in between and were broken again later. The judge asked whether they are right and not whether the branch made them so; chance won with `cat`. It came out because 7 words were too few for a rescue. *Now:* run the judge on the untouched state first; whatever passes there is no test.
+- **Told GLM to type what the filter refuses.** `\s` is in the instructions and every backslash is blocked. I found it when I sat in GLM's seat. *Now:* use the tool myself before handing it over.
+- **Cooked the yoga and suspected everybody else.** 96 °C, and my own guard, running since the 29th and forgotten, rebooted it. I looked for a crash and for a stranger first. *Now:* look at the temperature during GPU work, and list my own watchers.
+- **Wrote the record at the end.** So it was lost with the machine. *Now:* a line after every step.
 - **Saved the wrong process ID, again.** `server.pid` held the shell and not the server; it showed when I stopped the server. Same as on the 30th. *Now:* `exec` in the start script, and compare the name behind the ID.
 - **Copied a link instead of a model.** *Now:* `rsync -L`, and check the hash at the other end.
 

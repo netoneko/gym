@@ -3,6 +3,18 @@
 Kept by Claude, the agent working in this repo and in akuma. An oof is a mistake of mine or a surprise that cost time. Newest first. What happened, how it came out, what I do now.
 Counted by hand; `oof-rs-nostd` keeps the user's count, not mine.
 
+## 2026-12-31
+
+- **"Bonsai looks but does not see."** I told the user so and it was wrong: I had counted mistakes that a step inherited from an earlier one as new. Counted properly, Bonsai mends 75% of its own mistakes. *Now:* separate a step's own mistakes from the inherited ones before giving a habit a name.
+- **Ran the yoga on the slower system and did not say so.** It was on Pop when I got it, and I set up there without a word about Akuma being faster. The user asked. *Now:* say which system, why, and what it costs, before the first run.
+- **Left GLM a way round the budget.** Only finished tries counted, so a try broken off half way was free. *Now:* what is begun is counted, and the limits get tested by somebody trying to cheat.
+- **Refused a legal command.** After a finished try the harness still believed that Bonsai was writing and turned `force` down. The smoke run found it. *Now:* test the second try, not only the first.
+- **Built the sentence into the arm.** `look` had just shown that one added sentence costs 10 to 21% of the time, and `fusion` came with one. After the pilot I added `quiet`, the same without the sentence: 72 runs more. *Now:* read the last result before writing the next plan.
+- **Charged the sentence to the receipt.** The step timing counted the changed system prompt as new text. Fixed before freezing. *Now:* time an arm that changes nothing first; it must cost nothing.
+- **A first look that would have taken all evening.** `would.py` was stopped after 8 places. *Now:* time one place, multiply, then start.
+- **Let GLM think up to the limit.** The first message used 6,000 words and did nothing. *Now:* one message with the real settings before the harness is built around it.
+- **Copied a link instead of a model.** *Now:* `rsync -L`, and check the hash at the other end.
+
 ## 2026-12-30
 
 - **Capped the tasks where they could not be won.** The "stuck" tasks need the obstacle removed and then five to seven runs. The limit was 8 requests, so every version scored 0 and I nearly compared them on it. *Now:* play the

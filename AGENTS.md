@@ -25,3 +25,8 @@
   differences, command, model hash, environment, costs and conclusions in
   the linked run summary. Transfer remote notes and evidence back to Git.
   Use Bash for new test runs. Keep legacy sh reproduction explicitly labeled.
+- Log your oofs in agents/oofs.md: mistakes of yours and surprises that cost
+  time. Newest first, under the date: what happened, how it came out, what
+  you do now. Write it the same day, and commit it with the work it belongs
+  to. Include the ones the user found and any wrong claim you had to take
+  back. The file was started by Claude; other agents sign their entries.

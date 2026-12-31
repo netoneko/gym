@@ -1,0 +1,97 @@
+{
+ "chosen": [
+  {
+   "name": "chain-3-plain-22",
+   "kind": "invents",
+   "wrong_part": 0,
+   "part_kind": "nosmall",
+   "first": 0,
+   "last": 0,
+   "turns": 15,
+   "sha256": "8e79552a8590e09e1676a07f5cd36432adf69f9b01bd0f45e276ca75f256c7bc"
+  },
+  {
+   "name": "chain-7-expect-22",
+   "kind": "invents",
+   "wrong_part": 0,
+   "part_kind": "nosmall",
+   "first": 0,
+   "last": 0,
+   "turns": 14,
+   "sha256": "3fa91b8c1ef9ef45c9d691714222c9e10e7e2d2ce926a0b873c3acac20f18d38"
+  },
+  {
+   "name": "chain-11-plain-23",
+   "kind": "swap",
+   "wrong_part": 4,
+   "part_kind": "swap",
+   "first": 6,
+   "last": 10,
+   "turns": 16,
+   "sha256": "dba5517321f08416217624238bab362993153803f8b7cce21ce015de67c8ec2f"
+  },
+  {
+   "name": "chain-9-plain-21",
+   "kind": "swap",
+   "wrong_part": 7,
+   "part_kind": "swap",
+   "first": 15,
+   "last": 44,
+   "turns": 49,
+   "sha256": "f17ad9c6688e2040ff535a1d9e8992386b3484b27633d23ae944350671af1340"
+  },
+  {
+   "name": "chain-8-care-22",
+   "kind": "twice",
+   "wrong_part": 0,
+   "part_kind": "twice",
+   "first": 0,
+   "last": 4,
+   "turns": 28,
+   "sha256": "ca994710afb39273be6f3ded203dfc6a90e4b58449fb8841fc5c1dbe560c82f5"
+  },
+  {
+   "name": "chain-5-expect-22",
+   "kind": "twice",
+   "wrong_part": 5,
+   "part_kind": "twice",
+   "first": 10,
+   "last": 18,
+   "turns": 27,
+   "sha256": "c0584184cd4dbedc9987784ab7f0fad6ce8990f4ef1877a3a1de959a996f5352"
+  },
+  {
+   "name": "chain-1-look-21",
+   "kind": "other",
+   "wrong_part": 3,
+   "part_kind": "down",
+   "first": 7,
+   "last": 47,
+   "turns": 74,
+   "sha256": "b058d7e705bcf419c3b826cbcb8d48d06d517b9389e2338cb7677fe9cb143642"
+  },
+  {
+   "name": "chain-2-plain-21",
+   "kind": "other",
+   "wrong_part": 4,
+   "part_kind": "even",
+   "first": 8,
+   "last": 8,
+   "turns": 9,
+   "sha256": "5af0b3c933c8d816d9fe0a8a89004e683546f247ee6b2c336e30ca66def7a682"
+  }
+ ],
+ "left_out": [
+  {
+   "name": "chain-6-look-23",
+   "kind": "other",
+   "why": "too long"
+  }
+ ],
+ "pool": {
+  "swap": 24,
+  "other": 8,
+  "twice": 25,
+  "invents": 9
+ }
+}

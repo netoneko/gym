@@ -41,3 +41,8 @@ compactions and their time, tokens read again afterwards, the same call with the
 - 2027-01-01, after four runs of `preferences` (A, E, F, I: the same run four times, 25 s): **I goes first**, to see how far the prompts grow
   without compaction. **12,288 is dropped.** 16,384 comes later. Whether H is worth running depends on I reaching 18,432 tokens.
 - The first start of the round ended after three runs: the new server asked for the GPU before the old one had let go of it. Fixed, tried 16 times.
+
+## Change, 1 January 2027, second: arm I again
+
+Arm I was stopped in its fourth run: Meow sent the results of a turn one at a time (`docs/batched-results.md`). With the fix it is run again from the start, all six errands, same seed and limits, into `r2`. The
+runs of `r1` are not used for the comparison.

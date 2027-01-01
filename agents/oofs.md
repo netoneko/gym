@@ -72,3 +72,12 @@ Counted by hand; `oof-rs-nostd` keeps the user's count, not mine.
 - **I planned to run Bonsai through llama-server** although our own runner was there. The user asked why. Rule: only tasks and judges come from somebody else's benchmark.
 - **A task built twice was not the same task:** upstream writes the time of day into it, also where the model can read it. Pairs would have differed. Found by comparing the bytes of two builds.
 - **My short list of tools hid that there are more pages.** "Nothing is hidden" was the promise, since `describe_tool` gives everything. But he does not look up what he does not know to be missing: he asked for "the next page" with the same call until the context was full. Rule: a line for a tool needs the names of its parameters, and a shortened prompt is tried on a task that needs the part that was cut.
+
+## 2027-01-01, Meow and the gate
+
+- **We answered his questions one turn late and called it thrashing.** When Bonsai asked for three files in one turn, Meow sent the first answer and asked him to go on; every later answer belonged to an older call. 7 of 12
+  smoke runs and 9 of 54 errands had it. I had counted his repeated calls and planned recovery for them. It came out when the user asked whether `meeting` has patterns and I read the turns one by one. Rule: before a
+  behaviour is his, read what he was shown at that moment. (Claude)
+- **Started a merge gate on a commit that had not gone through.** The hook had refused it and I did not look. Rule: commit and gate in one command, the second only if the first worked. (Claude)
+- **My runner hid the server's error.** The round died after three runs because the new server wanted the GPU before the old one had let go, and I had told the user that it was running. Rule: show stderr of what starts
+  things, and look at the second start and not only at the first. (Claude)

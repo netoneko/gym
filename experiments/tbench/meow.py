@@ -401,20 +401,21 @@ class API:
         prompt = self._ask("apply-template", {"messages": messages, "tools": [t.to_json() for t in self._tools], "tool_choice": "auto"})["prompt"]
         return len(self._ask("tokenize", {"content": prompt, "add_special": True, "parse_special": True})["tokens"])
 
-    def _remember(self, data):
-        """Adds the message. Counts only if the prompt could be too long by now: a text has no more tokens than bytes."""
+    def _remember(self, items):
+        """Adds the messages. Counts only if the prompt could be too long by now: a text has no more tokens than bytes."""
         import memory
         m = self.memory
         if not m.journal:
             m.journal.extend(self._messages)
-        m.add(data)
-        if self._last_total and self._last_total + len(json.dumps(data, ensure_ascii=False).encode()) < m.trigger:
-            self._messages.append(data)
+        for item in items:
+            m.add(item)
+        if self._last_total and self._last_total + len(json.dumps(items, ensure_ascii=False).encode()) < m.trigger:
+            self._messages += items
             return
         t0 = time.time()
-        now = self.count(self._messages + [data])
+        now = self.count(self._messages + items)
         if now < m.trigger:
-            self._messages.append(data)
+            self._messages += items
             return
         try:
             self._messages, did = m.compact(self.count, next((t.items for t in self._tools if t.name() == "tasks"), []))
@@ -431,16 +432,18 @@ class API:
             raise RequestCap(f"infrastructure failure, the memory: {e!r}")
         self._log(dict(did, call=call_id, tool=name), t0, 0, {}, "memory-saw")
 
-    def message(self, data):
+    def message(self, data, before=()):
+        """One request. before: the other results of the same turn, which come ahead of data."""
+        items = [*before, data]
         if self.memory:
-            self._remember(data)
+            self._remember(items)
         elif self._compact_mode == "bg":
             if self._bg:
                 self._bg_finish()
         elif self._compact_at and self._last_total >= self._compact_at:
             self._summarize()
         if not self.memory:
-            self._messages.append(data)
+            self._messages += items
         self._requests += 1
         if self._max_requests and self._requests > self._max_requests:
             raise RequestCap(f"request cap {self._max_requests} reached")
@@ -461,9 +464,10 @@ class API:
                 self._verify = False
                 last_message = self._post({**body, "tool_choice": "required"}, "turn")
         except Exception:
-            self._messages.pop()  # the worker retries this turn (Meow.tick puts it back): send it once
-            if self.memory:
-                self.memory.undo()
+            for _ in items:  # the worker retries this turn (Meow.tick puts it back): send it once
+                self._messages.pop()
+                if self.memory:
+                    self.memory.undo()
             raise
         if self._stop_on == "2" and self._state == "checked" and self._only_looks(last_message):
             last_message = {**last_message, "tool_calls": [], "content": last_message.get("content") or "Done."}
@@ -588,6 +592,12 @@ class Meow:
             prompt = self._in.get_nowait()
         except QueueEmpty as e:
             return False # ignoring empty
+        # Every call of a turn has its result by now. They go back together: asked after the first one, the model goes on
+        # without the others, and then each answer it gets belongs to an older call, until the end of the session.
+        before = []
+        while prompt.get("role") == "tool" and len(self._in):
+            before.append(prompt)
+            prompt = self._in.get_nowait()
         self._out.put(prompt)
         if self._start_list and prompt.get("role") == "user" and self.find_tool("tasks"):
             self._api._messages.append(prompt)
@@ -595,13 +605,14 @@ class Meow:
             self._out.put(prompt)
         self._start_list = False
         try:
-            message = self._api.message(prompt)
+            message = self._api.message(prompt, before) if before else self._api.message(prompt)
         except RequestCap:
             raise
         except Exception:
             # Put the turn back so the worker retries it: dropped, the session had nothing left to do
             # and idled until the caller's timeout (a log write that failed on a full disk did that).
-            self._in.put(prompt)
+            for item in [*before, prompt]:
+                self._in.put(item)
             raise
         self._out.put(message)
         tool_calls = message.get("tool_calls", [])

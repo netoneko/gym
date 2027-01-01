@@ -37,3 +37,5 @@ The six local errands with Bonsai on ryzen, seed 1, limits as in [plan-vibe.md](
 - The merge gate of Akuma ran on the same machine during part of `dispatch` and `meeting`. Their times are not clean.
 
 Every turn: [evidence](../evidence/vibe/file-tools-smoke.jsonl).
+
+**Void as a comparison (1 January 2027).** In 7 of the 12 smoke runs Meow delivered tool results late, one a request (`docs/batched-results.md`). The tools work; whether they help is open again.

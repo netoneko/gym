@@ -50,3 +50,7 @@ Asked for by Kirill: GLM takes over the failed `meeting` right after the receipt
 1. `meeting` with GLM, and with the rules.
 2. Freeze. Six local errands, seed 1; then all twelve. The web ones need a box with a network and a rule for calls that cannot be played again.
 3. The LOCA subset, then the Terminal-Bench subset.
+
+## Frozen for the six local errands
+
+Seed 1; `preferences`, `inventory`, `elapsed`, `meeting`, `dispatch`, `reservations`, in this order; rules version 1; hashes in `experiments/icarus/frozen.sha256`. Changed since the story run: Socrates may keep 3,072 MB of states instead of 1,024, because long prompts were read whole again (100 s and 92 s of that run). `meeting` is known from the smoke test and is not a fresh result.

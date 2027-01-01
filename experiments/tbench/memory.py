@@ -27,26 +27,28 @@ def sha(data):
     return hashlib.sha256(data if isinstance(data, bytes) else data.encode("utf-8", "surrogatepass")).hexdigest()[:16]
 
 
-def manifest(root):
-    """{path: hash} of the regular files below root; None if there are too many to say."""
+def manifest(root, real=None):
+    """{path: hash} of the regular files below root; None if there are too many to say. real: where root is on this side, if the tools run in a box."""
     found, size, n = {}, 0, 0
-    for folder, folders, names in os.walk(root):
+    top = real(root) if real else root
+    for folder, folders, names in os.walk(top):
         folders.sort()
         for name in sorted(names):
             path = os.path.join(folder, name)
+            shown = root + path[len(top):]
             try:
                 st = os.lstat(path)
                 if st.st_mode & 0o170000 != 0o100000:
-                    found[path] = f"not a file {st.st_mode:o}"
+                    found[shown] = f"not a file {st.st_mode:o}"
                     continue
                 n += 1
                 size += st.st_size
                 if n > ENTRIES or size > BYTES:
                     return None
                 with open(path, "rb") as f:
-                    found[path] = sha(f.read())
+                    found[shown] = sha(f.read())
             except OSError as e:
-                found[path] = f"error {e.errno}"
+                found[shown] = f"error {e.errno}"
     return found
 
 
@@ -82,7 +84,7 @@ def describe(name, args):
 
 
 class Memory:
-    def __init__(self, window, reserve=2048, trigger=0.75, target=0.5, recent=RECENT, root=None, recall=False):
+    def __init__(self, window, reserve=2048, trigger=0.75, target=0.5, recent=RECENT, root=None, recall=False, real=None):
         """Sizes in tokens, trigger and target as shares of the window."""
         self.window, self.reserve, self.recent, self.recall = window, reserve, recent, recall
         self.most = window - reserve                         # no prompt may be longer
@@ -91,7 +93,8 @@ class Memory:
         self.root = os.path.abspath(root or os.getcwd())
         self.journal = []       # every message
         self.calls = {}         # call id: what the harness knows of it
-        self.now = manifest(self.root)
+        self.real = real        # for a box: gives the path on this side for a path inside it
+        self.now = manifest(self.root, real)
         self.outside = {}       # files elsewhere that a file tool named
         self.texts = {}         # (path, hash): (text, step) of a file that was seen or written whole
         self.compactions = 0
@@ -101,16 +104,16 @@ class Memory:
     def saw(self, call_id, name, args, result):
         """After a tool ran. What it changed is found by looking, whatever the tool was."""
         t0 = time.time()
-        before, self.now = self.now, manifest(self.root)
+        before, self.now = self.now, manifest(self.root, self.real)
         unknown = before is None or self.now is None
         changed = [] if unknown else sorted(p for p in set(before) | set(self.now) if before.get(p) != self.now.get(p))
         output, status = split(result)
         path = args.get("path") if name in ("read_file", "write_text", "edit_file") else None
-        path = os.path.abspath(path) if isinstance(path, str) and path and "\0" not in path else None
+        path = os.path.normpath(os.path.join(self.root if self.real else os.getcwd(), path)) if isinstance(path, str) and path and "\0" not in path else None
         had = self.outside.get(path) or (before or {}).get(path)
         for p in list(self.outside) + ([path] if path else []):
             if unknown or p not in self.now:
-                self.outside[p] = hash_of(p)
+                self.outside[p] = hash_of(self.real(p) if self.real else p)
         step = len(self.calls) + 1
         call = self.calls[call_id] = {"step": step, "name": name, "args": args, "status": status, "changed": changed, "unknown": unknown, "path": path,
                                       "version": self.version(path) if path else None, "state": None if unknown else sha(json.dumps(sorted(self.now.items())))}

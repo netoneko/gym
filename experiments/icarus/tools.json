@@ -1,0 +1,134 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "bash",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "command": {
+      "type": "string"
+     },
+     "timeout": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "command"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "python",
+   "description": "Runs Python source in a fresh interpreter and returns what it prints. No shell reads the source.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "code": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "code"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "write_text",
+   "description": "Writes text to a file, exactly as given: no quoting, no escapes of its own.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "path",
+     "text"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "read_file",
+   "description": "Reads a text file exactly as it is. offset is the first line, counted from 0. If the answer says truncated, go on at next_offset.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "offset": {
+      "type": "integer",
+      "description": "first line, from 0; 0 if left out"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "how many lines; 400 if left out, which is also the most"
+     }
+    },
+    "required": [
+     "path"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "edit_file",
+   "description": "Replaces one exact text in an existing file. Nothing is changed if old_text is not there or is there more than once.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "type": "string"
+     },
+     "old_text": {
+      "type": "string",
+      "description": "copied exactly from the file, with enough around it to be there only once"
+     },
+     "new_text": {
+      "type": "string",
+      "description": "what stands there afterwards; empty deletes old_text"
+     }
+    },
+    "required": [
+     "path",
+     "old_text",
+     "new_text"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "tasks",
+   "description": "Your task list. Send the whole list every time, one task a line: start a line with [x] when that task is done and with [ ] when it is open.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "list": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "list"
+    ]
+   }
+  }
+ }
+]

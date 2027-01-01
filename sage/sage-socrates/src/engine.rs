@@ -27,6 +27,8 @@ struct Limits {
     turn: usize,
     thought: usize,
     own: bool,
+    /// A turn goes on after a call until the model ends it, so it may hold several. Without it the first call ends the turn.
+    together: bool,
 }
 
 impl Limits {
@@ -36,6 +38,7 @@ impl Limits {
                 turn: MOST,
                 thought: THOUGHT,
                 own: false,
+                together: false,
             });
         };
         let read = |k: &str| {
@@ -48,6 +51,7 @@ impl Limits {
                 turn,
                 thought,
                 own: true,
+                together: l["together"] == true,
             }),
             _ => Err("limits are a turn and a thought, in words".into()),
         }
@@ -774,7 +778,7 @@ impl<'m> Socrates<'m> {
             }
         }
         b.model.stop_at(stops);
-        let most = self.trace()?.limits.turn;
+        let (most, together) = (self.trace()?.limits.turn, self.trace()?.limits.together);
         let room = if self.trace()?.limits.own {
             self.context - self.trace()?.prompt.len() - self.here()?.offset
         } else {
@@ -792,7 +796,8 @@ impl<'m> Socrates<'m> {
             last.push(word);
             ended = if model.is_eog(word)? {
                 Some("answer")
-            } else if !rules.thinking
+            } else if !together
+                && !rules.thinking
                 && String::from_utf8_lossy(&model.detokenize(&last, false, true)?)
                     .trim_end()
                     .ends_with("</tool_call>")
@@ -867,6 +872,12 @@ impl<'m> Socrates<'m> {
             let (calls, _, reply, _) = self.calls(b)?;
             b.inside = !calls.is_empty() && !reply.malformed;
             if b.inside {
+                b.ended = Some("action");
+            }
+        }
+        if together && ended == Some("answer") && !b.inside {
+            let (calls, _, reply, _) = self.calls(b)?;
+            if !calls.is_empty() || reply.malformed {
                 b.ended = Some("action");
             }
         }

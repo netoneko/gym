@@ -23,6 +23,20 @@ which takes all answers of a turn at once, and are not affected.
 
 **Consequence.** Arm I is run again from the start with the fix (`r2`). Old runs are kept and marked here, not repaired.
 
+## Arm I with the fix (24K, no compaction, seed 1)
+
+| Errand | Before the fix, same tools and seed | With the fix, yoga |
+|---|---|---|
+| preferences | right, 25 s, 6 requests (yoga) | right, 25 s, 6 |
+| inventory | right, 53 s, 10 (yoga) | right, 36 s, 4 |
+| elapsed | right, 68 s, 12 (yoga) | right, 68 s, 12 |
+| meeting | right, cut off at 600 s, 48 (ryzen) | **wrong**, 328 s, 22 |
+| dispatch | right, 298 s, 48 (ryzen, partly beside other work) | right, 49 s, 9 |
+| reservations | right, 117 s, 13 (ryzen) | right, 111 s, 6 |
+
+No late results. Five of six right, against six of six before: fewer wasted turns, and nothing that shows more right answers. One seed. Highest context 15,767 tokens (`meeting`), so compaction, which begins at 18,432 with
+24K, would not have run in any of them.
+
 ## What `meeting` looks like without the fault
 
 Six runs have no late results: five from the errands, one from the smoke. (`slots.csv` must hold five windows.)
@@ -39,4 +53,8 @@ Six runs have no late results: five from the errands, one from the smoke. (`slot
 1. **Before the file is right:** his own script breaks on types (pairs, minutes, `datetime`), and he repairs it by writing the whole script again.
 2. **After the file is right (three of five):** he writes a program to check the file, the program is broken, and he debugs the checker until time is up. In the smoke run the same `TypeError` came 15 times.
    The file was right all along.
+
+**Arm I's `meeting` went wrong in a third way.** His program lists the free minutes and takes the last one as the end, so every window ends a minute early (09:20 to 09:44 instead of 09:45). All five windows were found.
+His own check then said "24 minutes", which was the clue. He did not ask why the end is 09:44 when Bo's file says 09:45; he threw out the two windows that were now "too short" and looked at the file seven more times.
+So the check found the mistake and he repaired the wrong thing.
 

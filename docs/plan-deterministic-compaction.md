@@ -46,3 +46,6 @@ compactions and their time, tokens read again afterwards, the same call with the
 
 Arm I was stopped in its fourth run: Meow sent the results of a turn one at a time (`docs/batched-results.md`). With the fix it is run again from the start, all six errands, same seed and limits, into `r2`. The
 runs of `r1` are not used for the comparison.
+
+**Done, 17:52.** Result: [batched-results](batched-results.md). No errand reached 18,432 tokens, so arm H (24K, deterministic) would be the same runs again and is not started. Only `meeting` passes the 12,288 at which a
+16K window would compact.

@@ -1,0 +1,93 @@
+{
+ "task": "netbsd",
+ "seed": 2,
+ "rules": 1,
+ "end": "turns",
+ "grade": [
+  "not graded here",
+  []
+ ],
+ "right": false,
+ "seconds": 550.9,
+ "turns": 60,
+ "calls": 10,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b0:18",
+   "at": "b0:12",
+   "back": 6,
+   "seed": 2001,
+   "second": 151.9
+  },
+  {
+   "branch": "b2",
+   "kind": "repeats",
+   "strategy": "R4",
+   "left": "b1:25",
+   "at": "b1:22",
+   "back": 3,
+   "seed": 2002,
+   "second": 401.1
+  },
+  {
+   "branch": "b3",
+   "kind": "repeats",
+   "strategy": "R6",
+   "left": "b2:2",
+   "at": "b1:16",
+   "back": 8,
+   "seed": 2003,
+   "second": 419.8
+  },
+  {
+   "branch": "b4",
+   "kind": "repeats",
+   "strategy": "R0",
+   "left": "b3:5",
+   "at": "b0:0",
+   "back": 33,
+   "seed": 2004,
+   "second": 468.0
+  }
+ ],
+ "last": "b4:10",
+ "written": 5450,
+ "read": 42722,
+ "before": 300.1,
+ "write": 176.1,
+ "tools": 74.8,
+ "peak": 11642,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 995,
+    "seconds": 5.8
+   },
+   "goes back or differs": {
+    "turns": 7,
+    "read": 4359,
+    "seconds": 32.3
+   },
+   "goes on": {
+    "turns": 52,
+    "read": 37368,
+    "seconds": 261.9
+   }
+  },
+  "hits": 47,
+  "misses": 12,
+  "again": 9204,
+  "again_seconds": 63.1,
+  "most_bytes": 3219481692,
+  "evicted": 68
+ },
+ "given_up": 50,
+ "answer": "<h2><img src=\"images/download-icon-orange.png\" alt=\"\" class=\"icon\">Get NetBSD</h2>\n<div class=\"itemizedlist\">\n      <p>\n\tNetBSD 11.1, released on November 2, 2026.\n        <span class=\"more\">\n          <a href=\"releases/formal-11/NetBSD-11.1.html\">&raquo;&nbsp;Release Notes&nbsp;&laquo;</a></span>\n    <div class=\"informaltable\">\n\n<table class=\"downloadtable\">\n  <thead><tr>\n    <th style=\"text-align:left\">CPU</th>\n    <th style=\"text-align:left\">Machines</th>\n    <th style=\"text-align:left\">Install media</th>\n  </tr></thead>\n  <tbody>\n    <tr>\n      <td><a class=\"ulink\" href=\"//wiki.NetBSD.org/ports/amd64/\" target=\"_top\">amd64</a></td>\n      <td>64-bit x86-family machines with AMD or Intel CPUs</td>\n      <td>\n        <a class=\"ulink\" href=\"https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-install.img.gz\" target=\"_top\">USB image</a>,\n        <a class=\"ulink\" href=\"https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-dvd.iso\" target=\"_top\">DVD</a>,\nExit status: 0",
+ "machine": "yoga",
+ "receipt": "43ae346f2dcd2360f3517f41a309d7cc7449aa533ef8d2b23cfcc5815092ad28"
+}

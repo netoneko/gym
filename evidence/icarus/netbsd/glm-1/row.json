@@ -1,0 +1,60 @@
+{
+ "task": "netbsd",
+ "seed": 1,
+ "guided": "glm-5.3",
+ "end": "answered",
+ "accepted": "b0:18",
+ "seconds": 254.3,
+ "turns": 18,
+ "branches": [
+  {
+   "branch": "b0",
+   "at": null,
+   "strategy": null,
+   "seed": 1,
+   "turns": 18,
+   "end": "answered"
+  }
+ ],
+ "switches": 0,
+ "diary": [],
+ "glm": {
+  "messages": 4,
+  "seconds": 12.9,
+  "read": 27047,
+  "wrote": 512
+ },
+ "all_answers": {
+  "b0:18": "Based on the current platform (Linux x86_64), here are the NetBSD download links for the latest version (NetBSD 11.1):\n\n**NetBSD 11.1 for x86_64 Linux:**\n\n- **Install Image:** https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-install.img.gz\n- **DVD Image:** https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-dvd.iso\n- **ISO Image:** https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64.iso\n\nThese files are available for downloading directly from the NetBSD CDN. The install image is the most commonly used format for booting and installing NetBSD on Linux systems."
+ },
+ "answer": "Based on the current platform (Linux x86_64), here are the NetBSD download links for the latest version (NetBSD 11.1):\n\n**NetBSD 11.1 for x86_64 Linux:**\n\n- **Install Image:** https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-install.img.gz\n- **DVD Image:** https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-dvd.iso\n- **ISO Image:** https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64.iso\n\nThese files are available for downloading directly from the NetBSD CDN. The install image is the most commonly used format for booting and installing NetBSD on Linux systems.",
+ "written": 1848,
+ "read": 22949,
+ "before": 155.8,
+ "write": 63.6,
+ "tools": 22.1,
+ "peak": 16467,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 995,
+    "seconds": 5.8
+   },
+   "goes on": {
+    "turns": 17,
+    "read": 21954,
+    "seconds": 150.0
+   }
+  },
+  "hits": 15,
+  "misses": 2,
+  "again": 3582,
+  "again_seconds": 25.2,
+  "most_bytes": 3211354290,
+  "evicted": 23
+ },
+ "machine": "yoga",
+ "receipt": "118023c271703d2c175f46a37d415f1d38a1d302e6ee833cae1eed6c8b3aa11d"
+}

@@ -1,0 +1,14 @@
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/download.html","status":"404","final":"https://www.netbsd.org/download.html","redirects":0,"to":"","type":"text/html","bytes":6605}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/download.html","status":"404","final":"https://www.netbsd.org/download.html","redirects":0,"to":"","type":"text/html","bytes":6605}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/download.html","status":"404","final":"https://www.netbsd.org/download.html","redirects":0,"to":"","type":"text/html","bytes":0}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/download.html","status":"404","final":"https://www.netbsd.org/download.html","redirects":0,"to":"","type":"text/html","bytes":6605}
+{"tool": "python", "url": "https://www.netbsd.org/download.html", "method": "GET", "status": 404, "to": null, "type": "text/html", "length": "6605"}
+{"tool":"curl","method":"HEAD","url":"https://www.netbsd.org/","status":"200","final":"https://www.netbsd.org/","redirects":0,"to":"","type":"text/html","bytes":0}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/html/en/download.html","status":"404","final":"https://www.netbsd.org/html/en/download.html","redirects":0,"to":"","type":"text/html","bytes":6605}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/download.html","status":"404","final":"https://www.netbsd.org/download.html","redirects":0,"to":"","type":"text/html","bytes":6605}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/","status":"200","final":"https://www.netbsd.org/","redirects":0,"to":"","type":"text/html","bytes":0}
+{"tool": "python", "url": "https://www.netbsd.org/", "method": "GET", "status": 200, "to": null, "type": "text/html", "length": "12574"}
+{"tool": "python", "url": "https://www.netbsd.org/", "method": "GET", "status": 200, "to": null, "type": "text/html", "length": "12574"}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/","status":"200","final":"https://www.netbsd.org/","redirects":0,"to":"","type":"text/html","bytes":12574}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/","status":"200","final":"https://www.netbsd.org/","redirects":0,"to":"","type":"text/html","bytes":12574}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/","status":"200","final":"https://www.netbsd.org/","redirects":0,"to":"","type":"text/html","bytes":12574}

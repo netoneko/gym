@@ -92,3 +92,6 @@ Counted by hand; `oof-rs-nostd` keeps the user's count, not mine.
 - **GLM's grading was cut off in the middle** because I had allowed too few tokens, and had to be done again. (Claude)
 - **I edited files that a frozen run was reading from.** The six errands start a new Python for each task, and I was working in the same directory. Two minutes later I moved my work to its own worktree; the hashes matched again before the next task began, so no run
   was touched. Rule: whatever a running job reads is off limits. (Claude)
+- **My check of the kept states passed and the rule was still wrong.** It played one recorded run in which every turn was long, so it never met short steps with the room full, and NetBSD began with the fault. The counter I had added the same day showed it. Rule: a
+  cache gets a test that walks it in steps smaller and larger than its unit, with the room full. (Claude)
+- **The same check called identical turns different**, because it compared the numbers of the calls, which hold the branch's name. (Claude)

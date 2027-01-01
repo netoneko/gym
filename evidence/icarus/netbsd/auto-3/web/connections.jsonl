@@ -1,0 +1,14 @@
+{"at": 1798825833.63, "turn": "b0:3", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1785, "received": 12681, "cut": false, "seconds": 1.15, "failed": ""}
+{"at": 1798825839.86, "turn": "b0:4", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1785, "received": 12678, "cut": false, "seconds": 0.54, "failed": ""}
+{"at": 1798825848.87, "turn": "b0:5", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1762, "received": 12681, "cut": false, "seconds": 1.12, "failed": ""}
+{"at": 1798825858.79, "turn": "b0:6", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1785, "received": 12681, "cut": false, "seconds": 1.17, "failed": ""}
+{"at": 1798825868.24, "turn": "b0:6", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1793, "received": 12942, "cut": false, "seconds": 1.22, "failed": ""}
+{"at": 1798825878.16, "turn": "b0:8", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1773, "received": 5952, "cut": false, "seconds": 0.43, "failed": ""}
+{"at": 1798825886.14, "turn": "b0:9", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1793, "received": 12681, "cut": false, "seconds": 1.36, "failed": ""}
+{"at": 1798825896.31, "turn": "b0:10", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1785, "received": 12681, "cut": false, "seconds": 1.13, "failed": ""}
+{"at": 1798825905.39, "turn": "b0:11", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1749, "received": 18738, "cut": false, "seconds": 0.64, "failed": ""}
+{"at": 1798825916.4, "turn": "b0:11", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1780, "received": 19037, "cut": false, "seconds": 0.43, "failed": ""}
+{"at": 1798825925.74, "turn": "b0:12", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1780, "received": 19037, "cut": false, "seconds": 0.33, "failed": ""}
+{"at": 1798825933.66, "turn": "b0:14", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1772, "received": 18736, "cut": false, "seconds": 0.44, "failed": ""}
+{"at": 1798825939.13, "turn": "b0:15", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1772, "received": 18736, "cut": false, "seconds": 0.5, "failed": ""}
+{"at": 1798825952.76, "turn": "b0:16", "host": "www.netbsd.org", "port": 443, "ip": "146.75.121.6", "sent": 1772, "received": 18737, "cut": false, "seconds": 0.54, "failed": ""}

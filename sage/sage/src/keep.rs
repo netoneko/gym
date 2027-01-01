@@ -26,10 +26,12 @@ struct One<S> {
 
 /// When it is more than `limit` bytes, states that do not lead to the text that is being read now go first, then those that do. Of each
 /// kind the one goes that saves the least reading for its bytes: the words since the next shorter one that leads to it. So short ones
-/// and a spread over the whole text stay, for going back. The longest one before the newest goes last of all. The newest stays as long as it fits by itself, even if states in use elsewhere leave no room for it:
+/// and a spread over the whole text stay, for going back. The longest one that ends with a batch goes last of all: only from such a one
+/// can a longer text go on. The newest stays as long as it fits by itself, even if states in use elsewhere leave no room for it:
 /// it is the one that the next turn goes on from. So there may be up to one state more than `limit`.
 pub(crate) struct Keep<S> {
     limit: usize,
+    batch: usize,
     clock: u64,
     kept: Vec<One<S>>,
     /// Thrown out, but perhaps still in use somewhere: they take memory as well.
@@ -39,9 +41,10 @@ pub(crate) struct Keep<S> {
 }
 
 impl<S> Keep<S> {
-    pub(crate) fn new(limit: usize) -> Self {
+    pub(crate) fn new(limit: usize, batch: usize) -> Self {
         Self {
             limit,
+            batch,
             clock: 0,
             kept: Vec::new(),
             loose: Vec::new(),
@@ -67,7 +70,7 @@ impl<S> Keep<S> {
     }
 
     /// The longest beginning, shorter than the text, that ends with a batch.
-    pub(crate) fn beginning(&mut self, known: &[Token], batch: usize) -> Option<(usize, Rc<S>)> {
+    pub(crate) fn beginning(&mut self, known: &[Token]) -> Option<(usize, Rc<S>)> {
         let (i, n) = self
             .kept
             .iter()
@@ -76,7 +79,7 @@ impl<S> Keep<S> {
             .filter(|&(i, n)| {
                 n > 0
                     && n < known.len()
-                    && n.is_multiple_of(batch)
+                    && n.is_multiple_of(self.batch)
                     && known.starts_with(&self.kept[i].known)
             })
             .max_by_key(|&(_, n)| n)?;
@@ -99,7 +102,10 @@ impl<S> Keep<S> {
             let fits = self.kept.last().is_some_and(|k| k.bytes <= self.limit);
             let n = self.kept.len() - usize::from(fits);
             let last = (0..n)
-                .filter(|&i| self.active.starts_with(&self.kept[i].known))
+                .filter(|&i| {
+                    let k = &self.kept[i].known;
+                    k.len().is_multiple_of(self.batch) && self.active.starts_with(k)
+                })
                 .max_by_key(|&i| self.kept[i].known.len());
             let Some(old) = (0..n).min_by_key(|&i| {
                 let k = &self.kept[i];
@@ -121,7 +127,11 @@ impl<S> Keep<S> {
             .kept
             .iter()
             .map(|k| &k.known)
-            .filter(|k| k.len() < one.known.len() && one.known.starts_with(k))
+            .filter(|k| {
+                k.len() < one.known.len()
+                    && k.len().is_multiple_of(self.batch)
+                    && one.known.starts_with(k)
+            })
             .map(Vec::len)
             .max()
             .unwrap_or(0);
@@ -150,7 +160,7 @@ mod tests {
     use super::*;
 
     fn keep(limit: usize, texts: &[&[Token]]) -> Keep<Vec<Token>> {
-        let mut k = Keep::new(limit);
+        let mut k = Keep::new(limit, 1);
         for t in texts {
             k.put(t, Rc::new(t.to_vec()), 100);
         }
@@ -170,7 +180,8 @@ mod tests {
     #[test]
     fn a_beginning_ends_with_a_batch_and_is_shorter() {
         let mut k = keep(10_000, &[&[1, 2], &[1, 2, 3], &[1, 2, 3, 4], &[1, 9, 3, 4]]);
-        let mut found = |known: &[Token]| k.beginning(known, 2).map(|f| f.0);
+        k.batch = 2;
+        let mut found = |known: &[Token]| k.beginning(known).map(|f| f.0);
         assert_eq!(found(&[1, 2, 3, 4, 5]), Some(4));
         // Itself and later ones do not count, nor one that ends inside a batch, nor one with another word in it.
         assert_eq!(found(&[1, 2, 3, 4]), Some(2));
@@ -230,20 +241,36 @@ mod tests {
     fn a_spread_of_the_text_stays() {
         // States grow with the text, as the real ones do. Each turn leaves one at a batch and one at its end.
         let text: Vec<Token> = (0..16_000).collect();
-        let mut k: Keep<Vec<Token>> = Keep::new(3_000_000);
+        let mut k: Keep<Vec<Token>> = Keep::new(3_000_000, 512);
         for end in (1_100..16_000).step_by(1_000) {
             k.follow(&text[..end]);
             for n in [end / 512 * 512, end] {
                 k.put(&text[..n], Rc::new(vec![]), n * 32);
             }
             // The next turn goes on from here.
-            let (n, _) = k.beginning(&text[..end + 600], 512).unwrap();
+            let (n, _) = k.beginning(&text[..end + 600]).unwrap();
             assert_eq!(n, end / 512 * 512);
         }
         assert!(k.evicted > 0);
         // After compaction only the first words are the same; and going back to the middle is not from the start.
-        assert_eq!(k.beginning(&text[..1_150], 512).unwrap().0, 1_024);
-        assert!(k.beginning(&text[..8_000], 512).unwrap().0 >= 4_000);
+        assert_eq!(k.beginning(&text[..1_150]).unwrap().0, 1_024);
+        assert!(k.beginning(&text[..8_000]).unwrap().0 >= 4_000);
+    }
+
+    #[test]
+    fn short_steps_do_not_lose_the_last_batch() {
+        // Steps shorter than a batch leave no new one. The last batch must outlive the ends of the turns after it.
+        let text: Vec<Token> = (0..16_000).collect();
+        let mut k: Keep<Vec<Token>> = Keep::new(1_500_000, 512);
+        for end in (1_000..15_000).step_by(130) {
+            k.follow(&text[..end]);
+            for n in [end / 512 * 512, end] {
+                k.put(&text[..n], Rc::new(vec![]), n * 32);
+            }
+            let (n, _) = k.beginning(&text[..end + 130]).unwrap();
+            assert_eq!(n, end / 512 * 512, "after {end}");
+        }
+        assert!(k.evicted > 0);
     }
 
     #[test]

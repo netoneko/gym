@@ -1,0 +1,16 @@
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/download","status":"404","final":"https://www.netbsd.org/download","redirects":0,"to":"","type":"text/html","bytes":6605}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/download/","status":"404","final":"https://www.netbsd.org/download/","redirects":0,"to":"","type":"text/html","bytes":6605}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/mirrors/","status":"200","final":"https://www.netbsd.org/mirrors/","redirects":0,"to":"","type":"text/html","bytes":30055}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/ports/","status":"200","final":"https://www.netbsd.org/ports/","redirects":0,"to":"","type":"text/html","bytes":33329}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/amd64/","status":"404","final":"https://www.netbsd.org/amd64/","redirects":0,"to":"","type":"text/html","bytes":6605}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/release/","status":"404","final":"https://www.netbsd.org/release/","redirects":0,"to":"","type":"text/html","bytes":6605}
+{"tool":"curl","method":"GET","url":"https://www.netbsd.org/changes/","status":"200","final":"https://www.netbsd.org/changes/","redirects":0,"to":"","type":"text/html","bytes":16104}
+{"tool":"curl","method":"GET","url":"https://www.NetBSD.org/releases/formal-11/NetBSD-11.0.html","status":"200","final":"https://www.NetBSD.org/releases/formal-11/NetBSD-11.0.html","redirects":0,"to":"","type":"text/html","bytes":57335}
+{"tool":"curl","method":"GET","url":"https://www.NetBSD.org/ports/amd64/","status":"302","final":"https://www.NetBSD.org/ports/amd64/","redirects":0,"to":"http://wiki.NetBSD.org/ports/amd64/","type":"text/html; charset=iso-8859-1","bytes":259}
+{"tool":"curl","method":"GET","url":"https://wiki.NetBSD.org/ports/amd64/","status":"200","final":"https://wiki.NetBSD.org/ports/amd64/","redirects":0,"to":"","type":"text/html","bytes":9876}
+{"tool":"curl","method":"GET","url":"https://www.NetBSD.org/","status":"200","final":"https://www.NetBSD.org/","redirects":0,"to":"","type":"text/html","bytes":12574}
+{"tool":"curl","method":"GET","url":"https://www.NetBSD.org/donations/","status":"200","final":"https://www.NetBSD.org/donations/","redirects":0,"to":"","type":"text/html","bytes":15518}
+{"tool":"curl","method":"GET","url":"https://www.NetBSD.org/","status":"200","final":"https://www.NetBSD.org/","redirects":0,"to":"","type":"text/html","bytes":12574}
+{"tool":"curl","method":"GET","url":"https://www.NetBSD.org/","status":"200","final":"https://www.NetBSD.org/","redirects":0,"to":"","type":"text/html","bytes":0}
+{"tool":"curl","method":"GET","url":"https://www.NetBSD.org/","status":"200","final":"https://www.NetBSD.org/","redirects":0,"to":"","type":"text/html","bytes":12574}
+{"tool":"curl","method":"GET","url":"https://www.NetBSD.org/","status":"200","final":"https://www.NetBSD.org/","redirects":0,"to":"","type":"text/html","bytes":12574}

@@ -184,7 +184,7 @@ impl<'m> Port<'m> {
             parts: parts(&graph, ids.len()),
             batch: config.batch.min(config.micro_batch) as usize,
             reuse: Reuse::Off,
-            keep: Keep::new(0),
+            keep: Keep::new(0, 1),
             spent: Spent::default(),
         })
     }
@@ -192,7 +192,7 @@ impl<'m> Port<'m> {
     /// Keeps the states of checkpoints, up to `limit` bytes, to use them again. While one is made it takes its own size on top.
     pub fn reuse(&mut self, reuse: Reuse, limit: usize) {
         self.reuse = reuse;
-        self.keep = Keep::new(limit);
+        self.keep = Keep::new(limit, self.batch);
     }
 
     pub fn spent(&self) -> Spent {
@@ -280,7 +280,7 @@ impl<'m> Port<'m> {
     /// Goes to the longest beginning that is kept, or to nothing. How many words of the text are read then.
     fn begin(&mut self, known: &[Token]) -> Result<usize> {
         if self.reuse == Reuse::Aligned {
-            if let Some((n, save)) = self.keep.beginning(known, self.batch) {
+            if let Some((n, save)) = self.keep.beginning(known) {
                 let start = Instant::now();
                 match self.session.restore(&save) {
                     Ok(()) => {

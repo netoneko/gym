@@ -1,0 +1,699 @@
+{
+ "bad": [
+  [
+   "again",
+   "b0:16"
+  ],
+  [
+   "back to b0:9",
+   "back9:1"
+  ],
+  [
+   "back to b0:6",
+   "back6:1"
+  ],
+  [
+   "back to b0:18",
+   "back18:1"
+  ],
+  [
+   "and on",
+   "other:2"
+  ]
+ ],
+ "sums": {
+  "written": 5594,
+  "read": 56122,
+  "before": 360.3,
+  "write": 200.8,
+  "tools": 0,
+  "peak": 18513,
+  "packed": [
+   {
+    "before": 18548,
+    "after": 12168,
+    "seconds": 1.4494
+   }
+  ],
+  "states": {
+   "by_reason": {
+    "compaction": {
+     "turns": 1,
+     "read": 12167,
+     "seconds": 73.1
+    },
+    "first": {
+     "turns": 1,
+     "read": 1158,
+     "seconds": 7.1
+    },
+    "goes back or differs": {
+     "turns": 5,
+     "read": 20323,
+     "seconds": 121.7
+    },
+    "goes on": {
+     "turns": 17,
+     "read": 22474,
+     "seconds": 158.3
+    }
+   },
+   "hits": 19,
+   "misses": 4,
+   "again": 20988,
+   "again_seconds": 124.0,
+   "most_bytes": 3212680144,
+   "evicted": 36
+  }
+ },
+ "rows": [
+  {
+   "what": "again",
+   "turn": "b0:1",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "7610136",
+    "kB"
+   ],
+   "prompt": 1159,
+   "read": 1158,
+   "written": 166,
+   "before": 7.12,
+   "write": 4.69,
+   "packed": null,
+   "reading": {
+    "why": "first",
+    "shared": 0,
+    "needed": 1158,
+    "again": 0,
+    "kept": 2,
+    "bytes": 178930972,
+    "most": 178930972,
+    "evicted": 0
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:2",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "7322872",
+    "kB"
+   ],
+   "prompt": 2377,
+   "read": 1352,
+   "written": 81,
+   "before": 8.12,
+   "write": 2.41,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 1159,
+    "needed": 1352,
+    "again": 0,
+    "kept": 4,
+    "bytes": 431390576,
+    "most": 431390576,
+    "evicted": 0
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:3",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "6970592",
+    "kB"
+   ],
+   "prompt": 3513,
+   "read": 1464,
+   "written": 75,
+   "before": 9.05,
+   "write": 2.29,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 2377,
+    "needed": 1464,
+    "again": 0,
+    "kept": 6,
+    "bytes": 754689540,
+    "most": 754689540,
+    "evicted": 0
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:4",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "6530096",
+    "kB"
+   ],
+   "prompt": 4618,
+   "read": 1545,
+   "written": 75,
+   "before": 9.72,
+   "write": 2.39,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 3513,
+    "needed": 1545,
+    "again": 0,
+    "kept": 8,
+    "bytes": 1164602740,
+    "most": 1164602740,
+    "evicted": 0
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:5",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "6024468",
+    "kB"
+   ],
+   "prompt": 5739,
+   "read": 1130,
+   "written": 75,
+   "before": 8.01,
+   "write": 2.34,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 4618,
+    "needed": 1130,
+    "again": 0,
+    "kept": 10,
+    "bytes": 1644863360,
+    "most": 1644863360,
+    "evicted": 0
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:6",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "5447704",
+    "kB"
+   ],
+   "prompt": 6860,
+   "read": 1227,
+   "written": 75,
+   "before": 8.0,
+   "write": 2.75,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 5739,
+    "needed": 1227,
+    "again": 0,
+    "kept": 12,
+    "bytes": 2195471400,
+    "most": 2195471400,
+    "evicted": 0
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:7",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4800244",
+    "kB"
+   ],
+   "prompt": 7979,
+   "read": 1322,
+   "written": 75,
+   "before": 8.89,
+   "write": 2.43,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 6860,
+    "needed": 1322,
+    "again": 0,
+    "kept": 14,
+    "bytes": 2816361268,
+    "most": 2816361268,
+    "evicted": 0
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:8",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4389432",
+    "kB"
+   ],
+   "prompt": 9094,
+   "read": 1413,
+   "written": 75,
+   "before": 9.74,
+   "write": 2.51,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 7979,
+    "needed": 1413,
+    "again": 0,
+    "kept": 13,
+    "bytes": 3196862462,
+    "most": 3196862462,
+    "evicted": 3
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:9",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4442768",
+    "kB"
+   ],
+   "prompt": 10179,
+   "read": 1474,
+   "written": 75,
+   "before": 10.31,
+   "write": 2.85,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 9094,
+    "needed": 1474,
+    "again": 0,
+    "kept": 10,
+    "bytes": 3103006316,
+    "most": 3196862462,
+    "evicted": 8
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:10",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4318536",
+    "kB"
+   ],
+   "prompt": 11268,
+   "read": 1539,
+   "written": 75,
+   "before": 11.16,
+   "write": 2.86,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 10179,
+    "needed": 1539,
+    "again": 0,
+    "kept": 9,
+    "bytes": 3190409658,
+    "most": 3196862462,
+    "evicted": 11
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:11",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4258308",
+    "kB"
+   ],
+   "prompt": 12343,
+   "read": 1078,
+   "written": 75,
+   "before": 8.09,
+   "write": 2.83,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 11268,
+    "needed": 1078,
+    "again": 0,
+    "kept": 8,
+    "bytes": 3212680144,
+    "most": 3212680144,
+    "evicted": 14
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:12",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4307604",
+    "kB"
+   ],
+   "prompt": 13485,
+   "read": 1196,
+   "written": 75,
+   "before": 8.85,
+   "write": 2.79,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 12343,
+    "needed": 1196,
+    "again": 0,
+    "kept": 7,
+    "bytes": 3120328610,
+    "most": 3212680144,
+    "evicted": 17
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:13",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4427268",
+    "kB"
+   ],
+   "prompt": 14613,
+   "read": 1300,
+   "written": 79,
+   "before": 9.78,
+   "write": 2.89,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 13485,
+    "needed": 1300,
+    "again": 0,
+    "kept": 6,
+    "bytes": 2958056004,
+    "most": 3212680144,
+    "evicted": 20
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:14",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4179168",
+    "kB"
+   ],
+   "prompt": 15739,
+   "read": 1402,
+   "written": 79,
+   "before": 10.49,
+   "write": 3.15,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 14613,
+    "needed": 1402,
+    "again": 0,
+    "kept": 6,
+    "bytes": 3170180532,
+    "most": 3212680144,
+    "evicted": 22
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:15",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4367332",
+    "kB"
+   ],
+   "prompt": 16527,
+   "read": 1166,
+   "written": 1986,
+   "before": 9.28,
+   "write": 73.8,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 15739,
+    "needed": 1166,
+    "again": 0,
+    "kept": 5,
+    "bytes": 2837795074,
+    "most": 3212680144,
+    "evicted": 25
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:16",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4206336",
+    "kB"
+   ],
+   "prompt": 12168,
+   "read": 12167,
+   "written": 44,
+   "before": 73.14,
+   "write": 1.81,
+   "packed": {
+    "before": 18548,
+    "after": 12168,
+    "seconds": 1.4494
+   },
+   "reading": {
+    "why": "compaction",
+    "shared": 1152,
+    "needed": 11143,
+    "again": 1023,
+    "kept": 6,
+    "bytes": 3206551296,
+    "most": 3212680144,
+    "evicted": 26
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:17",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4209352",
+    "kB"
+   ],
+   "prompt": 13315,
+   "read": 1538,
+   "written": 1855,
+   "before": 11.32,
+   "write": 65.95,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 12168,
+    "needed": 1538,
+    "again": 0,
+    "kept": 6,
+    "bytes": 3059887584,
+    "most": 3212680144,
+    "evicted": 28
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:18",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4297096",
+    "kB"
+   ],
+   "prompt": 15205,
+   "read": 1892,
+   "written": 50,
+   "before": 13.63,
+   "write": 2.07,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 13315,
+    "needed": 1892,
+    "again": 0,
+    "kept": 6,
+    "bytes": 2966156616,
+    "most": 3212680144,
+    "evicted": 30
+   }
+  },
+  {
+   "what": "again",
+   "turn": "b0:19",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4189308",
+    "kB"
+   ],
+   "prompt": 15285,
+   "read": 436,
+   "written": 102,
+   "before": 3.9,
+   "write": 3.82,
+   "packed": null,
+   "reading": {
+    "why": "goes on",
+    "shared": 15205,
+    "needed": 436,
+    "again": 0,
+    "kept": 6,
+    "bytes": 3068381748,
+    "most": 3212680144,
+    "evicted": 31
+   }
+  },
+  {
+   "what": "back to b0:9",
+   "turn": "back9:1",
+   "same": false,
+   "free": [
+    "MemAvailable:",
+    "4399588",
+    "kB"
+   ],
+   "prompt": 11268,
+   "read": 11267,
+   "written": 75,
+   "before": 65.79,
+   "write": 2.62,
+   "packed": null,
+   "reading": {
+    "why": "goes back or differs",
+    "shared": 11268,
+    "needed": 3,
+    "again": 11263,
+    "kept": 6,
+    "bytes": 2984456784,
+    "most": 3212680144,
+    "evicted": 33
+   }
+  },
+  {
+   "what": "back to b0:6",
+   "turn": "back6:1",
+   "same": false,
+   "free": [
+    "MemAvailable:",
+    "4372660",
+    "kB"
+   ],
+   "prompt": 7979,
+   "read": 7978,
+   "written": 75,
+   "before": 45.81,
+   "write": 2.48,
+   "packed": null,
+   "reading": {
+    "why": "goes back or differs",
+    "shared": 7979,
+    "needed": 298,
+    "again": 7679,
+    "kept": 7,
+    "bytes": 3115081250,
+    "most": 3212680144,
+    "evicted": 34
+   }
+  },
+  {
+   "what": "back to b0:18",
+   "turn": "back18:1",
+   "same": false,
+   "free": [
+    "MemAvailable:",
+    "4133680",
+    "kB"
+   ],
+   "prompt": 15285,
+   "read": 0,
+   "written": 102,
+   "before": 0.75,
+   "write": 3.73,
+   "packed": null,
+   "reading": {
+    "why": "goes back or differs",
+    "shared": 15285,
+    "needed": 436,
+    "again": 0,
+    "kept": 7,
+    "bytes": 3115081250,
+    "most": 3212680144,
+    "evicted": 34
+   }
+  },
+  {
+   "what": "other seed",
+   "turn": "other:1",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4263900",
+    "kB"
+   ],
+   "prompt": 11268,
+   "read": 0,
+   "written": 75,
+   "before": 0.91,
+   "write": 2.61,
+   "packed": null,
+   "reading": {
+    "why": "goes back or differs",
+    "shared": 11268,
+    "needed": 3,
+    "again": 0,
+    "kept": 7,
+    "bytes": 3115081250,
+    "most": 3212680144,
+    "evicted": 34
+   }
+  },
+  {
+   "what": "and on",
+   "turn": "other:2",
+   "same": true,
+   "free": [
+    "MemAvailable:",
+    "4396872",
+    "kB"
+   ],
+   "prompt": 12343,
+   "read": 1078,
+   "written": 75,
+   "before": 8.44,
+   "write": 2.72,
+   "packed": null,
+   "reading": {
+    "why": "goes back or differs",
+    "shared": 12343,
+    "needed": 54,
+    "again": 1023,
+    "kept": 7,
+    "bytes": 2937261338,
+    "most": 3212680144,
+    "evicted": 36
+   }
+  }
+ ]
+}

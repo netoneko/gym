@@ -1,0 +1,47 @@
+{
+ "task": "netbsd",
+ "seed": 1,
+ "rules": 1,
+ "end": "answered",
+ "grade": [
+  "not graded here",
+  []
+ ],
+ "right": false,
+ "seconds": 248.4,
+ "turns": 18,
+ "calls": 17,
+ "rewinds": [],
+ "last": "b0:18",
+ "written": 1848,
+ "read": 22949,
+ "before": 159.5,
+ "write": 66.3,
+ "tools": 22.7,
+ "peak": 16467,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 995,
+    "seconds": 6.1
+   },
+   "goes on": {
+    "turns": 17,
+    "read": 21954,
+    "seconds": 153.3
+   }
+  },
+  "hits": 15,
+  "misses": 2,
+  "again": 3582,
+  "again_seconds": 25.4,
+  "most_bytes": 3211354290,
+  "evicted": 23
+ },
+ "given_up": 0,
+ "answer": "Based on the current platform (Linux x86_64), here are the NetBSD download links for the latest version (NetBSD 11.1):\n\n**NetBSD 11.1 for x86_64 Linux:**\n\n- **Install Image:** https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-install.img.gz\n- **DVD Image:** https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-dvd.iso\n- **ISO Image:** https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64.iso\n\nThese files are available for downloading directly from the NetBSD CDN. The install image is the most commonly used format for booting and installing NetBSD on Linux systems.",
+ "machine": "yoga",
+ "receipt": "f67a8850b8223ace0001b760de9616042368b3e264de1bf70b6db7d7fdc8c2d2"
+}

@@ -30,7 +30,7 @@ if __name__ == '__main__':
             d = out / f'{arm}-{t}-{seed}'
             if (d / 'graded.json').exists(): continue
             if d.exists(): sys.exit(f'{d} was begun and not finished: look first')
-            subprocess.run(os.environ['SERVE'].format(context=ARMS[arm][0]), shell=True, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); f = V.parent / f'errands/collect/{t}.files'
+            subprocess.run(os.environ['SERVE'].format(context=ARMS[arm][0]), shell=True, check=True, stdout=sys.stderr); f = V.parent / f'errands/collect/{t}.files'
             subprocess.run([V / 'run.sh', 'meow-files', 'bonsai', V.parent / f'errands/collect/{t}.txt', f if f.is_dir() else '-', d, str(seed)], check=True, stdout=subprocess.DEVNULL, env=dict(os.environ, TURNS='60', SECONDS_MAX='600', **settings(arm)))
             r = json.loads((d / 'row.json').read_text()); g, why = grade.grade(t, d); r.update(arm=arm, window=ARMS[arm][0], mode=ARMS[arm][1], task=t, grade=g, why=why, **look.measure(d), **memory(d)); (d / 'graded.json').write_text(json.dumps(r))
             print(arm, t, seed, g, f"{r['seconds']:.0f} s, {r['end']}, requests {r['requests']}, peak {r['peak']}, compactions {r['compactions']} in {r['compact_s']} s, same again {r['same_call_and_output']}", '|', '; '.join(why)[:120], flush=True)

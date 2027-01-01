@@ -1,0 +1,1 @@
+Get the newest GNU hello release and write its version and the SHA-256 of its .tar.gz into hello.txt, on one line with a space between them.

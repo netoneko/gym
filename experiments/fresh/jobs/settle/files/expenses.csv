@@ -1,0 +1,7 @@
+paid_by,amount,for
+Ida,96.00,Ida;Jon;Kim;Lea
+Ida,45.00,Jon;Kim;Lea
+Jon,18.60,Ida;Jon
+Kim,12.00,Kim;Lea
+Ida,7.50,Lea
+Lea,20.40,Ida;Jon;Kim;Lea

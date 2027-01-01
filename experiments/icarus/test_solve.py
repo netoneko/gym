@@ -34,3 +34,18 @@ live.Socrates = Web
 with tempfile.TemporaryDirectory() as t:
     o = Path(t) / 'o'; solve.main(o, 'netbsd', 1); r = json.loads((o / 'row.json').read_text()); R = [json.loads(l) for l in (o / 'receipts/receipts.jsonl').read_text().splitlines()]; assert not check(o / 'receipts') and [(h['strategy'], h['at']) for h in r['rewinds']][:1] == [('R2', 'b0:1')] and any(x['kind'] == 'refused' and x['strategy'] == 'R7' for x in R) and not any(h['strategy'] == 'R7' for h in r['rewinds']), r['rewinds']
     C = [json.loads(l) for l in (o / 'work/web/connections.jsonl').read_text().splitlines()]; assert C and all(c['host'] == 'www.iana.org' and c['turn'] for c in C), C; print('ok web', [(h['strategy'], h['at']) for h in r['rewinds']])
+# Rules version 2: writes a file, then looks at the same thing in ever new words. Once he is asked whether he is done; then back to before the first such turn; version 1 and no rules let him go on.
+class Stuck(Fake):
+    def ask(self, x):
+        if not x.startswith('run'): return {}
+        self.n += 1
+        if self.n == 1: c = dict(op='write_text', args=dict(path='/testbed/top.csv', text='x\n'))
+        elif self.n > 24: return dict(stopped='answer', action='reply', calls=[], words=[1], written='done\n</think>\n\nThat is it.')
+        else: c = dict(op='bash', args=dict(command=f'cat top.csv; true {self.n}'))
+        return dict(stopped='action', action='x', words=[1], written='hm\n</think>\n\n', calls=[c])
+live.Socrates = Stuck
+for rules in (0, 1, 2):
+    with tempfile.TemporaryDirectory() as t:
+        o = Path(t) / 'o'; solve.main(o, 'traffic', 1, rules); r = json.loads((o / 'row.json').read_text()); H = [(h['kind'], h['strategy'], h['at']) for h in r['rewinds']]; assert not check(o / 'receipts') and r['grade'][0] == 'wrong' and r['rules'] == rules
+        # Turn 2 shows the new line x; 3 to 7 bring nothing: asked at 7 (five of the last six). Again at 12: back to before the first of these.
+        assert (not H and not r['asked']) if rules < 2 else ([a['at'] for a in r['asked']] == ['b0:7'] and H[0] == ('stale', 'RF', 'b0:7')), (rules, r['asked'], H); print('ok rules', rules, r['asked'], H[:3])

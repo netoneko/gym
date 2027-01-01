@@ -1,0 +1,1 @@
+We were away together and expenses.csv has who paid what and for whom. Work out who has to pay whom so that everyone is even, with as few payments as possible, and write settle.csv with the columns from,to,amount (two decimals), sorted by from. An expense is split equally between the people it was for.

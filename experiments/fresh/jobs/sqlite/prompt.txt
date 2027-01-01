@@ -1,0 +1,1 @@
+Write the SHA3-256 checksum that sqlite.org publishes for the current amalgamation zip into sqlite.txt, just the checksum.

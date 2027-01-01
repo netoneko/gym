@@ -1,0 +1,1 @@
+What is the newest long-term support release of Node.js and on what date did it come out? Write the version and the date (YYYY-MM-DD) into node.txt, on one line with a space between them.

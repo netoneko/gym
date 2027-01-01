@@ -1,0 +1,1 @@
+Our meetup is on the second Tuesday of every month. If that day is in holidays.txt, it moves to the next Tuesday that is not. Write all 2027 dates into dates.txt, one a line, as YYYY-MM-DD.

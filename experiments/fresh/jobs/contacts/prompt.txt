@@ -1,0 +1,1 @@
+Merge home.csv and work.csv into contacts.csv with the columns name,phone. The same number written differently is the same person: keep that person once, with the longer of the names. Write all numbers as +353 followed by the digits, without spaces or signs; a number that starts with a single 0 is Irish. Sort by name.

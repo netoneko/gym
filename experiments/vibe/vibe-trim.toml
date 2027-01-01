@@ -1,0 +1,22 @@
+# vibe.toml with the point of compaction where Meow has it; no sub-agents and background processes, which need run_typescript; trim.json has the rest
+active_model = "local"
+auto_compact_threshold = 12288
+enable_telemetry = false
+enable_update_checks = false
+enable_auto_update = false
+enable_mcp = false
+enable_connectors = false
+disabled_tools = ["web_fetch", "web_search"]
+enable_subagents = false
+enable_background_processes = false
+
+[[providers]]
+name = "llamacpp"
+api_base = "http://127.0.0.1:8080/v1"
+api_key_env_var = ""
+
+[[models]]
+name = "local"
+provider = "llamacpp"
+alias = "local"
+max_context_length = 16384

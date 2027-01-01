@@ -1,0 +1,40 @@
+{
+ "tools": {
+  "todo": "Track tasks of the current session. `write` replaces the full list; keep one item in_progress and mark each completed when it is done.",
+  "unified_harness_scratchpad": null,
+  "search_tool_functions": null,
+  "run_typescript": null,
+  "wait": null,
+  "read_file": "Read a text file, with optional zero-based line `offset` and line `limit`. If `was_truncated` is true, continue at `next_offset`.",
+  "write_file": "Create or overwrite a text file.",
+  "edit": "Exact string replacement in an existing file. Read the file first. `old_string` must match exactly and occur once, unless `replace_all` is true. If an edit fails, read the file again before retrying.",
+  "bash": "Run a shell command and capture stdout, stderr and its return code. Blocks until the command exits or `timeout_seconds` is over."
+ },
+ "prompt": [
+  [
+   "Discover additional tools with",
+   "## Current time",
+   ""
+  ],
+  [
+   "If the user states none, call `run_typescript`",
+   "instead of announcing it.",
+   "If the user states none, run `date` before anything that depends on it."
+  ],
+  [
+   " Start long-running commands, such as servers and long builds, with `tools.process.start`",
+   "`tools.process.output`.",
+   ""
+  ],
+  [
+   " For longer work, use `tools.process.start`",
+   "instead.",
+   ""
+  ],
+  [
+   "## Searchable connector groups",
+   null,
+   ""
+  ]
+ ]
+}

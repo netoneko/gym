@@ -1,11 +1,11 @@
 #!/bin/sh
-# run.sh HARNESS MODEL REQUEST.txt FILES|- OUT SEED: one job with meow or vibe in a fresh Alpine box without any network but the model (proxy.py)
+# run.sh HARNESS MODEL REQUEST.txt FILES|- OUT SEED: one job with meow, vibe or vibe-trim in a fresh Alpine box without any network but the model (proxy.py)
 # ROOT: the Alpine root with both; SERVER: where llama-server is. OUT gets: box/ (the folder /testbed as it was left), requests.jsonl, out.txt, row.json
 set -e
-here=$(cd "$(dirname "$0")" && pwd); h=$1 m=$2 req=$3 files=$4 out=$5 seed=$6; export TURNS=${TURNS:-50} SECONDS_MAX=${SECONDS_MAX:-600}
+here=$(cd "$(dirname "$0")" && pwd); h=$1 m=$2 req=$3 files=$4 out=$5 seed=$6; c=vibe.toml t=; [ "$h" = vibe-trim ] && c=vibe-trim.toml t="$here/trim.json"; export TURNS=${TURNS:-50} SECONDS_MAX=${SECONDS_MAX:-600}
 mkdir -p "$out/box" "$out/log" "$out/home/.vibe" "$out/agent"; out=$(cd "$out" && pwd); [ "$files" = - ] || cp -a "$files/." "$out/box/"
-cp "$here/../tbench/meow.py" "$here/../tbench/automaton.py" "$here/../tbench/pyimports.py" "$here/inbox.sh" "$out/agent/"; cp "$here/meow-system.txt" "$out/agent/system.txt"; cp "$here/vibe.toml" "$out/home/.vibe/config.toml"; cp "$req" "$out/request.txt"
-link=$(mktemp -d /tmp/gymlink.XXXXXX); python3 "$here/proxy.py" "$link/s" "$out/requests.jsonl" "$SERVER" "$(sed "s/SEED/$seed/" "$here/$m.json")" & p=$!; trap 'kill $p; rm -rf "$link"' EXIT; while [ ! -S "$link/s" ]; do sleep 0.05; done
+cp "$here/../tbench/meow.py" "$here/../tbench/automaton.py" "$here/../tbench/pyimports.py" "$here/inbox.sh" "$out/agent/"; cp "$here/meow-system.txt" "$out/agent/system.txt"; cp "$here/$c" "$out/home/.vibe/config.toml"; cp "$req" "$out/request.txt"
+link=$(mktemp -d /tmp/gymlink.XXXXXX); python3 "$here/proxy.py" "$link/s" "$out/requests.jsonl" "$SERVER" "$(sed "s/SEED/$seed/" "$here/$m.json")" $t & p=$!; trap 'kill $p; rm -rf "$link"' EXIT; while [ ! -S "$link/s" ]; do sleep 0.05; done
 start=$(date +%s.%N); set +e
 timeout -k 5 $((SECONDS_MAX + 15)) bwrap --ro-bind "$ROOT" / --dev /dev --proc /proc --tmpfs /tmp --bind "$out/box" /testbed --bind "$out/log" /log --bind "$out/home" /root --ro-bind "$out/agent" /agent --ro-bind "$out/request.txt" /request.txt --bind "$link" /link \
   --unshare-all --uid 0 --gid 0 --die-with-parent --chdir /testbed --clearenv --setenv PATH /usr/sbin:/usr/bin:/sbin:/bin --setenv HOME /root --setenv LANG C.UTF-8 --setenv PYTHONDONTWRITEBYTECODE 1 --setenv TURNS "$TURNS" --setenv SECONDS_MAX "$SECONDS_MAX" \

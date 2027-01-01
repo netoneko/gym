@@ -34,3 +34,15 @@ The six local errands, word for word: preferences, inventory, elapsed, meeting, 
 ## Afterwards
 
 Only then the list of 12 fresh tasks with two seeds is fixed, and the separate parts of Vibe (prompt, tool definitions, file tools, error texts) are tried on Meow.
+
+## Change, 1 January, after 8 of the 24 runs: a trimmed Vibe
+
+Those eight, Ministral on the yoga, four in each harness, are kept and told apart; one more was stopped half way. They showed that stock Vibe spends nearly half the context on its first prompt, and that its compaction cannot work with Ministral on this server. What follows is the arm **`vibe-trim`**, and it is not stock Vibe:
+
+- **Five tools stay:** `read_file`, `write_file`, `edit`, `bash`, `todo`. Gone are `run_typescript`, `search_tool_functions`, `wait` and the scratchpad, with what the prompt said of them, and sub-agents and background processes, which need them.
+- **Shorter tool descriptions** (`trim.json`). Every parameter keeps its description, but for one sentence that named a function which is gone. The working rules in the prompt stay word for word.
+- **Compaction at 12,288 tokens,** as in Meow. The proxy makes the turns alternate as Mistral's template demands.
+- First prompt with Ministral: 3,250 tokens in place of 7,400.
+- **Everything on ryzen now,** both models, one after the other, so that times can be compared. Weights, sampler, limits, tasks and grader are the same as before.
+
+First the six tasks with each model in `vibe-trim`, seed 1. Before each six, a job that forces a compaction has to get through it; it is not counted. Still no winner is named from one seed.

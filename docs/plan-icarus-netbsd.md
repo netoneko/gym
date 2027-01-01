@@ -26,3 +26,7 @@ GLM sees what he saw and wrote, the checkpoints, the room left and the seconds l
 `experiments/netbsd/check.py`, written before the runs: the first installer image that the final answer names must be official or on a listed mirror, for the sandbox's architecture, the newest point release of one of the two newest majors, and work now. Seen in a tool's answer but never delivered is counted apart and is no success.
 
 Four runs are an exploration. Earlier runs had other tools, sampling, machines and pages: compared in words only.
+
+## Added after the four runs, before this one: GLM with seed 2
+
+The user asked for it after seeing that seed 2 fails alone. So it is chosen because it fails, and comes after looking: an extra run, not a fifth of the series. Everything as for GLM's first run but the seed, and the corrected rule for kept states (`e231c9fcaa2002d38aaaf91824340d90`), which saves some reading and changes no words. GLM is not told that this seed failed, or how.

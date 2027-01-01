@@ -35,3 +35,9 @@ compactions and their time, tokens read again afterwards, the same call with the
 - The smoke runs of the file tools had `meeting` at 13,000 tokens when the time ran out. So 24,576 may not fill in ten minutes, and then H
   has nothing to show.
 - The window costs little memory: 384, 512 and 768 MiB for the three sizes, measured on the yoga.
+
+## Changes after the start
+
+- 2027-01-01, after four runs of `preferences` (A, E, F, I: the same run four times, 25 s): **I goes first**, to see how far the prompts grow
+  without compaction. **12,288 is dropped.** 16,384 comes later. Whether H is worth running depends on I reaching 18,432 tokens.
+- The first start of the round ended after three runs: the new server asked for the GPU before the old one had let go of it. Fixed, tried 16 times.

@@ -1,0 +1,19 @@
+# Vibe 3.2.10 as it comes, with our server; what would use a network is off
+active_model = "local"
+enable_telemetry = false
+enable_update_checks = false
+enable_auto_update = false
+enable_mcp = false
+enable_connectors = false
+disabled_tools = ["web_fetch", "web_search"]
+
+[[providers]]
+name = "llamacpp"
+api_base = "http://127.0.0.1:8080/v1"
+api_key_env_var = ""
+
+[[models]]
+name = "local"
+provider = "llamacpp"
+alias = "local"
+max_context_length = 16384

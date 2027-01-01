@@ -64,6 +64,15 @@ class Recovery(unittest.TestCase):
         self.assertEqual(receipts.check(d / 'j'), []); (d / 'j' / 'blobs' / next(iter(w['files'].values()))).write_text('x'); self.assertTrue(any('file in.txt' in x for x in receipts.check(d / 'j')))
     def test_order_comes_from_the_matrix(self):
         import rank; rows = [dict(key=[str(i), 1, n], eligible=True, kind='wrong output', helped=h, cost=c) for i in range(4) for n, h, c in (('R0', i < 2, 1000), ('RF', i < 2, 100), ('R4', False, 100), ('R7', i < 3, 100))]; A, D, order, fixed, n = rank.rank(rows, recover.S); self.assertEqual((order['wrong output'], fixed, n), (['R7', 'RF', 'R0'], 'R7', 4))
+    def test_guard_keeps_given_files_also_when_read(self):
+        say = ['cat in.txt', 'sort -o in.txt in.txt', 'sort in.txt > a.txt', 'tac a.txt > b.txt', None]
+        for g in (True, False): d = Path(tempfile.mkdtemp()); r = live.Runner(Fake(say), d, receipts.Journal(d / 'j'), dict(writes=3, turns=60)); job = live.Job(JOB); st = r.go(job, r.begin(job, [9] * 57), 57, 1, (.7, .8), live.Ledger(), guard=g, stop=False); self.assertEqual((st.turns[1].would, bool(st.turns[1].held), job.final(st.world)), (('in.txt',), g, g))
+    def test_two_wordings_one_duty(self):
+        import tasks2
+        for j in tasks2.build('dev2') + tasks2.build('confirm') + tasks2.build('probe'):
+            for p in j['parts']:
+                self.assertTrue(p['out'] in j['contract'] and p['out'] in p['text'] and all(x in j['contract'] for x in p['inputs']), p); self.assertFalse(any(w in p['contract'] for w in ('sort ', 'sed', 'awk', 'grep', 'python', 'command')), p['contract'])
+            self.assertEqual(set(__import__('re').findall(r'\d+', j['request'])) - set(__import__('re').findall(r'\d+', j['contract'])), set(), j['id'])
     def test_facts_are_seen_things(self):
         d, s, L, job, st, H = world(['sort -r in.txt > a.txt', None, 'sort in.txt > a.txt', 'tac a.txt > b.txt', None], 'fixed:R6'); self.assertTrue(job.final(st.world)); F = recover.Facts(); F.all = [dict(absent=['bc'], part=0, kind='wrong output', file='a.txt', commands=['c'], got='3\n')]; self.assertIn('held:\n3\nThat did not pass', F.text(0)); self.assertIn('Not installed here: bc.', F.text(0))
     def test_same_wrong_file_twice_changes_what_is_said(self):

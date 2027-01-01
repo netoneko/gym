@@ -39,6 +39,7 @@ class Turn:
     written: str
     read: frozenset = frozenset()   # files anything has read up to its end
     held: tuple = ()      # inputs for whose sake a command of it was not run
+    would: tuple = ()     # inputs the guard held or, where it is off, would have held
     absent: tuple = ()    # programs it asked for that are not there
     receipt: str = None
 @dataclass(frozen=True)
@@ -85,19 +86,19 @@ class Runner:
         while not end:
             if not ledger.left(): end = 'budget'; break
             if len(T) >= self.limits['turns']: end = 'turns'; break
-            t0 = time.monotonic(); n = ledger.words(); v = self.s.ask(f'run {n}'); wrote_now = len(v['words']) - seen; ledger.add('write', wrote_now, time.monotonic() - t0); seen = len(v['words']); tokens = list(base) + v['words']; new = v['calls'][done:]; before = w; C, wrote, held = [], [], []
+            t0 = time.monotonic(); n = ledger.words(); v = self.s.ask(f'run {n}'); wrote_now = len(v['words']) - seen; ledger.add('write', wrote_now, time.monotonic() - t0); seen = len(v['words']); tokens = list(base) + v['words']; new = v['calls'][done:]; before = w; C, wrote, held, would = [], [], [], []
             if v['stopped'] == 'action' and v['action'] != 'malformed' and new and all(c['op'] == 'bash' for c in new):
                 for c in new:
-                    t0 = time.monotonic(); trial = World(copy=w); was = marks(trial, job.out); out, status, ops = call(trial, c['args']); bad = unread(ops, job.given, read, job.edits) if guard else []
-                    if bad:
-                        trial.close(); held += bad; out, status = f"Not run: this would write over {', '.join(bad)}, which was given to you and which no command has read yet. Read it first.", 1; ops = []
+                    t0 = time.monotonic(); trial = World(copy=w); was = marks(trial, job.out); out, status, ops = call(trial, c['args']); bad = forbidden(job, w, trial, ops, read); would += bad
+                    if bad and guard:
+                        trial.close(); held += bad; out, status = ' '.join(f'Not run: this would change {n}, which was given to you and must stay as it is.' if n in job.fixed else f'Not run: this would write over {n}, which no command has read yet. Read it first.' for n in bad), 1; ops = []
                     else: read = read | {f for k, f in ops if k == 'read'}; now = marks(trial, job.out); w = trial; wrote += [i for i, n in enumerate(job.out) if now.get(n) != was.get(n)]
                     C.append(dict(args=c['args'], output=out, status=status, ops=ops)); ledger.add('commands', 0, time.monotonic() - t0)
                 done += len(new); t0 = time.monotonic(); passed = job.passed(w); ledger.add('checks', 0, time.monotonic() - t0)
             elif n < MOST and v['stopped'] not in ('action', 'answer') and wrote_now >= n: end = 'budget'   # cut in the middle of a turn: whatever it was going to be does not count
             else: end = {'answer': 'answered', 'action': 'unreadable call'}.get(v['stopped'], v['stopped'])
-            T.append(Turn(first, len(tokens), before, w, tuple(C), passed, tuple(dict.fromkeys(wrote)), v['written'], read, tuple(held), tuple(sorted({a for c in C for a in absent(c['output'])}))))
-            head = self.j.add('turn', head, n=len(T) - 1, seed=seed, choice=list(choice), tokens=len(tokens), written_blob=self.j.blob(v['written']), commands_blob=self.j.blob(C), passed=list(map(int, passed)), wrote=list(T[-1].wrote), held=list(held), absent=list(T[-1].absent), end=end, files={n: self.j.blob(d if isinstance(d, str) else d.decode(errors='replace')) for n, d in w.content().items()}); T[-1] = replace(T[-1], receipt=head); self.live(T[-1])
+            T.append(Turn(first, len(tokens), before, w, tuple(C), passed, tuple(dict.fromkeys(wrote)), v['written'], read, tuple(held), tuple(dict.fromkeys(would)), tuple(sorted({a for c in C for a in absent(c['output'])}))))
+            head = self.j.add('turn', head, n=len(T) - 1, seed=seed, choice=list(choice), tokens=len(tokens), written_blob=self.j.blob(v['written']), commands_blob=self.j.blob(C), passed=list(map(int, passed)), wrote=list(T[-1].wrote), held=list(held), would=sorted(set(would)), absent=list(T[-1].absent), end=end, files={n: self.j.blob(d if isinstance(d, str) else d.decode(errors='replace')) for n, d in w.content().items()}); T[-1] = replace(T[-1], receipt=head); self.live(T[-1])
             failure = diagnose(job, T, end, self.limits['writes'], st.read)
             if until is not None and passed[until] and not (failure and failure['kind'] in ('unread input', 'input changed')): end, failure = 'passed', None; break
             if failure and (stop or end): end = end or 'failed'; break
@@ -110,6 +111,11 @@ class Runner:
                 end = 'context'; failure = diagnose(job, T, end, self.limits['writes'], st.read); break
             ledger.add('read answers', len(v['words']) - seen, time.monotonic() - t0); seen = len(v['words']); tokens = list(base) + v['words']; first = len(tokens)
         return State(tuple(tokens), tuple(T), w, end, failure, head, st.read, st.root)
+def forbidden(job, before, after, ops, read):
+    """Given files a command may not do this to: change one that no part asks to change, read or not; empty or replace one to be edited that nothing has read."""
+    bad = unread(ops, job.edits, read, job.edits)
+    if any(k != 'read' and f in job.fixed for k, f in ops): a, b = before.content(), after.content(); bad += [n for n in job.fixed if a.get(n) != b.get(n)]
+    return bad
 def since(T, i):
     """The turns after the one at which part i last held."""
     last = max((n for n, t in enumerate(T) if t.passed[i]), default=-1); return range(last + 1, len(T))

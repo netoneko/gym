@@ -39,6 +39,13 @@ def event(command, output, status, seen):
     return "look" if LOOK.match(command) else "read"
 
 
+def tool_event(kind, call, output, status, seen):
+    """The same for a tool that runs no command: kind is look or change. A refused edit has changed nothing, and one that worked is a change even if it was done before."""
+    if status not in (0, None):
+        return "repeat" if (call.strip(), output) in seen else "fail"
+    return "repeat" if kind == "look" and (call.strip(), output) in seen else kind
+
+
 def plain(output):
     """An output for comparing two models' answers: order of lines, spacing, ./ and /testbed/ do not count."""
     return "\n".join(sorted(re.sub(r"\s+", " ", re.sub(r"(^|\s)(\./|/testbed/?)", r"\1", l)).strip() for l in output.strip().split("\n")))
@@ -62,6 +69,8 @@ def test():
     for c in ("ls -la /testbed", "pwd", "cat f", "cd d && ls"):
         assert ev(c) == "look", c
     assert ev("grep x f", "", 1) == "empty" and ev("grep x f", "no such file", 2) == "fail" and ev("ls", "a", 0, {("ls", "a")}) == "repeat"
+    assert tool_event("look", "r", "x", 0, ()) == "look" and tool_event("look", "r", "x", 0, {("r", "x")}) == "repeat"
+    assert tool_event("change", "e", "x", 0, {("e", "x")}) == "change" and tool_event("change", "e", "absent", 1, ()) == "fail" and tool_event("change", "e", "absent", 1, {("e", "absent")}) == "repeat"
     def path(*es):
         s = "start"
         for e in es: s = step(s, e)

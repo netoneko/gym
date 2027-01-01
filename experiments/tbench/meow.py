@@ -34,6 +34,8 @@ class Queue:
             return self._q.pop(0)
 
 class Tool:
+    kind = None  # look or change, for a tool that runs no command; the others are judged by their command
+
     def __init__(self, name, params, required):
         self._name = name
         self._params = params
@@ -125,14 +127,15 @@ class API:
                   {"choices": [{"message": {"role": "assistant", "content": "Done."}}], "usage": {}})
         return True
 
-    def observe(self, command, result):
-        """Moves the lifecycle state by one finished command."""
+    def observe(self, command, result, kind=None):
+        """Moves the lifecycle state by one finished command. kind: what a tool that runs no command does, look or change."""
         if self._stop_on == "0" and not self._verify and not self._think:
             return
         import automaton
         m = re.search(r"\n?Exit status: (-?\d+)", result)
         output = (result[:m.start()] if m else result).strip()
-        ev = automaton.event(command, output, int(m.group(1)) if m else None, self._seen)
+        status = int(m.group(1)) if m else None
+        ev = automaton.tool_event(kind, command, output, status, self._seen) if kind else automaton.event(command, output, status, self._seen)
         self._seen.add((command.strip(), output))
         self._state = automaton.step(self._state, ev)
 
@@ -140,7 +143,8 @@ class API:
         import automaton
         calls = message.get("tool_calls") or []
         try:
-            return bool(calls) and all(automaton.event(json.loads(c["function"]["arguments"]).get("command", ""), "x", 0, ())
+            kinds = {t.name(): t.kind for t in self._tools}
+            return bool(calls) and all((kinds.get(c["function"]["name"]) or automaton.event(json.loads(c["function"]["arguments"]).get("command", ""), "x", 0, ()))
                                        != "change" for c in calls)
         except Exception:
             return False
@@ -576,13 +580,13 @@ class Meow:
                                   "content": f"executing {tool.name()} with arguments {params}"
                               })
                 
-                if len(tool_calls) == 1:
+                if len(tool_calls) == 1 and not tool.kind:
                     self._api.branch_start(params.get("command", ""), tool.output_so_far)
                 t0 = time.time()
                 result = tool.run(**params)
                 if getattr(tool, "added", None):
                     self._api._log({"original": func}, t0, 0, {"added": tool.added}, "tool-imports")
-                self._api.observe(params.get("command", ""), result)
+                self._api.observe(f"{tool.name()} {json.dumps(params)}" if tool.kind else params.get("command", ""), result, tool.kind)
                 event = {
                     "role": "tool",
                     "tool_call_id": tool_call["id"],
@@ -773,6 +777,21 @@ class WriteTextTool(Tool):
         return f"wrote {n} bytes to {path}\nExit status: 0"
 
 
+class FileTool(Tool):
+    """read_file or edit_file, from filetools.py."""
+    def __init__(self, name):
+        import filetools
+        self._run = filetools.run
+        self._name = name
+        self._about, self._params, self._required, self.kind = filetools.SPEC[name]
+
+    def output_so_far(self):
+        return ""
+
+    def run(self, **params):
+        return self._run(self._name, params)
+
+
 class TasksTool(Tool):
     """The model's own task list. It always sends the whole list, so there is nothing to merge."""
     def __init__(self):
@@ -847,8 +866,9 @@ if __name__ == "__main__":
     shell_name, shell = find_shell(shell_env=os.getenv("SHELL", "/bin/sh"),
                                    path_env=os.getenv("PATH", "/usr/local/bin:/usr/bin:/bin"),
                                    shell_options=["bash", "zsh", "sh"])
-    # MEOW_TOOLS: any of bash, python, write and tasks joined with +, e.g. bash+write; bash alone by default
-    makers = {"bash": lambda: BashTool(name=shell_name, shell=shell), "python": PythonTool, "write": WriteTextTool, "tasks": TasksTool}
+    # MEOW_TOOLS: any of bash, python, write, read, edit and tasks joined with +, e.g. bash+write; bash alone by default
+    makers = {"bash": lambda: BashTool(name=shell_name, shell=shell), "python": PythonTool, "write": WriteTextTool,
+              "read": lambda: FileTool("read_file"), "edit": lambda: FileTool("edit_file"), "tasks": TasksTool}
     tools = [makers[t]() for t in (os.getenv("MEOW_TOOLS") or "bash").split("+")]
     endpoint = {k: os.getenv(k) for k in ("OPENAI_HOST", "OPENAI_MODEL", "OPENAI_BASE_PATH") if os.getenv(k)}
     api = API(OPENAI_API_KEY=os.getenv("OPENAI_API_KEY"), MEOW_LOG=os.getenv("MEOW_LOG"),

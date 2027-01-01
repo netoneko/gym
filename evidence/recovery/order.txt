@@ -1,0 +1,12 @@
+31 failures {'wrong output': 20, 'repeats': 3, 'unread input': 8}
+R2: mended 2 of 5, mean cost 399, for 1000 units 1.00  wrong output 2/4, repeats 0/1
+R6: mended 12 of 31, mean cost 435, for 1000 units 0.89  unread input 0/8, wrong output 10/20, repeats 2/3
+R5: mended 5 of 8, mean cost 777, for 1000 units 0.80  unread input 5/8
+R4: mended 12 of 31, mean cost 521, for 1000 units 0.74  unread input 4/8, wrong output 8/20, repeats 0/3
+RF: mended 10 of 31, mean cost 495, for 1000 units 0.65  unread input 3/8, wrong output 7/20, repeats 0/3
+R7: mended 10 of 31, mean cost 518, for 1000 units 0.62  unread input 0/8, wrong output 9/20, repeats 1/3
+R3: mended 7 of 31, mean cost 465, for 1000 units 0.49  unread input 2/8, wrong output 5/20, repeats 0/3
+R1: mended 6 of 31, mean cost 411, for 1000 units 0.47  unread input 1/8, wrong output 5/20, repeats 0/3
+R0: mended 10 of 31, mean cost 1205, for 1000 units 0.27  unread input 3/8, wrong output 6/20, repeats 1/3
+order {"unread input": ["R2", "R5", "R4", "RF", "R0", "R1", "R3", "R6", "R7"], "input changed": ["R2", "R6", "R5", "R4", "RF", "R7", "R3", "R1", "R0"], "wrong output": ["R2", "R6", "R4", "R7", "R5", "R3", "RF", "R1", "R0"], "repeats": ["R6", "R5", "R2", "R7", "R3", "RF", "R0", "R4", "R1"], "never written": ["R2", "R6", "R5", "R4", "RF", "R7", "R3", "R1", "R0"], "missing tool": ["R6", "R2", "R5", "R4", "RF", "R7", "R3", "R1", "R0"], "unknown": ["R2", "R6", "R5", "R4", "RF", "R7", "R3", "R1", "R0"]}
+fixed R6

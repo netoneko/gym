@@ -1,5 +1,7 @@
 # Recovery: the `dev` jobs so far (1 January 2027, still running)
 
+**Replaced by [recovery-dev.md](recovery-dev.md), which is complete and names two faults of the jobs.**
+
 **Partial, second state.** Of 40 first runs, 37 first runs: 9 wholly right, 28 failures. The yoga's half is complete, ryzen is on its last jobs. [Plan](plan-recovery.md), frozen before. This table will set the order for the `test` jobs; it is not the answer to whether recovery pays.
 
 Did Bonsai get past the part he had failed? One try each. Cost is tokens written + read / 12.
@@ -69,4 +71,4 @@ One smoke job, `pairs`, run to the end by whole policies with a cap of 6,000 and
 
 Left alone, Bonsai went back by himself and mended his mistake. What the plan calls a certain failure is a mistake he has moved on from, not one he can never mend. So `none` is a comparison that matters in `test`. One job.
 
-Rows: `evidence/recovery/dev-partial.jsonl`.
+Rows: `evidence/recovery/dev.jsonl` (complete).

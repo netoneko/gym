@@ -50,6 +50,8 @@ struct Branch<'m> {
     /// What was put in from outside.
     forced: Vec<Value>,
     ended: Option<&'static str>,
+    /// The call of this turn was written inside the thought, which was never closed.
+    inside: bool,
     /// The breakpoint it stands at.
     paused: Option<Value>,
     /// Where the words of this turn begin, the tasks before it, and what came of the turns before.
@@ -112,6 +114,18 @@ fn answer(receipts: &[&str]) -> String {
         .map(|r| format!("\n<tool_response>\n{}\n</tool_response>", r.trim()))
         .collect();
     format!("<|im_end|>\n<|im_start|>user{all}<|im_end|>\n<|im_start|>assistant\n<think>\n")
+}
+
+/// A turn that ended inside the thought, with whole calls as its last words: as it reads with the thought closed before them.
+fn closed_before_call(written: &str) -> Option<String> {
+    if written.contains("</think>") || !written.trim_end().ends_with("</tool_call>") {
+        return None;
+    }
+    let (thought, _) = written.split_once("<tool_call>")?;
+    Some(format!(
+        "{thought}\n</think>\n\n{}",
+        &written[thought.len()..]
+    ))
 }
 
 fn softmax(logits: &[f32]) -> Vec<f64> {
@@ -545,6 +559,7 @@ impl<'m> Socrates<'m> {
             names: Vec::new(),
             forced: Vec::new(),
             ended: None,
+            inside: false,
             paused: None,
             start: 0,
             turns: 0,
@@ -591,10 +606,14 @@ impl<'m> Socrates<'m> {
         if receipts.is_empty() {
             return Err("the call could not be read, so there is no answer to it".into());
         }
-        let words = self
+        let mut words = self
             .port
             .model()
             .tokenize(&answer(&receipts), false, true)?;
+        if b.model.words.last() == words.first() {
+            // The model has ended the turn itself.
+            words.remove(0);
+        }
         let used =
             self.trace()?.prompt.len() + self.here()?.offset + b.model.words.len() + words.len();
         if used + MOST + THOUGHT > self.context {
@@ -606,7 +625,7 @@ impl<'m> Socrates<'m> {
         b.store = store;
         b.start = b.model.words.len();
         b.turns += 1;
-        (b.ended, b.paused) = (None, None);
+        (b.ended, b.paused, b.inside) = (None, None, false);
         (b.rules.thinking, b.rules.thought) = (true, 0);
         b.rules.closing.clear();
         Ok(())
@@ -757,6 +776,15 @@ impl<'m> Socrates<'m> {
         })?;
         b.rules = rules;
         b.ended = ended;
+        // The model forgot to close its thought before a call. A call that can be read is a call, not an answer.
+        b.inside = ended == Some("answer") && b.rules.thinking;
+        if b.inside {
+            let (calls, _, reply, _) = self.calls(b)?;
+            b.inside = !calls.is_empty() && !reply.malformed;
+            if b.inside {
+                b.ended = Some("action");
+            }
+        }
         b.paused = match hit {
             Some(h) => {
                 let n = numbers[h.stop];
@@ -784,7 +812,7 @@ impl<'m> Socrates<'m> {
         };
         Ok(
             json!({"action": action, "calls": all, "path": path, "text": reply.text, "written": self.text(&b.model.words[b.start..])?, "words": b.model.words, "read": b.model.read,
-            "applied": b.applied(), "forced": b.forced, "state": store.show(), "stopped": b.ended.unwrap_or(if b.paused.is_some() { "breakpoint" } else if b.start > 0 && b.start == b.model.words.len() { "the tool has answered" } else { "limit" }), "paused": b.paused, "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds}),
+            "applied": b.applied(), "forced": b.forced, "state": store.show(), "stopped": b.ended.unwrap_or(if b.paused.is_some() { "breakpoint" } else if b.start > 0 && b.start == b.model.words.len() { "the tool has answered" } else { "limit" }), "call_in_thought": b.inside, "paused": b.paused, "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds}),
         )
     }
 
@@ -826,12 +854,11 @@ impl<'m> Socrates<'m> {
     fn calls(&self, b: &Branch<'m>) -> Result<(Vec<Value>, Store, Reply, Vec<Happened>)> {
         let t = self.trace()?;
         let whole = self.text(&self.turn(b)?)?;
-        let reply = parse(
-            whole
-                .trim_end_matches("<|im_end|>")
-                .trim_end_matches("<|endoftext|>"),
-            &store::schema(t.names),
-        );
+        let whole = whole
+            .trim_end_matches("<|im_end|>")
+            .trim_end_matches("<|endoftext|>");
+        let moved = b.inside.then(|| closed_before_call(whole)).flatten();
+        let reply = parse(moved.as_deref().unwrap_or(whole), &store::schema(t.names));
         let mut store = b.store.clone();
         let mut calls = Vec::new();
         let mut events = vec![(Some(Event::Think), None)];
@@ -1109,8 +1136,37 @@ fn done(
 
 #[cfg(test)]
 mod tests {
-    use super::{answer, Value};
+    use super::{answer, closed_before_call, parse, Value};
     use sage::{Model, Token};
+
+    #[test]
+    fn a_call_in_an_open_thought_is_read_as_a_call() {
+        let call = "<tool_call>\n<function=bash>\n<parameter=command>\nls\n</parameter>\n</function>\n</tool_call>";
+        let r = parse(
+            &closed_before_call(&format!("Look.\n\n{call}{call}\n")).unwrap(),
+            &[],
+        );
+        assert_eq!(
+            (r.thought.as_str(), r.calls.len(), r.malformed),
+            ("Look.", 2, false)
+        );
+        assert_eq!(r.calls[0].arguments["command"], "ls");
+        // Half a call is read, and refused; words after a call, a closed thought and no call are left alone.
+        assert!(
+            parse(
+                &closed_before_call("x <tool_call>ls</tool_call>").unwrap(),
+                &[]
+            )
+            .malformed
+        );
+        for text in [
+            format!("{call} and then I am done"),
+            format!("a</think>{call}"),
+            "Done.".into(),
+        ] {
+            assert_eq!(closed_before_call(&text), None);
+        }
+    }
 
     /// The next turn of a recorded run must begin with the words that are made here.
     #[test]

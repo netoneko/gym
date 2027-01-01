@@ -59,3 +59,9 @@ Why B loops more is not known. It may be the list, the words or chance: most of 
 3. Repeats are the largest thing left that a runtime can see by itself. That is an intervention, so it belongs in Experiment 2, not here.
 
 `confirm` has not been run.
+
+## Check of the repairs
+
+Rows: `evidence/recovery/prevent-check.jsonl`. The six replays without a lost command and with an unchanged job came out word for word as before. The three that had lost a command (`probe-flow-3` seeds 1 and 3, `probe-long-2` seed 3, all A) went on: one became wholly right, one had all parts right but had changed a given file and ran into the end of the context, one got nothing right.
+
+In the check `dev2-many-1` failed once more on one part: the right words, sorted, where the question did not ask for the old order. So the repair of point 0 was too narrow. All kinds of questions in `confirm` were then read, and 37 of its 195 parts now name layout or order ([plan](plan-confirm.md)).

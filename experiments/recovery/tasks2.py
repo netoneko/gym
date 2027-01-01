@@ -1,9 +1,9 @@
-"""tasks2.py: jobs, version 2. New jobs from the generators of tasks.py, and two families more (table, words); the unclear question of `verify` is put right; the check allows blanks at line ends. Every part has two wordings of one duty: `text`, the sentence, and `contract`, which names input, output and what is to be done, and gives no command, no method and no result.
+"""tasks2.py: jobs, version 3 (2 with layout and order named wherever they could be guessed wrong). New jobs from the generators of tasks.py, and two families more (table, words); the unclear question of `verify` is put right; the check allows blanks at line ends. Every part has two wordings of one duty: `text`, the sentence, and `contract`, which names input, output and what is to be done, and gives no command, no method and no result.
 `python3 tasks2.py SPLIT..` checks: no part holds before its reference; all hold after; given files stay; a missing last line end and blanks at line ends are taken; seven kinds of wrong answers are not."""
 import random, re, sys
 import tasks
 from tasks import Maker as Old, q, put
-VERSION = 2; F = r'(\S+\.\w+)'
+VERSION = 3; F = r'(\S+\.\w+)'
 LEAVE = 'Files that are only read must stay as they are.'
 R = {k: (re.compile(p.replace('{}', F) + '$'), c) for k, (p, c) in {   # sentence -> what the output is; groups: {0} the first file and so on
  'median': ('Write the median of the numbers in {} into {}\\.', 'The output is the median of the numbers in the input.'),
@@ -62,6 +62,7 @@ class Maker(Old):
         if contract is None and kind in R:
             m = R[kind][0].match(text); assert m, (kind, text); contract = R[kind][1].format(*m.groups()); inputs = [x for x in dict.fromkeys(re.findall(F, text)) if x != out]
         elif contract is None: inputs = [next(x for x in self.data if x.endswith('.log'))]; contract = ledger_contract(text, inputs[0])
+        if (one := LAYOUT.get('names' if 'every name once' in text else kind)): text, contract = f'{text} {one}', f'{contract} {one}'
         self.parts.append(dict(kind=kind, text=text, contract=contract, inputs=inputs, out=out, want=[str(x) for x in lines], test=same(out, lines), fix=fix, edit=edit)); return out, lines
 def new(m, kinds):
     r = m.r; py = "python3 -c \"L=open('{f}').read().split(chr(10))[:-1]; "
@@ -78,6 +79,7 @@ def new(m, kinds):
                       'many': ([len(x) for x in T], '[print(len(x.split())) for x in L]'), 'swapends': ([j([x[-1], *x[1:-1], x[0]]) for x in T], '[print(x[-1],*x[1:-1],x[0]) for x in map(str.split,L)]')}[k]
         text, con = (x.format(f=f, b=b, n=n, c=c) for x in NEW[k]); m.part(k, text, b, w, py.format(f=f) + fix + f'" > {b}', contract=con, inputs=[f])
 FAMILIES = dict(tasks.FAMILIES, table=lambda m: new(m, m.r.sample(['rows', 'nocolor', 'bigrows', 'newcol', 'onecolor', 'total'], 6)), words=lambda m: new(m, m.r.sample(['firsts', 'backwards', 'once', 'having', 'many', 'swapends'], 6)))
+LAYOUT = {**dict.fromkeys(('upper', 'field', 'firsts', 'names'), 'Write one word a line.'), **dict.fromkeys(('digits', 'above', 'common', 'only', 'sums', 'larger'), 'Write one number a line.'), 'select': 'Write one word a line, in their old order.'}   # version 3: the old sentences do not say it, and Bonsai put commas between right words or sorted them
 def natural(parts): return ' '.join(p['text'] for p in parts) + ' ' + LEAVE
 def normal(parts):
     L = []

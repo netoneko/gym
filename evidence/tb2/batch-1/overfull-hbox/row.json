@@ -1,0 +1,76 @@
+{
+ "task": "overfull-hbox",
+ "seed": 1,
+ "difficulty": "easy",
+ "limit": 750.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 752.5,
+ "turns": 70,
+ "rewinds": [],
+ "last": "b0:70",
+ "written": 10036,
+ "read": 68126,
+ "before": 279.5,
+ "write": 471.7,
+ "tools": 1.4,
+ "peak": 18531,
+ "packed": [
+  {
+   "before": 18585,
+   "after": 12219,
+   "seconds": 0.0658
+  },
+  {
+   "before": 24898,
+   "after": 11602,
+   "seconds": 0.1546
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 2,
+    "read": 23819,
+    "seconds": 76.7
+   },
+   "first": {
+    "turns": 1,
+    "read": 1070,
+    "seconds": 3.3
+   },
+   "goes on": {
+    "turns": 67,
+    "read": 43237,
+    "seconds": 199.5
+   }
+  },
+  "hits": 67,
+  "misses": 2,
+  "again": 2046,
+  "again_seconds": 6.6,
+  "most_bytes": 2146289412,
+  "evicted": 470
+ },
+ "tests": [
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_main_synonyms_not_modified"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_compilation_successful"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_no_overfull_hboxes"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_input_file_matches"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "dc6360bdff74c5de3092cc2ef2465f533812ef7f74cacea1b65f02bb2eb5a636"
+}

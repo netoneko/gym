@@ -1,0 +1,82 @@
+{
+ "task": "vulnerable-secret",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 900.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 905.7,
+ "turns": 34,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b0:31",
+   "at": "b0:25",
+   "seed": 1001,
+   "second": 619.0
+  }
+ ],
+ "last": "b1:3",
+ "written": 11130,
+ "read": 54495,
+ "before": 195.5,
+ "write": 524.4,
+ "tools": 185.8,
+ "peak": 21113,
+ "packed": [
+  {
+   "before": 18693,
+   "after": 9203,
+   "seconds": 0.0366
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 1,
+    "read": 9202,
+    "seconds": 29.0
+   },
+   "first": {
+    "turns": 1,
+    "read": 1087,
+    "seconds": 3.4
+   },
+   "goes back or differs": {
+    "turns": 1,
+    "read": 16355,
+    "seconds": 53.9
+   },
+   "goes on": {
+    "turns": 31,
+    "read": 27851,
+    "seconds": 109.2
+   }
+  },
+  "hits": 31,
+  "misses": 2,
+  "again": 16894,
+  "again_seconds": 55.6,
+  "most_bytes": 2146289412,
+  "evicted": 578
+ },
+ "tests": [
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_results_file_exists"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_results_file_contains_secret_flag"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_results_file_format"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "007620d33ce186c5abbdc9335177a4aed900557ce81ded7a03ed59e22a4a92b9"
+}

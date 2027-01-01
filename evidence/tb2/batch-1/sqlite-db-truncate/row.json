@@ -1,0 +1,83 @@
+{
+ "task": "sqlite-db-truncate",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 900.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 917.1,
+ "turns": 20,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "too long",
+   "strategy": "RF",
+   "left": "b0:12",
+   "at": "b0:11",
+   "seed": 1001,
+   "second": 385.5
+  },
+  {
+   "branch": "b2",
+   "kind": "too long",
+   "strategy": "R3",
+   "left": "b1:1",
+   "at": "b1:0",
+   "seed": 1002,
+   "second": 577.5
+  }
+ ],
+ "last": "b2:7",
+ "written": 17474,
+ "read": 32611,
+ "before": 115.1,
+ "write": 796.4,
+ "tools": 5.6,
+ "peak": 17542,
+ "packed": [
+  {
+   "before": 18678,
+   "after": 9629,
+   "seconds": 0.0298
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 1,
+    "read": 8604,
+    "seconds": 27.6
+   },
+   "first": {
+    "turns": 1,
+    "read": 1069,
+    "seconds": 3.3
+   },
+   "goes back or differs": {
+    "turns": 1,
+    "read": 211,
+    "seconds": 1.3
+   },
+   "goes on": {
+    "turns": 17,
+    "read": 22727,
+    "seconds": 82.9
+   }
+  },
+  "hits": 19,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 2147002916,
+  "evicted": 799
+ },
+ "tests": [
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_json_data"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "4eb7b14772d54a666869c64db86bdf870fb7f49e49d6c2f9355654900055a862"
+}

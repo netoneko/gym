@@ -1,0 +1,77 @@
+{
+ "task": "cobol-modernization",
+ "seed": 1,
+ "difficulty": "easy",
+ "limit": 900.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 908.6,
+ "turns": 74,
+ "rewinds": [],
+ "last": "b0:74",
+ "written": 14039,
+ "read": 63275,
+ "before": 261.4,
+ "write": 645.3,
+ "tools": 1.9,
+ "peak": 18367,
+ "packed": [
+  {
+   "before": 18466,
+   "after": 12103,
+   "seconds": 0.0823
+  },
+  {
+   "before": 24846,
+   "after": 11885,
+   "seconds": 0.0786
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 2,
+    "read": 21938,
+    "seconds": 71.0
+   },
+   "first": {
+    "turns": 1,
+    "read": 1318,
+    "seconds": 4.2
+   },
+   "goes back or differs": {
+    "turns": 1,
+    "read": 335,
+    "seconds": 1.8
+   },
+   "goes on": {
+    "turns": 70,
+    "read": 39684,
+    "seconds": 184.4
+   }
+  },
+  "hits": 73,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 2146289412,
+  "evicted": 360
+ },
+ "tests": [
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_required_files_exist"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_data_files_exist"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_program_output"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "8647d86e14a9cf2c177a17a1b07c11f45dfee01339418fe82d87c0c01db72b44"
+}

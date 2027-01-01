@@ -1,0 +1,16 @@
+{"at": 1798829992.77, "turn": "b3:35", "host": "deb.debian.org", "port": 80, "ip": "146.75.122.132", "sent": 1140, "received": 9429931, "cut": false, "seconds": 3.69, "failed": ""}
+{"at": 1798829997.14, "turn": "b3:35", "host": "deb.debian.org", "port": 80, "ip": "146.75.122.132", "sent": 435, "received": 1096268, "cut": false, "seconds": 1.05, "failed": ""}
+{"at": 1798829998.41, "turn": "b3:35", "host": "astral.sh", "port": 443, "ip": "104.26.12.77", "sent": 788, "received": 4151, "cut": false, "seconds": 0.26, "failed": ""}
+{"at": 1798829998.52, "turn": "b3:35", "host": "releases.astral.sh", "port": 443, "ip": "104.26.12.77", "sent": 815, "received": 70886, "cut": false, "seconds": 0.15, "failed": ""}
+{"at": 1798829998.93, "turn": "b3:35", "host": "github.com", "port": 443, "ip": "20.217.135.5", "sent": 810, "received": 9795, "cut": false, "seconds": 5.24, "failed": ""}
+{"at": 1798829999.34, "turn": "b3:35", "host": "release-assets.githubusercontent.com", "port": 443, "ip": "185.199.108.133", "sent": 1504, "received": 21428954, "cut": false, "seconds": 4.88, "failed": ""}
+{"at": 1798830004.64, "turn": "b3:35", "host": "pypi.org", "port": 443, "ip": "151.101.0.223", "sent": 494, "received": 7466, "cut": false, "seconds": 0.33, "failed": ""}
+{"at": 1798830005.24, "turn": "b3:35", "host": "files.pythonhosted.org", "port": 443, "ip": "151.101.0.223", "sent": 508, "received": 7442, "cut": false, "seconds": 0.3, "failed": ""}
+{"at": 1798830005.27, "turn": "b3:35", "host": "files.pythonhosted.org", "port": 443, "ip": "151.101.0.223", "sent": 1637, "received": 20452, "cut": false, "seconds": 0.93, "failed": ""}
+{"at": 1798830004.64, "turn": "b3:35", "host": "pypi.org", "port": 443, "ip": "151.101.0.223", "sent": 1189, "received": 113642, "cut": false, "seconds": 1.57, "failed": ""}
+{"at": 1798830006.07, "turn": "b3:35", "host": "files.pythonhosted.org", "port": 443, "ip": "151.101.0.223", "sent": 508, "received": 7442, "cut": false, "seconds": 0.53, "failed": ""}
+{"at": 1798830006.07, "turn": "b3:35", "host": "files.pythonhosted.org", "port": 443, "ip": "151.101.0.223", "sent": 508, "received": 7442, "cut": false, "seconds": 0.53, "failed": ""}
+{"at": 1798830006.07, "turn": "b3:35", "host": "files.pythonhosted.org", "port": 443, "ip": "151.101.0.223", "sent": 508, "received": 7442, "cut": false, "seconds": 0.53, "failed": ""}
+{"at": 1798830006.07, "turn": "b3:35", "host": "files.pythonhosted.org", "port": 443, "ip": "151.101.0.223", "sent": 508, "received": 7442, "cut": false, "seconds": 0.53, "failed": ""}
+{"at": 1798830006.07, "turn": "b3:35", "host": "files.pythonhosted.org", "port": 443, "ip": "151.101.0.223", "sent": 508, "received": 7442, "cut": false, "seconds": 0.53, "failed": ""}
+{"at": 1798830006.07, "turn": "b3:35", "host": "files.pythonhosted.org", "port": 443, "ip": "151.101.0.223", "sent": 1571, "received": 1818260, "cut": false, "seconds": 1.46, "failed": ""}

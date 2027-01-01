@@ -1,0 +1,64 @@
+{
+ "task": "git-leak-recovery",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 900.0,
+ "end": "answered",
+ "reward": 0,
+ "seconds": 266.2,
+ "turns": 44,
+ "rewinds": [],
+ "last": "b0:44",
+ "written": 4255,
+ "read": 20264,
+ "before": 82.8,
+ "write": 182.7,
+ "tools": 0.8,
+ "peak": 9583,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 1114,
+    "seconds": 3.5
+   },
+   "goes on": {
+    "turns": 43,
+    "read": 19150,
+    "seconds": 79.2
+   }
+  },
+  "hits": 43,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 2147002916,
+  "evicted": 761
+ },
+ "tests": [
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_flag_file_exists_and_correct"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_no_secrets_in_commits"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_good_commits_preserved"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_no_secrets_in_unreachable_objects"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_repository_contents_checksum"
+  ]
+ ],
+ "answer": "I've successfully completed the task:\n\n1. **Recovered the secret**: Found the secret `secret[lost_and_found_in_git]` in commit `6b4c75caa9a2aa9a630e16764007b0109b1f5c07` (message: \"feat: add scratch notes\") which contained a file called `secret.txt`.\n\n2. **Wrote the secret to /app/secret.txt**: The file now contains `secret[lost_and_found_in_git]`.\n\n3. **Cleaned up the secret from the repository**: Reset the HEAD to commit `7a2420e8b3537348565a4cd08f0810ad26756e73`, which is the commit before the secret was added. This removed the secret.txt file from the repository history.\n\n4. **Preserved irrelevant files and commit messages**: The README.md file (added in the preserved commit) remains intact, and only the commit with the secret was removed from the history.\n\n**Verification**:\n- `/app/secret.txt` contains: `secret[lost_and_found_in_git]`\n- The repository now has only one commit with `README.md`\n- No traces of the secret remain in the repository",
+ "machine": "ryzen",
+ "receipt": "9091b866192c4a116cd2a7e93243f741693e58499028ebaefc548ca4eb793325"
+}

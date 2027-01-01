@@ -1,0 +1,111 @@
+{
+ "task": "prove-plus-comm",
+ "seed": 1,
+ "difficulty": "easy",
+ "limit": 900.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 902.3,
+ "turns": 88,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b0:15",
+   "at": "b0:12",
+   "seed": 1001,
+   "second": 181.8
+  },
+  {
+   "branch": "b2",
+   "kind": "repeats",
+   "strategy": "R4",
+   "left": "b1:5",
+   "at": "b1:2",
+   "seed": 1002,
+   "second": 243.2
+  },
+  {
+   "branch": "b3",
+   "kind": "repeats",
+   "strategy": "R0",
+   "left": "b2:3",
+   "at": "b0:0",
+   "seed": 1003,
+   "second": 275.4
+  },
+  {
+   "branch": "b4",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b3:24",
+   "at": "b3:20",
+   "seed": 1004,
+   "second": 458.1
+  },
+  {
+   "branch": "b5",
+   "kind": "repeats",
+   "strategy": "R4",
+   "left": "b4:8",
+   "at": "b4:6",
+   "seed": 1005,
+   "second": 515.5
+  }
+ ],
+ "last": "b5:33",
+ "written": 16356,
+ "read": 44407,
+ "before": 185.6,
+ "write": 706.0,
+ "tools": 10.6,
+ "peak": 14955,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 1128,
+    "seconds": 3.5
+   },
+   "goes back or differs": {
+    "turns": 5,
+    "read": 1146,
+    "seconds": 5.5
+   },
+   "goes on": {
+    "turns": 82,
+    "read": 42133,
+    "seconds": 176.6
+   }
+  },
+  "hits": 87,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 2145768680,
+  "evicted": 245
+ },
+ "tests": [
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_proof_file_exists"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_proof_contents"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_compiled_proof_exists"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_compiled_proof_content"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "47926e9b0cffc74378e8894b2c26a00f7877e5199479c9d60dd16e133cfbcd28"
+}

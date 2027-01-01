@@ -1,0 +1,101 @@
+{
+ "task": "fix-git",
+ "seed": 1,
+ "difficulty": "easy",
+ "limit": 900.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 933.9,
+ "turns": 80,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b0:38",
+   "at": "b0:30",
+   "seed": 1001,
+   "second": 437.9
+  },
+  {
+   "branch": "b2",
+   "kind": "failing",
+   "strategy": "R2",
+   "left": "b1:5",
+   "at": "b1:2",
+   "seed": 1002,
+   "second": 495.2
+  },
+  {
+   "branch": "b3",
+   "kind": "repeats",
+   "strategy": "R4",
+   "left": "b2:2",
+   "at": "b1:1",
+   "seed": 1003,
+   "second": 516.6
+  }
+ ],
+ "last": "b3:35",
+ "written": 13737,
+ "read": 72805,
+ "before": 297.9,
+ "write": 633.4,
+ "tools": 2.7,
+ "peak": 18318,
+ "packed": [
+  {
+   "before": 18935,
+   "after": 11307,
+   "seconds": 0.0465
+  },
+  {
+   "before": 26591,
+   "after": 12256,
+   "seconds": 0.0766
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 2,
+    "read": 23561,
+    "seconds": 75.4
+   },
+   "first": {
+    "turns": 1,
+    "read": 1033,
+    "seconds": 3.0
+   },
+   "goes back or differs": {
+    "turns": 3,
+    "read": 1319,
+    "seconds": 6.8
+   },
+   "goes on": {
+    "turns": 74,
+    "read": 46892,
+    "seconds": 212.7
+   }
+  },
+  "hits": 76,
+  "misses": 3,
+  "again": 3069,
+  "again_seconds": 10.5,
+  "most_bytes": 2145768680,
+  "evicted": 119
+ },
+ "tests": [
+  [
+   "PASSED",
+   "../../tests/test_outputs.py::test_layout_file"
+  ],
+  [
+   "FAILED",
+   "../../tests/test_outputs.py::test_about_file"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "1c42d992135c38c2cea810a7b8268a72efb933836a4e7e3267b6b56a58fc4c19"
+}

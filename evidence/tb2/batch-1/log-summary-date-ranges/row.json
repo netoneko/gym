@@ -1,0 +1,63 @@
+{
+ "task": "log-summary-date-ranges",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 900.0,
+ "end": "answered",
+ "reward": 1,
+ "seconds": 741.0,
+ "turns": 25,
+ "rewinds": [],
+ "last": "b0:25",
+ "written": 13052,
+ "read": 37229,
+ "before": 140.5,
+ "write": 599.6,
+ "tools": 0.9,
+ "peak": 18797,
+ "packed": [
+  {
+   "before": 18907,
+   "after": 10724,
+   "seconds": 0.0358
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 1,
+    "read": 9699,
+    "seconds": 31.2
+   },
+   "first": {
+    "turns": 1,
+    "read": 1376,
+    "seconds": 4.2
+   },
+   "goes on": {
+    "turns": 23,
+    "read": 26154,
+    "seconds": 105.0
+   }
+  },
+  "hits": 24,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 2146289412,
+  "evicted": 654
+ },
+ "tests": [
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_summary_file_exists"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_summary_structure_and_counts"
+  ]
+ ],
+ "answer": "The CSV file `/app/summary.csv` has been successfully created with the correct format and calculations. Here's a summary of the results:\n\n**CSV Structure:**\n- 1 header row: `period,severity,count`\n- 15 data rows covering all date ranges and severity levels\n\n**Results:**\n| Period | ERROR | WARNING | INFO |\n|--------|-------|---------|------|\n| today | 370 | 463 | 1433 |\n| last_7_days | 2969 | 4020 | 12203 |\n| last_30_days | 9594 | 12847 | 38702 |\n| month_to_date | 4682 | 6327 | 19420 |\n| total | 14160 | 18772 | 56621 |\n\n**Date Ranges (from 2025-08-12):**\n- **today**: 2025-08-12 (1 day)\n- **last_7_days**: 2025-08-06 to 2025-08-12 (7 days)\n- **last_30_days**: 2025-07-14 to 2025-08-12 (30 days)\n- **month_to_date**: 2025-08-01 to 2025-08-12 (12 days)\n- **total**: All log files combined (2025-07-03 to 2025-08-12)",
+ "machine": "ryzen",
+ "receipt": "0bdaeab7faab6bb883abaac7b5302070ba322f9bea9764f67c4e53b0aa89f11e"
+}

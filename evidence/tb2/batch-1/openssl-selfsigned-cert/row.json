@@ -1,0 +1,83 @@
+{
+ "task": "openssl-selfsigned-cert",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 900.0,
+ "end": "answered",
+ "reward": 1,
+ "seconds": 412.7,
+ "turns": 33,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b0:25",
+   "at": "b0:19",
+   "seed": 1001,
+   "second": 299.1
+  }
+ ],
+ "last": "b1:8",
+ "written": 7346,
+ "read": 23817,
+ "before": 91.6,
+ "write": 320.1,
+ "tools": 0.9,
+ "peak": 11904,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 1320,
+    "seconds": 4.1
+   },
+   "goes back or differs": {
+    "turns": 1,
+    "read": 1909,
+    "seconds": 6.6
+   },
+   "goes on": {
+    "turns": 31,
+    "read": 20588,
+    "seconds": 80.9
+   }
+  },
+  "hits": 31,
+  "misses": 1,
+  "again": 1535,
+  "again_seconds": 5.3,
+  "most_bytes": 2146289412,
+  "evicted": 515
+ },
+ "tests": [
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_directory_structure"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_key_file"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_certificate_file"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_combined_pem_file"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_verification_file"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_python_verification_script"
+  ]
+ ],
+ "answer": "All tasks have been completed successfully. Here's a summary of what was created:\n\n## Files Created\n\n| File | Description |\n|------|-------------|\n| `/app/ssl/server.key` | 2048-bit RSA private key (permissions: 600) |\n| `/app/ssl/server.crt` | Self-signed certificate (365 days) |\n| `/app/ssl/server.pem` | Combined PEM file (key + certificate) |\n| `/app/ssl/verification.txt` | Certificate verification details |\n| `/app/check_cert.py` | Python verification script |\n\n## Certificate Details\n\n- **Organization**: DevOps Team\n- **Common Name**: dev-internal.company.local\n- **Valid From**: 2027-01-01\n- **Valid Until**: 2028-01-01\n- **SHA-256 Fingerprint**: 80:00:0F:AD:84:45:00:90:1D:88:AD:6A:AC:01:20:54:69:4B:1A:1C:91:74:3F:A8:51:71:FC:1C:75:D0:67:61\n\n## Verification\n\nThe Python script successfully loads and verifies the certificate, displaying all required details and confirming \"Certificate verification successful\".",
+ "machine": "ryzen",
+ "receipt": "75f39aa16cf7371f263dc6fbaa04cccd405da484a1db9639361c6c91685536ad"
+}

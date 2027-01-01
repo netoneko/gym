@@ -1,0 +1,67 @@
+{
+ "task": "multi-source-data-merger",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 900.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 902.4,
+ "turns": 30,
+ "rewinds": [],
+ "last": "b0:30",
+ "written": 16633,
+ "read": 37838,
+ "before": 146.1,
+ "write": 751.7,
+ "tools": 4.5,
+ "peak": 18513,
+ "packed": [
+  {
+   "before": 18573,
+   "after": 11663,
+   "seconds": 0.0753
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 1,
+    "read": 10638,
+    "seconds": 34.8
+   },
+   "first": {
+    "turns": 1,
+    "read": 1480,
+    "seconds": 4.6
+   },
+   "goes on": {
+    "turns": 28,
+    "read": 25720,
+    "seconds": 106.7
+   }
+  },
+  "hits": 29,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 2147002916,
+  "evicted": 705
+ },
+ "tests": [
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_output_files_exist"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_merged_data_exact_values"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_conflict_report_values"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "8d6b1fe27f43cb90211aa70c162148747f8a126ecdce48fe1845d00eb5f700d9"
+}

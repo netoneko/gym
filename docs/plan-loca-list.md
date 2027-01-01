@@ -36,3 +36,5 @@ All of these can now start at 16K. CourseAssistant is missing: its terminal tool
 Right answers; what ends the runs; the highest context; lookups; calls without a lookup and how many fail; the same call repeated. Full and list are compared within a context, and 16K with 24K within each kind of list. With three families and one seed this is a look at how he behaves and not proof of an effect.
 
 Seen beforehand in the two smoke runs, which are not results: he used up all 50 turns on guessed table names. A short list does not help with that.
+
+Result: [loca-list.md](loca-list.md).

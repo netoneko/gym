@@ -37,7 +37,7 @@ Upstream's judge decides, when the model claims to be done or answers without a 
 ## Before the pilot
 
 - Each pilot task comes out of its saved state twice without one different byte; its judge refuses it untouched; its judge accepts the right solution, done with the same tools (`check.py`, `fixture.py`).
-- One smoke run per context on ABTesting state 4. They are not results.
+- One smoke run per context on ABTesting state 4. They are not results. Both used up their 50 turns (330 s and 407 s) without finding a table, repeating one query 34 times; no malformed call, no overflow.
 
 ## Known before any result
 

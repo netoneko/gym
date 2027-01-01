@@ -24,7 +24,7 @@ class State:
     head: str = None
     def line(self): return (self.parent.line() if self.parent else []) + [self]
 class Joined:
-    def __init__(self, socrates, folder, journal): self.s, self.dir, self.j = socrates, Path(folder).resolve(), journal; self.agent = self.dir / 'agent'; self.agent.mkdir(parents=True); [shutil.copy(H.parent / 'tbench' / n, self.agent) for n in AGENT]; shutil.copy(H / 'tool.py', self.agent)
+    def __init__(self, socrates, folder, journal): self.fixed = (); self.s, self.dir, self.j = socrates, Path(folder).resolve(), journal; self.agent = self.dir / 'agent'; self.agent.mkdir(parents=True); [shutil.copy(H.parent / 'tbench' / n, self.agent) for n in AGENT]; shutil.copy(H / 'tool.py', self.agent)
     def place(self, name, old=None):
         d = self.dir / 'states' / name.replace(':', '-'); d.mkdir(parents=True)
         if old: [subprocess.run(['cp', '-a', str(old / n), str(d / n)], check=True) for n in ('box', 'tmp', 'home')]
@@ -38,7 +38,7 @@ class Joined:
     def tool(self, d, name, args, tasks):
         """One call in the files of d. (result, tasks, what it opened)"""
         with tempfile.NamedTemporaryFile(dir=self.dir, prefix='st-') as log:
-            a = ['strace', '-f', '-y', '-qq', '-s', '4096', '-e', f'trace={CALLS}', '-o', log.name, 'bwrap', '--ro-bind', os.environ['ROOT'], '/', '--dev', '/dev', '--proc', '/proc', '--bind', str(d / 'tmp'), '/tmp', '--bind', str(d / 'box'), '/testbed', '--bind', str(d / 'home'), '/root', '--ro-bind', str(self.agent), '/agent', '--unshare-all', '--uid', '0', '--gid', '0', '--die-with-parent', '--new-session', '--chdir', '/testbed', '--clearenv',
+            a = ['strace', '-f', '-y', '-qq', '-s', '4096', '-e', f'trace={CALLS}', '-o', log.name, 'bwrap', '--ro-bind', os.environ['ROOT'], '/', '--dev', '/dev', '--proc', '/proc', '--bind', str(d / 'tmp'), '/tmp', '--bind', str(d / 'box'), '/testbed', *(x for n in self.fixed for x in ('--ro-bind', str(d / 'box' / n), f'/testbed/{n}')), '--bind', str(d / 'home'), '/root', '--ro-bind', str(self.agent), '/agent', '--unshare-all', '--uid', '0', '--gid', '0', '--die-with-parent', '--new-session', '--chdir', '/testbed', '--clearenv',
                  *(x for k, v in dict(PATH='/usr/sbin:/usr/bin:/sbin:/bin', HOME='/root', LANG='C.UTF-8', PYTHONDONTWRITEBYTECODE='1', MEOW_TOOL_TIMEOUT='60', MEOW_TOOL_MAX_CHARS='4000', MEOW_PY_IMPORTS='0', MEOW_TOOL_SYNTAX='').items() for x in ('--setenv', k, v)), 'python3', '/agent/tool.py']
             p = subprocess.run(a, input=json.dumps(dict(name=name, args=args, tasks=list(tasks))), capture_output=True, text=True, timeout=90)
             if p.returncode: raise RuntimeError(f'the box is broken: {p.stderr[-500:]}')

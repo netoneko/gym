@@ -1,0 +1,8 @@
+Read Robert E. Howard's complete story in `tower-of-the-elephant.txt`. Create `report.md` containing:
+
+1. A plot summary of roughly 300 words, including the ending.
+2. A chronological timeline of 10–15 important events, explaining key causal links. Distinguish events in the main narrative from earlier events recounted by characters.
+3. A concise list of major characters, their motivations, relationships, and what happens to them.
+4. Two or three themes, each supported by a specific incident or passage.
+
+Base your answer on the supplied story, not prior knowledge or other Conan stories. Include source line ranges for the pivotal timeline events and thematic claims. Distinguish what the story explicitly establishes from your own interpretation. Do not invent missing details. Check your report against the story before finishing.

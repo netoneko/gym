@@ -21,7 +21,7 @@ Six recorded runs of Meow against llama-server (arm I): **59 of 59 prompts have 
 
 ## Limits
 
-24,576 context, compaction at 18,432 down to 12,288, four exchanges kept, 2,048 in reserve; thought 256, turn 4,096. 600 seconds and 60 turns for everything, given-up branches and copies included. Loading the model is outside the clock. At most 8 branches for one failure.
+24,576 context, compaction at 18,432 down to 12,288, four exchanges kept, 2,048 in reserve; thought 256, turn 4,096. 600 seconds and 60 turns for everything, given-up branches and copies included. Loading the model is outside the clock. At most 8 branches for one kind of failure, and the order below is gone through once for the whole job.
 
 ## The rules (version 1)
 

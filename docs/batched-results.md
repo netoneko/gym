@@ -1,7 +1,7 @@
 # All the results of a turn go back together (1 January 2027)
 
 **The fault.** A model may ask for several tools in one turn. Meow ran all of them, and then sent the model a request after the *first* result. The model saw one answer out of three, asked for the
-missing ones again, and from then on every answer it got belonged to a call one to five turns older, until the end of the session. In one `meeting` run he typed `cat bo.csv`, was shown `slots.csv`, and
+missing ones again, and from then on every answer it got belonged to an older call (one to five turns, in one run up to twelve), until the end of the session. In one `meeting` run he typed `cat bo.csv`, was shown `slots.csv`, and
 concluded "the CSV files all have the same data", "the files have been modified", "something weird going on with the environment". He read what he was shown correctly.
 
 **The fix.** `Meow.tick` takes every waiting result of the turn and sends them in one request. If the request fails, all of them are put back in order. `test_memory_loop.py` plays turns with three calls and

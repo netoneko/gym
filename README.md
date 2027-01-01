@@ -2,6 +2,8 @@
 
 See [native Akuma deployment and measurements](docs/akuma.md) for Bash boxes, model throughput and run logging.
 
+See [what we tried and let go](docs/discarded.md) before trying an idea again.
+
 See [tool combinations](docs/tool-combinations.md) for bash, Python and a file writer on four models, and for Ternary-Bonsai.
 
 See [Bonsai tool activations](docs/bonsai-tool-activations.md) for what the model knows before it calls a tool again, and [the same on Ministral](docs/ministral-tool-activations.md).

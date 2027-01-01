@@ -1,0 +1,49 @@
+{
+ "task": "hello",
+ "seed": 1,
+ "rules": 1,
+ "asked": [],
+ "would": null,
+ "end": "answered",
+ "grade": [
+  "right",
+  []
+ ],
+ "right": true,
+ "seconds": 81.0,
+ "turns": 8,
+ "calls": 7,
+ "rewinds": [],
+ "last": "b0:8",
+ "written": 1053,
+ "read": 5964,
+ "before": 37.8,
+ "write": 34.5,
+ "tools": 8.7,
+ "peak": 4563,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 502,
+    "seconds": 3.2
+   },
+   "goes on": {
+    "turns": 7,
+    "read": 5462,
+    "seconds": 34.6
+   }
+  },
+  "hits": 7,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 3220930722,
+  "evicted": 66
+ },
+ "given_up": 0,
+ "answer": "Done. The file `/testbed/hello.txt` now contains:\n\n```\n2.12.3 0d5f60154382fee10b114a1c34e785d8b1f492073ae2d3a6f7b147687b366aa0\n```\n\nThis is the newest GNU hello release (2.12.3) with its SHA-256 checksum of the .tar.gz file.",
+ "machine": "yoga",
+ "receipt": "79e87034fd906aa733d19ab1ff39c4cac7e8f9035dbc8dd468760cc8352efa32"
+}

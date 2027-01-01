@@ -1,0 +1,55 @@
+{
+ "task": "node",
+ "seed": 2,
+ "rules": 1,
+ "asked": [],
+ "would": {
+  "at": "b0:13",
+  "second": 194.6,
+  "ask": false
+ },
+ "end": "deadline",
+ "grade": [
+  "wrong",
+  [
+   "node.txt: None, wanted 'v26.15.1 2026-12-17'"
+  ]
+ ],
+ "right": false,
+ "seconds": 610.6,
+ "turns": 52,
+ "calls": 52,
+ "rewinds": [],
+ "last": "b0:52",
+ "written": 8698,
+ "read": 28161,
+ "before": 234.6,
+ "write": 302.0,
+ "tools": 74.0,
+ "peak": 15803,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 511,
+    "seconds": 3.7
+   },
+   "goes on": {
+    "turns": 51,
+    "read": 27650,
+    "seconds": 230.9
+   }
+  },
+  "hits": 50,
+  "misses": 1,
+  "again": 511,
+  "again_seconds": 3.1,
+  "most_bytes": 3220984302,
+  "evicted": 510
+ },
+ "given_up": 0,
+ "answer": "d.endswith(\"/\"): True\nlen(d): 13\nFound 20 and dots\nExit status: 0",
+ "machine": "yoga",
+ "receipt": "dad2b8d8375f5c3efffbe5ea7590377dfdd2b6aa33b08ed826dc9add2dbcad61"
+}

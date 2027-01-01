@@ -1,0 +1,88 @@
+{
+ "task": "node",
+ "seed": 2,
+ "rules": 2,
+ "asked": [],
+ "would": null,
+ "end": "deadline",
+ "grade": [
+  "wrong",
+  [
+   "node.txt: None, wanted 'v26.15.1 2026-12-17'"
+  ]
+ ],
+ "right": false,
+ "seconds": 651.3,
+ "turns": 41,
+ "calls": 0,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "stale",
+   "strategy": "RF",
+   "left": "b0:13",
+   "at": "b0:7",
+   "back": 6,
+   "seed": 2001,
+   "second": 196.9
+  },
+  {
+   "branch": "b2",
+   "kind": "stale",
+   "strategy": "R0",
+   "left": "b1:28",
+   "at": "b0:0",
+   "back": 35,
+   "seed": 2002,
+   "second": 651.3
+  }
+ ],
+ "last": "b2:0",
+ "written": 8681,
+ "read": 40570,
+ "before": 294.4,
+ "write": 293.6,
+ "tools": 63.3,
+ "peak": 18464,
+ "packed": [
+  {
+   "before": 18484,
+   "after": 12018,
+   "seconds": 0.6972
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 1,
+    "read": 11505,
+    "seconds": 69.8
+   },
+   "first": {
+    "turns": 1,
+    "read": 511,
+    "seconds": 3.6
+   },
+   "goes back or differs": {
+    "turns": 2,
+    "read": 846,
+    "seconds": 6.9
+   },
+   "goes on": {
+    "turns": 37,
+    "read": 27708,
+    "seconds": 214.2
+   }
+  },
+  "hits": 38,
+  "misses": 2,
+  "again": 1022,
+  "again_seconds": 6.6,
+  "most_bytes": 3220186424,
+  "evicted": 237
+ },
+ "given_up": 41,
+ "answer": "What is the newest long-term support release of Node.js and on what date did it come out? Write the version and the date (YYYY-MM-DD) into node.txt, on one line with a space between them.",
+ "machine": "yoga",
+ "receipt": "543a324db76c1226dfa7ac1d1bf43c6e254afd806429ac67d6b8772815d52e4f"
+}

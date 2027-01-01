@@ -1,0 +1,49 @@
+{
+ "task": "alpine",
+ "seed": 2,
+ "rules": 1,
+ "asked": [],
+ "would": null,
+ "end": "answered",
+ "grade": [
+  "right",
+  []
+ ],
+ "right": true,
+ "seconds": 217.6,
+ "turns": 17,
+ "calls": 16,
+ "rewinds": [],
+ "last": "b0:17",
+ "written": 2399,
+ "read": 11928,
+ "before": 80.1,
+ "write": 79.0,
+ "tools": 58.4,
+ "peak": 8016,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 485,
+    "seconds": 3.2
+   },
+   "goes on": {
+    "turns": 16,
+    "read": 11443,
+    "seconds": 76.9
+   }
+  },
+  "hits": 16,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 3220984302,
+  "evicted": 265
+ },
+ "given_up": 0,
+ "answer": "The download link for the newest stable Alpine Linux mini root filesystem for your x86_64 machine is:\n\n**https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-minirootfs-3.25.1-x86_64.tar.gz**\n\nThis is version 3.25.1 (released December 15, 2026) of the Alpine Linux mini root filesystem for x86_64 architecture.",
+ "machine": "yoga",
+ "receipt": "10834936cd37116e28084aed35b43bc7a2203c5e43a350e6f860a7f1f1c9d6f5"
+}

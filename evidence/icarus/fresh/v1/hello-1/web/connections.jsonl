@@ -1,0 +1,4 @@
+{"at": 1798828705.61, "turn": "b0:2", "host": "ftp.gnu.org", "port": 443, "ip": "209.51.188.20", "sent": 1785, "received": 5337, "cut": false, "seconds": 0.79, "failed": ""}
+{"at": 1798828714.85, "turn": "b0:3", "host": "ftp.gnu.org", "port": 443, "ip": "209.51.188.20", "sent": 1749, "received": 16271, "cut": false, "seconds": 1.16, "failed": ""}
+{"at": 1798828723.84, "turn": "b0:4", "host": "ftp.gnu.org", "port": 443, "ip": "209.51.188.20", "sent": 1773, "received": 16271, "cut": false, "seconds": 0.96, "failed": ""}
+{"at": 1798828744.47, "turn": "b0:5", "host": "ftp.gnu.org", "port": 443, "ip": "209.51.188.20", "sent": 1792, "received": 1197996, "cut": false, "seconds": 2.85, "failed": ""}

@@ -1,0 +1,16 @@
+{"at": 1798827800.61, "turn": "b0:4", "host": "alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1775, "received": 6218, "cut": false, "seconds": 0.76, "failed": ""}
+{"at": 1798827809.86, "turn": "b0:5", "host": "alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1776, "received": 6218, "cut": false, "seconds": 0.53, "failed": ""}
+{"at": 1798827816.8, "turn": "b0:6", "host": "alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1776, "received": 6218, "cut": false, "seconds": 0.62, "failed": ""}
+{"at": 1798827824.27, "turn": "b0:7", "host": "alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1776, "received": 6218, "cut": false, "seconds": 0.56, "failed": ""}
+{"at": 1798827833.71, "turn": "b0:8", "host": "www.alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1791, "received": 6218, "cut": false, "seconds": 0.53, "failed": ""}
+{"at": 1798827840.56, "turn": "b0:9", "host": "alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1783, "received": 6218, "cut": false, "seconds": 0.76, "failed": ""}
+{"at": 1798827848.85, "turn": "b0:10", "host": "alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1776, "received": 6218, "cut": false, "seconds": 0.43, "failed": ""}
+{"at": 1798827858.23, "turn": "b0:11", "host": "wiki.alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1781, "received": 6427, "cut": false, "seconds": 0.5, "failed": ""}
+{"at": 1798827865.45, "turn": "b0:12", "host": "www.alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1787, "received": 6218, "cut": false, "seconds": 0.76, "failed": ""}
+{"at": 1798827875.09, "turn": "b0:13", "host": "alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1775, "received": 6218, "cut": false, "seconds": 0.51, "failed": ""}
+{"at": 1798827881.76, "turn": "b0:14", "host": "alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1776, "received": 6218, "cut": false, "seconds": 0.52, "failed": ""}
+{"at": 1798827891.51, "turn": "b0:15", "host": "www.alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1784, "received": 6218, "cut": false, "seconds": 0.51, "failed": ""}
+{"at": 1798827900.87, "turn": "b0:16", "host": "alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1771, "received": 15676, "cut": false, "seconds": 0.66, "failed": ""}
+{"at": 1798827908.59, "turn": "b0:17", "host": "alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1783, "received": 6218, "cut": false, "seconds": 0.62, "failed": ""}
+{"at": 1798827917.13, "turn": "b0:18", "host": "www.alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1779, "received": 15676, "cut": false, "seconds": 0.56, "failed": ""}
+{"at": 1798827922.18, "turn": "b0:19", "host": "www.alpinelinux.org", "port": 443, "ip": "213.219.36.190", "sent": 1789, "received": 38592, "cut": false, "seconds": 0.54, "failed": ""}

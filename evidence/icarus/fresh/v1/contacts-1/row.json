@@ -1,0 +1,62 @@
+{
+ "task": "contacts",
+ "seed": 1,
+ "rules": 1,
+ "asked": [],
+ "would": null,
+ "end": "deadline",
+ "grade": [
+  "wrong",
+  [
+   "[['name', 'phone'], ['A. Byrne', '+35300353871234567'], ['Aoife Byrne', '+3530871234567'], ['M\u00e1ire', '+3530865550101'], ['M\u00e1ire N\u00ed Bhriain', '+353353865550101'], ['Sean', '+353014960000'], [\"Sean O'Dea\", '+35335314960000'], ['Thomas Walsh', '+353353857001122'], ['Tom', '+3530857001122'], ['Zo\u00eb Quinn, wanted [['name', 'phone'], ['Aoife Byrne', '+353871234567'], ['M\u00e1ire N\u00ed Bhriain', '+353865550101'], [\"Sean O'Dea\", '+35314960000'], ['Thomas Walsh', '+353857001122'], ['Zo\u00eb Quinn', '+353890007788']]"
+  ]
+ ],
+ "right": false,
+ "seconds": 654.4,
+ "turns": 18,
+ "calls": 19,
+ "rewinds": [],
+ "last": "b0:18",
+ "written": 13167,
+ "read": 31524,
+ "before": 204.7,
+ "write": 442.3,
+ "tools": 7.4,
+ "peak": 18561,
+ "packed": [
+  {
+   "before": 18897,
+   "after": 11921,
+   "seconds": 0.2436
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 1,
+    "read": 10896,
+    "seconds": 64.8
+   },
+   "first": {
+    "turns": 1,
+    "read": 545,
+    "seconds": 3.5
+   },
+   "goes on": {
+    "turns": 16,
+    "read": 20083,
+    "seconds": 136.4
+   }
+  },
+  "hits": 17,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 3220930722,
+  "evicted": 61
+ },
+ "given_up": 0,
+ "answer": "",
+ "machine": "yoga",
+ "receipt": "e44c3159e33b97bb534ff31ccdb9dba6b79fdbc9f61f163f5ad1f39cf748ae5e"
+}

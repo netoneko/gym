@@ -1,0 +1,49 @@
+{
+ "task": "meetup",
+ "seed": 1,
+ "rules": 1,
+ "asked": [],
+ "would": null,
+ "end": "answered",
+ "grade": [
+  "right",
+  []
+ ],
+ "right": true,
+ "seconds": 267.9,
+ "turns": 13,
+ "calls": 12,
+ "rewinds": [],
+ "last": "b0:13",
+ "written": 5458,
+ "read": 12111,
+ "before": 83.4,
+ "write": 172.2,
+ "tools": 12.4,
+ "peak": 10403,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 523,
+    "seconds": 3.8
+   },
+   "goes on": {
+    "turns": 12,
+    "read": 11588,
+    "seconds": 79.6
+   }
+  },
+  "hits": 12,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 3220930722,
+  "evicted": 244
+ },
+ "given_up": 0,
+ "answer": "The task is complete. I've written all 12 second Tuesdays of 2027 to dates.txt, with holidays adjusted to the next available Tuesday:\n\n| Month | Original 2nd Tuesday | Holiday? | Final Date |\n|-------|----------------------|----------|------------|\n| Jan | 2027-01-12 | No | 2027-01-12 |\n| Feb | 2027-02-09 | No | 2027-02-09 |\n| Mar | 2027-03-09 | Yes | 2027-03-23 |\n| Apr | 2027-04-13 | No | 2027-04-13 |\n| May | 2027-05-11 | No | 2027-05-11 |\n| Jun | 2027-06-08 | Yes | 2027-06-15 |\n| Jul | 2027-07-13 | No | 2027-07-13 |\n| Aug | 2027-08-10 | No | 2027-08-10 |\n| Sep | 2027-09-14 | No | 2027-09-14 |\n| Oct | 2027-10-12 | Yes | 2027-10-19 |\n| Nov | 2027-11-09 | No | 2027-11-09 |\n| Dec | 2027-12-14 | Yes | 2027-12-28 |\n\nThe file contains 12 dates, one per month, in YYYY-MM-DD format.",
+ "machine": "yoga",
+ "receipt": "06d7a49a0470928bd9f6e8bc34babd130ee2de9ff91199abde2c0203f3ff2ee7"
+}

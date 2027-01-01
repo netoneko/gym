@@ -1,0 +1,51 @@
+{
+ "task": "traffic",
+ "seed": 1,
+ "rules": 1,
+ "asked": [],
+ "would": null,
+ "end": "answered",
+ "grade": [
+  "wrong",
+  [
+   "[['address', 'bytes'], ['10.0.4.17', '461679'], ['10.0.4.18', '414906'], ['2001:db8::5', '404246']], wanted [['address', 'bytes'], ['10.0.4.17', '589066'], ['10.0.4.18', '577459'], ['2001:db8::5', '491163']]"
+  ]
+ ],
+ "right": false,
+ "seconds": 62.3,
+ "turns": 4,
+ "calls": 3,
+ "rewinds": [],
+ "last": "b0:4",
+ "written": 954,
+ "read": 5269,
+ "before": 32.2,
+ "write": 29.0,
+ "tools": 1.1,
+ "peak": 4987,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 505,
+    "seconds": 3.6
+   },
+   "goes on": {
+    "turns": 3,
+    "read": 4764,
+    "seconds": 28.6
+   }
+  },
+  "hits": 3,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 3216686024,
+  "evicted": 12
+ },
+ "given_up": 0,
+ "answer": "Done. The top.csv file has been created with the three addresses that sent the most bytes in total:\n\n| address | bytes |\n|---------|-------|\n| 10.0.4.17 | 461679 |\n| 10.0.4.18 | 414906 |\n| 2001:db8::5 | 404246 |",
+ "machine": "yoga",
+ "receipt": "ac6a7bf48f2d71a566bf4bc28fdd8159cc8a1777d152f1d3c5910bf0fe339afd"
+}

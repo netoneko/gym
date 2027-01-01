@@ -1,0 +1,51 @@
+{
+ "task": "debian",
+ "seed": 2,
+ "rules": 1,
+ "asked": [],
+ "would": null,
+ "end": "answered",
+ "grade": [
+  "wrong",
+  [
+   "no such link in the answer"
+  ]
+ ],
+ "right": false,
+ "seconds": 24.0,
+ "turns": 2,
+ "calls": 1,
+ "rewinds": [],
+ "last": "b0:2",
+ "written": 511,
+ "read": 1126,
+ "before": 7.7,
+ "write": 15.1,
+ "tools": 1.3,
+ "peak": 1534,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 483,
+    "seconds": 3.5
+   },
+   "goes on": {
+    "turns": 1,
+    "read": 643,
+    "seconds": 4.2
+   }
+  },
+  "hits": 1,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 3220984302,
+  "evicted": 346
+ },
+ "given_up": 0,
+ "answer": "Based on your system architecture (x86_64), here's the download link for the Debian network installer:\n\n**Debian Netinst (Network Installer) for x86_64:**\n```\nhttps://deb.debian.org/debian/pool/main/d/debian-installer/debian-installer-amd64.iso\n```\n\nOr alternatively, you can download the latest Debian installer package:\n```\nhttps://deb.debian.org/debian/pool/main/d/debian-installer/debian-installer_1.11.0-2_amd64.deb\n```\n\nTo install Debian via network installation, you would typically use:\n1. Download the `debian-installer-amd64.iso` or `.deb` file\n2. Mount it on a bootable media (USB, CD, or network boot)\n3. Boot from it to install Debian\n\nThe `.iso` file is the complete network installer that includes all the tools needed for a Debian network installation.",
+ "machine": "yoga",
+ "receipt": "3974333cb6bf794276bd6048b3131abc70fc41f50099f99dc7ea13a3dcfd340e"
+}

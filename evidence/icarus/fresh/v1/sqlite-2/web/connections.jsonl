@@ -1,0 +1,4 @@
+{"at": 1798832896.97, "turn": "b0:4", "host": "www.sqlite.org", "port": 443, "ip": "194.195.208.62", "sent": 1776, "received": 6173, "cut": false, "seconds": 1.07, "failed": ""}
+{"at": 1798832907.28, "turn": "b0:5", "host": "www.sqlite.org", "port": 443, "ip": "194.195.208.62", "sent": 1774, "received": 6141, "cut": false, "seconds": 1.04, "failed": ""}
+{"at": 1798832914.82, "turn": "b0:7", "host": "www.sqlite.org", "port": 443, "ip": "194.195.208.62", "sent": 1769, "received": 15407, "cut": false, "seconds": 1.59, "failed": ""}
+{"at": 1798832928.8, "turn": "b0:8", "host": "www.sqlite.org", "port": 443, "ip": "194.195.208.62", "sent": 1782, "received": 24261, "cut": false, "seconds": 1.54, "failed": ""}

@@ -1,0 +1,62 @@
+{
+ "task": "traffic",
+ "seed": 2,
+ "rules": 1,
+ "asked": [],
+ "would": null,
+ "end": "deadline",
+ "grade": [
+  "wrong",
+  [
+   "None, wanted [['address', 'bytes'], ['10.0.4.17', '589066'], ['10.0.4.18', '577459'], ['2001:db8::5', '491163']]"
+  ]
+ ],
+ "right": false,
+ "seconds": 617.3,
+ "turns": 42,
+ "calls": 41,
+ "rewinds": [],
+ "last": "b0:42",
+ "written": 8341,
+ "read": 39804,
+ "before": 295.1,
+ "write": 282.2,
+ "tools": 39.9,
+ "peak": 18653,
+ "packed": [
+  {
+   "before": 18840,
+   "after": 12259,
+   "seconds": 0.6027
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 1,
+    "read": 11746,
+    "seconds": 70.2
+   },
+   "first": {
+    "turns": 1,
+    "read": 505,
+    "seconds": 3.7
+   },
+   "goes on": {
+    "turns": 40,
+    "read": 27553,
+    "seconds": 221.2
+   }
+  },
+  "hits": 41,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 3220984302,
+  "evicted": 345
+ },
+ "given_up": 0,
+ "answer": "",
+ "machine": "yoga",
+ "receipt": "5219a7b9df9d61267c7423096935acd95a115001f459bab3680f9fda7c429b82"
+}

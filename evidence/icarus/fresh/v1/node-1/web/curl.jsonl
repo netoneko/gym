@@ -1,0 +1,70 @@
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/ls/ls-*.tar.gz","status":"404","final":"https://nodejs.org/dist/ls/ls-*.tar.gz","redirects":0,"to":"","type":"text/plain;charset=UTF-8","bytes":14}
+{"tool":"curl","method":"GET","url":"https://api.github.com/repos/nodejs/nodejs/releases","status":"404","final":"https://api.github.com/repos/nodejs/nodejs/releases","redirects":0,"to":"","type":"application/json; charset=utf-8","bytes":135}
+{"tool":"curl","method":"GET","url":"https://api.github.com/repos/nodejs/nodejs/releases","status":"404","final":"https://api.github.com/repos/nodejs/nodejs/releases","redirects":0,"to":"","type":"application/json; charset=utf-8","bytes":135}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/search?q=node+js+version","status":"403","final":"https://www.npmjs.com/search?q=node+js+version","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5101}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/v19.x/ls-*.tar.gz","status":"404","final":"https://nodejs.org/dist/v19.x/ls-*.tar.gz","redirects":0,"to":"","type":"text/plain;charset=UTF-8","bytes":14}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/search?q=node+ls","status":"403","final":"https://www.npmjs.com/search?q=node+ls","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":0}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/search?q=node+ls","status":"403","final":"https://www.npmjs.com/search?q=node+ls","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5072}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/package/nodejs","status":"403","final":"https://www.npmjs.com/package/nodejs","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5052}
+{"tool":"curl","method":"GET","url":"https://registry.npmjs.org/nodejs","status":"200","final":"https://registry.npmjs.org/nodejs","redirects":0,"to":"","type":"application/json","bytes":1277}
+{"tool":"curl","method":"GET","url":"https://api.github.com/repos/nodejs/nodejs/releases?state=release","status":"404","final":"https://api.github.com/repos/nodejs/nodejs/releases?state=release","redirects":0,"to":"","type":"application/json; charset=utf-8","bytes":135}
+{"tool":"curl","method":"GET","url":"https://api.github.com/repos/nodejs/nodejs/releases?state=release","status":"404","final":"https://api.github.com/repos/nodejs/nodejs/releases?state=release","redirects":0,"to":"","type":"application/json; charset=utf-8","bytes":135}
+{"tool":"curl","method":"GET","url":"https://api.github.com/repos/nodejs/nodejs/releases","status":"404","final":"https://api.github.com/repos/nodejs/nodejs/releases","redirects":0,"to":"","type":"application/json; charset=utf-8","bytes":135}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/package/nodejs","status":"403","final":"https://www.npmjs.com/package/nodejs","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5048}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"301","final":"https://nodejs.org/dist","redirects":0,"to":"https://nodejs.org/dist/","type":"","bytes":0}
+{"tool":"curl","method":"GET","url":"https://nodejs.org","status":"307","final":"https://nodejs.org/","redirects":0,"to":"https://nodejs.org/en","type":"text/plain","bytes":15}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/search?q=node+LTS","status":"403","final":"https://www.npmjs.com/search?q=node+LTS","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5070}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/v20.x/ls-20.x.tar.gz","status":"404","final":"https://nodejs.org/dist/v20.x/ls-20.x.tar.gz","redirects":0,"to":"","type":"text/plain;charset=UTF-8","bytes":14}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":13659}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":0}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/package/nodejs","status":"403","final":"https://www.npmjs.com/package/nodejs","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5048}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/v27.0.0/","status":"404","final":"https://nodejs.org/dist/v27.0.0/","redirects":0,"to":"","type":"text/plain;charset=UTF-8","bytes":19}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/v27.0.0/","status":"404","final":"https://nodejs.org/dist/v27.0.0/","redirects":0,"to":"","type":"text/plain;charset=UTF-8","bytes":19}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist","status":"200","final":"https://nodejs.org/dist/","redirects":1,"to":"","type":"text/html","bytes":32772}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-boron/","status":"200","final":"https://nodejs.org/dist/latest-boron/","redirects":0,"to":"","type":"text/html","bytes":6219}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-fermium/","status":"200","final":"https://nodejs.org/dist/latest-fermium/","redirects":0,"to":"","type":"text/html","bytes":4761}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-argon/","status":"200","final":"https://nodejs.org/dist/latest-argon/","redirects":0,"to":"","type":"text/html","bytes":5725}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-boron/","status":"200","final":"https://nodejs.org/dist/latest-boron/","redirects":0,"to":"","type":"text/html","bytes":6219}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-carbon/","status":"200","final":"https://nodejs.org/dist/latest-carbon/","redirects":0,"to":"","type":"text/html","bytes":5946}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-dubnium/","status":"200","final":"https://nodejs.org/dist/latest-dubnium/","redirects":0,"to":"","type":"text/html","bytes":5391}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-erbium/","status":"200","final":"https://nodejs.org/dist/latest-erbium/","redirects":0,"to":"","type":"text/html","bytes":5068}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-fermium/","status":"200","final":"https://nodejs.org/dist/latest-fermium/","redirects":0,"to":"","type":"text/html","bytes":4761}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-gallium/","status":"200","final":"https://nodejs.org/dist/latest-gallium/","redirects":0,"to":"","type":"text/html","bytes":5079}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-hydrogen/","status":"200","final":"https://nodejs.org/dist/latest-hydrogen/","redirects":0,"to":"","type":"text/html","bytes":5110}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-iron/","status":"200","final":"https://nodejs.org/dist/latest-iron/","redirects":0,"to":"","type":"text/html","bytes":5544}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-jod/","status":"200","final":"https://nodejs.org/dist/latest-jod/","redirects":0,"to":"","type":"text/html","bytes":5824}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-krypton/","status":"200","final":"https://nodejs.org/dist/latest-krypton/","redirects":0,"to":"","type":"text/html","bytes":5091}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-lithium/","status":"200","final":"https://nodejs.org/dist/latest-lithium/","redirects":0,"to":"","type":"text/html","bytes":5091}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-fermium/","status":"200","final":"https://nodejs.org/dist/latest-fermium/","redirects":0,"to":"","type":"text/html","bytes":4761}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-fermium/","status":"200","final":"https://nodejs.org/dist/latest-fermium/","redirects":0,"to":"","type":"text/html","bytes":4761}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-fermium/","status":"200","final":"https://nodejs.org/dist/latest-fermium/","redirects":0,"to":"","type":"text/html","bytes":4761}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-fermium/","status":"200","final":"https://nodejs.org/dist/latest-fermium/","redirects":0,"to":"","type":"text/html","bytes":4761}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-fermium/","status":"200","final":"https://nodejs.org/dist/latest-fermium/","redirects":0,"to":"","type":"text/html","bytes":4761}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-fermium/","status":"200","final":"https://nodejs.org/dist/latest-fermium/","redirects":0,"to":"","type":"text/html","bytes":4761}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-fermium/","status":"200","final":"https://nodejs.org/dist/latest-fermium/","redirects":0,"to":"","type":"text/html","bytes":4761}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-fermium/","status":"200","final":"https://nodejs.org/dist/latest-fermium/","redirects":0,"to":"","type":"text/html","bytes":4761}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/latest-fermium/","status":"200","final":"https://nodejs.org/dist/latest-fermium/","redirects":0,"to":"","type":"text/html","bytes":4761}

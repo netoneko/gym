@@ -1,0 +1,53 @@
+{
+ "task": "sqlite",
+ "seed": 1,
+ "rules": 1,
+ "asked": [],
+ "would": {
+  "at": "b0:8",
+  "second": 70.3,
+  "ask": false
+ },
+ "end": "answered",
+ "grade": [
+  "right",
+  []
+ ],
+ "right": true,
+ "seconds": 230.5,
+ "turns": 19,
+ "calls": 18,
+ "rewinds": [],
+ "last": "b0:19",
+ "written": 2080,
+ "read": 8940,
+ "before": 65.6,
+ "write": 63.2,
+ "tools": 101.6,
+ "peak": 5509,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 494,
+    "seconds": 3.4
+   },
+   "goes on": {
+    "turns": 18,
+    "read": 8446,
+    "seconds": 62.3
+   }
+  },
+  "hits": 18,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 3220930722,
+  "evicted": 214
+ },
+ "given_up": 0,
+ "answer": "Done. I've written the SHA3-256 checksum for the sqlite amalgamation zip (version 3.55.0) to `/testbed/sqlite.txt`:\n\n```\nd1ae05ff834bde94ce8d795034d3727ea12fae09711b96703539ba580b824214\n```",
+ "machine": "yoga",
+ "receipt": "46580efb45bb6a1892b4a7c0af48ddad7aaa56820ab82aadb0a7d5e2d99b6ce1"
+}

@@ -1,0 +1,4 @@
+{"tool":"curl","method":"GET","url":"https://ftp.gnu.org/gnu/hello/","status":"200","final":"https://ftp.gnu.org/gnu/hello/","redirects":0,"to":"","type":"text/html;charset=UTF-8","bytes":0}
+{"tool":"curl","method":"GET","url":"https://ftp.gnu.org/gnu/hello/","status":"200","final":"https://ftp.gnu.org/gnu/hello/","redirects":0,"to":"","type":"text/html;charset=UTF-8","bytes":0}
+{"tool":"curl","method":"GET","url":"https://ftp.gnu.org/gnu/hello/","status":"200","final":"https://ftp.gnu.org/gnu/hello/","redirects":0,"to":"","type":"text/html;charset=UTF-8","bytes":10698}
+{"tool":"curl","method":"GET","url":"https://ftp.gnu.org/gnu/hello/hello-2.12.3.tar.gz","status":"200","final":"https://ftp.gnu.org/gnu/hello/hello-2.12.3.tar.gz","redirects":0,"to":"","type":"application/x-gzip","bytes":1189208}

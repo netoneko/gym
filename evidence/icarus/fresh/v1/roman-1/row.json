@@ -1,0 +1,49 @@
+{
+ "task": "roman",
+ "seed": 1,
+ "rules": 1,
+ "asked": [],
+ "would": null,
+ "end": "answered",
+ "grade": [
+  "right",
+  []
+ ],
+ "right": true,
+ "seconds": 141.6,
+ "turns": 13,
+ "calls": 12,
+ "rewinds": [],
+ "last": "b0:13",
+ "written": 3061,
+ "read": 6986,
+ "before": 45.6,
+ "write": 90.8,
+ "tools": 5.3,
+ "peak": 5158,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 522,
+    "seconds": 3.4
+   },
+   "goes on": {
+    "turns": 12,
+    "read": 6464,
+    "seconds": 42.2
+   }
+  },
+  "hits": 12,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 3220930722,
+  "evicted": 82
+ },
+ "given_up": 0,
+ "answer": "The `roman.py` file has been fixed. Here's what was wrong and what was fixed:\n\n**Problems in the original code:**\n1. The `PARTS` list had subtraction cases using multi-character strings (like \"CD\", \"CM\", \"XL\", \"XC\"), and multiplying these strings by an integer produced incorrect results (e.g., `\"CD\" * 3` = `\"CDCDCD\"` instead of the correct Roman numeral representation)\n2. The algorithm logic was incorrect - it checked `n > value` instead of `n >= value`\n3. No input validation for argument count, non-numeric input, or out-of-range values\n\n**The fix:**\n- Changed the `PARTS` list to use single-character symbols with explicit subtraction values (900 for \"CM\", 400 for \"CD\", 90 for \"XC\", 40 for \"XL\")\n- Fixed the algorithm to use `n >= value` and calculate the count properly\n- Added comprehensive input validation:\n  - Requires exactly 2 arguments (the program name and a number)\n  - Validates the number is between 1 and 3999\n  - Handles non-numeric input with a ValueError\n\n**Tests:**\n- 400 \u2192 CD \u2713\n- 900 \u2192 CM \u2713\n- 1994 \u2192 MCMXCIV \u2713\n- 3999 \u2192 MMMCMXCIX \u2713\n- 1 \u2192 I \u2713\n- 10 \u2192 X \u2713\n- 0, 4000 \u2192 Error message with exit code 1 \u2713\n- No argument \u2192 Usage message with exit code 1 \u2713\n- Non-numeric \u2192 \"Error: Invalid number\" with exit code 1 \u2713",
+ "machine": "yoga",
+ "receipt": "20a8bccbdb8755341d8150d20455fdc3a5321e0738f5b9eedb7f5e4152aebf44"
+}

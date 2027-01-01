@@ -1,0 +1,51 @@
+{
+ "task": "settle",
+ "seed": 2,
+ "rules": 1,
+ "asked": [],
+ "would": null,
+ "end": "answered",
+ "grade": [
+  "wrong",
+  [
+   "[['from', 'to', 'amount'], ['Ida', 'Jon', '34.80'], ['Ida', 'Kim', '38.10'], ['Ida', 'Lea', '37.20']], wanted [['from', 'to', 'amount'], ['Jon', 'Ida', '34.80'], ['Kim', 'Ida', '38.10'], ['Lea', 'Ida', '37.20']]"
+  ]
+ ],
+ "right": false,
+ "seconds": 197.7,
+ "turns": 11,
+ "calls": 10,
+ "rewinds": [],
+ "last": "b0:11",
+ "written": 4347,
+ "read": 7820,
+ "before": 54.6,
+ "write": 132.2,
+ "tools": 10.9,
+ "peak": 6415,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 539,
+    "seconds": 3.7
+   },
+   "goes on": {
+    "turns": 10,
+    "read": 7281,
+    "seconds": 50.9
+   }
+  },
+  "hits": 10,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 3220984302,
+  "evicted": 522
+ },
+ "given_up": 0,
+ "answer": "The settle.csv file has been created successfully. Here's what was determined:\n\n**Original balances (paid - owed):**\n- Ida: +110.10 (paid 148.50, owed 38.40)\n- Jon: -34.80 (paid 18.60, owed 53.40)\n- Kim: -38.10 (paid 12.00, owed 50.10)\n- Lea: -37.20 (paid 20.40, owed 57.60)\n\n**Settlement payments (3 total, minimal):**\n- Ida pays Jon: 34.80\n- Ida pays Kim: 38.10\n- Ida pays Lea: 37.20\n\n**Result:** Everyone ends up with a net balance of 0.",
+ "machine": "yoga",
+ "receipt": "83d595f66128a386d664c467fc536a15f95cdeb710cd32527f88baa16da11431"
+}

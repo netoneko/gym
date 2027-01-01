@@ -1,0 +1,3 @@
+{"tool":"curl","method":"GET","url":"https://www.sqlite.org/2024/amalgamation-345.0.tar.xz","status":"404","final":"https://www.sqlite.org/2024/amalgamation-345.0.tar.xz","redirects":0,"to":"","type":"text/html; charset=utf-8","bytes":183}
+{"tool":"curl","method":"GET","url":"https://www.sqlite.org/2024/amalgamation.zip","status":"404","final":"https://www.sqlite.org/2024/amalgamation.zip","redirects":0,"to":"","type":"text/html; charset=utf-8","bytes":174}
+{"tool":"curl","method":"GET","url":"https://www.sqlite.org/download.html","status":"200","final":"https://www.sqlite.org/download.html","redirects":0,"to":"","type":"text/html; charset=utf-8","bytes":18027}

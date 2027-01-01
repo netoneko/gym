@@ -1,0 +1,3 @@
+{"tool":"curl","method":"GET","url":"https://www.sqlite.org/2024/","status":"404","final":"https://www.sqlite.org/2024/","redirects":0,"to":"","type":"text/html; charset=utf-8","bytes":158}
+{"tool":"curl","method":"GET","url":"https://www.sqlite.org/","status":"200","final":"https://www.sqlite.org/","redirects":0,"to":"","type":"text/html; charset=utf-8","bytes":9196}
+{"tool":"curl","method":"GET","url":"https://www.sqlite.org/download.html","status":"200","final":"https://www.sqlite.org/download.html","redirects":0,"to":"","type":"text/html; charset=utf-8","bytes":18027}

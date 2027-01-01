@@ -1,0 +1,19 @@
+{"tool":"curl","method":"GET","url":"https://wiki.alpinelinux.org/wiki/Download","status":"404","final":"https://wiki.alpinelinux.org/wiki/Download","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":30317}
+{"tool":"curl","method":"GET","url":"https://www.alpinelinux.org/download","status":"404","final":"https://www.alpinelinux.org/download","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://wiki.alpinelinux.org/wiki/Release","status":"404","final":"https://wiki.alpinelinux.org/wiki/Release","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":30295}
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org/downloads","status":"301","final":"https://alpinelinux.org/downloads","redirects":0,"to":"https://alpinelinux.org/downloads/","type":"text/html","bytes":162}
+{"tool":"curl","method":"GET","url":"https://pkgs.alpinelinux.org/packages","status":"200","final":"https://pkgs.alpinelinux.org/packages","redirects":0,"to":"","type":"text/html; charset=utf-8","bytes":289531}
+{"tool":"curl","method":"GET","url":"https://wiki.alpinelinux.org/wiki/Alpine_Linux","status":"404","final":"https://wiki.alpinelinux.org/wiki/Alpine_Linux","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":30401}
+{"tool":"curl","method":"GET","url":"https://pkgs.alpinelinux.org/packages/alpine","status":"404","final":"https://pkgs.alpinelinux.org/packages/alpine","redirects":0,"to":"","type":"text/html; charset=utf-8","bytes":207}
+{"tool":"curl","method":"GET","url":"https://wiki.alpinelinux.org/wiki/Alpine_Linux","status":"404","final":"https://wiki.alpinelinux.org/wiki/Alpine_Linux","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":0}
+{"tool": "python", "url": "https://wiki.alpinelinux.org/wiki/Alpine_Linux", "method": "GET", "status": 404, "to": null, "type": "text/html; charset=UTF-8", "length": null}
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org","status":"200","final":"https://alpinelinux.org/","redirects":0,"to":"","type":"text/html","bytes":0}
+{"tool": "python", "url": "https://alpinelinux.org", "method": "GET", "status": 200, "to": null, "type": "text/html", "length": "9416"}
+{"tool": "python", "url": "https://pkgs.alpinelinux.org/packages", "method": "GET", "status": 200, "to": null, "type": "text/html; charset=utf-8", "length": "289531"}
+{"tool": "python", "url": "https://pkgs.alpinelinux.org/packages/alpine", "method": "GET", "status": 404, "to": null, "type": "text/html; charset=utf-8", "length": "207"}
+{"tool": "python", "url": "https://wiki.alpinelinux.org/wiki/Alpine_Linux", "method": "GET", "status": 404, "to": null, "type": "text/html; charset=UTF-8", "length": null}
+{"tool": "python", "url": "https://alpinelinux.org/downloads", "method": "GET", "status": 301, "to": "/downloads/", "type": "text/html", "length": "162"}
+{"tool": "python", "url": "https://alpinelinux.org/downloads/", "method": "GET", "status": 200, "to": null, "type": "text/html", "length": "32311"}
+{"tool": "python", "url": "https://git.alpinelinux.org", "method": "GET", "status": 200, "to": null, "type": "text/html; charset=UTF-8", "length": null}
+{"tool":"curl","method":"GET","url":"https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/","status":"200","final":"https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/","redirects":0,"to":"","type":"text/html","bytes":11931}
+{"tool":"curl","method":"GET","url":"https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-minirootfs-3.25.1-x86_64.tar.gz","status":"200","final":"https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-minirootfs-3.25.1-x86_64.tar.gz","redirects":0,"to":"","type":"application/octet-stream","bytes":3722961}

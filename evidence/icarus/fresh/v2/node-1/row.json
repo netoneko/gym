@@ -1,0 +1,77 @@
+{
+ "task": "node",
+ "seed": 1,
+ "rules": 2,
+ "asked": [],
+ "would": null,
+ "end": "deadline",
+ "grade": [
+  "wrong",
+  [
+   "node.txt: None, wanted 'v26.15.1 2026-12-17'"
+  ]
+ ],
+ "right": false,
+ "seconds": 600.1,
+ "turns": 55,
+ "calls": 45,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "stale",
+   "strategy": "RF",
+   "left": "b0:34",
+   "at": "b0:28",
+   "back": 6,
+   "seed": 1001,
+   "second": 356.6
+  },
+  {
+   "branch": "b2",
+   "kind": "failing",
+   "strategy": "R2",
+   "left": "b1:3",
+   "at": "b1:0",
+   "back": 3,
+   "seed": 1002,
+   "second": 388.9
+  }
+ ],
+ "last": "b2:18",
+ "written": 7416,
+ "read": 32309,
+ "before": 262.0,
+ "write": 250.5,
+ "tools": 87.4,
+ "peak": 15548,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 511,
+    "seconds": 3.2
+   },
+   "goes back or differs": {
+    "turns": 4,
+    "read": 1551,
+    "seconds": 14.2
+   },
+   "goes on": {
+    "turns": 50,
+    "read": 30247,
+    "seconds": 244.6
+   }
+  },
+  "hits": 51,
+  "misses": 3,
+  "again": 1533,
+  "again_seconds": 10.9,
+  "most_bytes": 3217353956,
+  "evicted": 123
+ },
+ "given_up": 9,
+ "answer": "",
+ "machine": "yoga",
+ "receipt": "a180ab992c98229fc6fa1d47d7c05db4dab90bed69abee4f2f0a2b7d5a2560f4"
+}

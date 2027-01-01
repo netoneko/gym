@@ -1,0 +1,67 @@
+{
+ "task": "meeting",
+ "seed": 1,
+ "rules": 2,
+ "asked": [],
+ "would": null,
+ "end": "deadline",
+ "grade": [
+  "right",
+  [
+   "All 5 rows and header match"
+  ]
+ ],
+ "right": false,
+ "seconds": 609.3,
+ "turns": 26,
+ "calls": 16,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b0:19",
+   "at": "b0:8",
+   "back": 11,
+   "seed": 1001,
+   "second": 417.1
+  }
+ ],
+ "last": "b1:7",
+ "written": 12700,
+ "read": 24068,
+ "before": 172.6,
+ "write": 410.0,
+ "tools": 26.6,
+ "peak": 12355,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 534,
+    "seconds": 4.0
+   },
+   "goes back or differs": {
+    "turns": 2,
+    "read": 1884,
+    "seconds": 13.2
+   },
+   "goes on": {
+    "turns": 23,
+    "read": 21650,
+    "seconds": 155.4
+   }
+  },
+  "hits": 24,
+  "misses": 1,
+  "again": 511,
+  "again_seconds": 3.5,
+  "most_bytes": 3220303594,
+  "evicted": 71
+ },
+ "given_up": 11,
+ "answer": "",
+ "machine": "yoga",
+ "receipt": "b423764413c78aa35898944fc3911742073628eea07847974b773f28ec7eb47b"
+}

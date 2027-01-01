@@ -1,0 +1,52 @@
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/ls/ls-*.tar.gz","status":"404","final":"https://nodejs.org/dist/ls/ls-*.tar.gz","redirects":0,"to":"","type":"text/plain;charset=UTF-8","bytes":14}
+{"tool":"curl","method":"GET","url":"https://api.github.com/repos/nodejs/nodejs/releases","status":"404","final":"https://api.github.com/repos/nodejs/nodejs/releases","redirects":0,"to":"","type":"application/json; charset=utf-8","bytes":135}
+{"tool":"curl","method":"GET","url":"https://api.github.com/repos/nodejs/nodejs/releases","status":"404","final":"https://api.github.com/repos/nodejs/nodejs/releases","redirects":0,"to":"","type":"application/json; charset=utf-8","bytes":135}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/search?q=node+js+version","status":"403","final":"https://www.npmjs.com/search?q=node+js+version","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5099}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":0}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":45099}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/ls/","status":"404","final":"https://nodejs.org/dist/ls/","redirects":0,"to":"","type":"text/plain;charset=UTF-8","bytes":19}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org","status":"307","final":"https://nodejs.org/","redirects":0,"to":"https://nodejs.org/en","type":"text/plain","bytes":15}
+{"tool":"curl","method":"GET","url":"https://registry.npmjs.org/nodejs","status":"200","final":"https://registry.npmjs.org/nodejs","redirects":0,"to":"","type":"application/json","bytes":1277}
+{"tool":"curl","method":"GET","url":"https://registry.npmjs.org/nodejs/versions","status":"404","final":"https://registry.npmjs.org/nodejs/versions","redirects":0,"to":"","type":"application/json","bytes":29}
+{"tool":"curl","method":"GET","url":"https://registry.npmjs.org/nodejs/versions","status":"404","final":"https://registry.npmjs.org/nodejs/versions","redirects":0,"to":"","type":"application/json","bytes":29}
+{"tool":"curl","method":"GET","url":"https://registry.npmjs.org/nodejs/versions","status":"404","final":"https://registry.npmjs.org/nodejs/versions","redirects":0,"to":"","type":"application/json","bytes":29}
+{"tool":"curl","method":"GET","url":"https://registry.npmjs.org/nodejs","status":"200","final":"https://registry.npmjs.org/nodejs","redirects":0,"to":"","type":"application/json","bytes":1277}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://registry.npmjs.org/nodejs/versions","status":"404","final":"https://registry.npmjs.org/nodejs/versions","redirects":0,"to":"","type":"application/json","bytes":29}
+{"tool":"curl","method":"GET","url":"https://api.github.com/repos/nodejs/nodejs/releases","status":"404","final":"https://api.github.com/repos/nodejs/nodejs/releases","redirects":0,"to":"","type":"application/json; charset=utf-8","bytes":135}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/","status":"403","final":"https://www.npmjs.com/","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":4984}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/","status":"307","final":"https://nodejs.org/","redirects":0,"to":"https://nodejs.org/en","type":"text/plain","bytes":15}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/package/nodejs","status":"403","final":"https://www.npmjs.com/package/nodejs","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5040}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/package/nodejs","status":"403","final":"https://www.npmjs.com/package/nodejs","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5040}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/package/nodejs","status":"403","final":"https://www.npmjs.com/package/nodejs","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5046}
+{"tool":"curl","method":"GET","url":"https://registry.npmjs.org/nodejs","status":"200","final":"https://registry.npmjs.org/nodejs","redirects":0,"to":"","type":"application/json","bytes":1277}
+{"tool":"curl","method":"GET","url":"https://registry.npmjs.org/nodejs","status":"200","final":"https://registry.npmjs.org/nodejs","redirects":0,"to":"","type":"application/json","bytes":1277}
+{"tool":"curl","method":"GET","url":"https://registry.npmjs.org/nodejs/versions","status":"404","final":"https://registry.npmjs.org/nodejs/versions","redirects":0,"to":"","type":"application/json","bytes":29}
+{"tool":"curl","method":"GET","url":"https://registry.npmjs.org/nodejs/versions","status":"404","final":"https://registry.npmjs.org/nodejs/versions","redirects":0,"to":"","type":"application/json","bytes":29}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/","status":"200","final":"https://nodejs.org/dist/","redirects":0,"to":"","type":"text/html","bytes":118036}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/dist/node-latest.tar.gz","status":"200","final":"https://nodejs.org/dist/node-latest.tar.gz","redirects":0,"to":"","type":"application/gzip","bytes":20909634}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/search?q=node+js","status":"403","final":"https://www.npmjs.com/search?q=node+js","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5067}
+{"tool":"curl","method":"GET","url":"https://www.npmjs.com/package/nodejs","status":"403","final":"https://www.npmjs.com/package/nodejs","redirects":0,"to":"","type":"text/html; charset=UTF-8","bytes":5040}
+{"tool":"curl","method":"GET","url":"https://nodejs.org/en/docs/","status":"307","final":"https://nodejs.org/en/docs/","redirects":0,"to":"https://nodejs.org/docs/latest/api/","type":"text/plain","bytes":15}
+{"tool":"curl","method":"GET","url":"https://github.com/nodejs/nodejs/releases","status":"404","final":"https://github.com/nodejs/nodejs/releases","redirects":0,"to":"","type":"text/plain; charset=utf-8","bytes":9}

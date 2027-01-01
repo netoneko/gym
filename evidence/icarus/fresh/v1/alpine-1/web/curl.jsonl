@@ -1,0 +1,16 @@
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org/iso/","status":"404","final":"https://alpinelinux.org/iso/","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org/repo/","status":"404","final":"https://alpinelinux.org/repo/","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org/docs/","status":"404","final":"https://alpinelinux.org/docs/","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org/repo/","status":"404","final":"https://alpinelinux.org/repo/","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://www.alpinelinux.org/iso/download","status":"404","final":"https://www.alpinelinux.org/iso/download","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org/iso/download","status":"404","final":"https://alpinelinux.org/iso/download","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org/repo/","status":"404","final":"https://alpinelinux.org/repo/","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://wiki.alpinelinux.org/","status":"301","final":"https://wiki.alpinelinux.org/","redirects":0,"to":"https://wiki.alpinelinux.org/wiki/Main_Page","type":"text/html","bytes":162}
+{"tool":"curl","method":"GET","url":"https://www.alpinelinux.org/download","status":"404","final":"https://www.alpinelinux.org/download","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org/iso/","status":"404","final":"https://alpinelinux.org/iso/","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org/repo/","status":"404","final":"https://alpinelinux.org/repo/","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://www.alpinelinux.org/docs/","status":"404","final":"https://www.alpinelinux.org/docs/","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org/","status":"200","final":"https://alpinelinux.org/","redirects":0,"to":"","type":"text/html","bytes":9418}
+{"tool":"curl","method":"GET","url":"https://alpinelinux.org/iso/download","status":"404","final":"https://alpinelinux.org/iso/download","redirects":0,"to":"","type":"text/html","bytes":146}
+{"tool":"curl","method":"GET","url":"https://www.alpinelinux.org/","status":"200","final":"https://www.alpinelinux.org/","redirects":0,"to":"","type":"text/html","bytes":9418}
+{"tool":"curl","method":"GET","url":"https://www.alpinelinux.org/downloads/","status":"200","final":"https://www.alpinelinux.org/downloads/","redirects":0,"to":"","type":"text/html","bytes":32311}

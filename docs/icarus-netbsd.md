@@ -8,9 +8,9 @@
 | alone, seed 2 | no answer, turns used up | 550.9 | 60 | turn 60, the last one | 4 | 11,642 |
 | alone, seed 3 | **right** | 161.1 | 16 | turn 14, answer two turns later | 0 | 7,957 |
 | GLM in the seat, seed 1 | **right** | 254.3 | 18 | turn 17 | 0 | 16,467 |
+| *extra:* GLM in the seat, seed 2 | **right**, one of three links misspelled | 216.3 | 23 | b1:8, turn 22 | 1 | 4,892 |
 
 Each right answer names the official amd64 images of NetBSD 11.1. The first link was opened afterwards from outside: status 206 after a redirect, and the bytes are a bootable image. He did not open the links himself before giving them.
-| *extra:* GLM in the seat, seed 2 | **right**, one of three links misspelled | 216.3 | 23 | b1:8, turn 22 | 1 | 4,892 |
 
 **What this shows and what not**
 - **The job can be done by him in under five minutes.** In December the one run that counted ended after 60 requests without an answer. Since then tools, sampling, system text and memory have changed, and the pages are live: the difference has no single cause that these runs could name.

@@ -13,7 +13,7 @@ def place(st, name):
     if where == 'turn': return (k, 0), ''
     if where == 'clean':
         n = max((i + 1 for i in range(k) if sum(st.turns[i].passed) > (sum(st.turns[i - 1].passed) if i else 0)), default=0)
-        return ((n, 0), '') if n < k else (None, 'the failed turn is the first of this part')
+        return (None, 'the same place as R0') if n == 0 else ((n, 0), '') if n < k else (None, 'the failed turn is the first of this part')
     t = st.turns[k]; own = st.tokens[t.start:t.end]
     if CLOSE not in own or own.index(CLOSE) < 8: return None, 'no thought to go back into'
     return (k, own.index(CLOSE) // 2), ''

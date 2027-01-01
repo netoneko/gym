@@ -8,7 +8,7 @@ from pathlib import Path
 import live, prompts, recover, tasks, world
 from receipts import Journal
 def main():
-    a = argparse.ArgumentParser(); a.add_argument('mode'); a.add_argument('split'); a.add_argument('out', type=Path); a.add_argument('--seeds', type=int, nargs='+', default=[1, 2]); a.add_argument('--policies', nargs='+', default=['none', 'retry', 'random', 'ranked', 'rules']); a.add_argument('--cost', type=float); a.add_argument('--only', default=''); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('mode'); a.add_argument('split'); a.add_argument('out', type=Path); a.add_argument('--seeds', type=int, nargs='+', default=[1, 2]); a.add_argument('--policies', nargs='+', default=['none', 'retry', 'random', 'ranked', 'rules']); a.add_argument('--cost', type=float); a.add_argument('--only', default=''); a.add_argument('--part', default='0/1', help='K/N: every Nth job, both seeds; a job stays on one machine'); a = a.parse_args()
     print('sandbox has', len(world.preflight()), 'tools', flush=True)
     if a.split != 'smoke':
         for l in Path('frozen.sha256').read_text().splitlines(): d, f = l.split(); assert hashlib.sha256(Path(f).read_bytes()).hexdigest() == d, f'{f} has changed'
@@ -20,11 +20,11 @@ def main():
         print(*key, ' '.join(f'{k}={v}' for k, v in r.items() if k in ('end', 'passed', 'final', 'cost', 'seconds', 'why', 'tried')), (r.get('failure') or {}).get('kind', ''), flush=True)
     def about(st, L, job): c, t = L.used(); return dict(end=st.end, passed=''.join('01'[p] for p in st.turns[-1].passed), final=st.end == 'answered' and job.final(st.world) and (L.cost is None or c <= L.cost), absent=sorted({x for t in st.turns for x in t.absent}), files_right=job.final(st.world), failure=st.failure, turns=len(st.turns), context=len(st.tokens), cost=round(c), seconds=round(t, 1), ledger={k: [v[0], round(v[1], 2)] for k, v in L.t.items()})
     for seed in a.seeds:
-        for j in tasks.build(a.split):
-            if a.only not in j['id']: continue
-            keys = [[j['id'], seed, x] for x in (['first', *recover.S] if a.mode == 'matrix' else a.policies if a.mode == 'policies' else ['twice'])]
+        for n, j in enumerate(tasks.build(a.split)):
+            if a.only not in j['id'] or n % int(a.part.split('/')[1]) != int(a.part.split('/')[0]): continue
+            keys = [[j['id'], seed, x] for x in (['first', *recover.S] if a.mode == 'matrix' else [f"fixed:{recover.REGISTRY['fixed']}" if p == 'fixed' else p for p in a.policies] if a.mode == 'policies' else ['twice'])]
             if all(json.dumps(k) in done for k in keys): continue
-            job = live.Job(j); r = live.Runner(s, a.out / 'traces', J, lim); prompt = first(j['request']); fam = dict(family=j['family'], parts=len(j['parts']))
+            job = live.Job(j); r = live.Runner(s, a.out / 'traces', J, lim); prompt = first(j['request']); fam = dict(family=j['family'], parts=len(j['parts']), machine=os.environ.get('MACHINE', 'ryzen'))
             if a.mode == 'policies':
                 k = seed + sum(map(ord, j['id'])); order = keys[k % len(keys):] + keys[:k % len(keys)]
                 L0 = live.Ledger(cost=a.cost); b = r.begin(job, prompt, case=j['id'], seed=seed); st0 = r.go(job, b, len(prompt), seed, stock, L0)   # once for all policies: the same seed gives the same run
@@ -37,7 +37,7 @@ def main():
             if json.dumps(keys[0]) not in done: put(keys[0], **fam, **about(st, L, job))
             if not st.failure: continue
             F = recover.Facts(); F.see(job, st); i = st.failure['part']
-            for n, name in enumerate(recover.S):
+            for name in recover.S:
                 if json.dumps([j['id'], seed, name]) in done: continue
                 ok, why = recover.place(st, name)
                 if not ok: put([j['id'], seed, name], **fam, eligible=False, why=why); continue

@@ -9,9 +9,11 @@ REPEATS = 3; MOST = 768   # the most tokens of one turn in Socrates
 class Refused(Exception): pass
 class Spent(Exception): pass
 class Socrates:
+    put = os.environ.get('SOCRATES_PUT')   # where he runs on another machine: a command that takes a run file as input, {} its name
     def __init__(self, command): self.p = subprocess.Popen(shlex.split(command), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1); self.read = 0; self.new = 0
     def ask(self, line):
         assert '\n' not in line; self.p.stdin.write(line + '\n'); self.p.stdin.flush(); out = self.p.stdout.readline()
+        while out and not out.startswith('{'): out = self.p.stdout.readline()   # the HIP library prints there too
         if not out: raise RuntimeError('Socrates is gone')
         d = json.loads(out); n = (d.get('spent') or {}).get('words', self.read); self.new, self.read = n - self.read, n
         if 'refused' in d: raise Refused(d['refused'])
@@ -74,7 +76,10 @@ class Runner:
     def go(self, job, st, start, seed, choice, ledger, guard=False, stop=True, until=None, name='x'):
         """From a state on, turn by turn. start: where the turn that is being written began. stop: end at a failure that is certain. until: a part; end as soon as it passes."""
         self.n += 1; f = f'live-{os.getpid()}'; (self.dir / f'{f}.json').write_text(json.dumps(dict(schema=1, case=name, intent='bash job', names='bash', split='search', seed=seed, first=None, grade={}, turns=[dict(prompt_ids=list(st.tokens[:start]), output_ids=list(st.tokens[start:]), before=dict(tasks=[], page=[]), events=[])])))
-        t0 = time.monotonic(); self.s.ask('unbreak all'); self.s.ask(f'load {f} 0'); n = self.s.new; self.s.ask(f'seek {len(st.tokens) - start}'); n += self.s.new
+        t0 = time.monotonic()
+        if getattr(self.s, 'put', None):
+            with open(self.dir / f'{f}.json') as h: subprocess.run(shlex.split(self.s.put.replace('{}', f'{f}.json')), stdin=h, check=True, timeout=60, stderr=subprocess.DEVNULL)
+        self.s.ask('unbreak all'); self.s.ask(f'load {f} 0'); n = self.s.new; self.s.ask(f'seek {len(st.tokens) - start}'); n += self.s.new
         for x in ('reset', f'choice {choice[0]} {choice[1]}', f'seed {seed}'): self.s.ask(x)
         ledger.add('read again', n, time.monotonic() - t0); base, first = st.tokens, start; T, w, read, tokens = list(st.turns), st.world, (st.turns[-1].read if st.turns else st.read), list(base); passed = st.turns[-1].passed if st.turns else job.passed(w); seen = 0; done = 0; end, failure, head = '', None, st.head
         while not end:

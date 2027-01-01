@@ -1,6 +1,6 @@
 # Plan: which way back is worth its cost? (1 January 2027)
 
-Brief: [recovery-runtime-brief.md](briefs/recovery-runtime-brief.md). Code: `experiments/recovery/`. **Draft until the pilot has set the cost cap; then the files are frozen by `frozen.sha256` and this line goes.**
+Brief: [recovery-runtime-brief.md](briefs/recovery-runtime-brief.md). Code: `experiments/recovery/`. Files frozen by `experiments/recovery/frozen.sha256` after the smoke jobs and before the first `dev` job.
 
 ## What the runtime may know
 
@@ -22,6 +22,14 @@ Seven families, all new: `select` (find the right command), `flow` (each part ne
 2. **Choose on `dev` only**, by `rank.py`, whose rule is fixed before the matrix runs: for each kind of failure, parts mended for each unit of cost, a kind with few cases leaning on the rest. It writes `registry.json` version 2 with the order for `ranked` and the best single strategy, `fixed`. The first order, written by hand, is only for the smoke jobs; `bench.py` refuses the test jobs with it. Then `registry.json` is frozen again.
 3. **`test`, policies:** `none`, `retry` (R0 always), `ranked`, `fixed`, `rules` (as ranked, but changes what Bonsai is told once the same wrong file comes twice), `random`. The first run is done once for a job and seed and shared.
 4. Compaction is built and tested, and off here. It gets its own plan.
+
+## Cap and machines
+
+One job done without a failure cost 2,943 in the smoke runs, so an attempt is taken as 3,000. **Cap: 12,000, four attempts;** results are read off at 3,000, 6,000 and 12,000, the main question at 12,000. Order of the work on `test`: `retry` and `ranked` for all jobs, then `none` and `fixed`, then `rules` and `random`; if time runs out, whole policies are missing and not single jobs.
+
+Ryzen (Vulkan) and the yoga (ROCm under Akuma, the sandbox still on ryzen) share the jobs, every second one each. **A job stays on one machine with all its strategies and policies**, as the same seed writes other words on another GPU. Both give the same run twice for the same seed.
+
+R2 is not used when it would be the same place as R0.
 
 ## Measure
 

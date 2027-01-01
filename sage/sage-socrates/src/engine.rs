@@ -110,6 +110,11 @@ struct Branch<'m> {
     before: Vec<Value>,
     events: Vec<Happened>,
     rules: Rules,
+    /// Its number in this session.
+    id: usize,
+    /// The choice it began with, and every one that came after, with the word and the turn from which it holds.
+    began: (f32, f32),
+    switches: Vec<Value>,
     seconds: f64,
 }
 
@@ -149,6 +154,8 @@ pub struct Socrates<'m> {
     breaks: Vec<Break>,
     seed: Option<u64>,
     choice: (f32, f32),
+    /// How many branches there have been.
+    branches: std::cell::Cell<usize>,
 }
 
 /// Temperature and top_p of the recorded runs.
@@ -226,6 +233,7 @@ impl<'m> Socrates<'m> {
             breaks: Vec::new(),
             seed: None,
             choice: CHOICE,
+            branches: std::cell::Cell::new(0),
         })
     }
 
@@ -320,6 +328,17 @@ impl<'m> Socrates<'m> {
                 self.branch = None;
                 self.stock = None;
                 Ok(json!({"temperature": temperature, "top_p": top_p}))
+            }
+            Command::ChoiceLive(temperature, top_p) => {
+                let b = self.branch.as_mut().ok_or(
+                    "there is no branch to go on with: run something first, or use choice",
+                )?;
+                let to = (*temperature, *top_p);
+                let from = b.switch(to)?;
+                Ok(
+                    json!({"branch": b.id, "turn": b.turns, "from_word": b.model.words.len(), "before": recipe(from), "now": recipe(to),
+                    "effect": if from == to { "none, it is the same" } else { "the next word that is drawn" }, "new_branches": recipe(self.choice)}),
+                )
             }
             Command::Seed(seed) => {
                 self.seed = *seed;
@@ -608,6 +627,7 @@ impl<'m> Socrates<'m> {
             .iter()
             .position(|&t| t == self.close);
         let longest = self.trace()?.limits.thought;
+        self.branches.set(self.branches.get() + 1);
         let mut b = Branch {
             model: self.port.branch(&here.point),
             names: Vec::new(),
@@ -629,6 +649,9 @@ impl<'m> Socrates<'m> {
                 longest,
                 closing: Vec::new(),
             },
+            id: self.branches.get(),
+            began: self.choice,
+            switches: Vec::new(),
             seconds: 0.,
         };
         for c in changes {
@@ -872,10 +895,13 @@ impl<'m> Socrates<'m> {
             (_, Some(call)) => call["op"].clone(),
             _ => json!("reply"),
         };
-        Ok(
-            json!({"action": action, "calls": all, "path": path, "text": reply.text, "written": self.text(&b.model.words[b.start..])?, "words": b.model.words, "read": b.model.read,
-            "applied": b.applied(), "forced": b.forced, "state": store.show(), "stopped": b.ended.unwrap_or(if b.paused.is_some() { "breakpoint" } else if b.start > 0 && b.start == b.model.words.len() { "the tool has answered" } else { "limit" }), "call_in_thought": b.inside, "paused": b.paused, "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds}),
-        )
+        let mut told = json!({"action": action, "calls": all, "path": path, "text": reply.text, "written": self.text(&b.model.words[b.start..])?, "words": b.model.words, "read": b.model.read,
+            "applied": b.applied(), "forced": b.forced, "state": store.show(), "stopped": b.ended.unwrap_or(if b.paused.is_some() { "breakpoint" } else if b.start > 0 && b.start == b.model.words.len() { "the tool has answered" } else { "limit" }), "call_in_thought": b.inside, "paused": b.paused, "choice": self.seed.map_or(json!("greedy"), |s| json!({"seed": s})), "seconds": b.seconds});
+        // Only then, so that journals from before come out as they were.
+        if !b.switches.is_empty() {
+            told["switches"] = json!(b.switches);
+        }
+        Ok(told)
     }
 
     /// The run so far as a sentence of the grammar: from the first word of the job if its first turn is loaded, else from this turn.
@@ -988,11 +1014,14 @@ impl<'m> Socrates<'m> {
             .zip(&s.model.words)
             .take_while(|(a, b)| a == b)
             .count();
-        Ok(
-            json!({"at": self.here()?.offset, "same_words": equal, "first_difference": if equal { Value::Null } else { json!(same) },
+        let mut told = json!({"at": self.here()?.offset, "same_words": equal, "first_difference": if equal { Value::Null } else { json!(same) },
             "same_action": mine["action"] == stock["action"], "same_calls": mine["calls"] == stock["calls"], "same_state": mine["state"] == stock["state"],
-            "distance_bits": distance(&s.model.first, &b.model.first), "branch": mine, "stock": stock}),
-        )
+            "distance_bits": distance(&s.model.first, &b.model.first), "branch": mine, "stock": stock});
+        if !b.switches.is_empty() {
+            told["recipes"] = json!({"branch": {"seed": b.rules.seed, "began": recipe(b.began), "switches": b.switches},
+                "stock": {"seed": s.rules.seed, "began": recipe(s.began), "switches": [], "changes": "none"}});
+        }
+        Ok(told)
     }
 
     /// Reads the recorded words and compares the odds this model gives each with the recorded ones.
@@ -1058,6 +1087,33 @@ impl Branch<'_> {
                 v
             })
             .collect()
+    }
+}
+
+/// A choice as it is shown.
+fn recipe(c: (f32, f32)) -> Value {
+    json!({"temperature": c.0, "top_p": c.1})
+}
+
+impl Branch<'_> {
+    /// Another choice from the next word on, and nothing else. What it was before.
+    fn switch(&mut self, to: (f32, f32)) -> Result<(f32, f32)> {
+        match self.ended {
+            None => {}
+            Some("action") => {
+                return Err("its action has no answer yet: `answer` or `next` first".into())
+            }
+            Some(why) => return Err(format!("this branch has ended: {why}").into()),
+        }
+        if self.rules.seed.is_none() {
+            return Err(
+                "this branch is greedy, which has no temperature; `seed N` begins a new one".into(),
+            );
+        }
+        let from = self.rules.choice;
+        self.rules.choice = to;
+        self.switches.push(json!({"from_word": self.model.words.len(), "turn": self.turns, "before": recipe(from), "now": recipe(to)}));
+        Ok(from)
     }
 }
 

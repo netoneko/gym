@@ -57,6 +57,8 @@ A watched run is slower, about 1.5 times on ryzen.
 
 `choice T P` sets temperature and top_p; at the start 0.7 and 0.8, as in the recorded runs. top_p is cut off first, so where the best token has that share alone, the temperature changes nothing.
 
+`choice_live T P` does the same to the branch as it stands. Its words, its random numbers, its limits and its tasks stay, and the next word that is drawn is the first under the new values. New branches still begin with `choice`. It is refused on a greedy branch, on one that has ended, and after an action that has no answer yet. `show` and `compare` list every switch with the word it holds from; a journal without one comes out as before. Checked so far: only that the command is read correctly. **Not yet checked with the model:** the refusals, that a switch to the same values changes no word, and that a journal with a switch replays exactly.
+
 ## Shell jobs, and forced words
 
 Runs of the `look` and `lists` kind open too, after `experiments/dogfood/convert.py`, with `--ctx 12288`. Socrates shows the command a branch decides on and **never runs it**; `next` refuses, as there is no receipt. Whoever asks him has to run it in a sandbox. `answer ["OUTPUT\nExit status: 0"]`, a JSON list with one text for each command, then gives the branch what the sandbox said, in the server's words, and it goes on. On the 168 `look` runs that made the recorded words at all 3,998 places. These runs were kept without the odds of their words, so `verify` has nothing to compare.

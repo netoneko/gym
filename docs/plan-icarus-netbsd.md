@@ -3,8 +3,8 @@
 Brief: [gym-icarus-netbsd-rerun-brief.md](briefs/gym-icarus-netbsd-rerun-brief.md). Three runs on his own (seeds 1, 2, 3), then one with GLM in the seat (seed 1). 600 seconds, 60 turns, given-up branches and GLM's own time included. The prompt is the old one, word for word.
 
 ## First: states that are not thrown away
-- Socrates keeps up to 3,072 MB of states instead of 1,024. When that is full, states that do not lead to the text being read now go first. The newest always stays: before, it was thrown out itself when states in use left no room.
-- `experiments/icarus/reuse_check.py` plays the recorded Elephant run again on the yoga, turn by turn with its seeds, then goes back to earlier places. NetBSD starts only if his words and the tools' answers are the same as recorded and nothing is read twice. Reading after compaction is real work and stays in the time.
+- Socrates keeps up to 3,072 MB of states instead of 1,024. When that is full, states that do not lead to the text being read now go first. Of the rest, the one goes that saves the least reading for its size, so that short ones and a spread over the whole text stay for going back. (The first version threw out the least recently used; the check found 1,023 tokens read twice after compaction. Changed before any NetBSD run.) The newest always stays: before, it was thrown out itself when states in use left no room.
+- `experiments/icarus/reuse_check.py` plays the recorded Elephant run again on the yoga, turn by turn with its seeds, then goes back to earlier places. NetBSD starts only if his words and the tools' answers are the same as recorded and nothing is read twice on the way forward; going back may read something again, and how much is written down. Reading after compaction is real work and stays in the time.
 - Each turn now records why it had to read, how much an earlier prompt of the run already had, and what was read again all the same.
 
 ## Same as the local errands

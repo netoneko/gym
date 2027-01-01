@@ -1,0 +1,29 @@
+{
+ "task": "reservations",
+ "seed": 1,
+ "rules": 1,
+ "end": "answered",
+ "grade": [
+  "right",
+  [
+   "All 4 rows and header match"
+  ]
+ ],
+ "right": true,
+ "seconds": 181.2,
+ "turns": 11,
+ "calls": 11,
+ "rewinds": [],
+ "last": "b0:11",
+ "packed": [],
+ "written": 4083,
+ "read": 7352,
+ "before": 49.0,
+ "write": 122.6,
+ "tools": 9.5,
+ "peak": 6184,
+ "given_up": 0,
+ "answer": "Done! I've reconciled the files into `/testbed/active.csv`:\n\n```\nid,seats\nR1,3\nR3,1\nR4,4\nR5,1\n```\n\n**How the merge worked:**\n- **R1**: Kept morning record (3 seats) - timestamp 09:15:00Z > 08:50:00Z\n- **R2**: Excluded (canceled)\n- **R3**: Kept afternoon record (1 seat) - timestamp 09:00:00Z > 07:45:00Z\n- **R4**: From morning only (4 seats)\n- **R5**: From afternoon only (1 seat)\n\n**Total seats reserved: 9**",
+ "machine": "yoga",
+ "receipt": "2237d8ae416c4c6bef501e2ff20671ef78398f832a93305eadf152d214f5eb05"
+}

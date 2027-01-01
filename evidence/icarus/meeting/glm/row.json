@@ -1,0 +1,128 @@
+{
+ "task": "meeting",
+ "run": "I-meeting-1",
+ "upto": 9,
+ "end": "stopped",
+ "result": "b5:12",
+ "finished": true,
+ "grade": [
+  "right",
+  [
+   "All 5 rows and header match"
+  ]
+ ],
+ "branches": [
+  {
+   "branch": "b1",
+   "at": "m:9",
+   "strategy": "RF",
+   "seed": 1,
+   "note": null,
+   "turns": 8,
+   "end": "",
+   "back": 0
+  },
+  {
+   "branch": "b2",
+   "at": "b1:4",
+   "strategy": "R1",
+   "seed": 7,
+   "note": null,
+   "turns": 8,
+   "end": "",
+   "back": 4
+  },
+  {
+   "branch": "b3",
+   "at": "b2:2",
+   "strategy": "R1",
+   "seed": 11,
+   "note": null,
+   "turns": 5,
+   "end": "answered",
+   "back": 6
+  },
+  {
+   "branch": "b4",
+   "at": "b3:4",
+   "strategy": "R6",
+   "seed": 3,
+   "note": "Note from the runtime. Work that was done after this point was undone.\nDo it in another way.",
+   "turns": 3,
+   "end": "answered",
+   "back": 1
+  },
+  {
+   "branch": "b5",
+   "at": "b1:4",
+   "strategy": "RF",
+   "seed": 5,
+   "note": null,
+   "turns": 12,
+   "end": "answered",
+   "back": 10
+  }
+ ],
+ "all": {
+  "b3:5": [
+   "partly",
+   [
+    "4 of 5 rows match, with output differences"
+   ]
+  ],
+  "b4:3": [
+   "partly",
+   [
+    "4 of 5 rows match, with output differences"
+   ]
+  ],
+  "b5:12": [
+   "right",
+   [
+    "All 5 rows and header match"
+   ]
+  ]
+ },
+ "turns": 45,
+ "seconds": 1718.5,
+ "glm": {
+  "model": "glm-5.3",
+  "messages": 23,
+  "seconds": 188.5,
+  "read": 543654,
+  "wrote": 12106
+ },
+ "bonsai": {
+  "written": 21025,
+  "read": 160389,
+  "write_seconds": 975.9,
+  "before_seconds": 541.1,
+  "peak": 16842
+ },
+ "diary": [
+  {
+   "hypothesis": "slots.csv at m:9 is wrong: every window ends 1 minute early because intervals were treated as half-open (range(start,end) excludes end), producing 24-min windows where \u226525 was required and clipping every intersection's end. Correct windows should be 09:20-09:45, 10:00-10:25, 11:00-11:30, 11:35-12:05, 13:00-13:30. Bonsai has just noticed the durations are short, so continuing from m:9 should let it fix the off-by-one itself.",
+   "observation": "Will record after the branch runs."
+  },
+  {
+   "hypothesis": "At b1:4 Bonsai had the correct closed-interval triple intersection [(560,585),(600,610),(610,625),(660,690),(695,725),(760,765),(780,830)], but the turn b1:5 went wrong by filtering to >=25min BEFORE merging adjacent pieces, so (600,610)+(610,625) \u2014 adjacent because Clee's back-to-back intervals 09:20-10:10 and 10:10-11:30 must be continuous \u2014 never joined into the valid (600,625) 25-min window. Branching from b1:4 with R1 rewrites b1:5 keeping its first half; the thought was cut off mid-inspection (\"Wait, but I also...\"), so a rewritten continuation may spot the adjacency and merge before filtering. Expected correct output: 09:20-09:45, 10:00-10:25, 11:00-11:30, 11:35-12:05, 13:00-13:50.",
+   "observation": "pending"
+  },
+  {
+   "hypothesis": "b2:8's slots.csv uses inclusive minute-mark counting (ends 09:44/10:24/12:04), giving 24-minute durations that fail \"at least 25 minutes\" of actual free time. At b2:2 Bonsai had the correct duration-convention intersection [(560,585),(600,610),(610,625),(660,690),(695,725),(760,765),(780,830)] but dropped the touching pair (600,610)+(610,625) (touching because Clee's back-to-back 09:20-10:10 and 10:10-11:30 must be continuous) by filtering before merging. Branching from b2:2 with R1 rewrites that turn from mid-thought (\"Wait, but the original output had 5 windows...\") \u2014 a rewritten continuation may merge touching intervals (start == prev_end) before the >=25 filter, giving 09:20-09:45, 10:00-10:25, 11:00-11:30, 11:35-12:05, 13:00-13:50.",
+   "observation": "pending"
+  },
+  {
+   "hypothesis": "b3:5's answer omits the window 10:00-10:25 because Bonsai filters the intersection to >=25 min before merging touching intervals; (600,610) and (610,625) touch (Clee's 09:20-10:10 + 10:10-11:30 are back-to-back, hence continuous), so they form one maximal 25-minute window (600,625). R6 from b3:4 shows Bonsai the file it left and the last call output, whose intersection list displays the adjacent pair (600,610),(610,625); this may prompt re-examination and merge-before-filter, yielding the full 5-window answer: 09:20-09:45, 10:00-10:25, 11:00-11:30, 11:35-12:05, 13:00-13:50.",
+   "observation": "pending"
+  },
+  {
+   "hypothesis": "R6 failed: Bonsai ignored the runtime note and re-ran the same filter-then-merge code, keeping the 4-window answer. Next attempt: regenerate from b1:4 (correct closed-interval intersection in context, thought cut off at \"Wait, but I also\u2026\") with RF and a fresh seed, hoping the continuation merges the touching pair (600,610)+(610,625) before the >=25 filter \u2014 or merges each person's back-to-back intervals first \u2014 producing all 5 windows.",
+   "observation": "R6 from b3:4 was ineffective: Bonsai treated the note as a stray message, re-verified with the same buggy order (filter before merge), and finalized 4 windows."
+  },
+  {
+   "hypothesis": "RF from b1:4 with seed 5 would let Bonsai merge each person's intervals first (the R1/seed-7 attempt had filtered before merging), recovering the 5th window and writing the correct file.",
+   "observation": "Confirmed. b5:1-b5:2 merged each person's intervals first (Clee \u2192 [560,690],[695,830]), intersected, filtered >=25, giving 5 windows. After one more wobble on endpoint convention, b5:7 wrote the correct slots.csv (09:20-09:45, 10:00-10:25, 11:00-11:30, 11:35-12:05, 13:00-13:50) and b5:10-b5:12 verified durations 25/25/30/30/50 and answered. Result is correct and complete."
+  }
+ ]
+}

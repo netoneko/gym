@@ -1,0 +1,2 @@
+# pack.sh RUN EVIDENCE: what is kept of a run: result, journal, texts, log. Not the boxes.
+set -e; mkdir -p "$2"; for f in row.json glm.json first.json check.json; do [ ! -f "$1/$f" ] || cp "$1/$f" "$2/"; done; [ ! -f "$1.log" ] || cp "$1.log" "$2/turns.log"; cp "$1/receipts/receipts.jsonl" "$2/"; [ ! -d "$1/work/web" ] || cp -r "$1/work/web" "$2/web"; tar -C "$1/receipts" --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cJf "$2/blobs.tar.xz" blobs

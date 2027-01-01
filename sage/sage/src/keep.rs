@@ -24,8 +24,9 @@ struct One<S> {
     used: u64,
 }
 
-/// When it is more than `limit` bytes, states that do not lead to the text that is being read now go first, then those that do; of each
-/// kind the least recently used. The newest stays as long as it fits by itself, even if states in use elsewhere leave no room for it:
+/// When it is more than `limit` bytes, states that do not lead to the text that is being read now go first, then those that do. Of each
+/// kind the one goes that saves the least reading for its bytes: the words since the next shorter one that leads to it. So short ones
+/// and a spread over the whole text stay, for going back. The longest one before the newest goes last of all. The newest stays as long as it fits by itself, even if states in use elsewhere leave no room for it:
 /// it is the one that the next turn goes on from. So there may be up to one state more than `limit`.
 pub(crate) struct Keep<S> {
     limit: usize,
@@ -97,9 +98,13 @@ impl<S> Keep<S> {
         while self.bytes() > self.limit {
             let fits = self.kept.last().is_some_and(|k| k.bytes <= self.limit);
             let n = self.kept.len() - usize::from(fits);
+            let last = (0..n)
+                .filter(|&i| self.active.starts_with(&self.kept[i].known))
+                .max_by_key(|&i| self.kept[i].known.len());
             let Some(old) = (0..n).min_by_key(|&i| {
                 let k = &self.kept[i];
-                (self.active.starts_with(&k.known), k.used)
+                let leads = self.active.starts_with(&k.known);
+                (last == Some(i), leads, self.saves(i), k.used)
             }) else {
                 break;
             };
@@ -107,6 +112,20 @@ impl<S> Keep<S> {
             self.loose.push((Rc::downgrade(&one.save), one.bytes));
             self.evicted += 1;
         }
+    }
+
+    /// Words that would have to be read again without it, for its size.
+    fn saves(&self, i: usize) -> u128 {
+        let one = &self.kept[i];
+        let before = self
+            .kept
+            .iter()
+            .map(|k| &k.known)
+            .filter(|k| k.len() < one.known.len() && one.known.starts_with(k))
+            .map(Vec::len)
+            .max()
+            .unwrap_or(0);
+        (((one.known.len() - before) as u128) << 32) / one.bytes.max(1) as u128
     }
 
     /// Forgets one that turned out to be of no use.
@@ -193,7 +212,7 @@ mod tests {
         assert!(k.exact(&[1, 9]).is_none());
         assert!(k.exact(&[1]).is_some() && k.exact(&[1, 2]).is_some());
         k.put(&[1, 2, 3, 4], Rc::new(vec![4]), 100);
-        assert!(k.exact(&[1, 2, 3]).is_none() || k.exact(&[1]).is_none());
+        assert!(k.exact(&[1, 2, 3]).is_some());
         assert!(k.exact(&[1, 2, 3, 4]).is_some());
         // Back to the other branch: now that one counts.
         k.follow(&[1, 9, 9]);
@@ -205,6 +224,26 @@ mod tests {
     fn one_that_is_too_large_is_not_kept() {
         let k = keep(50, &[&[1]]);
         assert_eq!(k.len(), 0);
+    }
+
+    #[test]
+    fn a_spread_of_the_text_stays() {
+        // States grow with the text, as the real ones do. Each turn leaves one at a batch and one at its end.
+        let text: Vec<Token> = (0..16_000).collect();
+        let mut k: Keep<Vec<Token>> = Keep::new(3_000_000);
+        for end in (1_100..16_000).step_by(1_000) {
+            k.follow(&text[..end]);
+            for n in [end / 512 * 512, end] {
+                k.put(&text[..n], Rc::new(vec![]), n * 32);
+            }
+            // The next turn goes on from here.
+            let (n, _) = k.beginning(&text[..end + 600], 512).unwrap();
+            assert_eq!(n, end / 512 * 512);
+        }
+        assert!(k.evicted > 0);
+        // After compaction only the first words are the same; and going back to the middle is not from the start.
+        assert_eq!(k.beginning(&text[..1_150], 512).unwrap().0, 1_024);
+        assert!(k.beginning(&text[..8_000], 512).unwrap().0 >= 4_000);
     }
 
     #[test]

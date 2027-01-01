@@ -1,0 +1,40 @@
+{
+ "task": "meeting",
+ "seed": 1,
+ "rules": 1,
+ "end": "deadline",
+ "grade": [
+  "right",
+  [
+   "All 5 rows and header match"
+  ]
+ ],
+ "right": false,
+ "seconds": 610.5,
+ "turns": 27,
+ "calls": 15,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b0:15",
+   "at": "b0:2",
+   "back": 13,
+   "seed": 1001,
+   "second": 372.6
+  }
+ ],
+ "last": "b1:12",
+ "packed": [],
+ "written": 12993,
+ "read": 26064,
+ "before": 175.8,
+ "write": 406.6,
+ "tools": 28.1,
+ "peak": 12321,
+ "given_up": 13,
+ "answer": "",
+ "machine": "yoga",
+ "receipt": "e92c695be2e9a7ad68bbe659cd8e3d35dd7366c637d271bf861f2870131a6886"
+}

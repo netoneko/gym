@@ -81,3 +81,14 @@ Counted by hand; `oof-rs-nostd` keeps the user's count, not mine.
 - **Started a merge gate on a commit that had not gone through.** The hook had refused it and I did not look. Rule: commit and gate in one command, the second only if the first worked. (Claude)
 - **My runner hid the server's error.** The round died after three runs because the new server wanted the GPU before the old one had let go, and I had told the user that it was running. Rule: show stderr of what starts
   things, and look at the second start and not only at the first. (Claude)
+
+## 2027-01-01, Icarus
+
+- **The recovery loop had never run with a recovery in it.** My first smoke run crashed at its first rewind (a field given twice) and took six minutes of the yoga with it. All checks before had been on runs without one. Rule: a made-up
+  model that forces every branch of the loop, before the real one. `test_solve.py` does that now. (Claude)
+- **A starter script still ran the arms the user had dropped.** I had changed the plan and not the script. Rule: after "drop this", grep for it in what is about to run. (Claude)
+- **Kept states were thrown away and I did not see it.** 1,024 MB looked like plenty; one state of a long prompt is a quarter of that. 192 seconds of the story run went into reading the same prompt twice. The counter for it was there, nobody
+  printed it. Rule: every turn records what was read again although it was known. (Claude)
+- **GLM's grading was cut off in the middle** because I had allowed too few tokens, and had to be done again. (Claude)
+- **I edited files that a frozen run was reading from.** The six errands start a new Python for each task, and I was working in the same directory. Two minutes later I moved my work to its own worktree; the hashes matched again before the next task began, so no run
+  was touched. Rule: whatever a running job reads is off limits. (Claude)

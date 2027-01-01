@@ -1,0 +1,29 @@
+{
+ "task": "inventory",
+ "seed": 1,
+ "rules": 1,
+ "end": "answered",
+ "grade": [
+  "right",
+  [
+   "All 4 rows and header match"
+  ]
+ ],
+ "right": true,
+ "seconds": 55.3,
+ "turns": 4,
+ "calls": 5,
+ "rewinds": [],
+ "last": "b0:4",
+ "packed": [],
+ "written": 1058,
+ "read": 2902,
+ "before": 20.1,
+ "write": 30.6,
+ "tools": 4.5,
+ "peak": 2373,
+ "given_up": 0,
+ "answer": "Done! I've created `inventory.csv` with the combined data:\n\n| sku | name | quantity |\n|-----|------|----------|\n| A10 | Clips, large | 5 |\n| A20 | Pencils | 4 |\n| A30 | Erasers | 0 |\n| B10 | Tape | 8 |\n\nThe file includes:\n- All items from the catalog (including A30 which has no stock)\n- Quantities summed from both front.csv and back.csv (A10: 3+2=5, B10: 1+7=8)\n- Sorted by SKU",
+ "machine": "yoga",
+ "receipt": "99abf507c7f53ea397932072fdcaa82a04ac22474c9c101e1510d8621ff779a8"
+}

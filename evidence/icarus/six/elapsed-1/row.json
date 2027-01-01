@@ -1,0 +1,27 @@
+{
+ "task": "elapsed",
+ "seed": 1,
+ "rules": 1,
+ "end": "answered",
+ "grade": [
+  "right",
+  []
+ ],
+ "right": true,
+ "seconds": 125.8,
+ "turns": 14,
+ "calls": 13,
+ "rewinds": [],
+ "last": "b0:14",
+ "packed": [],
+ "written": 2061,
+ "read": 6612,
+ "before": 49.4,
+ "write": 61.0,
+ "tools": 15.4,
+ "peak": 3485,
+ "given_up": 0,
+ "answer": "All tests pass. Here's the summary:\n\n**Script: `/testbed/elapsed.py`**\n\n- Takes two HH:MM times as arguments\n- Returns minutes elapsed from first to second (rolls past midnight)\n- Exits with error for bad times or wrong arguments\n\n**Test results:**\n\n| Command | Result |\n|---------|--------|\n| `python elapsed.py 09:00 11:00` | `120` (2 hours daytime) |\n| `python elapsed.py 23:00 01:00` | `120` (2 hours overnight) |\n| `python elapsed.py 14:30 14:30` | `0` (equal times) |\n| `python elapsed.py 12:00 00:00` | `720` (12 hours overnight) |\n| `python elapsed.py 00:00 00:00` | `0` (midnight to midnight) |\n| `python elapsed.py 09:00` | Error (wrong args) |\n| `python elapsed.py 25:00 09:00` | Error (invalid hour) |\n| `python elapsed.py 14:60 11:00` | Error (invalid minute) |\n\nThe script correctly handles all cases including rolling past midnight, equal times, and validation errors.",
+ "machine": "yoga",
+ "receipt": "339e0bea89dd330c0b6d98f2e3c2290c493ad0986ce4c3873db5b3bf5ae6891b"
+}

@@ -1,0 +1,29 @@
+{
+ "task": "dispatch",
+ "seed": 1,
+ "rules": 1,
+ "end": "answered",
+ "grade": [
+  "right",
+  [
+   "All 2 rows and header match"
+  ]
+ ],
+ "right": true,
+ "seconds": 157.1,
+ "turns": 14,
+ "calls": 13,
+ "rewinds": [],
+ "last": "b0:14",
+ "packed": [],
+ "written": 2809,
+ "read": 8021,
+ "before": 55.2,
+ "write": 88.6,
+ "tools": 13.3,
+ "peak": 5065,
+ "given_up": 0,
+ "answer": "The `dispatch.py` script has been fixed. Here's what was changed:\n\n1. **Accumulate instead of overwrite**: Changed `counts[row[\"warehouse\"]] = int(row[\"units\"])` to `counts[row[\"warehouse\"]] += int(row[\"units\"])` to sum units per warehouse\n2. **Handle state variations**: Changed the condition to `row[\"state\"].strip().lower() == \"shipped\"` to accept any capitalization and surrounding spaces\n3. **Sort warehouses**: Added `sorted(counts.keys())` to sort warehouses alphabetically in the output\n\nThe script now correctly produces:\n```\nwarehouse,units\nnorth,12\nsouth,6\n```\n\nWhich is the correct total of shipped units (north: 9+3=12, south: 4+2=6), sorted alphabetically.",
+ "machine": "yoga",
+ "receipt": "8d0a213e84944daefc3b587e73c6f60c7be13598cbdfd06799d2137e40afedc5"
+}

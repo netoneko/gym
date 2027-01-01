@@ -1,0 +1,80 @@
+{
+ "task": "netbsd",
+ "seed": 2,
+ "guided": "glm-5.3",
+ "end": "answered",
+ "accepted": "b1:9",
+ "seconds": 216.3,
+ "turns": 23,
+ "branches": [
+  {
+   "branch": "b0",
+   "at": null,
+   "strategy": null,
+   "seed": 2,
+   "turns": 14,
+   "end": ""
+  },
+  {
+   "branch": "b1",
+   "at": "b0:2",
+   "strategy": "R3",
+   "seed": 7,
+   "note": null,
+   "turns": 9,
+   "end": "answered",
+   "back": 12
+  }
+ ],
+ "switches": 0,
+ "diary": [
+  {
+   "hypothesis": "Bonsai looped on the 404 distfiles page instead of using netbsd.org/releases/ or cdn.netbsd.org; a fresh sampling path from b0:2 may find the real download page.",
+   "observation": "b0:3-b0:14 repeated dead-end curls against distfiles."
+  }
+ ],
+ "glm": {
+  "messages": 8,
+  "seconds": 24.7,
+  "read": 32417,
+  "wrote": 783
+ },
+ "all_answers": {
+  "b1:9": "Based on your system (Linux x86_64), here are the NetBSD download links for the current platform:\n\n**NetBSD 11.1 (latest release)**\n\nFor **amd64** (64-bit x86-family machines with AMD or Intel CPUs):\n\n- **USB Image**: https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-install.img.gz\n- **DVD ISO**: https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-dvd.iso\n- **CD ISO**: https://cdn.NetBSD.org/pub/NetBSD/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64.iso\n\nYou can also find more information at: https://www.netbsd.org/ftp/"
+ },
+ "answer": "Based on your system (Linux x86_64), here are the NetBSD download links for the current platform:\n\n**NetBSD 11.1 (latest release)**\n\nFor **amd64** (64-bit x86-family machines with AMD or Intel CPUs):\n\n- **USB Image**: https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-install.img.gz\n- **DVD ISO**: https://cdn.NetBSD.org/pub/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64-dvd.iso\n- **CD ISO**: https://cdn.NetBSD.org/pub/NetBSD/NetBSD/NetBSD-11.1/images/NetBSD-11.1-amd64.iso\n\nYou can also find more information at: https://www.netbsd.org/ftp/",
+ "written": 2332,
+ "read": 13995,
+ "before": 91.5,
+ "write": 70.2,
+ "tools": 29.9,
+ "peak": 4892,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 995,
+    "seconds": 6.1
+   },
+   "goes back or differs": {
+    "turns": 2,
+    "read": 1020,
+    "seconds": 6.3
+   },
+   "goes on": {
+    "turns": 20,
+    "read": 11980,
+    "seconds": 79.1
+   }
+  },
+  "hits": 22,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 3203303254,
+  "evicted": 9
+ },
+ "machine": "yoga",
+ "receipt": "71afe7c604d1d291aeffd0c396c549ca7234aaf500f54266dae5b7ab51a5993c"
+}

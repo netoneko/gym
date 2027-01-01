@@ -18,3 +18,22 @@ Checked with `test_files.py` (133 checks; 131 as root): CPython 3.12, 3.14 on Al
 ## Smoke, before it is run
 
 The six local errands with Bonsai on ryzen, seed 1, limits as in [plan-vibe.md](plan-vibe.md): `meow` (bash, python, write_text, tasks) against `meow-files` (the two tools and a line about each in the prompt). Twelve runs. It shows whether he uses the tools and whether they get in his way; one seed cannot show that they help.
+
+## Smoke, result
+
+| errand | meow | meow-files |
+|---|---|---|
+| preferences | right, 20 s | right, 25 s |
+| inventory | right, 80 s | right, 81 s |
+| elapsed | right, 53 s | right, 84 s |
+| meeting | right, out of time at 600 s | right, out of time at 600 s |
+| dispatch | wrong, 281 s | right, 298 s |
+| reservations | right, 95 s | right, 117 s |
+
+- **He uses them.** `read_file` in five of six errands, 23 times. `edit_file` in two, 3 times. Most of the work stays in bash, 105 of 137 calls.
+- **They do not get in his way, and they are not free.** About 300 more tokens in every prompt, and 1 to 31 seconds longer in every errand that ended by itself.
+- Six right against five is one errand at one seed. It does not show that the tools help.
+- In both `meeting` runs the file was right and he went on checking until the time was over.
+- The merge gate of Akuma ran on the same machine during part of `dispatch` and `meeting`. Their times are not clean.
+
+Every turn: [evidence](../evidence/vibe/file-tools-smoke.jsonl).

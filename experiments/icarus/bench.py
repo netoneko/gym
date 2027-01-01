@@ -1,7 +1,7 @@
 """bench.py OUT RULES JOB:SEED..: solve.py for several jobs with one loaded model. Rows are appended to OUT/rows.jsonl. A run that breaks is written down as broken and the next one gets a new model."""
 import json, os, sys, traceback
 from pathlib import Path
-import live, solve
+import joined, live, solve   # joined first: it says where live is
 new, one = live.Socrates, []
 def get(*a):
     if not one: one.append(new(*a))

@@ -95,3 +95,4 @@ Counted by hand; `oof-rs-nostd` keeps the user's count, not mine.
 - **My check of the kept states passed and the rule was still wrong.** It played one recorded run in which every turn was long, so it never met short steps with the room full, and NetBSD began with the fault. The counter I had added the same day showed it. Rule: a
   cache gets a test that walks it in steps smaller and larger than its unit, with the room full. (Claude)
 - **The same check called identical turns different**, because it compared the numbers of the calls, which hold the branch's name. (Claude)
+- **Told the user that the series was running when it had died on its first import.** I had tested the rules and the graders and not the small program that starts them. Rule: what is started is what is tested; say "running" after the first line of output. (Claude)

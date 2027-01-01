@@ -1,0 +1,21 @@
+b0:1 read_file {'limit': 400, 'path': '/testbed/tower-of-the-elephant.txt'} -> 8-73 (53 new)
+b0:2 read_file {'limit': 400, 'offset': 74, 'path': '/testbed/tower-of-the-elephant.txt'} -> 75-146 (54 new)
+b0:3 read_file {'limit': 400, 'offset': 150, 'path': '/testbed/tower-of-the-elephant.txt'} -> 151-208 (52 new)
+b0:4 read_file {'limit': 400, 'offset': 208, 'path': '/testbed/tower-of-the-elephant.txt'} -> 209-257, 261-279 (55 new)
+b0:5 read_file {'limit': 400, 'offset': 279, 'path': '/testbed/tower-of-the-elephant.txt'} -> 280-285, 289-353, 358-367 (58 new)
+b0:6 read_file {'limit': 400, 'offset': 367, 'path': '/testbed/tower-of-the-elephant.txt'} -> 368-438 (54 new)
+b0:7 read_file {'limit': 400, 'offset': 440, 'path': '/testbed/tower-of-the-elephant.txt'} -> 441-506 (52 new)
+b0:8 read_file {'limit': 400, 'offset': 507, 'path': '/testbed/tower-of-the-elephant.txt'} -> 508-569 (52 new)
+b0:9 read_file {'limit': 400, 'offset': 569, 'path': '/testbed/tower-of-the-elephant.txt'} -> 570-628 (52 new)
+b0:10 read_file {'limit': 400, 'offset': 628, 'path': '/testbed/tower-of-the-elephant.txt'} -> 629-660, 665-690 (52 new)
+b0:11 read_file {'limit': 400, 'offset': 692, 'path': '/testbed/tower-of-the-elephant.txt'} -> 693-762 (55 new)
+b0:12 read_file {'limit': 400, 'offset': 762, 'path': '/testbed/tower-of-the-elephant.txt'} -> 763-827 (52 new)
+b0:13 read_file {'limit': 400, 'offset': 827, 'path': '/testbed/tower-of-the-elephant.txt'} -> 828-894 (53 new)
+b0:14 read_file {'limit': 400, 'offset': 894, 'path': '/testbed/tower-of-the-elephant.txt'} -> 895-932 (34 new)
+b0:15 write_text {'path': '/testbed/report.md', 'text': '# The Tower of the Elephant - Report\n\n## Plot Summary\n\nConan, a Cimmerian, infiltrates the…'} -> - wrote 6498 bytes to /testbed/report.md / Exit status: 0
+compaction {'journal_tokens': 18548, 'tokens': 12168, 'gone': [[1, 5, 'old'], [2, 5, 'old'], [3, 5, 'old'], [4, 5, 'old'], [5, 5, 'old'], [6, 5, 'old']], 'kept': [7, 8, 9, 10, 11, 12, 13, 14, 15]}
+b0:16 read_file {'path': '/testbed/report.md'} -> - md: lines 0 to 41; truncated, next_offset 42] / Exit status: 0
+b0:17 write_text {'path': '/testbed/report.md', 'text': '# The Tower of the Elephant - Report\n\n## Plot Summary\n\nConan, a Cimmerian, infiltrates the…'} -> - wrote 6498 bytes to /testbed/report.md / Exit status: 0
+b0:18 bash {'command': 'wc -w /testbed/report.md'} -> - 1056 /testbed/report.md / Exit status: 0
+b0:19 read_file {'limit': 50, 'path': '/testbed/report.md'} -> - md: lines 0 to 41; truncated, next_offset 42] / Exit status: 0
+shown 728 of 728 lines with text, 0 again; never shown: none

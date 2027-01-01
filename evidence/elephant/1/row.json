@@ -1,0 +1,33 @@
+{
+ "task": "elephant",
+ "seed": 1,
+ "rules": 1,
+ "end": "deadline",
+ "grade": [
+  "not graded here",
+  []
+ ],
+ "right": false,
+ "seconds": 623.9,
+ "turns": 19,
+ "calls": 19,
+ "rewinds": [],
+ "last": "b0:19",
+ "packed": [
+  {
+   "before": 18548,
+   "after": 12168,
+   "seconds": 0.6714
+  }
+ ],
+ "written": 5192,
+ "read": 66007,
+ "before": 416.5,
+ "write": 191.2,
+ "tools": 16.2,
+ "peak": 18513,
+ "given_up": 0,
+ "answer": "# The Tower of the Elephant - Report\n\n## Plot Summary\n\nConan, a Cimmerian, infiltrates the revels in Zamora's Maul tavern, where he meets Taurus of Nemedia, a prince of thieves. They discuss stealing the Elephant's Heart jewel from the Tower of the Elephant, guarded by the sorcerer Yara. After Taurus and Conan climb the tower's outer wall, they kill a guard and use death flower powder to neutralize lions. However, Taurus is killed by poison darts from a giant spider in the upper chamber. Conan survives the spider's attack, enters the idol chamber where he meets Yag-kosha, a tortured former god enslaved by Yara for three centuries. Yag-kosha reveals his origins from the green planet Yag, explains his enslavement by Yara, and gives Conan the gem and magic to free him. Conan kills Yag-kosha's heart and presses it to the jewel, which absorbs the blood. He then descends to find Yara, who has been transformed into a tiny being by the jewel's magic. Conan uses the gem's power to reverse Yara's transformation, which causes the jewel to vanish in a rainbow burst. Finally, Conan flees the tower as it crashes into shards at dawn, having successfully freed the imprisoned god.\n\n## Chronological Timeline\n\n1. **Lines 0-73**: Conan encounters the Kothian thief in the Maul tavern who describes the Elephant Tower's secret as Yara's magic jewel.\n\n2. **Lines 74-149**: Conan attacks the Kothian in the tavern darkness, killing him. Taurus of Nemedia, another thief, witnesses the attack.\n\n3. **Lines 150-207**: Conan and Taurus climb the tower's outer wall to avoid guards in the gardens. Conan discovers a dead guard and a body of a soldier strangled in the bushes.\n\n4. **Lines 208-278**: Taurus and Conan enter the garden where they kill five lions using death flower powder. They ascend the tower wall using a rope woven from dead women's hair.\n\n5. **Lines 279-366**: They reach the tower's rim and discover a chamber on the roof. Taurus enters a chamber alone and is killed by poison darts from",
+ "machine": "yoga",
+ "receipt": "d194549069e3344eaf6ff6c1a2e5320acfd1c3dab1f674ea451838e4d4d1b6d2"
+}

@@ -24,7 +24,9 @@ struct One<S> {
     used: u64,
 }
 
-/// The least recently used goes first when it is more than `limit` bytes.
+/// When it is more than `limit` bytes, states that do not lead to the text that is being read now go first, then those that do; of each
+/// kind the least recently used. The newest stays as long as it fits by itself, even if states in use elsewhere leave no room for it:
+/// it is the one that the next turn goes on from. So there may be up to one state more than `limit`.
 pub(crate) struct Keep<S> {
     limit: usize,
     clock: u64,
@@ -32,6 +34,7 @@ pub(crate) struct Keep<S> {
     /// Thrown out, but perhaps still in use somewhere: they take memory as well.
     loose: Vec<(Weak<S>, usize)>,
     pub(crate) evicted: usize,
+    active: Vec<Token>,
 }
 
 impl<S> Keep<S> {
@@ -42,7 +45,13 @@ impl<S> Keep<S> {
             kept: Vec::new(),
             loose: Vec::new(),
             evicted: 0,
+            active: Vec::new(),
         }
+    }
+
+    /// The text that is being read now.
+    pub(crate) fn follow(&mut self, text: &[Token]) {
+        self.active = text.to_vec();
     }
 
     fn touch(&mut self, i: usize) -> Rc<S> {
@@ -86,10 +95,15 @@ impl<S> Keep<S> {
             used: self.clock,
         });
         while self.bytes() > self.limit {
-            let Some(old) = (0..self.kept.len()).min_by_key(|&i| self.kept[i].used) else {
+            let fits = self.kept.last().is_some_and(|k| k.bytes <= self.limit);
+            let n = self.kept.len() - usize::from(fits);
+            let Some(old) = (0..n).min_by_key(|&i| {
+                let k = &self.kept[i];
+                (self.active.starts_with(&k.known), k.used)
+            }) else {
                 break;
             };
-            let one = self.kept.swap_remove(old);
+            let one = self.kept.remove(old);
             self.loose.push((Rc::downgrade(&one.save), one.bytes));
             self.evicted += 1;
         }
@@ -161,14 +175,30 @@ mod tests {
     fn one_in_use_counts_until_it_is_let_go() {
         let mut k = keep(120, &[&[1]]);
         let used = k.exact(&[1]).unwrap();
-        // No room for both, and the first is still held: nothing can be kept.
+        // No room for both, and the first is still held: the newest is kept all the same.
         k.put(&[2], Rc::new(vec![2]), 100);
-        assert_eq!((k.len(), k.bytes()), (0, 104));
+        assert_eq!((k.len(), k.bytes()), (1, 208));
         assert_eq!(*used, [1]);
         drop(used);
-        assert_eq!(k.bytes(), 0);
-        k.put(&[2], Rc::new(vec![2]), 100);
-        assert_eq!(k.len(), 1);
+        assert_eq!(k.bytes(), 104);
+    }
+
+    #[test]
+    fn what_leads_to_the_text_now_outlives_other_branches() {
+        let mut k = keep(330, &[&[1], &[1, 2]]);
+        k.follow(&[1, 2, 3, 4]);
+        k.put(&[1, 9], Rc::new(vec![1, 9]), 100);
+        // The other branch goes although it was used last, and then the oldest of this one.
+        k.put(&[1, 2, 3], Rc::new(vec![1, 2, 3]), 100);
+        assert!(k.exact(&[1, 9]).is_none());
+        assert!(k.exact(&[1]).is_some() && k.exact(&[1, 2]).is_some());
+        k.put(&[1, 2, 3, 4], Rc::new(vec![4]), 100);
+        assert!(k.exact(&[1, 2, 3]).is_none() || k.exact(&[1]).is_none());
+        assert!(k.exact(&[1, 2, 3, 4]).is_some());
+        // Back to the other branch: now that one counts.
+        k.follow(&[1, 9, 9]);
+        k.put(&[1, 9, 9], Rc::new(vec![9]), 100);
+        assert!(k.exact(&[1, 9, 9]).is_some());
     }
 
     #[test]

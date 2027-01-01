@@ -251,6 +251,7 @@ impl<'m> Port<'m> {
     pub fn checkpoint(&mut self, text: &[Token]) -> Result<Checkpoint<'m>> {
         let (&next, known) = text.split_last().ok_or(Error::EmptyInput)?;
         self.spent.asked += 1;
+        self.keep.follow(known);
         if self.reuse != Reuse::Off {
             if let Some(save) = self.keep.exact(known) {
                 self.spent.exact += 1;

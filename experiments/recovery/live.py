@@ -15,7 +15,7 @@ class Socrates:
         assert '\n' not in line; self.p.stdin.write(line + '\n'); self.p.stdin.flush(); out = self.p.stdout.readline()
         while out and not out.startswith('{'): out = self.p.stdout.readline()   # the HIP library prints there too
         if not out: raise RuntimeError('Socrates is gone')
-        d = json.loads(out); n = (d.get('spent') or {}).get('words', self.read); self.new, self.read = n - self.read, n
+        d = json.loads(out); self.spent = d.get('spent') or {}; n = (d.get('spent') or {}).get('words', self.read); self.new, self.read = n - self.read, n
         if 'refused' in d: raise Refused(d['refused'])
         return d['result']
     def tokens(self, text): return self.ask('tokens ' + json.dumps(text))['tokens']

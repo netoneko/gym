@@ -4,7 +4,7 @@ from pathlib import Path
 import joined, live, solve
 from receipts import check
 class Fake:
-    put = None; new = read = 0
+    put = None; new = read = 0; spent = {}
     def __init__(self, *_): self.n = 0
     def tokens(self, t): return [0] * (len(t) // 4)
     def ask(self, x):
@@ -15,3 +15,22 @@ class Fake:
 live.Socrates = Fake; os.environ['SOCRATES'] = 'none'
 with tempfile.TemporaryDirectory() as t:
     solve.main(Path(t) / 'o', 'meeting', 1); r = json.loads((Path(t) / 'o/row.json').read_text()); S = [h['strategy'] for h in r['rewinds']]; assert r['end'] == 'answered' and r['grade'][0] == 'wrong' and not r['right'] and {'R2', 'R7', 'R4', 'R6'} <= set(S), (S, r); assert not check(Path(t) / 'o/receipts'); print('ok', S)
+# The seat from the first turn on, with a made-up GLM too: lets him work, goes back, stops too early, accepts the answer.
+import seat
+SAY = iter([('run', dict(turns=3)), ('observe', dict(checkpoint='b0:3')), ('branch', dict(checkpoint='b0:1', strategy='R2', seed=5)), ('run', dict(turns=40)), ('stop', None)]); last = []
+def chat(M, s=None):
+    n, a = next(SAY); a = dict(checkpoint=s.now.name, why='done') if a is None else a; return dict(choices=[dict(message=dict(role='assistant', content='', tool_calls=[dict(id='c', type='function', function=dict(name=n, arguments=json.dumps(a)))]))], usage=dict(prompt_tokens=1, completion_tokens=1))
+seat.chat = chat
+with tempfile.TemporaryDirectory() as t:
+    o = Path(t) / 'o'; seat.live_run(o, 'meeting', 1); r = json.loads((o / 'row.json').read_text()); assert r['end'] == 'answered' and r['answer'] == 'That is it.' and [b['strategy'] for b in r['branches']] == [None, 'R2'] and not check(o / 'receipts'), r; log = json.loads((o / 'glm.json').read_text()); assert 'seconds]' in log[1 - 1]['results'][0] and 'Prompt:' in log[1]['results'][0]; print('ok seat')
+# A job on the web: his requests get out and are written down, and the strategies that do not fit are refused.
+class Web(Fake):
+    def ask(self, x):
+        if not x.startswith('run'): return {}
+        self.n += 1
+        if self.n > 9: return dict(stopped='answer', action='reply', calls=[], words=[1], written='done\n</think>\n\nhttps://example.com/x.iso')
+        return dict(stopped='action', action='x', words=[1], written='hm\n</think>\n\n', calls=[dict(op='bash', args=dict(command=f'echo {self.n}' if self.n == 1 else 'curl -sI http://www.iana.org/ | head -1'))])
+live.Socrates = Web
+with tempfile.TemporaryDirectory() as t:
+    o = Path(t) / 'o'; solve.main(o, 'netbsd', 1); r = json.loads((o / 'row.json').read_text()); R = [json.loads(l) for l in (o / 'receipts/receipts.jsonl').read_text().splitlines()]; assert not check(o / 'receipts') and [(h['strategy'], h['at']) for h in r['rewinds']][:1] == [('R2', 'b0:1')] and any(x['kind'] == 'refused' and x['strategy'] == 'R7' for x in R) and not any(h['strategy'] == 'R7' for h in r['rewinds']), r['rewinds']
+    C = [json.loads(l) for l in (o / 'work/web/connections.jsonl').read_text().splitlines()]; assert C and all(c['host'] == 'www.iana.org' and c['turn'] for c in C), C; print('ok web', [(h['strategy'], h['at']) for h in r['rewinds']])

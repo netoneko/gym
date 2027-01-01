@@ -50,10 +50,10 @@ b0  1 … 4 ── 5 … 18 searches /distfiles/ for "linux", "x86", "x86_64": a
 
 Most of the time goes into reading whole pages he printed.
 
-## The kept states: two faults fixed, one found in these runs
+## The kept states: two faults fixed, and one more found in these runs
 
 1. **Before:** 192 seconds of the story run went into reading the same prompt again. More room alone did not cure it: after compaction 1,023 known tokens were read again, and going back meant reading everything (66 and 46 seconds).
 2. **For these runs:** a spread of states is kept. The story run played again on the yoga gave the same words and tool answers in all 19 turns with nothing read twice. Going back behind a compaction still costs 60 and 40 seconds.
 3. **Found here:** when a turn adds fewer than 512 tokens, the state that the next turn needs could be thrown out. The check had no such turns once the room was full. It cost seed 1 about 3,600 tokens of reading, and seed 2 about 9,200 including its rewinds. No result hangs on it: seed 2 ran out of turns with 49 seconds left.
 
-The corrected rule has a test for short steps. It is being played against run 1 on the yoga; the result follows here.
+The corrected rule has a test for short steps. Run 1 played again on the yoga with it: the same words and answers in all 18 turns, nothing read twice, 133 seconds of reading for 159. Going back to the middle took 10 and 11 seconds there, with nothing compacted in between.

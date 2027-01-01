@@ -1,12 +1,12 @@
 """serve.py: inside the machine, for as long as the run takes. One line of JSON in, one out: a call of one of Meow's tools, a plain command (`sh`), or a file to put there (`put`). Python here is brought along; the machine's own, if it has one, is what the python tool runs."""
 import base64, json, os, subprocess, sys
-sys.path.insert(0, '/agent'); out = os.fdopen(os.dup(1), 'w'); os.dup2(2, 1)
+sys.path.insert(0, '/agent'); out = os.fdopen(os.dup(1), 'w'); os.dup2(2, 1); asked = os.fdopen(os.dup(0)); os.dup2(os.open('/dev/null', os.O_RDONLY), 0)   # a command that reads gets nothing, and not our next line
 import meow, net
 own = json.loads(os.environ['MACHINE_ENV']); py = next((p for p in ('/usr/local/bin/python3', '/usr/bin/python3') if os.path.exists(p)), None)
 net.inside('/link/s')
 for c in (meow.BashTool, ): c.env = lambda self: own
 T = {t.name(): t for t in [meow.BashTool(), meow.PythonTool(), meow.WriteTextTool(), meow.FileTool('read_file'), meow.FileTool('edit_file'), meow.TasksTool()]}; T['python']._shell = py
-for l in sys.stdin:
+for l in asked:
     q = json.loads(l); r = ''
     try:
         if 'sh' in q: p = subprocess.run(['timeout', '-k', '5', str(q['limit']), '/bin/bash', '-c', q['sh']], stdin=subprocess.DEVNULL, stdout=open('/tmp/.sh', 'wb'), stderr=subprocess.STDOUT, env=own); r = [p.returncode, open('/tmp/.sh', errors='replace').read()[-6000:]]; os.remove('/tmp/.sh')

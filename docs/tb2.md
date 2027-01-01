@@ -24,3 +24,6 @@ Expected were 1 to 3.
 - **A step back was made in seven tasks, and one of them passed.** Without runs where nobody steps in this says nothing for or against the rules. In `prove-plus-comm` five did not help.
 - After a step back only he goes back; the machine stays, and a note says so.
 - A last command or a last prompt can run a little over the limit (up to 34 s). Nothing that passed did.
+
+## Correction, 2 January
+A program that waited for input did not get an end of input, and hung until the limit for one command (180 s), because of a fault in our runner (`serve.py`). In this batch that hit one command: `./vulnerable` in `vulnerable-secret`, which lost 3 of its 15 minutes. That task is run again; the row above stays as it was. In the 63 short tasks it hit one command of `fs4-20`, which passed.

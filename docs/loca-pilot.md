@@ -28,7 +28,7 @@ Plan: [plan-loca.md](plan-loca.md). Not official LOCA-bench scores. Full definit
 
 ## What the runs show when read
 
-- **SetConfCrDdl, 8K load:** both runs are word for word the same through the mail. With 16K the room ends there, before one entry is written. With 24K he enters all four conferences with the right final deadlines, and then he adds the last one three more times until the context is full. His entries are at the deadline itself; the judge wants them three hours before. So here the room brought him to the work, and the work was still wrong.
+- **SetConfCrDdl, 8K load:** both runs are word for word the same through the mail. With 16K the room ends there, before one entry is written. With 24K he enters all four conferences with the right final deadlines, and then he adds the last one three more times until the context is full. His entries are at the deadline itself; they must be three hours before. That is written in a note in the workspace, and the request points there. He searched the mail for the word "workspace" and did not open the folder in any of the four runs of this family. So the room brought him to the work, and the work was wrong because of something he had not read.
 - **ABTesting, 8K load, 24K:** his overall rates, 73.18 % and 73.82 %, are the right ones, and so is the bucket. The table has rows named A and B in place of the ten scenarios, and the overall row has one number in place of two.
 - **ABTesting, 16K load, 24K:** he looked at one of 15 tables and reported it as the whole. After a list of 240 time windows that he did not need there was little room left.
 

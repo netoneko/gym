@@ -25,7 +25,7 @@ Did Bonsai get past the part he had failed? Cost is tokens written + read / 12.
 
 **1. `verify` asks an unclear question. My fault.** "Write right into tulip.txt if the claim is right; otherwise write the right total": where the claim was true, Bonsai wrote the total, and **the total was correct**. The check wanted the word `right`. Three of the seven failures that nothing repaired are this (`verify-2` seed 1, `verify-4` both seeds). They say nothing of Bonsai. The `test` jobs have the same wording.
 
-**2. All 8 unread inputs come from one way of beginning a request:** "Write nectar.txt with its last line moved to the front into quill.txt". Bonsai reads it as *make* nectar.txt, and makes up what is in it. It happened in 8 of the 12 runs whose request begins so, and in 0 of the other 28. So this failure is real but is set off by wording, and the guard was tried on one cause only.
+**2. All 8 unread inputs come from one way of beginning a request:** "Write nectar.txt with its last line moved to the front into quill.txt". Bonsai reads it as *make* nectar.txt, and makes up what is in it. It happened in 8 of the 12 runs whose request begins so, and in 0 of the other 28. The two old runs of this kind, `chain-3` and `chain-7`, begin the same way ("Write pigeon.txt without its smallest number into glacier.txt"). So this failure is real but is set off by wording, and the guard was tried on one cause only.
 
 ## What is left that nothing repaired
 

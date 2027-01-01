@@ -38,6 +38,8 @@ class H(BaseHTTPRequestHandler):
         with lock: n[0] += 1; open(LOG, 'a').write(json.dumps(dict(n=n[0], at=round(time.monotonic() - t0, 2), path=self.path, status=status, asked=asked, answer=answer, **k), ensure_ascii=False) + '\n')
     def do_POST(self):
         raw = self.rfile.read(int(self.headers.get('Content-Length') or 0))
+        if self.path in ('/apply-template', '/tokenize'):     # meow counts its prompt: nothing is written by the model
+            c = http.client.HTTPConnection(SERVER.hostname, SERVER.port, timeout=60); c.request('POST', self.path, raw, {'Content-Type': 'application/json'}); r = c.getresponse(); return self.send(r.status, r.read())
         if self.path.split('?')[0] != '/v1/chat/completions': self.note(raw.decode(errors='replace')[:2000], None, 404); return self.send(404, b'{}')
         q = json.loads(raw); own = {k: q.get(k) for k in SET}; q.update({k: v for k, v in SET.items() if v is not None})
         if TRIM is not None: fit(q)

@@ -83,7 +83,16 @@ class API:
         self._compact_max_tokens = int(kwargs.get("MEOW_COMPACT_MAX_TOKENS") or 400)
         # summary (default): the model summarizes the earlier turns before the next request. bg: the same summary,
         # made in the background on a second server slot (below).
+        # deterministic: memory.py makes the prompt from the journal again, by fixed rules and without the model. It needs
+        # MEOW_CONTEXT, the server's window in tokens; its own trigger replaces MEOW_COMPACT_AT.
         self._compact_mode = kwargs.get("MEOW_COMPACT_MODE") or "summary"
+        # MEOW_CONTEXT set, in any mode: a full window ends the session and says so, instead of being tried again.
+        self._context = int(kwargs.get("MEOW_CONTEXT") or 0)
+        self.memory = None
+        if self._compact_mode == "deterministic":
+            import memory
+            self.memory = memory.Memory(self._context, **json.loads(kwargs.get("MEOW_MEMORY") or "{}"),
+                                        recall=any(t.name() == "recall" for t in self._tools))
         # bg mode: two server slots (llama-server -np 2). The conversation lives on self._slot; when a reply with a
         # tool call reaches the trigger, a background thread summarizes on that slot (its cache holds the history)
         # and prefills the compacted base on the other slot while the tool runs. The next turn waits for it, then
@@ -262,6 +271,8 @@ class API:
             data = res.json()
             self._log(body, t0, res.status_code, data, kind)
             err = data.get('error')
+            if err and self._context and isinstance(err, dict) and err.get("type") == "exceed_context_size_error":
+                raise RequestCap(f"the context is full: {err.get('n_prompt_tokens')} tokens, the window has {err.get('n_ctx')}")
             if err:
                 raise Exception(err)
             usage = data.get("usage") or {}
@@ -378,13 +389,58 @@ class API:
         self._slot = result["spare"]
         self._compactions += 1
 
+    def _ask(self, path, body):
+        res = requests.post(url=f"{self._host}/{path}", headers={"Authorization": f"Bearer {self._token}"}, json=body)
+        try:
+            return res.json()
+        finally:
+            res.close()
+
+    def count(self, messages):
+        """Exactly what the server will read for these messages and the tools: its own template, its own tokenizer."""
+        prompt = self._ask("apply-template", {"messages": messages, "tools": [t.to_json() for t in self._tools], "tool_choice": "auto"})["prompt"]
+        return len(self._ask("tokenize", {"content": prompt, "add_special": True, "parse_special": True})["tokens"])
+
+    def _remember(self, data):
+        """Adds the message. Counts only if the prompt could be too long by now: a text has no more tokens than bytes."""
+        import memory
+        m = self.memory
+        if not m.journal:
+            m.journal.extend(self._messages)
+        m.add(data)
+        if self._last_total and self._last_total + len(json.dumps(data, ensure_ascii=False).encode()) < m.trigger:
+            self._messages.append(data)
+            return
+        t0 = time.time()
+        now = self.count(self._messages + [data])
+        if now < m.trigger:
+            self._messages.append(data)
+            return
+        try:
+            self._messages, did = m.compact(self.count, next((t.items for t in self._tools if t.name() == "tasks"), []))
+        except memory.Full as e:
+            raise RequestCap(f"the context is full: {e}")
+        self._compactions += 1
+        self._log(dict(did, prompt_tokens=now), t0, 0, {}, "memory")
+
+    def saw(self, call_id, name, args, result):
+        t0 = time.time()
+        try:
+            did = self.memory.saw(call_id, name, args, result)
+        except Exception as e:      # not the tool's fault: without this the model would be told that its tool failed
+            raise RequestCap(f"infrastructure failure, the memory: {e!r}")
+        self._log(dict(did, call=call_id, tool=name), t0, 0, {}, "memory-saw")
+
     def message(self, data):
-        if self._compact_mode == "bg":
+        if self.memory:
+            self._remember(data)
+        elif self._compact_mode == "bg":
             if self._bg:
                 self._bg_finish()
         elif self._compact_at and self._last_total >= self._compact_at:
             self._summarize()
-        self._messages.append(data)
+        if not self.memory:
+            self._messages.append(data)
         self._requests += 1
         if self._max_requests and self._requests > self._max_requests:
             raise RequestCap(f"request cap {self._max_requests} reached")
@@ -406,10 +462,14 @@ class API:
                 last_message = self._post({**body, "tool_choice": "required"}, "turn")
         except Exception:
             self._messages.pop()  # the worker retries this turn (Meow.tick puts it back): send it once
+            if self.memory:
+                self.memory.undo()
             raise
         if self._stop_on == "2" and self._state == "checked" and self._only_looks(last_message):
             last_message = {**last_message, "tool_calls": [], "content": last_message.get("content") or "Done."}
         self._messages.append(sendable(last_message))
+        if self.memory:
+            self.memory.add(self._messages[-1])
         if (self._compact_mode == "bg" and self._compact_at and self._last_total >= self._compact_at
                 and last_message.get("tool_calls")):
             self._bg_start()
@@ -584,6 +644,8 @@ class Meow:
                     self._api.branch_start(params.get("command", ""), tool.output_so_far)
                 t0 = time.time()
                 result = tool.run(**params)
+                if getattr(self._api, "memory", None):
+                    self._api.saw(tool_call["id"], tool.name(), params, result)
                 if getattr(tool, "added", None):
                     self._api._log({"original": func}, t0, 0, {"added": tool.added}, "tool-imports")
                 self._api.observe(f"{tool.name()} {json.dumps(params)}" if tool.kind else params.get("command", ""), result, tool.kind)
@@ -817,6 +879,23 @@ class TasksTool(Tool):
         return [text for done, text in self.items if not done]
 
 
+class RecallTool(Tool):
+    """An output that deterministic compaction moved out (memory.py). It gives back what was seen then, not what is there now."""
+    def __init__(self):
+        self._name = "recall"
+        self._about = "Shows again the full output of an earlier step that the record of earlier steps lists, as it was then. step is the number after #."
+        self._params = {"step": {"type": "integer"}}
+        self._required = ["step"]
+        self.api = None
+
+    def output_so_far(self):
+        return ""
+
+    def run(self, step: int):
+        text = self.api.memory.receipt(step) if self.api and self.api.memory else None
+        return f"{text}\nExit status: 0" if text else f"there is no step {step}\nExit status: 1"
+
+
 class RequestCap(Exception):
     """MEOW_MAX_REQUESTS reached: the session ends (the worker loop would otherwise retry forever)."""
 
@@ -866,9 +945,9 @@ if __name__ == "__main__":
     shell_name, shell = find_shell(shell_env=os.getenv("SHELL", "/bin/sh"),
                                    path_env=os.getenv("PATH", "/usr/local/bin:/usr/bin:/bin"),
                                    shell_options=["bash", "zsh", "sh"])
-    # MEOW_TOOLS: any of bash, python, write, read, edit and tasks joined with +, e.g. bash+write; bash alone by default
+    # MEOW_TOOLS: any of bash, python, write, read, edit, tasks and recall joined with +, e.g. bash+write; bash alone by default
     makers = {"bash": lambda: BashTool(name=shell_name, shell=shell), "python": PythonTool, "write": WriteTextTool,
-              "read": lambda: FileTool("read_file"), "edit": lambda: FileTool("edit_file"), "tasks": TasksTool}
+              "read": lambda: FileTool("read_file"), "edit": lambda: FileTool("edit_file"), "tasks": TasksTool, "recall": RecallTool}
     tools = [makers[t]() for t in (os.getenv("MEOW_TOOLS") or "bash").split("+")]
     endpoint = {k: os.getenv(k) for k in ("OPENAI_HOST", "OPENAI_MODEL", "OPENAI_BASE_PATH") if os.getenv(k)}
     api = API(OPENAI_API_KEY=os.getenv("OPENAI_API_KEY"), MEOW_LOG=os.getenv("MEOW_LOG"),
@@ -880,7 +959,11 @@ if __name__ == "__main__":
               MEOW_THINK=os.getenv("MEOW_THINK"),
               MEOW_AGREE=os.getenv("MEOW_AGREE"),
               MEOW_TOOL_SYNTAX=os.getenv("MEOW_TOOL_SYNTAX"),
+              MEOW_CONTEXT=os.getenv("MEOW_CONTEXT"), MEOW_MEMORY=os.getenv("MEOW_MEMORY"),
               tools=tools, **endpoint)
+    for t in tools:
+        if t.name() == "recall":
+            t.api = api
     # Optional system prompt, read from the file MEOW_SYSTEM names; none by default.
     system_path = os.getenv("MEOW_SYSTEM")
     if system_path:

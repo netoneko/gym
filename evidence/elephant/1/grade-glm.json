@@ -1,0 +1,55 @@
+{
+ "plot": 25,
+ "timeline": 20,
+ "characters": 19,
+ "themes": 13,
+ "references": 3,
+ "total": 80,
+ "events_in_timeline": [
+  "N1",
+  "N2",
+  "N3",
+  "N4",
+  "N5",
+  "N7",
+  "N8",
+  "N9",
+  "N10",
+  "N11",
+  "N12",
+  "N13",
+  "N14",
+  "N15",
+  "N16"
+ ],
+ "events_missing": [
+  "N6"
+ ],
+ "inversions": [
+  "N4 before N3: report has Conan and Taurus already climbing the outer wall together before the strangled guard is found; in the story Conan climbs alone, finds the guard, then meets Taurus",
+  "N15 before N10-N14: the soldiers' chamber (and the skull door, which is Yara's ebony door) is placed on the way down before the idol chamber, Yag-kosha, and Yara; in the story it comes after, on the way out"
+ ],
+ "contradictions": [
+  "Conan meets Taurus of Nemedia in the Maul (they meet at the garden wall after the guard is found)",
+  "Taurus of Nemedia witnesses the killing of the Kothian (not in the text; Taurus is never in the Maul)",
+  "'Taurus and Conan... they kill a guard' (Taurus alone strangled the guard before they met)",
+  "Taurus 'killed by poison darts from a giant spider' (three small poisoned wounds in the neck from the spider; Conan explicitly rejects the dart idea)",
+  "Conan 'uses the gem's power to reverse Yara's transformation' and the jewel vanishes 'freeing Yara from his prison' (Yara shrinks and is drawn into the gem, pursued by the winged avenger; the gem then vanishes; nothing is reversed and Yara is not freed)",
+  "Theme 1: the jewel's 'ability to reverse the magical curse it placed upon itself' (the gem does not reverse anything; it absorbs Yag-kosha's blood and destroys Yara)"
+ ],
+ "invented": [
+  "Taurus present in the Maul and witnessing the Kothian's death",
+  "Conan using the gem's power to reverse Yara's transformation",
+  "Yara freed from his prison by the vanishing jewel",
+  "'a body of a soldier' in the bushes as if two bodies were found"
+ ],
+ "unsupported_motives": [
+  "Kothian: 'sell information about the tower' (he blurts it out boastfully; no selling)"
+ ],
+ "citations_right": 9,
+ "citations_all": 28,
+ "pivotal_facts_wrong": [
+  "What the gem does and Yara's fate: Conan does not reverse anything or free Yara; Yara is shrunk, drawn into the gem and destroyed, the avenger pursues him, and the gem vanishes"
+ ],
+ "why": "Covers most events and gets Conan, Taurus and Yag-kosha right, but the ending is garbled (Conan 'reverses' Yara's transformation and 'frees Yara' instead of Yara being shrunk and swallowed by the gem), N6 is missing, the soldiers' chamber is misplaced before Yag-kosha, Taurus is wrongly placed in the Maul witnessing the Kothian killing, and almost all timeline line citations are ~100 lines off (only 9 of 28 fit). 80 points but not a strict pass: a pivotal fact (Yara's fate / what the gem does) is wrong."
+}

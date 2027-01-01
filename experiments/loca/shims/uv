@@ -1,0 +1,7 @@
+#!/bin/sh
+# `uv --directory D run python SCRIPT ..` and `uv run --directory D SCRIPT ..` (the Python tool), with the environment that is there
+: "${LOCA:=$(dirname "$(dirname "$(dirname "$(command -v excel-mcp-server)")")")}"   # the tool library passes PATH on and little else
+[ "$1" = --directory ] && { cd "$2" || exit 1; shift 2; }
+[ "$1" = run ] && [ "$2" = python ] && { shift 2; exec "$LOCA/venv/bin/python" "$@"; }
+[ "$1" = run ] && [ "$2" = --directory ] && { cd "$3" || exit 1; shift 3; case $1 in *.py) exec "$LOCA/venv/bin/python" "$@";; esac; }
+echo "not understood: uv $*" >&2; exit 1

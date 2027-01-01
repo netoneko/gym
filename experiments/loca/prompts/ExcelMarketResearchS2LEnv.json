@@ -1,0 +1,1481 @@
+{
+"family": "ExcelMarketResearchS2LEnv",
+"tools": [
+{
+"type": "function",
+"function": {
+"name": "claim_done_claim_done",
+"description": "[claim_done] claim the task is done",
+"parameters": {
+"properties": {},
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_apply_formula",
+"description": "[excel] \n    Apply Excel formula to cell.\n    Excel formula will write to cell with verification.\n    ",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"cell": {
+"title": "Cell",
+"type": "string"
+},
+"formula": {
+"title": "Formula",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"cell",
+"formula"
+],
+"title": "apply_formulaArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_copy_range",
+"description": "[excel] Copy a range of cells to another location.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"source_start": {
+"title": "Source Start",
+"type": "string"
+},
+"source_end": {
+"title": "Source End",
+"type": "string"
+},
+"target_start": {
+"title": "Target Start",
+"type": "string"
+},
+"target_sheet": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Target Sheet"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"source_start",
+"source_end",
+"target_start"
+],
+"title": "copy_rangeArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_copy_worksheet",
+"description": "[excel] Copy worksheet within workbook.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"source_sheet": {
+"title": "Source Sheet",
+"type": "string"
+},
+"target_sheet": {
+"title": "Target Sheet",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"source_sheet",
+"target_sheet"
+],
+"title": "copy_worksheetArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_create_chart",
+"description": "[excel] Create chart in worksheet.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"data_range": {
+"title": "Data Range",
+"type": "string"
+},
+"chart_type": {
+"title": "Chart Type",
+"type": "string"
+},
+"target_cell": {
+"title": "Target Cell",
+"type": "string"
+},
+"title": {
+"default": "",
+"title": "Title",
+"type": "string"
+},
+"x_axis": {
+"default": "",
+"title": "X Axis",
+"type": "string"
+},
+"y_axis": {
+"default": "",
+"title": "Y Axis",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"data_range",
+"chart_type",
+"target_cell"
+],
+"title": "create_chartArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_create_pivot_table",
+"description": "[excel] Create pivot table in worksheet.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"data_range": {
+"title": "Data Range",
+"type": "string"
+},
+"rows": {
+"items": {
+"type": "string"
+},
+"title": "Rows",
+"type": "array"
+},
+"values": {
+"items": {
+"type": "string"
+},
+"title": "Values",
+"type": "array"
+},
+"columns": {
+"anyOf": [
+{
+"items": {
+"type": "string"
+},
+"type": "array"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Columns"
+},
+"agg_func": {
+"default": "mean",
+"title": "Agg Func",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"data_range",
+"rows",
+"values"
+],
+"title": "create_pivot_tableArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_create_table",
+"description": "[excel] Creates a native Excel table from a specified range of data.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"data_range": {
+"title": "Data Range",
+"type": "string"
+},
+"table_name": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Table Name"
+},
+"table_style": {
+"default": "TableStyleMedium9",
+"title": "Table Style",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"data_range"
+],
+"title": "create_tableArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_create_workbook",
+"description": "[excel] Create new Excel workbook.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+}
+},
+"required": [
+"filepath"
+],
+"title": "create_workbookArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_create_worksheet",
+"description": "[excel] Create new worksheet in workbook.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name"
+],
+"title": "create_worksheetArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_delete_range",
+"description": "[excel] Delete a range of cells and shift remaining cells.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"start_cell": {
+"title": "Start Cell",
+"type": "string"
+},
+"end_cell": {
+"title": "End Cell",
+"type": "string"
+},
+"shift_direction": {
+"default": "up",
+"title": "Shift Direction",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"start_cell",
+"end_cell"
+],
+"title": "delete_rangeArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_delete_sheet_columns",
+"description": "[excel] Delete one or more columns starting at the specified column.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"start_col": {
+"title": "Start Col",
+"type": "integer"
+},
+"count": {
+"default": 1,
+"title": "Count",
+"type": "integer"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"start_col"
+],
+"title": "delete_sheet_columnsArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_delete_sheet_rows",
+"description": "[excel] Delete one or more rows starting at the specified row.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"start_row": {
+"title": "Start Row",
+"type": "integer"
+},
+"count": {
+"default": 1,
+"title": "Count",
+"type": "integer"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"start_row"
+],
+"title": "delete_sheet_rowsArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_delete_worksheet",
+"description": "[excel] Delete worksheet from workbook.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name"
+],
+"title": "delete_worksheetArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_format_range",
+"description": "[excel] Apply formatting to a range of cells.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"start_cell": {
+"title": "Start Cell",
+"type": "string"
+},
+"end_cell": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "End Cell"
+},
+"bold": {
+"default": false,
+"title": "Bold",
+"type": "boolean"
+},
+"italic": {
+"default": false,
+"title": "Italic",
+"type": "boolean"
+},
+"underline": {
+"default": false,
+"title": "Underline",
+"type": "boolean"
+},
+"font_size": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Font Size"
+},
+"font_color": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Font Color"
+},
+"bg_color": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Bg Color"
+},
+"border_style": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Border Style"
+},
+"border_color": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Border Color"
+},
+"number_format": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Number Format"
+},
+"alignment": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Alignment"
+},
+"wrap_text": {
+"default": false,
+"title": "Wrap Text",
+"type": "boolean"
+},
+"merge_cells": {
+"default": false,
+"title": "Merge Cells",
+"type": "boolean"
+},
+"protection": {
+"anyOf": [
+{
+"additionalProperties": true,
+"type": "object"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Protection"
+},
+"conditional_format": {
+"anyOf": [
+{
+"additionalProperties": true,
+"type": "object"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "Conditional Format"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"start_cell"
+],
+"title": "format_rangeArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_get_data_validation_info",
+"description": "[excel] \n    Get all data validation rules in a worksheet.\n    \n    This tool helps identify which cell ranges have validation rules\n    and what types of validation are applied.\n    \n    Args:\n        filepath: Path to Excel file\n        sheet_name: Name of worksheet\n        \n    Returns:\n        JSON string containing all validation rules in the worksheet\n    ",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name"
+],
+"title": "get_data_validation_infoArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_get_merged_cells",
+"description": "[excel] Get merged cells in a worksheet.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name"
+],
+"title": "get_merged_cellsArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_get_workbook_metadata",
+"description": "[excel] Get metadata about workbook including sheets, ranges, etc.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"include_ranges": {
+"default": false,
+"title": "Include Ranges",
+"type": "boolean"
+}
+},
+"required": [
+"filepath"
+],
+"title": "get_workbook_metadataArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_insert_columns",
+"description": "[excel] Insert one or more columns starting at the specified column.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"start_col": {
+"title": "Start Col",
+"type": "integer"
+},
+"count": {
+"default": 1,
+"title": "Count",
+"type": "integer"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"start_col"
+],
+"title": "insert_columnsArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_insert_rows",
+"description": "[excel] Insert one or more rows starting at the specified row.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"start_row": {
+"title": "Start Row",
+"type": "integer"
+},
+"count": {
+"default": 1,
+"title": "Count",
+"type": "integer"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"start_row"
+],
+"title": "insert_rowsArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_merge_cells",
+"description": "[excel] Merge a range of cells.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"start_cell": {
+"title": "Start Cell",
+"type": "string"
+},
+"end_cell": {
+"title": "End Cell",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"start_cell",
+"end_cell"
+],
+"title": "merge_cellsArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_read_data_from_excel",
+"description": "[excel] \n    Read data from Excel worksheet with cell metadata including validation rules.\n    \n    Args:\n        filepath: Path to Excel file\n        sheet_name: Name of worksheet\n        start_cell: Starting cell (default A1)\n        end_cell: Ending cell (optional, auto-expands if not provided)\n        preview_only: Whether to return preview only\n    \n    Returns:  \n    JSON string containing structured cell data with validation metadata.\n    Each cell includes: address, value, row, column, and validation info (if any).\n    ",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"start_cell": {
+"default": "A1",
+"title": "Start Cell",
+"type": "string"
+},
+"end_cell": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "End Cell"
+},
+"preview_only": {
+"default": false,
+"title": "Preview Only",
+"type": "boolean"
+}
+},
+"required": [
+"filepath",
+"sheet_name"
+],
+"title": "read_data_from_excelArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_rename_worksheet",
+"description": "[excel] Rename worksheet in workbook.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"old_name": {
+"title": "Old Name",
+"type": "string"
+},
+"new_name": {
+"title": "New Name",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"old_name",
+"new_name"
+],
+"title": "rename_worksheetArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_unmerge_cells",
+"description": "[excel] Unmerge a range of cells.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"start_cell": {
+"title": "Start Cell",
+"type": "string"
+},
+"end_cell": {
+"title": "End Cell",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"start_cell",
+"end_cell"
+],
+"title": "unmerge_cellsArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_validate_excel_range",
+"description": "[excel] Validate if a range exists and is properly formatted.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"start_cell": {
+"title": "Start Cell",
+"type": "string"
+},
+"end_cell": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"title": "End Cell"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"start_cell"
+],
+"title": "validate_excel_rangeArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_validate_formula_syntax",
+"description": "[excel] Validate Excel formula syntax without applying it.",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"cell": {
+"title": "Cell",
+"type": "string"
+},
+"formula": {
+"title": "Formula",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"cell",
+"formula"
+],
+"title": "validate_formula_syntaxArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "excel_write_data_to_excel",
+"description": "[excel] \n    Write data to Excel worksheet.\n    Excel formula will write to cell without any verification.\n\n    PARAMETERS:  \n    filepath: Path to Excel file\n    sheet_name: Name of worksheet to write to\n    data: List of lists containing data to write to the worksheet, sublists are assumed to be rows\n    start_cell: Cell to start writing to, default is \"A1\"\n  \n    ",
+"parameters": {
+"properties": {
+"filepath": {
+"title": "Filepath",
+"type": "string"
+},
+"sheet_name": {
+"title": "Sheet Name",
+"type": "string"
+},
+"data": {
+"items": {
+"items": {},
+"type": "array"
+},
+"title": "Data",
+"type": "array"
+},
+"start_cell": {
+"default": "A1",
+"title": "Start Cell",
+"type": "string"
+}
+},
+"required": [
+"filepath",
+"sheet_name",
+"data"
+],
+"title": "write_data_to_excelArguments",
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_create_directory",
+"description": "[filesystem] Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation will succeed silently. Perfect for setting up directory structures for projects or ensuring required paths exist. Only works within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+}
+},
+"required": [
+"path"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_directory_tree",
+"description": "[filesystem] Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty). The output is formatted with 2-space indentation for readability. Only works within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+},
+"excludePatterns": {
+"default": [],
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"path"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_edit_file",
+"description": "[filesystem] Make line-based edits to a text file. Each edit replaces exact line sequences with new content. Returns a git-style diff showing the changes made. Only works within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+},
+"edits": {
+"type": "array",
+"items": {
+"type": "object",
+"properties": {
+"oldText": {
+"type": "string",
+"description": "Text to search for - must match exactly"
+},
+"newText": {
+"type": "string",
+"description": "Text to replace with"
+}
+},
+"required": [
+"oldText",
+"newText"
+]
+}
+},
+"dryRun": {
+"default": false,
+"description": "Preview changes using git-style diff format",
+"type": "boolean"
+}
+},
+"required": [
+"path",
+"edits"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_get_file_info",
+"description": "[filesystem] Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, and type. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+}
+},
+"required": [
+"path"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_list_allowed_directories",
+"description": "[filesystem] Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {}
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_list_directory",
+"description": "[filesystem] Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+}
+},
+"required": [
+"path"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_list_directory_with_sizes",
+"description": "[filesystem] Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+},
+"sortBy": {
+"default": "name",
+"description": "Sort entries by name or size",
+"type": "string",
+"enum": [
+"name",
+"size"
+]
+}
+},
+"required": [
+"path"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_move_file",
+"description": "[filesystem] Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"source": {
+"type": "string"
+},
+"destination": {
+"type": "string"
+}
+},
+"required": [
+"source",
+"destination"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_read_file",
+"description": "[filesystem] Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+},
+"tail": {
+"description": "If provided, returns only the last N lines of the file",
+"type": "number"
+},
+"head": {
+"description": "If provided, returns only the first N lines of the file",
+"type": "number"
+}
+},
+"required": [
+"path"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_read_media_file",
+"description": "[filesystem] Read an image or audio file. Returns the base64 encoded data and MIME type. Only works within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+}
+},
+"required": [
+"path"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_read_multiple_files",
+"description": "[filesystem] Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"paths": {
+"minItems": 1,
+"type": "array",
+"items": {
+"type": "string"
+},
+"description": "Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories."
+}
+},
+"required": [
+"paths"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_read_text_file",
+"description": "[filesystem] Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+},
+"tail": {
+"description": "If provided, returns only the last N lines of the file",
+"type": "number"
+},
+"head": {
+"description": "If provided, returns only the first N lines of the file",
+"type": "number"
+}
+},
+"required": [
+"path"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_search_files",
+"description": "[filesystem] Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. Use pattern like '*.ext' to match files in current directory, and '**/*.ext' to match files in all subdirectories. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+},
+"pattern": {
+"type": "string"
+},
+"excludePatterns": {
+"default": [],
+"type": "array",
+"items": {
+"type": "string"
+}
+}
+},
+"required": [
+"path",
+"pattern"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "filesystem_write_file",
+"description": "[filesystem] Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text content with proper encoding. Only works within allowed directories.",
+"parameters": {
+"$schema": "http://json-schema.org/draft-07/schema#",
+"type": "object",
+"properties": {
+"path": {
+"type": "string"
+},
+"content": {
+"type": "string"
+}
+},
+"required": [
+"path",
+"content"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "python_execute_python_execute",
+"description": "[python_execute] Execute Python code directly under the agent workspace, and returns stdout, stderr, return code, and execution time in a structured format.",
+"parameters": {
+"properties": {
+"code": {
+"description": "Python code to execute (can be directly pasted into a .py file)",
+"type": "string"
+},
+"filename": {
+"anyOf": [
+{
+"type": "string"
+},
+{
+"type": "null"
+}
+],
+"default": null,
+"description": "Filename for the Python file (including .py extension). If not provided, a random UUID will be used."
+},
+"timeout": {
+"anyOf": [
+{
+"type": "integer"
+},
+{
+"type": "null"
+}
+],
+"default": 30,
+"description": "Maximum execution time in seconds. Cannot exceed 120 seconds. If a value greater than 120 is provided, it will be automatically limited to 120 seconds. Default is 30 seconds."
+}
+},
+"required": [
+"code"
+],
+"type": "object"
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "terminal_run_command",
+"description": "[terminal] Allows command (CLI) execution in the directory: /w/t/agent_workspace\n\nAvailable commands: cp, which, more, dirname, sha256sum, tail, zip, netstat, clear, ls, nslookup, cd, mv, file, rm, wc, cat, python, date, grep, diff, stat, hostname, kubectl, ps, traceroute, head, touch, echo, du, history, find, sort, sed, whoami, realpath, df, md5sum, gunzip, unzip, curl, ifconfig, cut, gzip, tr, basename, ping, git, pwd, chmod, env, awk, mkdir, less, wget, tar, helm, uniq, tree\nAvailable flags: all flags\n\nShell operators (&&, ||, |, >, >>, <, <<, ;) are supported. Set ALLOW_SHELL_OPERATORS=true to enable.",
+"parameters": {
+"type": "object",
+"properties": {
+"command": {
+"type": "string",
+"description": "Single command to execute (example: 'ls -l' or 'cat file.txt')"
+}
+},
+"required": [
+"command"
+]
+}
+}
+},
+{
+"type": "function",
+"function": {
+"name": "terminal_show_security_rules",
+"description": "[terminal] Show what commands and operations are allowed in this environment.\n",
+"parameters": {
+"type": "object",
+"properties": {}
+}
+}
+}
+],
+"text": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"claim_done_claim_done\", \"description\": \"[claim_done] claim the task is done\", \"parameters\": {\"properties\": {}, \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_apply_formula\", \"description\": \"[excel] \\n    Apply Excel formula to cell.\\n    Excel formula will write to cell with verification.\\n    \", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"cell\": {\"title\": \"Cell\", \"type\": \"string\"}, \"formula\": {\"title\": \"Formula\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\", \"cell\", \"formula\"], \"title\": \"apply_formulaArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_copy_range\", \"description\": \"[excel] Copy a range of cells to another location.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"source_start\": {\"title\": \"Source Start\", \"type\": \"string\"}, \"source_end\": {\"title\": \"Source End\", \"type\": \"string\"}, \"target_start\": {\"title\": \"Target Start\", \"type\": \"string\"}, \"target_sheet\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Target Sheet\"}}, \"required\": [\"filepath\", \"sheet_name\", \"source_start\", \"source_end\", \"target_start\"], \"title\": \"copy_rangeArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_copy_worksheet\", \"description\": \"[excel] Copy worksheet within workbook.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"source_sheet\": {\"title\": \"Source Sheet\", \"type\": \"string\"}, \"target_sheet\": {\"title\": \"Target Sheet\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"source_sheet\", \"target_sheet\"], \"title\": \"copy_worksheetArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_create_chart\", \"description\": \"[excel] Create chart in worksheet.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"data_range\": {\"title\": \"Data Range\", \"type\": \"string\"}, \"chart_type\": {\"title\": \"Chart Type\", \"type\": \"string\"}, \"target_cell\": {\"title\": \"Target Cell\", \"type\": \"string\"}, \"title\": {\"default\": \"\", \"title\": \"Title\", \"type\": \"string\"}, \"x_axis\": {\"default\": \"\", \"title\": \"X Axis\", \"type\": \"string\"}, \"y_axis\": {\"default\": \"\", \"title\": \"Y Axis\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\", \"data_range\", \"chart_type\", \"target_cell\"], \"title\": \"create_chartArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_create_pivot_table\", \"description\": \"[excel] Create pivot table in worksheet.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"data_range\": {\"title\": \"Data Range\", \"type\": \"string\"}, \"rows\": {\"items\": {\"type\": \"string\"}, \"title\": \"Rows\", \"type\": \"array\"}, \"values\": {\"items\": {\"type\": \"string\"}, \"title\": \"Values\", \"type\": \"array\"}, \"columns\": {\"anyOf\": [{\"items\": {\"type\": \"string\"}, \"type\": \"array\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Columns\"}, \"agg_func\": {\"default\": \"mean\", \"title\": \"Agg Func\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\", \"data_range\", \"rows\", \"values\"], \"title\": \"create_pivot_tableArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_create_table\", \"description\": \"[excel] Creates a native Excel table from a specified range of data.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"data_range\": {\"title\": \"Data Range\", \"type\": \"string\"}, \"table_name\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Table Name\"}, \"table_style\": {\"default\": \"TableStyleMedium9\", \"title\": \"Table Style\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\", \"data_range\"], \"title\": \"create_tableArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_create_workbook\", \"description\": \"[excel] Create new Excel workbook.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}}, \"required\": [\"filepath\"], \"title\": \"create_workbookArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_create_worksheet\", \"description\": \"[excel] Create new worksheet in workbook.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\"], \"title\": \"create_worksheetArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_delete_range\", \"description\": \"[excel] Delete a range of cells and shift remaining cells.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"start_cell\": {\"title\": \"Start Cell\", \"type\": \"string\"}, \"end_cell\": {\"title\": \"End Cell\", \"type\": \"string\"}, \"shift_direction\": {\"default\": \"up\", \"title\": \"Shift Direction\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\", \"start_cell\", \"end_cell\"], \"title\": \"delete_rangeArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_delete_sheet_columns\", \"description\": \"[excel] Delete one or more columns starting at the specified column.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"start_col\": {\"title\": \"Start Col\", \"type\": \"integer\"}, \"count\": {\"default\": 1, \"title\": \"Count\", \"type\": \"integer\"}}, \"required\": [\"filepath\", \"sheet_name\", \"start_col\"], \"title\": \"delete_sheet_columnsArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_delete_sheet_rows\", \"description\": \"[excel] Delete one or more rows starting at the specified row.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"start_row\": {\"title\": \"Start Row\", \"type\": \"integer\"}, \"count\": {\"default\": 1, \"title\": \"Count\", \"type\": \"integer\"}}, \"required\": [\"filepath\", \"sheet_name\", \"start_row\"], \"title\": \"delete_sheet_rowsArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_delete_worksheet\", \"description\": \"[excel] Delete worksheet from workbook.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\"], \"title\": \"delete_worksheetArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_format_range\", \"description\": \"[excel] Apply formatting to a range of cells.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"start_cell\": {\"title\": \"Start Cell\", \"type\": \"string\"}, \"end_cell\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"End Cell\"}, \"bold\": {\"default\": false, \"title\": \"Bold\", \"type\": \"boolean\"}, \"italic\": {\"default\": false, \"title\": \"Italic\", \"type\": \"boolean\"}, \"underline\": {\"default\": false, \"title\": \"Underline\", \"type\": \"boolean\"}, \"font_size\": {\"anyOf\": [{\"type\": \"integer\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Font Size\"}, \"font_color\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Font Color\"}, \"bg_color\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Bg Color\"}, \"border_style\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Border Style\"}, \"border_color\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Border Color\"}, \"number_format\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Number Format\"}, \"alignment\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Alignment\"}, \"wrap_text\": {\"default\": false, \"title\": \"Wrap Text\", \"type\": \"boolean\"}, \"merge_cells\": {\"default\": false, \"title\": \"Merge Cells\", \"type\": \"boolean\"}, \"protection\": {\"anyOf\": [{\"additionalProperties\": true, \"type\": \"object\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Protection\"}, \"conditional_format\": {\"anyOf\": [{\"additionalProperties\": true, \"type\": \"object\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"Conditional Format\"}}, \"required\": [\"filepath\", \"sheet_name\", \"start_cell\"], \"title\": \"format_rangeArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_get_data_validation_info\", \"description\": \"[excel] \\n    Get all data validation rules in a worksheet.\\n    \\n    This tool helps identify which cell ranges have validation rules\\n    and what types of validation are applied.\\n    \\n    Args:\\n        filepath: Path to Excel file\\n        sheet_name: Name of worksheet\\n        \\n    Returns:\\n        JSON string containing all validation rules in the worksheet\\n    \", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\"], \"title\": \"get_data_validation_infoArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_get_merged_cells\", \"description\": \"[excel] Get merged cells in a worksheet.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\"], \"title\": \"get_merged_cellsArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_get_workbook_metadata\", \"description\": \"[excel] Get metadata about workbook including sheets, ranges, etc.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"include_ranges\": {\"default\": false, \"title\": \"Include Ranges\", \"type\": \"boolean\"}}, \"required\": [\"filepath\"], \"title\": \"get_workbook_metadataArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_insert_columns\", \"description\": \"[excel] Insert one or more columns starting at the specified column.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"start_col\": {\"title\": \"Start Col\", \"type\": \"integer\"}, \"count\": {\"default\": 1, \"title\": \"Count\", \"type\": \"integer\"}}, \"required\": [\"filepath\", \"sheet_name\", \"start_col\"], \"title\": \"insert_columnsArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_insert_rows\", \"description\": \"[excel] Insert one or more rows starting at the specified row.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"start_row\": {\"title\": \"Start Row\", \"type\": \"integer\"}, \"count\": {\"default\": 1, \"title\": \"Count\", \"type\": \"integer\"}}, \"required\": [\"filepath\", \"sheet_name\", \"start_row\"], \"title\": \"insert_rowsArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_merge_cells\", \"description\": \"[excel] Merge a range of cells.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"start_cell\": {\"title\": \"Start Cell\", \"type\": \"string\"}, \"end_cell\": {\"title\": \"End Cell\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\", \"start_cell\", \"end_cell\"], \"title\": \"merge_cellsArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_read_data_from_excel\", \"description\": \"[excel] \\n    Read data from Excel worksheet with cell metadata including validation rules.\\n    \\n    Args:\\n        filepath: Path to Excel file\\n        sheet_name: Name of worksheet\\n        start_cell: Starting cell (default A1)\\n        end_cell: Ending cell (optional, auto-expands if not provided)\\n        preview_only: Whether to return preview only\\n    \\n    Returns:  \\n    JSON string containing structured cell data with validation metadata.\\n    Each cell includes: address, value, row, column, and validation info (if any).\\n    \", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"start_cell\": {\"default\": \"A1\", \"title\": \"Start Cell\", \"type\": \"string\"}, \"end_cell\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"End Cell\"}, \"preview_only\": {\"default\": false, \"title\": \"Preview Only\", \"type\": \"boolean\"}}, \"required\": [\"filepath\", \"sheet_name\"], \"title\": \"read_data_from_excelArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_rename_worksheet\", \"description\": \"[excel] Rename worksheet in workbook.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"old_name\": {\"title\": \"Old Name\", \"type\": \"string\"}, \"new_name\": {\"title\": \"New Name\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"old_name\", \"new_name\"], \"title\": \"rename_worksheetArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_unmerge_cells\", \"description\": \"[excel] Unmerge a range of cells.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"start_cell\": {\"title\": \"Start Cell\", \"type\": \"string\"}, \"end_cell\": {\"title\": \"End Cell\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\", \"start_cell\", \"end_cell\"], \"title\": \"unmerge_cellsArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_validate_excel_range\", \"description\": \"[excel] Validate if a range exists and is properly formatted.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"start_cell\": {\"title\": \"Start Cell\", \"type\": \"string\"}, \"end_cell\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"title\": \"End Cell\"}}, \"required\": [\"filepath\", \"sheet_name\", \"start_cell\"], \"title\": \"validate_excel_rangeArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_validate_formula_syntax\", \"description\": \"[excel] Validate Excel formula syntax without applying it.\", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"cell\": {\"title\": \"Cell\", \"type\": \"string\"}, \"formula\": {\"title\": \"Formula\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\", \"cell\", \"formula\"], \"title\": \"validate_formula_syntaxArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"excel_write_data_to_excel\", \"description\": \"[excel] \\n    Write data to Excel worksheet.\\n    Excel formula will write to cell without any verification.\\n\\n    PARAMETERS:  \\n    filepath: Path to Excel file\\n    sheet_name: Name of worksheet to write to\\n    data: List of lists containing data to write to the worksheet, sublists are assumed to be rows\\n    start_cell: Cell to start writing to, default is \\\"A1\\\"\\n  \\n    \", \"parameters\": {\"properties\": {\"filepath\": {\"title\": \"Filepath\", \"type\": \"string\"}, \"sheet_name\": {\"title\": \"Sheet Name\", \"type\": \"string\"}, \"data\": {\"items\": {\"items\": {}, \"type\": \"array\"}, \"title\": \"Data\", \"type\": \"array\"}, \"start_cell\": {\"default\": \"A1\", \"title\": \"Start Cell\", \"type\": \"string\"}}, \"required\": [\"filepath\", \"sheet_name\", \"data\"], \"title\": \"write_data_to_excelArguments\", \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_create_directory\", \"description\": \"[filesystem] Create a new directory or ensure a directory exists. Can create multiple nested directories in one operation. If the directory already exists, this operation will succeed silently. Perfect for setting up directory structures for projects or ensuring required paths exist. Only works within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}}, \"required\": [\"path\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_directory_tree\", \"description\": \"[filesystem] Get a recursive tree view of files and directories as a JSON structure. Each entry includes 'name', 'type' (file/directory), and 'children' for directories. Files have no children array, while directories always have a children array (which may be empty). The output is formatted with 2-space indentation for readability. Only works within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}, \"excludePatterns\": {\"default\": [], \"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"path\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_edit_file\", \"description\": \"[filesystem] Make line-based edits to a text file. Each edit replaces exact line sequences with new content. Returns a git-style diff showing the changes made. Only works within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}, \"edits\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"oldText\": {\"type\": \"string\", \"description\": \"Text to search for - must match exactly\"}, \"newText\": {\"type\": \"string\", \"description\": \"Text to replace with\"}}, \"required\": [\"oldText\", \"newText\"]}}, \"dryRun\": {\"default\": false, \"description\": \"Preview changes using git-style diff format\", \"type\": \"boolean\"}}, \"required\": [\"path\", \"edits\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_get_file_info\", \"description\": \"[filesystem] Retrieve detailed metadata about a file or directory. Returns comprehensive information including size, creation time, last modified time, permissions, and type. This tool is perfect for understanding file characteristics without reading the actual content. Only works within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}}, \"required\": [\"path\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_list_allowed_directories\", \"description\": \"[filesystem] Returns the list of directories that this server is allowed to access. Subdirectories within these allowed directories are also accessible. Use this to understand which directories and their nested paths are available before trying to access files.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {}}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_list_directory\", \"description\": \"[filesystem] Get a detailed listing of all files and directories in a specified path. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is essential for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}}, \"required\": [\"path\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_list_directory_with_sizes\", \"description\": \"[filesystem] Get a detailed listing of all files and directories in a specified path, including sizes. Results clearly distinguish between files and directories with [FILE] and [DIR] prefixes. This tool is useful for understanding directory structure and finding specific files within a directory. Only works within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}, \"sortBy\": {\"default\": \"name\", \"description\": \"Sort entries by name or size\", \"type\": \"string\", \"enum\": [\"name\", \"size\"]}}, \"required\": [\"path\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_move_file\", \"description\": \"[filesystem] Move or rename files and directories. Can move files between directories and rename them in a single operation. If the destination exists, the operation will fail. Works across different directories and can be used for simple renaming within the same directory. Both source and destination must be within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"source\": {\"type\": \"string\"}, \"destination\": {\"type\": \"string\"}}, \"required\": [\"source\", \"destination\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_read_file\", \"description\": \"[filesystem] Read the complete contents of a file as text. DEPRECATED: Use read_text_file instead.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}, \"tail\": {\"description\": \"If provided, returns only the last N lines of the file\", \"type\": \"number\"}, \"head\": {\"description\": \"If provided, returns only the first N lines of the file\", \"type\": \"number\"}}, \"required\": [\"path\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_read_media_file\", \"description\": \"[filesystem] Read an image or audio file. Returns the base64 encoded data and MIME type. Only works within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}}, \"required\": [\"path\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_read_multiple_files\", \"description\": \"[filesystem] Read the contents of multiple files simultaneously. This is more efficient than reading files one by one when you need to analyze or compare multiple files. Each file's content is returned with its path as a reference. Failed reads for individual files won't stop the entire operation. Only works within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"paths\": {\"minItems\": 1, \"type\": \"array\", \"items\": {\"type\": \"string\"}, \"description\": \"Array of file paths to read. Each path must be a string pointing to a valid file within allowed directories.\"}}, \"required\": [\"paths\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_read_text_file\", \"description\": \"[filesystem] Read the complete contents of a file from the file system as text. Handles various text encodings and provides detailed error messages if the file cannot be read. Use this tool when you need to examine the contents of a single file. Use the 'head' parameter to read only the first N lines of a file, or the 'tail' parameter to read only the last N lines of a file. Operates on the file as text regardless of extension. Only works within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}, \"tail\": {\"description\": \"If provided, returns only the last N lines of the file\", \"type\": \"number\"}, \"head\": {\"description\": \"If provided, returns only the first N lines of the file\", \"type\": \"number\"}}, \"required\": [\"path\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_search_files\", \"description\": \"[filesystem] Recursively search for files and directories matching a pattern. The patterns should be glob-style patterns that match paths relative to the working directory. Use pattern like '*.ext' to match files in current directory, and '**/*.ext' to match files in all subdirectories. Returns full paths to all matching items. Great for finding files when you don't know their exact location. Only searches within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}, \"pattern\": {\"type\": \"string\"}, \"excludePatterns\": {\"default\": [], \"type\": \"array\", \"items\": {\"type\": \"string\"}}}, \"required\": [\"path\", \"pattern\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"filesystem_write_file\", \"description\": \"[filesystem] Create a new file or completely overwrite an existing file with new content. Use with caution as it will overwrite existing files without warning. Handles text content with proper encoding. Only works within allowed directories.\", \"parameters\": {\"$schema\": \"http://json-schema.org/draft-07/schema#\", \"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\"}, \"content\": {\"type\": \"string\"}}, \"required\": [\"path\", \"content\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"python_execute_python_execute\", \"description\": \"[python_execute] Execute Python code directly under the agent workspace, and returns stdout, stderr, return code, and execution time in a structured format.\", \"parameters\": {\"properties\": {\"code\": {\"description\": \"Python code to execute (can be directly pasted into a .py file)\", \"type\": \"string\"}, \"filename\": {\"anyOf\": [{\"type\": \"string\"}, {\"type\": \"null\"}], \"default\": null, \"description\": \"Filename for the Python file (including .py extension). If not provided, a random UUID will be used.\"}, \"timeout\": {\"anyOf\": [{\"type\": \"integer\"}, {\"type\": \"null\"}], \"default\": 30, \"description\": \"Maximum execution time in seconds. Cannot exceed 120 seconds. If a value greater than 120 is provided, it will be automatically limited to 120 seconds. Default is 30 seconds.\"}}, \"required\": [\"code\"], \"type\": \"object\"}}}\n{\"type\": \"function\", \"function\": {\"name\": \"terminal_run_command\", \"description\": \"[terminal] Allows command (CLI) execution in the directory: /w/t/agent_workspace\\n\\nAvailable commands: cp, which, more, dirname, sha256sum, tail, zip, netstat, clear, ls, nslookup, cd, mv, file, rm, wc, cat, python, date, grep, diff, stat, hostname, kubectl, ps, traceroute, head, touch, echo, du, history, find, sort, sed, whoami, realpath, df, md5sum, gunzip, unzip, curl, ifconfig, cut, gzip, tr, basename, ping, git, pwd, chmod, env, awk, mkdir, less, wget, tar, helm, uniq, tree\\nAvailable flags: all flags\\n\\nShell operators (&&, ||, |, >, >>, <, <<, ;) are supported. Set ALLOW_SHELL_OPERATORS=true to enable.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"Single command to execute (example: 'ls -l' or 'cat file.txt')\"}}, \"required\": [\"command\"]}}}\n{\"type\": \"function\", \"function\": {\"name\": \"terminal_show_security_rules\", \"description\": \"[terminal] Show what commands and operations are allowed in this environment.\\n\", \"parameters\": {\"type\": \"object\", \"properties\": {}}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT><|im_end|>\n<|im_start|>user\n\u0000<|im_end|>\n<|im_start|>assistant\n<think>\n"
+}

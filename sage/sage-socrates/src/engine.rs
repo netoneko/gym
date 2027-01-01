@@ -21,6 +21,51 @@ type Result<T> = std::result::Result<T, Error>;
 /// The words a thought may take before it is closed, as in the recorded runs.
 const THOUGHT: usize = 256;
 
+/// How long a turn and a thought may be. A run can name its own; then nothing is kept free in the context either, and a turn ends where the context does.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct Limits {
+    turn: usize,
+    thought: usize,
+    own: bool,
+}
+
+impl Limits {
+    fn of(run: &Value) -> Result<Self> {
+        let Some(l) = run.get("limits") else {
+            return Ok(Self {
+                turn: MOST,
+                thought: THOUGHT,
+                own: false,
+            });
+        };
+        let read = |k: &str| {
+            l[k].as_u64()
+                .and_then(|n| usize::try_from(n).ok())
+                .filter(|n| *n > 0)
+        };
+        match (read("turn"), read("thought")) {
+            (Some(turn), Some(thought)) => Ok(Self {
+                turn,
+                thought,
+                own: true,
+            }),
+            _ => Err("limits are a turn and a thought, in words".into()),
+        }
+    }
+
+    /// Words that must fit after a prompt.
+    fn room(self) -> usize {
+        if self.own {
+            LEAST
+        } else {
+            self.turn + self.thought
+        }
+    }
+}
+
+/// What must fit into the context for a turn to begin, where a run names its own limits.
+const LEAST: usize = 64;
+
 /// One turn of a recorded run.
 struct Trace {
     name: String,
@@ -31,6 +76,9 @@ struct Trace {
     logprobs: Vec<f64>,
     store: Store,
     names: [&'static str; 5],
+    /// The tools of a run whose calls are all answered from outside, as the model was told of them.
+    tools: Option<Vec<Value>>,
+    limits: Limits,
     points: Vec<(&'static str, usize)>,
 }
 
@@ -74,6 +122,8 @@ pub(crate) struct Rules {
     random: u64,
     pub(crate) thinking: bool,
     pub(crate) thought: usize,
+    /// Words after which a thought is closed.
+    longest: usize,
     closing: Vec<Token>,
 }
 
@@ -432,10 +482,11 @@ impl<'m> Socrates<'m> {
         if run["split"] == "test" {
             return Err("this run belongs to the test and stays closed".into());
         }
+        let limits = Limits::of(&run)?;
         let t = run["turns"].get(turn).ok_or("the run has no such turn")?;
         let output: Vec<Token> = serde_json::from_value(t["output_ids"].clone())?;
         let prompt: Vec<Token> = serde_json::from_value(t["prompt_ids"].clone())?;
-        if prompt.len() < 2 || prompt.len() + output.len() + MOST + THOUGHT > self.context {
+        if prompt.len() < 2 || prompt.len() + output.len() + limits.room() > self.context {
             return Err("the turn is too long for the context".into());
         }
         let find = |id| output.iter().position(|&t| t == id);
@@ -465,6 +516,8 @@ impl<'m> Socrates<'m> {
             store: Store::read(&run["turns"][turn]["before"]).ok_or("no state of the tasks")?,
             names: store::names(run["names"].as_str().unwrap_or_default())
                 .ok_or("unknown tool names")?,
+            tools: run["tools"].as_array().cloned(),
+            limits,
             run,
             prompt,
             output,
@@ -554,6 +607,7 @@ impl<'m> Socrates<'m> {
         let closed = self.trace()?.output[..here.offset]
             .iter()
             .position(|&t| t == self.close);
+        let longest = self.trace()?.limits.thought;
         let mut b = Branch {
             model: self.port.branch(&here.point),
             names: Vec::new(),
@@ -572,6 +626,7 @@ impl<'m> Socrates<'m> {
                 random: self.seed.unwrap_or(0),
                 thinking: closed.is_none(),
                 thought: closed.unwrap_or(here.offset),
+                longest,
                 closing: Vec::new(),
             },
             seconds: 0.,
@@ -589,10 +644,9 @@ impl<'m> Socrates<'m> {
         }
         let (mut calls, store, _, events) = self.calls(b)?;
         if let Some(given) = given {
-            if self.trace()?.names[0] != "bash" {
+            if !self.trace()?.outside() {
                 return Err(
-                    "only shell commands are answered from outside; `next` answers the others"
-                        .into(),
+                    "only real tools are answered from outside; `next` answers the others".into(),
                 );
             }
             if given.len() != calls.len() {
@@ -616,7 +670,7 @@ impl<'m> Socrates<'m> {
         }
         let used =
             self.trace()?.prompt.len() + self.here()?.offset + b.model.words.len() + words.len();
-        if used + MOST + THOUGHT > self.context {
+        if used + self.trace()?.limits.room() > self.context {
             return Err("the context is full".into());
         }
         self.port.append(&mut b.model, &words)?;
@@ -661,7 +715,7 @@ impl<'m> Socrates<'m> {
             if b.ended == Some("action") {
                 self.next(b, None)?;
             }
-            self.go(b, MOST, breaks)?;
+            self.go(b, self.trace()?.limits.turn, breaks)?;
             if b.ended != Some("action") {
                 break;
             }
@@ -697,6 +751,12 @@ impl<'m> Socrates<'m> {
             }
         }
         b.model.stop_at(stops);
+        let most = self.trace()?.limits.turn;
+        let room = if self.trace()?.limits.own {
+            self.context - self.trace()?.prompt.len() - self.here()?.offset
+        } else {
+            usize::MAX
+        };
         let (model, close, call, close_all) =
             (self.port.model(), self.close, self.call, &self.close_all);
         let (mut rules, mut ended, mut paused) = (b.rules.clone(), None, None);
@@ -715,8 +775,10 @@ impl<'m> Socrates<'m> {
                     .ends_with("</tool_call>")
             {
                 Some("action")
-            } else if words.len() - first + 1 + offset >= MOST {
+            } else if words.len() - first + 1 + offset >= most {
                 Some("too long")
+            } else if words.len() + 1 >= room {
+                Some("context")
             } else {
                 None
             };
@@ -805,7 +867,7 @@ impl<'m> Socrates<'m> {
         let path = self.path(&b.events, &events)?;
         let action = match (b.ended, calls.first()) {
             (None, _) => "unfinished".into(),
-            (Some("too long"), _) => "too long".into(),
+            (Some(why @ ("too long" | "context")), _) => why.into(),
             _ if reply.malformed => "malformed".into(),
             (_, Some(call)) => call["op"].clone(),
             _ => json!("reply"),
@@ -858,14 +920,15 @@ impl<'m> Socrates<'m> {
             .trim_end_matches("<|im_end|>")
             .trim_end_matches("<|endoftext|>");
         let moved = b.inside.then(|| closed_before_call(whole)).flatten();
-        let reply = parse(moved.as_deref().unwrap_or(whole), &store::schema(t.names));
+        let schema = t.tools.clone().unwrap_or_else(|| store::schema(t.names));
+        let reply = parse(moved.as_deref().unwrap_or(whole), &schema);
         let mut store = b.store.clone();
         let mut calls = Vec::new();
         let mut events = vec![(Some(Event::Think), None)];
         if b.ended == Some("action") || b.ended == Some("answer") {
             for call in reply.calls.iter().filter(|_| !reply.malformed) {
-                if t.names[0] == "bash" {
-                    // A real command: shown, never run here. Without a receipt `next` refuses.
+                if t.outside() {
+                    // A real tool: shown, never run here. Without a receipt `next` refuses.
                     calls.push(json!({"op": call.name, "args": call.arguments, "receipt": null, "ok": null, "changed": null}));
                     continue;
                 }
@@ -899,7 +962,11 @@ impl<'m> Socrates<'m> {
             (b.model.words.len(), b.ended.is_some())
         };
         // A finished branch is compared with a finished one, a stopped one with as many words.
-        let limit = if ended { MOST + turns } else { length };
+        let limit = if ended {
+            self.trace()?.limits.turn + turns
+        } else {
+            length
+        };
         if self.stock.as_ref().is_none_or(|(l, _)| *l != limit) {
             let mut b = self.fresh(&[])?;
             if ended {
@@ -1003,13 +1070,14 @@ impl Rules {
             random: seed,
             thinking: true,
             thought,
+            longest: THOUGHT,
             closing: Vec::new(),
         }
     }
 
     pub(crate) fn choose(&mut self, session: &Session<'_>, close_all: &[Token]) -> Result<Token> {
         // A thought that is too long is closed for the model, as in the recorded runs.
-        if self.thinking && self.thought >= THOUGHT && self.closing.is_empty() {
+        if self.thinking && self.thought >= self.longest && self.closing.is_empty() {
             self.closing = close_all.iter().rev().copied().collect();
         }
         if let Some(word) = self.closing.pop() {
@@ -1038,6 +1106,11 @@ impl Rules {
 }
 
 impl Trace {
+    /// Whether the tools are real ones, that somebody else runs.
+    fn outside(&self) -> bool {
+        self.tools.is_some() || self.names[0] == "bash"
+    }
+
     fn offset(&self, p: &Point) -> Result<usize> {
         match p {
             Point::Offset(n) if *n <= self.output.len() => Ok(*n),
@@ -1166,6 +1239,20 @@ mod tests {
         ] {
             assert_eq!(closed_before_call(&text), None);
         }
+    }
+
+    #[test]
+    fn a_run_may_name_its_limits() {
+        use super::{Limits, LEAST, MOST, THOUGHT};
+        let l = Limits::of(&serde_json::json!({})).unwrap();
+        assert_eq!(
+            (l.turn, l.thought, l.room()),
+            (MOST, THOUGHT, MOST + THOUGHT)
+        );
+        let l =
+            Limits::of(&serde_json::json!({"limits": {"turn": 4096, "thought": 1024}})).unwrap();
+        assert_eq!((l.turn, l.thought, l.room()), (4096, 1024, LEAST));
+        assert!(Limits::of(&serde_json::json!({"limits": {"turn": 0, "thought": 9}})).is_err());
     }
 
     /// The next turn of a recorded run must begin with the words that are made here.

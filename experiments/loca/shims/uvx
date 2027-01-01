@@ -1,0 +1,4 @@
+#!/bin/sh
+# as npx: pdf-tools-mcp and cli-mcp-server, each in its own environment
+: "${LOCA:=$(dirname "$(dirname "$(dirname "$(command -v excel-mcp-server)")")")}"   # the tool library passes PATH on and little else
+p=$1; shift; case "$p" in pdf-tools-mcp|cli-mcp-server) exec "$LOCA/v-$p/bin/$p" "$@";; *) echo "not installed: $p" >&2; exit 1;; esac

@@ -1,0 +1,6 @@
+#!/bin/sh
+# the two servers that LOCA-bench starts with npx, from our own copy: nothing is fetched during a run
+: "${LOCA:=$(dirname "$(dirname "$(dirname "$(command -v excel-mcp-server)")")")}"   # the tool library passes PATH on and little else
+[ "$1" = -y ] && shift
+case "$1" in @modelcontextprotocol/server-filesystem) P=mcp-server-filesystem;; @modelcontextprotocol/server-memory) P=mcp-server-memory;; *) echo "not installed: $1" >&2; exit 1;; esac
+shift; exec node "$LOCA/npm/node_modules/.bin/$P" "$@"

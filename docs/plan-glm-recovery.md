@@ -43,3 +43,7 @@ The same on the failures of arm A of the semantic interventions, once those are 
 ## Changed while it ran (2 January, 14:02)
 
 In nl-8529 a file may be read by its group and not by its owner. Inside the machine that does not matter, as he is root; my copying stood outside and failed, for both models. Found after 17 of 58 readings, before any try. `run.py` now opens such a file for a moment and puts its mode back; tested. The 17 findings are kept, unread; two readings that were under way began again. Nothing else changed.
+
+## Cut short (2 January, decided with Kirill after the preliminary numbers)
+
+The run ends after block 1 of P and G, both models. Block 2 and all of F are dropped. Reason: what is useful for the local models, where they go wrong and how early, is in the finished readings; the rest mostly asks how good GLM's instructions are. Decided after seeing totals of 15 cases by the old grade (blank note 10, her instruction 14 of 45), so the smaller sample is not one that was planned. Tries of block 2 that began before the stop are not counted.

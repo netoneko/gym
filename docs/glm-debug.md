@@ -53,3 +53,5 @@ Take the few rules that came up again and again, put them where every task sees 
 4. Before you finish, hold the output against each word of the request.
 
 The last is close to the "check yourself" note that [did nothing](stabilization-completion.md) at the end of a run. Here the rule stands before the turn in which the mistake is made, and that may be the whole difference.
+
+**Later, 2 January:** four general rules boiled down from hers were tried on 60 fresh tasks: 17 runs saved, 11 spoiled, [no clear gain](rules.md).

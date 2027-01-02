@@ -48,3 +48,8 @@ for n in 5963 8873 2806 8386 7156 3087 6348 11606 8801 10763 6494 6097 871 10203
  mkdir -p tasks-fifth/nl-$n
  sed -n "${n}p" "$tmp/nl" > tasks-fifth/nl-$n/instruction.md
 done
+# The sixth set (2 January 2027), for the placement of rules. The same shuffle, positions 660 to 972, the same rule.
+for n in 5651 7606 6057 8544 2187 910 793 3618 9538 10338 1463 5458 7475 441 9392 6409 6051 5276 8563 11518 3373 5120 5073 2509 11008 5390 8789 2741 5744 11831 7612 6072 12139 6196 9390 2058 9384 8551 11983 10188 2646 184 12261 12396 11964 10025 4480 8574 705 11777 3418 450 10604 4967 5183 1582 9326 10367 1107 6264; do
+ mkdir -p tasks-sixth/nl-$n
+ sed -n "${n}p" "$tmp/nl" > tasks-sixth/nl-$n/instruction.md
+done

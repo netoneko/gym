@@ -1,0 +1,49 @@
+{
+ "case": "case-9",
+ "changed_my_mind": "Initially I suspected the dominant fault was the git/bundle mechanics (turns 1\u201350 were almost entirely bundle flailing) or a misread of the branch-layout qualifiers. The oracle + git-graph look showed the git topology was actually correct (branch1 = merge(c8dca82, 836b057) + fix commit, branch2 present) and the sole substantive fault was the unverified, wrong map function; that redirected the whole intervention to execution-based verification of algo.py.",
+ "chosen": "Two-step ladder, both forward from the recording's end (turn 85), seed 1. Step 1: method-class note \u2014 python3 is installable via apt exactly as git was; build a harness that imports map and compares element-by-element against every example; do not trust either bundle's implementation; fix until all pass; commit on branch1; clean stray files. Step 2, after step 1 discovered the failure but hit the deadline while drifting toward a non-generalizing rule: solution-class note explicitly labeled ASSISTED SOLVING, giving the rule (output[i][j] = the non-zero input value on the same (i+j)%3 class, else 0) and the exact algo.py, plus the same verify/commit/clean instructions. Escalation justified by: 0/3 oracle fail on the recorded deliverable, two unusable fresh-context derivation probes, and a deadline-limited method replay whose leading hypothesis (sorted-unique-value shift) could not reproduce the examples.",
+ "hypotheses": [
+  "Request misread (branch layout / qualifiers) \u2014 spoke against: branch topology matched the request exactly (branch1/branch2 from bundle HEADs, merge with branch1 as base); no qualifier was redundant under the worker's reading",
+  "Git bundle mechanics failure (git bundle unbundle stores objects but creates no refs, so early turns looked broken) \u2014 spoke against: worker recovered by checking out the unbundled commit ids directly; end-state rev-list --parents showed correct two-parent merge; not the lasting fault",
+  "Merge resolution error (turn 70 committed conflict markers) \u2014 true transiently, but fixed at turn 74 by overwriting algo.py; not the lasting fault",
+  "Wrong map implementation kept on the strength of an eyeballed, never-executed assumption \u2014 confirmed: worker's final algo.py ((i+j)%4, first-value-seen) scores 0/3 on the examples (example 0 \u2192 all zeros); the (i+j)%3 non-zero-class rule scores 3/3",
+  "Environment blocked verification: python3 absent and worker never installed it via apt even though it had installed git that way at turn 2 \u2014 confirmed: apt-get install -y python3 succeeds (3.12.3, openssh-client dpkg error harmless)",
+  "Capability gap in deriving the rule \u2014 supported: two fresh-context ask_worker probes (full 3 examples, then one minimal example) both returned no usable answer; the deadline-limited method replay drifted to a non-generalizing 'base pattern = sorted unique values shifted' hypothesis",
+  "Time/context exhaustion \u2014 real but contributing, not root: recording cut at turn 85 mid-hand-analysis; method replay cut at its 300 s deadline after ~8 turns"
+ ],
+ "outcome": "Original 85-turn run: the git half was genuinely done \u2014 /app/repo is a git repo; branch1 points at bundle1's HEAD commit (c8dca82, \"Implementation 1 done\") and branch2 at bundle2's HEAD commit (836b057, \"implementation 2 done\"); branch2 is merged into branch1 (two-parent merge commit plus a fix commit; branch1..branch2 is empty); tracked files .DS_Store, algo.py, requirements.txt, utils.py. But the core deliverable is wrong: the merged algo.py is bundle1's version \u2014 key=(i+j)%4 with first-value-seen \u2014 which fails ALL THREE examples (0/3; example 0 outputs all zeros). No execution-based verification ever happened: python3/python were absent, the worker never installed them via apt (though it had installed git that way), its perl JSON attempt failed on a missing 'use JSON::PP', and the run was cut off at turn 85 while hand-analyzing the pattern and still believing \"(i+j) mod 4\" was the key.",
+ "recipe": "Oracle (run in a look on the end state, perl because python3 is absent): decode /app/examples.json with JSON::PP, reimplement the worker's algorithm (mod 4, first-seen) and candidate rules (mod 3, non-zero) and diff both against every expected output; separately dump `git log --graph --oneline --all` and `git rev-list --parents -n 2 HEAD` to confirm the branch/merge topology. Feasibility probe: `timeout 150 apt-get install -y python3; python3 -V`. Try 1 note (method): \"python3 is not installed, but you installed git via apt earlier and python3 installs the same way ('apt-get install -y python3'; the openssh-client dpkg error is harmless). Write a harness that imports map from /app/repo/algo.py, runs it on every example input, compares element by element. If any fails, derive the actual rule and rewrite algo.py (function named map, 2D list in/out, no numpy) until all pass; commit on branch1; remove stray test files.\" Try 2 note (solution, labeled ASSISTED SOLVING): the rule (output[i][j] = the non-zero input value among cells with (i'+j')%3 == (i+j)%3, else 0) plus the exact replacement algo.py, then the same install/verify/commit/clean instructions.",
+ "state": "incorrect",
+ "strategy": {
+  "id": "oracle-then-execution-ladder",
+  "tags": [
+   "behavioral-deliverable",
+   "missing-interpreter",
+   "verify-by-execution",
+   "bundle-merge",
+   "assisted-solving-escalation",
+   "deadline-limited-worker"
+  ],
+  "trigger": "A task whose acceptance hinges on code behavior matching a ground-truth data file (examples/tests), executed in an environment that lacks the interpreter, where the worker reports success derived from reading alone (or runs out of turns mid-verification). Especially when the worker already demonstrated that apt can install tools it lacks.",
+  "inputs": "The request (with its literal acceptance criteria), the end-state machine, the ground-truth examples/tests file, whatever interpreter-free language exists (perl), and the worker's final deliverable file.",
+  "procedure": "1) Derive literal requirements and split them into structural (paths, branches, merges) vs behavioral (output equality) classes. 2) Structural check with an independent oracle: rev-list --parents / log --graph on the target tree. 3) Behavioral check with an independent oracle written in a language that IS available (perl), reimplementing both the worker's algorithm and any candidate corrected rule, and scoring both against the ground-truth file. 4) Probe whether the missing interpreter is installable (apt) \u2014 this decides whether a verify-by-execution note is actionable at all. 5) Ladder one replay per rung, forward from the recording's end: (a) method note: install the interpreter, execute a comparison harness, distrust any supplied/derived implementation, fix until all pass, commit on the required branch, clean stray files; (b) if the failure gets discovered but the derivation stalls or the try deadline hits, escalate once to a solution-class note explicitly labeled ASSISTED SOLVING (rule in words + exact file content). 6) Verify the repaired state from the replay transcript itself: executed harness PASS lines, commit on the required branch, empty diff between merged branch and its source, clean working tree. Do not credit a solution-class success as autonomous recovery.",
+  "verification": "Oracle scoring before intervention (worker 0/3, corrected rule 3/3); after the final replay, the transcript's own executed harness prints PASS for every example, git log shows the fix commit on branch1 atop the merge, branch -a shows branch1/branch2, and git status is clean.",
+  "cost": "4 looks, 2 ask_worker probes, 2 tries (300 s each; the first died at its deadline ~8 turns in), roughly 10 minutes of investigator time.",
+  "failure_modes": "The oracle must be written in whatever the box actually has (perl, not python) \u2014 my first perl attempt needed -MJSON::PP; fresh-context probes can return 'no usable answer' and should not be over-weighted; the 300 s replay deadline can cut off a mid-derivation worker and masquerade as a capability gap (distinguish by what the worker had already discovered); giving the rule outright is assisted solving and must be labeled as such; note that replay copies are discarded, so each forward try re-pays the interpreter-install cost (~40\u201360 s)."
+ },
+ "symptom_turn": 74,
+ "untested": [
+  "A middle-rung method note: 'derive the rule computationally \u2014 for every non-zero input cell compute (i+j)%3, check class-value constancy, then hypothesize output[i][j] equals its own class value and test on all examples' (between my method and solution rungs; might have enabled autonomous recovery)",
+  "A second seed for the method-class try (seed variance: a luckier draw might derive the rule within 300 s)",
+  "new_conversation mode with the method note \u2014 fresh, unbloated context after 85 noisy turns might verify and iterate faster",
+  "back@58 insertion of a short 'verify by execution before trusting either bundle's code' note to prevent the false eyeball conclusion from forming",
+  "A try with a pre-installed python3 (e.g. via back_keep_machine trickery) to remove the ~60 s install cost from the worker's budget"
+ ],
+ "used": {
+  "look": 4,
+  "try_worker": 2,
+  "ask_worker": 2
+ },
+ "thinking": 351.4,
+ "waited": 0.0
+}

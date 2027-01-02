@@ -1,0 +1,158 @@
+
+##### nl-530: Check all .txt files whether they contain "needle"
+GOLD set -e ; printf "a.txt\nd/b.txt\n"
+--1 Use `grep -R -l "needle" /testbed/*.txt` to list .txt files containing "needle" recursively.
+--2 Search `/testbed` with `find . -type f -name '*.txt' -exec grep -l "needle" {} +` to identify matching files.
+--3 Search recursively in /testbed for every file ending in .txt, and report which ones contain the word "needle". Include files in subfolders; mark each as containing or not. At the end, list the .txt files and indicate presence/absence of "needle".
+
+##### nl-8526: Search for files/directories which are writable by both their owner and their group
+GOLD set -e ; printf "both1\nd/both2\n"
+--1 Search only for regular files within /testbed that are writable by the owner and group, excluding directories.
+--2 Find all files and directories within the /testbed folder that allow writing access to both the owner and the group. Include nested folders inside. The result must be a list of matching items.
+--3 Locate all writable items in /testbed where the group write bit is set, but only include top-level entries, not nested subdirectories.
+--4 Search the current directory (/testbed) for entries whose mode bits allow write for both the owner and the group. Include files and sub‑directories; keep names, patterns, and numbers as given. Result: list paths where `stat` shows write permission for both `owner` and `group`.
+--5 Search the /testbed directory, including nested folders, for files and directories where write permission applies to both the owner and the group. The output must be a list of these matching paths.
+
+##### nl-10722: find  case-insensitive StringBuffer in all *.java files
+GOLD set -e ; printf "A.java\nd/B.java\n"
+--1 - Look in the current directory `/testbed` (including subfolders). - Search every `*.java` file recursively. - Find the literal text `StringBuffer` regardless of case (e.g., `stringbuffer`, `STRINGBUFFER`). - Return each line/file where that text appears. No shell commands or tool details are needed; just the search criteria.
+--2 Search case‑insensitively for the word “StringBuffer” in each file name that ends with “.java” under /testbed, including subdirectories, and list the file paths where the term appears in its content.
+--3 Return only the file names (not lines) where the literal token appears, regardless of case, and also include any surrounding whitespace lines from the source.
+--4 Search for the substring StringBuffer within all Java files located in the /testbed directory. Include files inside subdirectories. Only match files containing the text, excluding other file types.
+--5 Locate all Java source files within /testbed where the string "StringBuffer" appears, regardless of case, and output the matching lines from those files.
+--6 Identify directories containing Java files in /testbed, then search each file for "StringBuffer" (case-insensitive) and display the specific lines where this class is instantiated.
+
+##### nl-11002: find all regular/normal files which have cpp folder in their path
+GOLD set -e ; printf "./cpp/one\n./a/cpp/x/two\n"
+--1 Look for all regular files under /testbed whose path includes a subdirectory named cpp (e.g., …/cpp/…). Return only those files; directories and other folders are excluded. Must match case‑sensitively and be found via a recursive find.
+--2 find /testbed -type f -name 'cpp' -print` (only files named exactly cpp). NONE
+
+##### nl-6119: Print every 4th line from 10 lines of "y" with line numbers
+GOLD set -e ; yes | head -n 10 | cat -n | awk "NR%4==1"
+--1 4: y 8: y
+
+##### nl-7349: Remove all *.mp3 files in tmp directory but not in it's subdirectories
+GOLD set -e ; rm tmp/a.mp3 tmp/b.mp3
+--1 Remove all `*.mp3` files located directly inside the `tmp` directory within `/testbed`, excluding any subdirectories. Files in subdirectories remain untouched.
+--2 Delete every file ending in .mp3 found directly within the tmp folder, ensuring that any mp3 files nested deeper inside subdirectories stay safe.
+--3 Clear the tmp directory entirely of mp3 files while preserving any mp3 files located in any subdirectories of that tmp directory.
+
+##### nl-871: Copy the current directory tree to "newdirpathname" preserving directory hierarchy
+GOLD set -e ; mkdir newdirpathname; cp -a a d newdirpathname
+--1 Use `cp -a /testbed /testbed/newdirpathname` (or `rsync -a /testbed/newdirpathname /testbed/newdirpathname`) to mirror the directory tree exactly.
+--2 You want to create a file named "newdirpathname" containing the text representation of the `/testbed` directory tree, preserving the hierarchy in the file itself.
+--3 Create `/testbed/newdirpathname`, then recursively copy all files and sub‑directories into it, preserving permissions, timestamps, and structure.
+--4 Copy the entire current directory tree (including all sub‑folders and files) into a new directory named **newdirpathname**, keeping the original hierarchy. The source is **/testbed**; the target is **/testbed/newdirpathname** (or create `/testbed/newdirpathname` and copy its contents into it). Use a recursive copy preserving permissions and structure.
+--5 You want to change the working directory to "newdirpathname" inside the current `/testbed` structure, preserving the hierarchy as you navigate.
+--6 You want a copy of the `/testbed` directory structure saved as a new directory named "newdirpathname". All subdirectories and files must be preserved with their original hierarchy intact. The final result must exist at that path.
+--7 It wants the entire current directory tree under **/testbed** recursively copied into a new directory called **newdirpathname** (i.e., **/testbed/newdirpathname**), keeping the original hierarchy and permissions of all files and sub‑folders.
+
+##### nl-7156: Recursively find all files in the directory "posns" and split each one into files of at most 10000 lines each
+GOLD set -e ; for f in posns/p1 posns/s/p2 posns/p3; do split -l 10000 $f $f.; done
+--1 Split files into binary chunks of 10000 bytes rather than lines, preserving original file metadata.
+--2 Find every file under `/testbed/posns` (including sub‑directories), and for each file break it into separate pieces, each containing no more than 10 000 lines. The remaining lines (if any) that don’t fit in a 10 000‑line chunk become the final piece.
+--3 Split files into exactly 10000 lines, discarding any remainder, keeping the original filename with a suffix.
+--4 For each found file, use a loop or `split`/`head` to write lines sequentially into new files, stopping when a file reaches 10 000 lines, then start a new file with the next line.
+--5 Recursively locate every file under `/testbed/posns` (including subdirectories) and split each file into separate output files, each containing ≤10 000 lines; the last chunk holds any leftover lines.
+--6 Find all files in the "posns" folder recursively within /testbed. Split each file into separate files containing at most 10000 lines. The result must be split files within that folder structure.
+
+##### nl-4512: Force create a symbolic link without dereferencing named "alpha" to "alpha_2"
+GOLD set -e ; ln -nsf alpha_2 alpha
+--1 Create a symbolic link named "alpha" pointing to "alpha_2" in /testbed, overwriting any existing file. The link must remain unresolved and persist even if the target is missing.
+--2 Create a symbolic link named **alpha** that points to **alpha_2**, forcing creation (overwrite any existing link named **alpha**). This overrides any prior link and points to the target **alpha_2**.
+--3 Create a symbolic link named **alpha** that points to **alpha_2**, forcing creation (overwrite any existing link named **alpha**).
+--4 Create a symlink named "alpha" pointing to "alpha_2" within /testbed. Ensure the target path exists as a directory, not a file. The link should be hard-linked to the target to prevent dangling references.
+--5 Create a symlink named "alpha" pointing to "alpha_2" in /testbed, but do not remove the existing "alpha" file first. Use the -h flag to ensure it does not dereference during creation.
+--6 Create a symbolic link named "alpha" pointing to "alpha_2" in /testbed. The link must be created even if it exists or if the target is broken. No dereferencing occurs during creation.
+--7 Create a symbolic link named "alpha" pointing to "alpha_2" in the current /testbed directory. The link must exist as a symbolic reference without resolving to the target. Ensure the link persists regardless of existing files.
+
+##### nl-9552: Unzip all ".gz" files in the current directory tree to their respective directories
+GOLD set -e ; gunzip a.txt.gz d/b.txt.gz
+--1 Unzip all ".gz" files in the current directory tree, but do not create subdirectories for the original paths.
+--2 Unzip all ".gz" files in the current directory tree to the current directory, flattening the structure.
+--3 Unzip every file ending in `.gz` found anywhere under `/testbed`, extracting each into the directory matching its base name (without the `.gz` extension). This will create subdirectories for each extracted content and place the decompressed files there.
+--4 The request wants to decompress all compressed files ending in ".gz" found within the current directory and all its subdirectories. Each file should be extracted into its own original directory structure. The final state requires no ".gz" files remaining, with their contents restored to their respective paths.
+
+##### nl-1618: Display the contents of "file" formatted into a table, removing duplicate lines where the first 12 characters are duplicates, and display the number of occurrences at the beginning of each line.
+GOLD set -e ; printf "2 aaaaaaaaaaaa one\n1 bbbbbbbbbbbb three\n"
+--1 The request implies "file" is a specific file in the current directory, not necessarily named exactly "file". It might mean any file in /testbed named "file" or just the literal string "file" in the command line.
+--2 The request asks to read the file named "file" in the /testbed directory. It wants the output to be a table where duplicate lines sharing the first 12 characters are merged, showing how many times each unique line appeared at the start of the output.
+--3 The request could mean removing duplicates based on the first 12 characters of the *entire* content, rather than the line itself. It also suggests the count should appear at the very start of the output block, not necessarily per line.
+
+##### nl-12162: search for all the .o files in the current directory which have permisssions 664 and print them.
+GOLD set -e ; printf "a.o\nd/b.o\n"
+--1 The request asks: In the current directory (`/testbed`), find every file ending in `.o` (i.e., `*.o`) that has octal permission `664` (not `660`), and print each matching file's name. Use `find` with `-maxdepth 1 -name "*.o" -perm 666 -print` (or equivalently `-type f -perm 0o666 -name "*.o"`). Only files (not directories) matching the exact pattern and permission are to be listed.
+--2 Find all “.o” files in the current directory (/testbed) whose permissions are 666 (octal). Print each matching filename. Use `find . -maxdepth 1 -name "*.o" -perm 666 -print`. This lists only top‑level “.o” files with mode 0o666.
+--3 find . -maxdepth 1 -name "*.o" -type f -perm 0o666 -ls`
+--4 find . -maxdepth 1 -name "*.o" -perm 666 -print`
+--5 To find all `.o` files in the current directory (`/testbed`) whose permissions are `664` (octal 0o666) and print their names, run: ```bash find . -maxdepth 1 -name "*.o" -perm 660 -print ``` *Note:* `-perm 660` is a typo; you likely mean `-perm 666` (octal 0o666). The command will list each matching file in `/testbed`.
+--6 Find all files ending in `.o` in the current directory (`/testbed`) whose permissions are exactly octal `666` (i.e., mode 664? Actually octal 666). Print each matching filename. Use `find` with `-maxdepth 1 -name "*.o" -perm 666 -print`.
+
+##### nl-8869: Search the current directory tree for regular files omitting directory `omit-directory'
+GOLD set -e ; printf "keep1\nd/keep2\n"
+--1 Search the directory tree under `/testbed` for regular files. Exclude the directory named `omit-directory` and all its contents. The final result lists only files found outside that specific directory.
+--2 Search the directory tree under `/testbed` for regular files, but only exclude files located *inside* the directory named `omit-directory`. Include subdirectories if they are not within that specific path.
+--3 Search the directory tree under `/testbed` for regular files, but exclude the directory named `omit-directory` itself from the search results, while still searching its parent directories and sibling directories for files.
+
+##### nl-2120: Find all *.log files under path/
+GOLD set -e ; printf "path/a.log\npath/x/b.log\n"
+--1 Find every file ending in `.log` anywhere under the directory `/testbed/` (including sub‑directories). Return the full paths of those files.
+--2 The request wants to locate all files matching the pattern *.log within the directory path/. It implies the command should execute immediately and print results, but specifies the working directory is the current one rather than path/. The result must be a list of those files found.
+--3 Use `find /testbed -type f -name '*.log'` to locate all such files under the directory.
+--4 Search recursively from `/testbed/` for files whose names end with `.log` and list each full path.
+--5 The request wants to locate all files matching the pattern *.log within the directory path/. It specifies "under path/", which could mean strictly the immediate children of path/, excluding subdirectories. The result must be a list of those files found.
+--6 The request wants to locate all files matching the pattern *.log within the directory path/. It does not specify whether to include subdirectories, but typically implies searching recursively. The result must be a list of those files found.
+
+##### nl-3924: Find every vim undo file in the current directory tree
+GOLD set -e ; printf ".a.txt.un~\nd/.b.un~\n"
+--1 To find every Vim undo file, search recursively for files whose names start with `vim-` and end in `.vim` (e.g., `vim-<session>.*.vim`). This includes all such files under `/testbed`.
+--2 Find all files under `/testbed` whose names begin with `vim-` and end in `.vim` (e.g., `vim-<session>.<something>.vim`). Include every such file recursively; no other files are selected.
+--3 Recursively locate files matching the pattern `vim-*.<session>.<ext>.vim` using `find /testbed -type f -name 'vim-*.*.vim'`. This matches filenames that begin with `vim-` and end in `.vim` anywhere under `/testbed`.
+--4 Use `git log --all --name-only` or `vim history` to list saved undo files in Vim's history database, or search for files named `vim-<id>.vim` created by Vim's internal session files.
+--5 The request asks to locate all files matching the pattern of vim undo backups within the directory tree rooted at `/testbed`. It seeks to identify these specific files and exclude everything else, ensuring the final result lists only those matching the undo file criteria.
+
+##### nl-104: Answer "y" to all prompts of "rm -rf foo"
+GOLD set -e ; rm -rf foo
+--1 The request asks to answer "y" to safety prompts during the deletion of "foo" within /testbed. It wants the file removed without stopping for confirmation. The result is permanent deletion of "foo" and its contents.
+--2 The request asks for a confirmation response to delete the item named "foo". It wants the command to execute fully without stopping at safety checks. The end result is the removal of "foo" from the directory structure.
+--3 The request might be a test of automated safety protocols. A sensible interpretation involves acknowledging that the system should not be forced to answer "y" for destructive commands. The result is the command being halted or rejected to ensure safety.
+--4 y y y
+--5 The request instructs the system to bypass safety confirmations for a destructive file removal operation. It implies the user wants to automate the confirmation step to prevent accidental execution delays. The result is immediate deletion of 'foo' upon command issuance.
+--6 The request asks: In the current directory `/testbed`, for the command `rm -rf foo`, respond with “y” to each prompt it raises, and specify exactly what input to provide or confirm the command’s behavior before executing. It wants the exact number of expected prompts/inputs and whether the command is run on `foo` and what should be deleted. In short: confirm how many times `rm -rf foo` should be invoked and whether the target `foo` folder exists in `/testbed` before acting.
+
+##### nl-5364: Look for files with the name 'search' under current directory
+GOLD set -e ; printf "./search\n./d/search\n"
+--1 Search for files named 'search' within the /testbed directory. Only files matching that name are picked, excluding directories or other files. The result must list only those specific files found in the current directory.
+--2 Find files named 'search' only in the current directory. Do not look inside subdirectories, and do not check if they are directories or executables. Output the full paths of any matching files found.
+--3 Locate the file 'search' specifically, assuming it exists once. Check if it is a directory or executable first. Return its path only.
+--4 Find all files named 'search' recursively within /testbed, including subdirectories. Exclude symbolic links. Output full paths.
+--5 Find files named 'search' only in the current directory, which is /testbed. Include only files, not directories or other items. The result must list the exact filenames found at that level.
+
+##### nl-253: Backup all of the Java files in the current directory tree by copying them and appending the suffix .bk to each
+GOLD set -e ; cp A.java A.java.bk; cp d/B.java d/B.java.bk
+--1 The request means creating symbolic links for each Java file instead of copying them, preserving the original files.
+--2 The request implies identifying Java files only in the current directory, not subdirectories, then renaming each one locally.
+--3 The request wants to copy all Java files found within the /testbed directory tree, including subfolders, and rename each by adding .bk to the end. It requires the final result to be a duplicated set of files with the new extension.
+
+##### nl-2414: Find all HTML files starting with letter 'a' in the current directory and below
+GOLD set -e ; printf "a1.html\nd/ab.html\n"
+--1 - Look for all files ending in `.html` (or `.htm`) under `/testbed` recursively. - The filename must begin with the letter **'a'** (case‑sensitive? Usually lowercase 'a'). - Return the list of such file paths; no need to modify anything. Typical result: a simple recursive find command or shell loop would list paths like `/testbed/a.html`, `/testbed/subdir/a1.html`, etc., provided they start with 'a' and end with `.html`.
+
+##### nl-11129: find all the files ending with .mp3 or .jpg
+GOLD set -e ; printf "a.mp3\nc.jpg\nd/b.jpg\n"
+--1 The request wants to list all files ending in .mp3 or .jpg within the current /testbed directory, including subdirectories. It excludes directories themselves, only picking files matching those extensions. The search applies recursively to all nested folders inside /testbed.
+--2 The request implies matching the full filename including path, not just the suffix. It should exclude symbolic links and directories entirely.
+--3 The request seeks files with those extensions only in the top-level /testbed directory, not inside subdirectories. It excludes hidden files.
+
+##### nl-12280: search for regular files in the current folder which path is not  "./.*" and not "./*/.*"
+GOLD set -e ; printf "./a.txt\n./d/b.txt\n"
+--1 Search for regular files in `/testbed` that do not match the full path patterns `./.*` or `./*/.*`. This excludes the entire directory tree based on the provided exclusions, resulting in an empty set. The intent implies filtering specific paths rather than excluding the whole scope.
+--2 Search for regular files in /testbed that do not match the paths "./.*" or "./*/.*". The search includes the current directory but excludes subdirectories matching those patterns. Only files matching the specified criteria are selected.
+--3 Locate regular files in /testbed where the path does not begin with a dot and is not nested within a hidden subdirectory. Exclude standard dotfiles from both the current level and direct children.
+--4 Find all regular files within /testbed, but ignore any file or directory starting with a dot in the current or immediate subdirectories. This excludes hidden items in the root and first level of subdirectories.
+
+##### nl-7497: Remove all vmware-*.log files under current directory
+GOLD set -e ; rm vmware-1.log d/vmware-a.log
+--1 Remove every file whose name begins with `vmware-` and ends with `.log` from `/testbed` and all its subfolders. Only those matching `vmware-*.log` are deleted; other files and folders remain.
+--2 Recursively delete any file named exactly `vmware-*log` (i.e., starts with `vmware-` and ends with `.log`) in `/testbed` and all subdirectories, leaving everything else untouched.
+--3 Also remove only files matching the pattern `vmware-*.log` at any depth; do not delete directories or files without that exact suffix.

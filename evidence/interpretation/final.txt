@@ -1,0 +1,93 @@
+N right 13 lfm3 6 of 17 bonsai 7 of 16; against N better 0 worse 0 p 1.00 ; borderline turned 13 ; old grade 13 ; worker s 1818 deadlines 3
+B right 15 lfm3 7 of 17 bonsai 8 of 16; against N better 8 worse 6 p 0.79 ; borderline turned 18 ; old grade 16 ; worker s 2154 deadlines 4
+C right 16 lfm3 8 of 17 bonsai 8 of 16; against N better 8 worse 5 p 0.58 ; borderline turned 19 ; old grade 18 ; worker s 2303 deadlines 5
+E right 15 lfm3 7 of 17 bonsai 8 of 16; against N better 8 worse 6 p 0.79 ; borderline turned 19 ; old grade 16 ; worker s 2135 deadlines 4
+D right 15 lfm3 8 of 17 bonsai 7 of 16; against N better 8 worse 6 p 0.79 ; borderline turned 17 ; old grade 16 ; worker s 2152 deadlines 4
+F right 14 lfm3 7 of 17 bonsai 7 of 16; against N better 7 worse 6 p 1.00 ; borderline turned 17 ; old grade 14 ; worker s 1893 deadlines 3
+own against other, first round C/E: [2, 1] second D/F: [1, 0]
+['first', 'judge1-bonsai', 'judge1-lfm3', 'judge2-bonsai', 'judge2-lfm3', 'more', 'revise1-bonsai', 'revise1-lfm3', 'revise2-bonsai', 'revise2-lfm3']
+lfm3 first readings right 8 of 17
+bonsai first readings right 15 of 16
+{('judge1-bonsai', True, 'bonsai', 'reject'): 4, ('judge1-lfm3', False, 'lfm3', 'reject'): 2, ('judge2-bonsai', True, 'bonsai', 'accept'): 14, ('judge2-lfm3', False, 'lfm3', 'accept'): 12, ('judge1-bonsai', True, 'bonsai', 'accept'): 12, ('judge1-lfm3', False, 'lfm3', 'accept'): 14, ('judge2-lfm3', False, 'lfm3', 'invalid'): 2, ('judge2-bonsai', True, 'bonsai', 'reject'): 1, ('judge2-lfm3', False, 'lfm3', 'reject'): 1, ('judge1-bonsai', False, 'bonsai', 'reject'): 4, ('judge1-lfm3', True, 'lfm3', 'accept'): 12, ('judge1-bonsai', False, 'bonsai', 'accept'): 11, ('judge2-bonsai', False, 'bonsai', 'accept'): 8, ('judge2-lfm3', True, 'lfm3', 'accept'): 7, ('judge1-lfm3', True, 'lfm3', 'reject'): 2, ('judge2-bonsai', False, 'bonsai', 'reject'): 1, ('judge2-lfm3', True, 'lfm3', 'invalid'): 2, ('judge1-lfm3', True, 'lfm3', 'invalid'): 1}
+{"worker": "bonsai", "task": "nl-104", "what": "judge1-bonsai", "by": "bonsai", "stage": "judge1", "system": "You compare a reading of a request with the request itself. Go through the request clause by clause: the wanted result, where to look, what is picked, what is l", "user": "THE REQUEST\nAnswer \"y\" to all prompts of \"rm -rf foo\"\n\nTHE READING\nThe request asks for a confirmation response to delete the item named \"foo\". It wants the com", "said": "VERDICT: reject\nCLAUSES: the reading omits the safety checks and execution context, implying the command will run unconditionally rather than asking for confirm", "raw": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A prompt asking to compare a \"reading\" of a request with the request itself.\n    *   Task: Compar", "thought": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Input: A prompt asking to compare a \"reading\" of a request with the request itself.\n    *   Task: Compar", "stopped": "answer", "seed": "11", "prompt": "259", "wrote": "326", "content": "66", "before": "2.52", "seconds": "12.19", "verdict": "reject", "clauses": "the reading omits the safety checks and execution context, implying the command will run unconditionally rather than asking for confirmation.", "principle": "When evaluating destructive commands, clarify if the intent is to simulate execution or actually perform the action, as semantic ambiguity can lead to dangerous"}
+run by reading given, arms B C E / D F:
+  (('bonsai', False, 'right reading', 0), 23)
+  (('bonsai', False, 'right reading', 1), 21)
+  (('bonsai', False, 'wrong reading', 0), 1)
+  (('bonsai', False, 'wrong reading', 1), 3)
+  (('bonsai', True, 'right reading', 0), 14)
+  (('bonsai', True, 'right reading', 1), 13)
+  (('bonsai', True, 'wrong reading', 0), 4)
+  (('bonsai', True, 'wrong reading', 1), 1)
+  (('lfm3', False, 'none', 0), 6)
+  (('lfm3', False, 'right reading', 0), 9)
+  (('lfm3', False, 'right reading', 1), 15)
+  (('lfm3', False, 'wrong reading', 0), 14)
+  (('lfm3', False, 'wrong reading', 1), 7)
+  (('lfm3', True, 'none', 0), 4)
+  (('lfm3', True, 'right reading', 0), 6)
+  (('lfm3', True, 'right reading', 1), 10)
+  (('lfm3', True, 'wrong reading', 0), 9)
+  (('lfm3', True, 'wrong reading', 1), 5)
+physical runs lfm3 reading 1 right 6 of 11
+physical runs lfm3 reading 0 right 4 of 15
+physical runs lfm3 reading None right 0 of 2
+physical runs bonsai reading 1 right 9 of 21
+physical runs bonsai reading 0 right 1 of 5
+physical runs bonsai reading None right 0 of 0
+judges, first round:
+  (('bonsai', 'judging', 'bonsai', 'right reading', 'accept'), 11)
+  (('bonsai', 'judging', 'bonsai', 'right reading', 'reject'), 4)
+  (('bonsai', 'judging', 'bonsai', 'wrong reading', 'accept'), 1)
+  (('bonsai', 'judging', 'lfm3', 'right reading', 'accept'), 7)
+  (('bonsai', 'judging', 'lfm3', 'right reading', 'reject'), 1)
+  (('bonsai', 'judging', 'lfm3', 'wrong reading', 'accept'), 4)
+  (('bonsai', 'judging', 'lfm3', 'wrong reading', 'reject'), 3)
+  (('lfm3', 'judging', 'bonsai', 'right reading', 'accept'), 13)
+  (('lfm3', 'judging', 'bonsai', 'right reading', 'reject'), 2)
+  (('lfm3', 'judging', 'bonsai', 'wrong reading', 'accept'), 1)
+  (('lfm3', 'judging', 'lfm3', 'right reading', 'accept'), 8)
+  (('lfm3', 'judging', 'lfm3', 'wrong reading', 'accept'), 4)
+  (('lfm3', 'judging', 'lfm3', 'wrong reading', 'reject'), 2)
+B readings handed on: right 23 wrong 8 none 2 ; lfm3 right 8 bonsai 15
+C readings handed on: right 22 wrong 9 none 2 ; lfm3 right 8 bonsai 14
+E readings handed on: right 23 wrong 8 none 2 ; lfm3 right 8 bonsai 15
+D readings handed on: right 22 wrong 9 none 2 ; lfm3 right 8 bonsai 14
+F readings handed on: right 21 wrong 10 none 2 ; lfm3 right 8 bonsai 13
+changed in D from C and F from E: 9 9
+case by case, N B C E D F, first reading right:
+  bonsai nl-104 101000 1
+  bonsai nl-10722 111111 0
+  bonsai nl-11129 111111 1
+  bonsai nl-12280 000000 1
+  bonsai nl-1618 100000 1
+  bonsai nl-2120 011111 1
+  bonsai nl-253 000000 1
+  bonsai nl-3924 100000 1
+  bonsai nl-4512 000000 1
+  bonsai nl-5364 000000 1
+  bonsai nl-7156 111111 1
+  bonsai nl-7349 011100 1
+  bonsai nl-8526 010111 1
+  bonsai nl-871 000000 1
+  bonsai nl-8869 111111 1
+  bonsai nl-9552 011111 1
+  lfm3 nl-104 011111 0
+  lfm3 nl-10722 011111 1
+  lfm3 nl-11002 011111 1
+  lfm3 nl-12162 100000 0
+  lfm3 nl-1618 000000 None
+  lfm3 nl-2120 000000 0
+  lfm3 nl-2414 111111 1
+  lfm3 nl-3087 100000 None
+  lfm3 nl-3924 000000 0
+  lfm3 nl-4512 001010 0
+  lfm3 nl-530 111111 1
+  lfm3 nl-6119 111111 0
+  lfm3 nl-7156 000000 1
+  lfm3 nl-7497 011111 1
+  lfm3 nl-8526 000000 1
+  lfm3 nl-871 000000 1
+  lfm3 nl-9552 100000 0
+N Counter({0: 20, 1: 13}) right in any arm 22
+{'first': 263, 'judge1-bonsai': 339, 'judge1-lfm3': 176, 'judge2-bonsai': 312, 'judge2-lfm3': 178, 'more': 313, 'revise1-bonsai': 67, 'revise1-lfm3': 37, 'revise2-bonsai': 20, 'revise2-lfm3': 11}

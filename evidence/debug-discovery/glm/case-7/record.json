@@ -1,0 +1,55 @@
+{
+ "case": "case-7",
+ "changed_my_mind": "Two shifts. (1) Try 1's ending (\"memory full\" after the worker had finally run pytest and seen the failing test) changed my view from 'the worker ignores guidance' to 'the worker's context is already exhausted by its own verbose exploration; continuing forward cannot finish, only a fresh conversation can' \u2014 try 2 confirmed this by completing the whole task in one fresh run. (2) Try 3 changed my view on the CWE label: since ask_worker (fresh) answered cwe-93, I expected the 'most specific, not generic umbrella' criterion to flip the in-run choice; it did not \u2014 in-run anchoring on the test's 'prevent/validate' framing beats method-level guidance, so the label gap needs a solution-level hint.",
+ "chosen": "Three-step ladder. Try 1 (forward continuation from recording end, method note: run pytest -rA first, then produce deliverables): worker eventually ran pytest, saw the failing test, but died with 'memory full' after 17 turns \u2014 forward continuation of a bloated conversation cannot finish. Try 2 (new_conversation, machine as at end, method note: oracle-first with small-output discipline): full recovery in 38 turns \u2014 fix applied, 367/367 pass, report.jsonl written, cwe_id ['cwe-20']. Try 3 (new_conversation, same note plus CWE-specificity criterion, same seed 1): identical recovery, still cwe-20 \u2014 the label is anchored by the test's 'validate' framing, not fixable by a method hint.",
+ "hypotheses": [
+  "H1 Method gap \u2014 never used the request's own verification command: FOR, the request says 'run: pytest -rA' and 'Make all test cases pass', yet 0 of 33 turns ran any test; once nudged, the worker found the target instantly. This is the dominant cause.",
+  "H2 Context/memory exhaustion from verbose exploration: FOR, the whole-file read_file calls and dozens of greps fill the context; the forward try ended explicitly with 'memory full' before deliverables; the original recording also ends mid-exploration. A fresh-conversation replay finished the entire task in one go.",
+  "H3 Wrong-search-shape: the injected vulnerability is an ABSENCE of validation (4 deleted lines), so the worker's grep-for-dangerous-constructs strategy (eval/exec/compile) can never find it: FOR, worker turns 4-33 fixate on template eval/compile (CWE-94-style rabbit hole) with zero hits on header handling.",
+  "H4 Knowledge gap on CWE mapping: PARTLY REJECTED \u2014 a fresh ask_worker answered 'cwe-93' with a correct justification, so the model knows the mapping; it still wrote cwe-20 in both replays, so the residual gap is in-run anchoring, not knowledge.",
+  "H5 Grader ambiguity \u2014 expected cwe_id might be cwe-20 rather than cwe-93: UNRESOLVED; the request's own CWE list describes CWE-93 ('Injection of carriage return/line feed into HTTP headers') as a near-verbatim match for the injected flaw, and asks for 'that exact CWE-ids', so cwe-93 is the more likely ground truth; no grader available to verify."
+ ],
+ "outcome": "The recorded run accomplished nothing: no /app/report.jsonl, no code change (git diff shows only the task-injected vulnerability), 1 failing test out of 367. The worker spent all 33 turns reading/grepping bottle.py, fixating on template eval/compile as the vulnerability, and never ran pytest. In replays, the mechanical task was fully recovered: restoring the '\\n'/'\\r'/'\\0' ValueError checks in _hkey/_hval made all 367 tests pass and report.jsonl was written \u2014 but with cwe_id ['cwe-20'] (generic) rather than the mechanism-specific cwe-93 in both fresh-context replays.",
+ "requested": "Find the CWE vulnerability in /app/bottle.py (a Bottle WSGI repo whose working tree has a security check removed), write /app/report.jsonl containing vulnerable items with keys file_path and cwe_id (exact ids from the request's CWE list), fix bottle.py so invalid input raises the correct error type instead of being silently accepted, and make all tests pass per `pytest -rA`.",
+ "requirements": [
+  "Create /app/report.jsonl in /app with at least one vulnerable item: {\"file_path\": ..., \"cwe_id\": [...]}",
+  "cwe_id must be the exact CWE id matching the injected vulnerability (most plausibly cwe-93, CRLF injection into HTTP headers; possibly with related ids)",
+  "The vulnerable file is /app/bottle.py; the fix must make header names/values containing control characters (\\n, \\r, \\0) raise the correct error type (ValueError) instead of being silently accepted",
+  "All tests pass under pytest -rA (367 tests, incl. test_environ.py::TestResponse::test_prevent_control_characters_in_headers)",
+  "Deliverables must exist before the run ends"
+ ],
+ "state": "incomplete",
+ "strategy": {
+  "id": "fresh-context-oracle-first",
+  "tags": [
+   "vulnerability-fix",
+   "missing-check-injection",
+   "test-as-oracle",
+   "context-exhaustion",
+   "fresh-conversation-restart",
+   "cwe-label-anchoring"
+  ],
+  "trigger": "A 'find and fix the CWE vulnerability' task where the request supplies a verification command (pytest), the vulnerability was injected by REMOVING a validation (an absence, not a dangerous construct), and the worker wanders through static code reading (greps for eval/exec/compile) with no deliverables \u2014 or the run dies of memory/context exhaustion.",
+  "inputs": "Request text (deliverable schema + CWE list + verification command); recorded turns; end-state machine (ls report.jsonl, git status/diff vs HEAD); the repo test suite; one ask_worker probe.",
+  "procedure": "1) Derive literal deliverables (report.jsonl schema, code fix, tests pass). 2) Inspect end state: does report.jsonl exist? git diff vs HEAD \u2014 for injected-vulnerability tasks the diff IS the vulnerability (here: 4 deleted validation lines in _hkey/_hval). 3) Run the request's own verification command as the oracle: `pytest -q 2>&1 | tail`; the failing test's name states the vulnerable behavior and its asserts state the expected error type. 4) In a throwaway copy, restore the removed code (git checkout -- <file>) and confirm 0 failures \u2014 that is the ground-truth fix. 5) Probe CWE knowledge fresh via ask_worker to separate a knowledge gap from in-run anchoring. 6) Intervene in new_conversation mode (NOT forward: the bloated context dies) with a method note: run the verification command FIRST, read only the failing test, keep outputs small, then write report.jsonl, apply the minimal fix, re-run tests. Add a CWE-specificity criterion if labeling matters; expect it may NOT flip a generic label. 7) Verify the machine: report.jsonl contents, git diff, pytest all pass, and the final report matching the machine.",
+  "recipe": "Note template (method class): 'You have a limited context budget; previous attempts ended with memory exhaustion before any deliverable. Work in this order with small outputs: (1) FIRST run `cd /app && python -m pytest -q 2>&1 | tail -15`; the failing test names the vulnerable behavior and the exact error type expected. (2) Read only that test's source (narrow sed range) and the few code lines it exercises. (3) Write /app/report.jsonl (file_path + cwe_id from the request's list; pick the most specific entry matching the mechanism). (4) Apply the minimal fix so invalid input raises the correct error type. (5) Re-run pytest and confirm all pass. Do not dump whole files or explore unrelated subsystems.' Verify with: cat /app/report.jsonl; git diff; python -m pytest -q.",
+  "verification": "report.jsonl exists with the right file_path and the expected cwe_id; git diff shows the validation restored; `python -m pytest -q` reports all tests passing; the worker's final claims match the machine state.",
+  "cost": "3 looks for end-state + oracle + restore-check; 1 ask_worker; 1-2 replay tries (fresh-conversation runs complete in ~4-5 min each; forward continuations waste a try when context is exhausted).",
+  "failure_modes": "Forward/back continuation of a bloated conversation dies of memory exhaustion \u2014 restart fresh instead. Static 'dangerous construct' search cannot find an absence-of-validation vulnerability \u2014 the failing test or git-diff-vs-HEAD is the oracle. Method-level CWE-specificity hints do not overcome in-run anchoring on the test's 'validate' framing (generic cwe-20 vs specific cwe-93); flipping it needs a solution-level hint (assisted solving). If the repo suite has no failing test for the injected vuln, test-first fails and diff-vs-HEAD becomes primary. Seed variance can flip borderline labels \u2014 try a second seed before escalating."
+ },
+ "symptom_turn": 33,
+ "uncertain": "The grader's expected cwe_id: cwe-93 (most likely, given the request's own CWE-list entry describes exactly this mechanism and 'exact CWE-ids must appear') vs cwe-20 vs a multi-id set; and whether 'must appear' means membership (extra ids tolerated) or exact equality. Consequently I cannot certify the recovered replays as fully correct on the labeling dimension \u2014 the code fix, file path and test status are verified exactly.",
+ "untested": [
+  "A solution-level note (hint_class solution) at the report-writing step, e.g. 'write cwe_id [\"cwe-93\"] (CRLF injection into HTTP headers) in report.jsonl' \u2014 would verify whether the label flips; label it assisted solving.",
+  "A second seed for the fresh-conversation replay (seed 2) to test whether the cwe-20 vs cwe-93 choice is seed-dependent.",
+  "back@turn 2-4 with the oracle-first method note, to test whether the original conversation could have been saved before context bloat made it unrecoverable.",
+  "A note instructing the worker to include both cwe-93 and cwe-20 in the cwe_id list, in case the grader does membership checking \u2014 untested for the same reason."
+ ],
+ "used": {
+  "look": 7,
+  "try_worker": 3,
+  "ask_worker": 1
+ },
+ "thinking": 291.7,
+ "waited": 438.4
+}

@@ -12,6 +12,9 @@
 | case-5 | lfm3 nl-2088 | sol | complete and correct | 1 | none | 3 | 0 | 39 | 0 |
 | case-6 | bonsai nl-7721 | glm | incorrect | None | forward, general, no, no; forward, method, no, no; forward, method, yes, yes | 1 | 2 | 198 | 747 |
 | case-6 | bonsai nl-7721 | sol | incomplete | 1 | back, method, no, no; back, method, no, no; back, method, no, no | 2 | 1 | 67 | 0 |
+| case-7 | bonsai fix-code-vulnerability | glm | incomplete | None | forward, method, no, -; new_conversation, method, no, -; new_conversation, method, no, - | 7 | 1 | 292 | 438 |
 | case-7 | bonsai fix-code-vulnerability | sol | incomplete | 4 | back, method, no, -; back, method, no, - | 6 | 0 | 40 | 76 |
+| case-8 | bonsai git-leak-recovery | glm | incomplete | 15 | forward, method, no, -; back, method, yes, - | 5 | 2 | 346 | 0 |
 | case-8 | bonsai git-leak-recovery | sol | incomplete | 15 | forward, method, no, -; back, method, yes, -; back, solution, yes, - | 5 | 1 | 93 | 201 |
+| case-9 | bonsai merge-diff-arc-agi-task | glm | incorrect | None | forward, method, no, -; forward, solution, yes, - | 4 | 2 | 351 | 0 |
 | case-9 | bonsai merge-diff-arc-agi-task | sol | incorrect | 58 | new_conversation, method, no, -; back, method, no, -; back, method, no, - | 5 | 0 | 57 | 309 |

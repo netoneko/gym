@@ -1,0 +1,13 @@
+512: of 1725 turns 17 are cut: {'answered': 2, 'deadline': 5, 'call': 4, 'too long': 6}; writing not done 1239 s
+   still useful without the cut: [('log-summary-date-ranges', 'b0:25', 'answered', 519, 519), ('regex-log', 'b1:2', 'call', 636, 603), ('regex-log', 'b1:3', 'call', 1321, 820), ('regex-log', 'b1:5', 'call', 761, 664), ('regex-log', 'b1:8', 'call', 603, 572), ('regex-log', 'b1:14', 'answered', 622, 622)] 6
+1024: of 1725 turns 8 are cut: {'deadline': 2, 'too long': 6}; writing not done 975 s
+   still useful without the cut: [] 0
+2048: of 1725 turns 7 are cut: {'too long': 6, 'deadline': 1}; writing not done 624 s
+   still useful without the cut: [] 0
+LFM3
+512: of 1084 turns 43 are cut: {'call': 35, 'answered': 6, 'too long': 2}; writing not done 387 s
+   still useful without the cut: [('fs1-29', 'b0:2', 'call', 610, 600), ('fs1-29', 'b0:5', 'answered', 1231, 1231), ('fs1-58', 'b0:5', 'call', 1415, 1381), ('fs1-8', 'b0:1', 'call', 645, 628), ('fs4-24', 'b0:6', 'call', 1028, 1000), ('fs4-24', 'b0:8', 'call', 631, 612), ('fs4-24', 'b0:10', 'call', 1054, 1034), ('fs4-24', 'b0:11', 'answered', 759, 759), ('fs1-58', 'b0:3', 'call', 1908, 1887), ('fs1-58', 'b0:5', 'call', 681, 658), ('fs1-58', 'b0:6', 'call', 726, 692), ('nl-5946', 'b0:1', 'answered', 721, 721)] 41
+1024: of 1084 turns 14 are cut: {'answered': 2, 'call': 10, 'too long': 2}; writing not done 170 s
+   still useful without the cut: [('fs1-29', 'b0:5', 'answered', 1231, 1231), ('fs1-58', 'b0:5', 'call', 1415, 1381), ('fs4-24', 'b0:10', 'call', 1054, 1034), ('fs1-58', 'b0:3', 'call', 1908, 1887), ('fs1-29', 'b0:2', 'call', 1092, 1082), ('fs1-29', 'b0:2', 'call', 1949, 1929), ('nl-10355', 'b0:3', 'answered', 1037, 1037), ('fs4-24', 'b0:4', 'call', 1186, 1126), ('fs4-24', 'b0:7', 'call', 1595, 1564), ('fs1-58', 'b1:5', 'call', 1492, 1474), ('fs4-24', 'b0:4', 'call', 1186, 1126), ('fs4-24', 'b0:7', 'call', 1595, 1564)] 12
+2048: of 1084 turns 2 are cut: {'too long': 2}; writing not done 65 s
+   still useful without the cut: [] 0

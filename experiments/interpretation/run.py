@@ -24,10 +24,8 @@ You do not do the work and do not say how to do it: no commands, no programs. Ea
 
 {PLACE}
 
-Answer in this form:
-2: the second reading
-3: the third reading"""
-CHECK = """You compare a reading of a request with the request itself. Go through the request clause by clause: the wanted result, where to look, what is picked, what is left out, how it is shown or changed. Does the reading say the same? Look for what is missing, what is added, what is contradicted and what is made narrower than the request. Where the request leaves something open, any sensible meaning is fine.
+Write each on a line of its own that begins with its number: 2 for the first one you find, 3 for the next. Nothing else."""
+CHECK = """You compare a reading of a request with the request itself. Go through the request clause by clause: the wanted result, where to look, what is picked, what is left out, how it is shown or changed. Does the reading say the same? Look for what is missing, what is added, what is contradicted and what is made narrower than the request. Where the request leaves something open, any sensible meaning is fine. The current directory is /testbed: naming it so adds nothing.
 
 """
 SAYS = """PRINCIPLE: only if you refuse: one general sentence on how to read such a request better. At most 40 words, no command, no solution, not the corrected reading."""
@@ -67,7 +65,7 @@ def reading(t):
 def others(t, first):
     """(new readings, exact repeats)"""
     L, again = [], 0
-    for x in re.findall(r'^\W*[23]\W*[:.)]\s*(.+?)(?=^\W*[23]\W*[:.)]|\Z)', t, re.M | re.S):
+    for x in re.findall(r'^\W*(?:[23]|second reading|third reading)\W*[:.)]\W*(.+?)(?=^\W*(?:[23]|second reading|third reading)\W*[:.)]|\Z)', t, re.M | re.S | re.I):
         x = reading(x)
         if not x or flat(x) in ('none', 'the second reading', 'the third reading'): continue
         if flat(x) in [flat(first)] + [flat(y) for y in L]: again += 1

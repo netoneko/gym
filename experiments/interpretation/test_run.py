@@ -24,6 +24,7 @@ class Said:
         if not line.startswith('run '): return {}
         text, calls, stop = self.item; return dict(stopped=stop, action='x' if calls else '', calls=[dict(op='bash', args=dict(command=a)) for a in calls], written=text, words=[1, 2])
 say = lambda t: ('t</think>' + t, [], 'answer'); act = lambda a: ('t</think><tool_call>', [a], 'action'); mark = 'echo x >> n; wc -l < n'; T, U, V = 'nl-8801', 'nl-6348', 'nl-6494'
+assert R.others('**Second reading:**  \nIn all folders.\n\n**Third reading:**  \nOnly here.', 'x') == (['In all folders.', 'Only here.'], 0)
 with tempfile.TemporaryDirectory(dir=os.environ['TMPDIR']) as d:
     d = Path(d); os.environ['LIVE'] = str(d)
     try:

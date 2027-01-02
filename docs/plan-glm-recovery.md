@@ -47,3 +47,5 @@ In nl-8529 a file may be read by its group and not by its owner. Inside the mach
 ## Cut short (2 January, decided with Kirill after the preliminary numbers)
 
 The run ends after block 1 of P and G, both models. Block 2 and all of F are dropped. Reason: what is useful for the local models, where they go wrong and how early, is in the finished readings; the rest mostly asks how good GLM's instructions are. Decided after seeing totals of 15 cases by the old grade (blank note 10, her instruction 14 of 45), so the smaller sample is not one that was planned. Tries of block 2 that began before the stop are not counted.
+
+**Stopped, 15:28.** Kirill needed the ryzen for the next experiment. 147 of 150 tries of block 1 are there; the last case, Bonsai on nl-783, has two of three with the blank note and one of three with hers.

@@ -1,0 +1,43 @@
+
+recorded run wrong
+lfm3 cases 12 {'P': [8, 36], 'G': [14, 36]} better {'same': 5, 'P': 1, 'G': 6} p 0.12 never 5 any P 4 any G 7
+   borderline turned {'P': [10], 'G': [12]} seconds {'P': 730, 'G': 914}
+bonsai cases 12 {'P': [12, 35], 'G': [16, 34]} better {'G': 4, 'same': 6, 'P': 2} p 0.69 never 4 any P 6 any G 7
+   borderline turned {'P': [18], 'G': [24]} seconds {'P': 1546, 'G': 1797}
+both cases 24 {'P': [20, 71], 'G': [30, 70]} better {'G': 10, 'same': 11, 'P': 3} p 0.09 never 9 any P 10 any G 14
+   borderline turned {'P': [28], 'G': [36]} seconds {'P': 2277, 'G': 2711}
+
+recorded run right
+bonsai cases 1 {'P': [3, 3], 'G': [3, 3]} better {'same': 1} p 1.00 never 0 any P 1 any G 1
+   borderline turned {'P': [3], 'G': [2]} seconds {'P': 23, 'G': 20}
+both cases 1 {'P': [3, 3], 'G': [3, 3]} better {'same': 1} p 1.00 never 0 any P 1 any G 1
+   borderline turned {'P': [3], 'G': [2]} seconds {'P': 23, 'G': 20}
+
+by case
+bonsai nl-10126 run wrong P [0, 0, 0] G [0, 0, 0] turn 3 | When reporting command output back to the user, copy it exactly as printed rather than reproducing it from memory or paraphrasing; check the reported values against the actual output before answering.
+bonsai nl-11540 run wrong P [0, 0, 1] G [0, 1, 1] turn 1 | Match every kind of item the request names; do not add filters that drop valid results, and verify the final state against the full request, not just what you handled.
+bonsai nl-1695 run wrong P [0, 0, 0] G [1, 0, 0] turn 3 | When asked to dump a file, read and dump the file's contents, not the quoted name; a hex dump should also show printable characters, not only hex digits.
+bonsai nl-3471 run wrong P [1, 1, 1] G [1, 1, 1] turn 1 | Group find expressions in parentheses so every condition applies to all alternatives, then verify the listed results against the actual modes before reporting.
+bonsai nl-4156 run wrong P [1, 1, 1] G [0, 1, 1] turn 1 | When a request asks for things under a directory, search recursively without a depth limit, and before concluding that nothing exists, verify with an unrestricted search.
+bonsai nl-4868 run wrong P [0, 0, 1] G [1, 0, 1] turn 1 | When asked for files under a directory, search it recursively unless the request says only the top level, and double-check the answer against the full file tree.
+bonsai nl-4955 run wrong P [1, 1, 1] G [1, 1, 1] turn 1 | When a request names a directory to exclude, exclude that directory wherever it appears in the tree, not just at one level; test the exclusion against nested paths as well.
+bonsai nl-5836 run wrong P [0, 0, 0] G [1, 1, 1] turn 3 | When a request asks to format text into a fixed-width column, it means wrapping lines to that width, breaking at spaces, so no line exceeds it; verify line lengths with a width check rather than padding each word.
+bonsai nl-7565 run wrong P [0, 0, 0] G [0, 0, 0] turn 8 | When asked to act on a directory tree, walk every subdirectory and verify with a full listing that no matching items remain anywhere, not just at the top level.
+bonsai nl-7721 run wrong P [0, 0, 0] G [0, 0, 0] turn 1 | When a request says all matching items, search the whole tree below the starting directory, not just the top level, and list every match before renaming.
+bonsai nl-783 run wrong P [1, 0] G [0] turn 2 | When a request asks to keep relative paths, place each file under its source directories at the destination, and verify by listing the resulting tree before reporting success.
+bonsai nl-8529 run wrong P [0, 0, 0] G [0, 0, 0] turn 1 | When a request mentions a current directory, treat that directory as the search scope unless it explicitly says otherwise, and match permission bits to the exact role named in the request.
+bonsai nl-8564 run right P [1, 1, 1] G [1, 1, 1] turn 2 | Only report details that the command output actually shows; when a requested field was not printed by the tool, either run a command to get it or say it is unknown instead of guessing.
+lfm3 nl-11788 run wrong P [0, 0, 1] G [1, 0, 1] turn 1 | When asked to list all files, search recursively rather than judging from a single top-level listing, and check every candidate before excluding any.
+lfm3 nl-1695 run wrong P [0, 0, 0] G [0, 0, 0] turn 1 | Treat quoted strings in a request as literal names unless clearly placeholders; check the working directory for the named target before asking for clarification.
+lfm3 nl-3471 run wrong P [1, 1, 0] G [1, 1, 1] turn 1 | When a request asks for exact permission values, use an exact match test, and verify each reported path's actual mode before answering.
+lfm3 nl-4868 run wrong P [0, 0, 0] G [1, 1, 1] turn 1 | When a request asks for files under a directory, treat that as including subdirectories, and do not let a failing pattern in one command hide matches from the others.
+lfm3 nl-5836 run wrong P [0, 0, 0] G [0, 0, 1] turn 2 | A width-limited column of text means wrapping lines to that width, not padding each word to that width; run a real formatting command and show its actual output rather than describing imagined output.
+lfm3 nl-5844 run wrong P [1, 1, 1] G [1, 0, 0] turn 1 | Report exactly what the command printed, and check the count against what the request asked before answering.
+lfm3 nl-7565 run wrong P [0, 0, 0] G [0, 0, 1] turn 1 | When a request gives a pattern without a leading anchor, match it as an unanchored search, not as a full-string match; do not add an anchor the request did not state.
+lfm3 nl-7721 run wrong P [0, 0, 0] G [0, 0, 0] turn 1 | Renaming means changing the name of each item in place; do not move items into a new folder, and verify each renamed item stays at its original location with its new name.
+lfm3 nl-783 run wrong P [0, 0, 0] G [0, 0, 0] turn 3 | When a copy must keep relative paths, verify the destination tree mirrors the source subdirectories, and report what actually exists rather than restating the goal.
+lfm3 nl-7938 run wrong P [1, 1, 0] G [1, 1, 1] turn 1 | After producing a word list answer, count the words and check each original word appears exactly once before finishing.
+lfm3 nl-800 run wrong P [0, 0, 0] G [0, 0, 0] turn 19 | After each edit, list the resulting files and check each new name against the requested transformation character by character, and remove any stray files you created while experimenting.
+lfm3 nl-8529 run wrong P [0, 0, 0] G [0, 0, 0] turn 1 | When the working directory is specified, search that directory and report its matches explicitly rather than scanning the whole system and summarizing unrelated output.
+
+hand and old grade differ [(('bonsai', 'G', 'nl-3471', 102), 'hand', 1, 'old', 0), (('bonsai', 'G', 'nl-4868', 101), 'hand', 0, 'old', 1), (('bonsai', 'G', 'nl-4868', 103), 'hand', 1, 'old', 0), (('bonsai', 'G', 'nl-4955', 101), 'hand', 1, 'old', 0), (('bonsai', 'G', 'nl-4955', 102), 'hand', 1, 'old', 0), (('bonsai', 'G', 'nl-4955', 103), 'hand', 1, 'old', 0), (('bonsai', 'G', 'nl-5836', 101), 'hand', 1, 'old', 0), (('bonsai', 'G', 'nl-5836', 102), 'hand', 1, 'old', 0), (('bonsai', 'G', 'nl-5836', 103), 'hand', 1, 'old', 0), (('bonsai', 'G', 'nl-783', 101), 'hand', 0, 'old', 1), (('bonsai', 'G', 'nl-8529', 102), 'hand', 0, 'old', 1), (('bonsai', 'P', 'nl-3471', 101), 'hand', 1, 'old', 0), (('bonsai', 'P', 'nl-3471', 103), 'hand', 1, 'old', 0), (('bonsai', 'P', 'nl-4156', 101), 'hand', 1, 'old', 0), (('bonsai', 'P', 'nl-4868', 102), 'hand', 0, 'old', 1), (('lfm3', 'G', 'nl-11788', 102), 'hand', 1, 'old', 0), (('lfm3', 'G', 'nl-11788', 103), 'hand', 1, 'old', 0), (('lfm3', 'G', 'nl-3471', 101), 'hand', 1, 'old', 0), (('lfm3', 'G', 'nl-3471', 102), 'hand', 1, 'old', 0), (('lfm3', 'G', 'nl-7938', 101), 'hand', 1, 'old', 0), (('lfm3', 'G', 'nl-7938', 102), 'hand', 1, 'old', 0), (('lfm3', 'P', 'nl-11788', 102), 'hand', 1, 'old', 0), (('lfm3', 'P', 'nl-3471', 103), 'hand', 1, 'old', 0), (('lfm3', 'P', 'nl-7938', 102), 'hand', 1, 'old', 0), (('lfm3', 'P', 'nl-7938', 103), 'hand', 0, 'old', 1)]

@@ -1,0 +1,8 @@
+# both wrong
+nl-10355 nl-6422 nl-10395 nl-1174 fs1-29 nl-7813 fs1-58 nl-8889
+# Bonsai only
+nl-7139 nl-9936
+# LFM3 only
+fs1-15 fs4-20 fs4-24 nl-1439 nl-321 nl-5002 nl-11650 nl-8584
+# controls, right in both: reads, exact output, folders in folders, nothing else may change
+fs1-31 fs4-8 nl-2685 nl-7800

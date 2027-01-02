@@ -18,7 +18,7 @@
 
 Saved and spoiled are against A. D's seconds leave out GLM's picking, about 3 s a task.
 
-**So far the place makes no difference that shows.** Over both models A has 45 of 80, B 45, C 45, D 49. D's lead is 16 saved against 12 spoiled (p 0.57), and all of it comes from LFM3's second block. Rules behind the request change more answers than rules in the system prompt (26 against 12 for C and B), but C and B each as many for the worse as for the better. There is no arm with the same length of text and no rules in it, so part of that may be any extra text at all.
+**So far the place makes no difference that shows.** Over both models A has 45 of 80, B 45, C 45, D 49. D's lead is 16 saved against 12 spoiled (p 0.57), and all of it comes from the second block: there D is 7 ahead over both models, in the first it is 3 behind. Rules behind the request change more answers than rules in the system prompt (26 against 12 for C and B), but C and B each as many for the worse as for the better. There is no arm with the same length of text and no rules in it, so part of that may be any extra text at all.
 
 **Do not read the blocks alone.** Bonsai's C and D were two behind A in the first block and three ahead in the second. LFM3's D was one behind, then four ahead. That is how far 20 tasks swing.
 

@@ -35,6 +35,8 @@ with tempfile.TemporaryDirectory(dir=os.environ['TMPDIR']) as d:
             s = Said(act(mark), talk()); x = go(arm, s, arm); assert x['end'] == 'answered' and [q['result'][0] for q in x['did']] == ['1', '2'] and s.seeds == [101, 101] and x['differs'] == 0 and words in s.seen[-1] and 'The answer.' not in s.seen[-1], x
         # from the end: both marks are there, nothing is run again, nothing is put back
         s = Said(act(mark), talk('New.')); x = go('F', s, 'F'); assert [q['result'][0] for q in x['did']] == ['1', '2', '3'] and x['answer'] == 'New.' and RULE in s.seen[-1] and 'The answer.' in s.seen[-1], x
+        # a file its owner may not read is copied like the others, and keeps its mode
+        q = tb.Machine('nl', d / 'u', tb.agent(d / 'u/agent')); q.sh('cd /testbed; echo hid > grp; chmod 060 grp'); stab = R.stab; stab.save(q, d / 'u/keep'); z = sem.snap(q)['grp']; assert z[1] == '60' and z[2] == 4; q.sh('rm /testbed/grp'); stab.load(q, d / 'u/keep'); assert q.sh('cd /testbed; stat -c %a grp; cat grp')[1].split() == ['60', 'hid']; q.down()
         # words at once are an end; a call that cannot be read is one too
         assert go('w', Said(talk('x')), 'P')['end'] == 'answered' and go('m', Said(bad), 'P')['end'] == 'malformed'
     finally: subprocess.run(['chmod', '-R', 'u+rwX', str(d)])

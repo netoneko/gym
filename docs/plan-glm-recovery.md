@@ -39,3 +39,7 @@ Nobody reads her findings or a grade before the tries are read.
 The same on the failures of arm A of the semantic interventions, once those are read. And the longer jobs: does GLM see that the work is done while he goes on. She only watches there; nothing is stopped.
 
 **My guess (Claude).** She calls 36 of 42 failures wrong, and 2 of 16 right ones. P is right in 30 % of the tries, G in 50 %, F in 45 %. Smaller than last time because of the note in P. Most mistakes again in turn 1.
+
+## Changed while it ran (2 January, 14:02)
+
+In nl-8529 a file may be read by its group and not by its owner. Inside the machine that does not matter, as he is root; my copying stood outside and failed, for both models. Found after 17 of 58 readings, before any try. `run.py` now opens such a file for a moment and puts its mode back; tested. The 17 findings are kept, unread; two readings that were under way began again. Nothing else changed.

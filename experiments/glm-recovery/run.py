@@ -11,7 +11,15 @@ H = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('sem', H.parent / 'semantic-intervention/run.py'); sem = importlib.util.module_from_spec(spec); spec.loader.exec_module(sem)
 import case
 from case import c, tb, nl, nl_lfm
-stab = sem.stab; SEEDS, LIMIT, WALL, MOST, LOOKS, AGAIN = (101, 102, 103), 150, 60, 2048, 4, 2
+stab = sem.stab; _data = stab.data
+def data(p):
+    """A file of the machine that its owner may not read (nl-8529 has one): opened for a moment, and its mode put back."""
+    try: return _data(p)
+    except PermissionError:
+        m = os.lstat(p).st_mode & 0o7777; os.chmod(p, m | 0o400)
+        try: return _data(p)
+        finally: os.chmod(p, m)
+stab.data = data; SEEDS, LIMIT, WALL, MOST, LOOKS, AGAIN = (101, 102, 103), 150, 60, 2048, 4, 2
 KINDS = ['wrong scope or interpretation', 'wrong method', 'missed evidence', 'output error', 'missing step', 'capability gap', 'already done', 'execution fault', 'other', 'none']
 S, I = dict(type='string'), dict(type='integer')
 TOOLS = [sem.LAST[0], case.T('diagnose', 'Your finding. It ends your work.', verdict=dict(S, enum=['correct', 'incorrect', 'incomplete', 'uncertain']), turn=dict(I, description='the first turn that rests on the mistake and could have gone another way; 0 if there is none'), kind=dict(S, enum=KINDS), evidence=dict(S, description='one or two sentences: the output that shows it'), confidence=dict(S, enum=['low', 'medium', 'high']), rule=dict(S, description='one general instruction, at most 240 characters. Empty if there is no mistake or you are uncertain.'))]

@@ -1,0 +1,32 @@
+
+lfm3: 20 tasks
+A right 12 saved 0 spoiled 0 p 1 worker s 379 review s 0 s per right 32 glm in/out 0 0
+B right 11 saved 0 spoiled 1 p 1 worker s 365 review s 48 s per right 38 glm in/out 10878 1185
+C right 13 saved 1 spoiled 0 p 1 worker s 477 review s 122 s per right 46 glm in/out 48361 3882
+D right 13 saved 1 spoiled 0 p 1 worker s 515 review s 184 s per right 54 glm in/out 61702 5685
+E right 12 saved 0 spoiled 0 p 1 worker s 345 review s 0 s per right 29 glm in/out 0 0
+first {'accept': 16, 'reject': 2, None: 2} stepped in 2 | end {'accept': 15, 'reject': 5} corrected 5
+where B stepped in: A 2 B 1 E 2 of 2
+her no at the end: baseline wrong 3 baseline right 2 ; baseline wrong in all 8
+
+bonsai: 40 tasks
+A right 27 saved 0 spoiled 0 p 1 worker s 1880 review s 0 s per right 70 glm in/out 0 0
+B right 29 saved 2 spoiled 0 p 0.5 worker s 1887 review s 121 s per right 69 glm in/out 26048 3352
+C right 26 saved 0 spoiled 1 p 1 worker s 2165 review s 170 s per right 90 glm in/out 69968 5317
+D right 32 saved 5 spoiled 0 p 0.06 worker s 2142 review s 282 s per right 76 glm in/out 96904 8203
+E right 29 saved 2 spoiled 0 p 0.5 worker s 1688 review s 0 s per right 58 glm in/out 0 0
+first {'accept': 33, 'reject': 6, None: 1} stepped in 6 | end {'accept': 28, 'reject': 10, None: 2} corrected 9
+where B stepped in: A 1 B 3 E 3 of 6
+her no at the end: baseline wrong 7 baseline right 3 ; baseline wrong in all 13
+
+both: 60 tasks
+A right 39 saved 0 spoiled 0 p 1 worker s 2260 review s 0 s per right 58 glm in/out 0 0
+B right 40 saved 2 spoiled 1 p 1 worker s 2253 review s 168 s per right 61 glm in/out 36926 4537
+C right 39 saved 1 spoiled 1 p 1 worker s 2642 review s 292 s per right 75 glm in/out 118329 9199
+D right 45 saved 6 spoiled 0 p 0.03 worker s 2658 review s 466 s per right 69 glm in/out 158606 13888
+E right 41 saved 2 spoiled 0 p 0.5 worker s 2033 review s 0 s per right 50 glm in/out 0 0
+first {'accept': 49, 'reject': 8, None: 3} stepped in 8 | end {'accept': 43, 'reject': 15, None: 2} corrected 14
+where B stepped in: A 3 B 4 E 5 of 8
+her no at the end: baseline wrong 10 baseline right 5 ; baseline wrong in all 21
+
+broken 0

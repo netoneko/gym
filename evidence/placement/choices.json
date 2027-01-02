@@ -1,0 +1,600 @@
+{
+ "nl-5651": {
+  "rules": [
+   1
+  ],
+  "why": null,
+  "seconds": 3.2,
+  "read": 367,
+  "wrote": 90
+ },
+ "nl-7606": {
+  "rules": [
+   1
+  ],
+  "why": null,
+  "seconds": 2.6,
+  "read": 359,
+  "wrote": 53
+ },
+ "nl-6057": {
+  "rules": [
+   1,
+   3
+  ],
+  "why": null,
+  "seconds": 2.8,
+  "read": 365,
+  "wrote": 80
+ },
+ "nl-8544": {
+  "rules": [
+   1,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 3.1,
+  "read": 370,
+  "wrote": 133
+ },
+ "nl-2187": {
+  "rules": [
+   1,
+   4
+  ],
+  "why": null,
+  "seconds": 2.8,
+  "read": 368,
+  "wrote": 91
+ },
+ "nl-910": {
+  "rules": [
+   1
+  ],
+  "why": null,
+  "seconds": 2.8,
+  "read": 366,
+  "wrote": 89
+ },
+ "nl-793": {
+  "rules": [
+   4
+  ],
+  "why": null,
+  "seconds": 2.8,
+  "read": 367,
+  "wrote": 81
+ },
+ "nl-3618": {
+  "rules": [
+   1
+  ],
+  "why": null,
+  "seconds": 3.1,
+  "read": 371,
+  "wrote": 104
+ },
+ "nl-9538": {
+  "rules": [
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 2.6,
+  "read": 369,
+  "wrote": 69
+ },
+ "nl-10338": {
+  "rules": [
+   1,
+   4
+  ],
+  "why": null,
+  "seconds": 3.3,
+  "read": 362,
+  "wrote": 111
+ },
+ "nl-1463": {
+  "rules": [
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 3.5,
+  "read": 363,
+  "wrote": 133
+ },
+ "nl-5458": {
+  "rules": [
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 3.4,
+  "read": 356,
+  "wrote": 106
+ },
+ "nl-7475": {
+  "rules": [
+   1,
+   4
+  ],
+  "why": null,
+  "seconds": 2.7,
+  "read": 376,
+  "wrote": 92
+ },
+ "nl-441": {
+  "rules": [
+   1,
+   4
+  ],
+  "why": null,
+  "seconds": 2.7,
+  "read": 363,
+  "wrote": 87
+ },
+ "nl-9392": {
+  "rules": [],
+  "why": null,
+  "seconds": 3.9,
+  "read": 372,
+  "wrote": 168
+ },
+ "nl-6409": {
+  "rules": [
+   2,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 2.8,
+  "read": 360,
+  "wrote": 113
+ },
+ "nl-6051": {
+  "rules": [
+   1,
+   2,
+   4
+  ],
+  "why": null,
+  "seconds": 5.1,
+  "read": 362,
+  "wrote": 255
+ },
+ "nl-5276": {
+  "rules": [
+   1,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 4.0,
+  "read": 363,
+  "wrote": 213
+ },
+ "nl-8563": {
+  "rules": [
+   1,
+   3
+  ],
+  "why": null,
+  "seconds": 3.9,
+  "read": 392,
+  "wrote": 185
+ },
+ "nl-11518": {
+  "rules": [
+   2,
+   4
+  ],
+  "why": null,
+  "seconds": 3.8,
+  "read": 366,
+  "wrote": 125
+ },
+ "nl-3373": {
+  "rules": [
+   1,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 2.6,
+  "read": 366,
+  "wrote": 87
+ },
+ "nl-5120": {
+  "rules": [
+   2,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 3.1,
+  "read": 362,
+  "wrote": 131
+ },
+ "nl-5073": {
+  "rules": [
+   1,
+   3
+  ],
+  "why": null,
+  "seconds": 2.6,
+  "read": 368,
+  "wrote": 57
+ },
+ "nl-2509": {
+  "rules": [
+   2,
+   3
+  ],
+  "why": null,
+  "seconds": 5.5,
+  "read": 370,
+  "wrote": 297
+ },
+ "nl-11008": {
+  "rules": [
+   1,
+   2,
+   4
+  ],
+  "why": null,
+  "seconds": 2.8,
+  "read": 370,
+  "wrote": 129
+ },
+ "nl-5390": {
+  "rules": [],
+  "why": null,
+  "seconds": 2.4,
+  "read": 366,
+  "wrote": 70
+ },
+ "nl-8789": {
+  "rules": [
+   1,
+   3
+  ],
+  "why": null,
+  "seconds": 2.6,
+  "read": 366,
+  "wrote": 75
+ },
+ "nl-2741": {
+  "rules": [
+   1
+  ],
+  "why": null,
+  "seconds": 2.0,
+  "read": 371,
+  "wrote": 35
+ },
+ "nl-5744": {
+  "rules": [
+   1,
+   3
+  ],
+  "why": null,
+  "seconds": 2.8,
+  "read": 367,
+  "wrote": 89
+ },
+ "nl-11831": {
+  "rules": [
+   2,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 5.0,
+  "read": 367,
+  "wrote": 246
+ },
+ "nl-7612": {
+  "rules": [
+   1,
+   4
+  ],
+  "why": null,
+  "seconds": 2.9,
+  "read": 373,
+  "wrote": 105
+ },
+ "nl-6072": {
+  "rules": [
+   3
+  ],
+  "why": null,
+  "seconds": 3.3,
+  "read": 365,
+  "wrote": 136
+ },
+ "nl-12139": {
+  "rules": [
+   1,
+   3
+  ],
+  "why": null,
+  "seconds": 2.7,
+  "read": 364,
+  "wrote": 104
+ },
+ "nl-6196": {
+  "rules": [
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 2.8,
+  "read": 373,
+  "wrote": 60
+ },
+ "nl-9390": {
+  "rules": [
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 2.6,
+  "read": 374,
+  "wrote": 93
+ },
+ "nl-2058": {
+  "rules": [
+   1,
+   3
+  ],
+  "why": null,
+  "seconds": 2.6,
+  "read": 369,
+  "wrote": 71
+ },
+ "nl-9384": {
+  "rules": [
+   2,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 3.1,
+  "read": 374,
+  "wrote": 125
+ },
+ "nl-8551": {
+  "rules": [
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 3.7,
+  "read": 363,
+  "wrote": 153
+ },
+ "nl-11983": {
+  "rules": [
+   1,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 3.7,
+  "read": 374,
+  "wrote": 174
+ },
+ "nl-10188": {
+  "rules": [
+   1,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 3.1,
+  "read": 370,
+  "wrote": 121
+ },
+ "nl-2646": {
+  "rules": [
+   1
+  ],
+  "why": null,
+  "seconds": 2.1,
+  "read": 356,
+  "wrote": 39
+ },
+ "nl-184": {
+  "rules": [
+   1,
+   2,
+   4
+  ],
+  "why": null,
+  "seconds": 3.2,
+  "read": 370,
+  "wrote": 134
+ },
+ "nl-12261": {
+  "rules": [
+   1,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 3.5,
+  "read": 371,
+  "wrote": 135
+ },
+ "nl-12396": {
+  "rules": [
+   1,
+   4
+  ],
+  "why": null,
+  "seconds": 3.7,
+  "read": 369,
+  "wrote": 134
+ },
+ "nl-11964": {
+  "rules": [
+   2,
+   4
+  ],
+  "why": null,
+  "seconds": 4.8,
+  "read": 369,
+  "wrote": 230
+ },
+ "nl-10025": {
+  "rules": [
+   1,
+   2,
+   4
+  ],
+  "why": null,
+  "seconds": 6.2,
+  "read": 363,
+  "wrote": 290
+ },
+ "nl-4480": {
+  "rules": [
+   1,
+   2
+  ],
+  "why": null,
+  "seconds": 4.4,
+  "read": 371,
+  "wrote": 183
+ },
+ "nl-8574": {
+  "rules": [
+   1
+  ],
+  "why": null,
+  "seconds": 2.0,
+  "read": 366,
+  "wrote": 41
+ },
+ "nl-705": {
+  "rules": [],
+  "why": null,
+  "seconds": 3.9,
+  "read": 360,
+  "wrote": 155
+ },
+ "nl-11777": {
+  "rules": [
+   1,
+   2,
+   4
+  ],
+  "why": null,
+  "seconds": 3.7,
+  "read": 371,
+  "wrote": 144
+ },
+ "nl-3418": {
+  "rules": [
+   1,
+   2,
+   3
+  ],
+  "why": null,
+  "seconds": 4.8,
+  "read": 371,
+  "wrote": 271
+ },
+ "nl-450": {
+  "rules": [
+   1
+  ],
+  "why": null,
+  "seconds": 2.3,
+  "read": 369,
+  "wrote": 57
+ },
+ "nl-10604": {
+  "rules": [
+   1,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 3.3,
+  "read": 370,
+  "wrote": 151
+ },
+ "nl-4967": {
+  "rules": [
+   1,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 2.8,
+  "read": 363,
+  "wrote": 107
+ },
+ "nl-5183": {
+  "rules": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 4.1,
+  "read": 365,
+  "wrote": 190
+ },
+ "nl-1582": {
+  "rules": [
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 2.5,
+  "read": 364,
+  "wrote": 63
+ },
+ "nl-9326": {
+  "rules": [
+   2,
+   3,
+   4
+  ],
+  "why": null,
+  "seconds": 5.7,
+  "read": 370,
+  "wrote": 320
+ },
+ "nl-10367": {
+  "rules": [
+   1
+  ],
+  "why": null,
+  "seconds": 3.2,
+  "read": 367,
+  "wrote": 112
+ },
+ "nl-1107": {
+  "rules": [
+   1,
+   4
+  ],
+  "why": null,
+  "seconds": 3.8,
+  "read": 367,
+  "wrote": 94
+ },
+ "nl-6264": {
+  "rules": [],
+  "why": null,
+  "seconds": 4.5,
+  "read": 362,
+  "wrote": 172
+ }
+}

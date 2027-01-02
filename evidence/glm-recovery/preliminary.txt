@@ -1,4 +1,6 @@
 lfm3 run x finding {('right', 'correct'): 8, ('wrong', 'incorrect'): 24, ('wrong', 'correct'): 1, ('wrong', 'incomplete'): 2} first turn [(1, 15), (2, 5), (3, 4), (5, 1), (19, 1)] [('wrong method', 10), ('output error', 5), ('wrong scope or interpretation', 5), ('missing step', 2), ('missed evidence', 2), ('execution fault', 1), ('capability gap', 1)]
-  cases 12 {'P': 6, 'G': 8, 'tries an arm': 36} {'same': 7, 'G better': 3, 'P better': 2} never right 6
+  tries on runs that were wrong cases 12 {'P': 6, 'G': 8, 'tries an arm': 36} {'same': 7, 'G better': 3, 'P better': 2} never right 6
+  tries on runs that were right cases 0 {} {} never right 0
 bonsai run x finding {('wrong', 'incorrect'): 11, ('right', 'correct'): 6, ('wrong', 'incomplete'): 3, ('wrong', 'correct'): 1, ('right', 'incorrect'): 2} first turn [(1, 8), (2, 1), (3, 3), (8, 1), (12, 1)] [('wrong scope or interpretation', 9), ('wrong method', 3), ('output error', 1), ('missed evidence', 1)]
-  cases 3 {'P': 4, 'G': 6, 'tries an arm': 9} {'G better': 2, 'same': 1} never right 0
+  tries on runs that were wrong cases 7 {'P': 6, 'G': 8, 'tries an arm': 19} {'G better': 2, 'same': 5} never right 3
+  tries on runs that were right cases 1 {'P': 3, 'G': 3, 'tries an arm': 3} {'same': 1} never right 0

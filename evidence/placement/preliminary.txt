@@ -1,0 +1,4 @@
+lfm3 A right 10 of 20 saved 0 spoiled 0 seconds 265
+lfm3 B right 10 of 20 saved 2 spoiled 2 seconds 196
+lfm3 C right 9 of 20 saved 3 spoiled 4 seconds 302
+lfm3 D right 9 of 20 saved 3 spoiled 4 seconds 317

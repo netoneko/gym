@@ -9,9 +9,10 @@ for l in (Q / 'read-by-hand.txt').read_text().split('\n'):
 lab = lambda k: 'right' if L[k.split('/')[0], 'plain', k.split('/')[1]] else 'wrong'; load = lambda f: [json.loads(l) for l in open(E / f)]; F = load('findings.jsonl'); by = collections.defaultdict(dict); [by[r['case']].__setitem__((r['arm'], r['seed']), r) for r in load('tries.jsonl')]
 for m in ('lfm3', 'bonsai'):
     X = [f for f in F if f['case'].startswith(m)]; print(m, 'run x finding', dict(collections.Counter((lab(f['case']), f['verdict']) for f in X)), 'first turn', sorted(collections.Counter(f['turn'] for f in X if f['usable'] and lab(f['case']) == 'wrong').items()), collections.Counter(f['kind'] for f in X if f['usable'] and lab(f['case']) == 'wrong').most_common())
-    n = collections.Counter(); w = collections.Counter(); never = 0
-    for k, v in by.items():
+    for kind in ('wrong', 'right'):
+     n = collections.Counter(); w = collections.Counter(); never = 0
+     for k, v in by.items():
         s = [q for q in (101, 102, 103) if ('P', q) in v and ('G', q) in v]
-        if not k.startswith(m) or not s: continue
+        if not k.startswith(m) or not s or lab(k) != kind: continue
         g = {a: sum(v[a, q]['grade'] for q in s) for a in 'PG'}; n['P'] += g['P']; n['G'] += g['G']; n['tries an arm'] += len(s); w['G better' if g['G'] > g['P'] else 'P better' if g['P'] > g['G'] else 'same'] += 1; never += not g['P'] + g['G']
-    print('  cases', sum(w.values()), dict(n), dict(w), 'never right', never)
+     print('  tries on runs that were', kind, 'cases', sum(w.values()), dict(n), dict(w), 'never right', never)

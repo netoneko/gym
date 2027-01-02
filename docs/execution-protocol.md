@@ -39,7 +39,7 @@ For Bonsai 1,024 would have saved 975 s of writing, all of it in Terminal-Bench.
 
 ## Not done
 
-W2 (33 turns) and `error(reason)`: second block. `sqlite-db-truncate`: no time. DW1 on LFM3's short tasks ran for one task only (fs4-24) and did not fire. The controls nl-2685, nl-7800, fs1-31 and fs4-8 stayed right for both models in every arm that ran them, though not always handed in.
+W2 (33 turns) and `error(reason)`: [second block](execution-protocol-2.md). `sqlite-db-truncate`: no time. DW1 on LFM3's short tasks ran for one task only (fs4-24) and did not fire. The controls nl-2685, nl-7800, fs1-31 and fs4-8 stayed right for both models in every arm that ran them, though not always handed in.
 
 Departures: DN was added after the first trials and before the freeze. The long control started after the cutoff in the script, by hand, and ended inside the two hours.
 

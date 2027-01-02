@@ -29,11 +29,14 @@ def ask(who, d, prompt, case=None):
         (home / '.config/goose/config.yaml').write_text('extensions: ' + json.dumps({x['name']: dict(x, enabled=True, envs={}, env_keys=[], bundled=False) for x in ext} | {n: dict(type='builtin' if n in ('developer',) else 'platform', name=n, enabled=False, description='', bundled=True) for n in ('developer', 'todo', 'skills', 'chatrecall', 'extensionmanager', 'apps', 'tom', 'summon', 'analyze', 'code_execution', 'orchestrator')}) + '\n'); (d / 'recipe.json').write_text(json.dumps(dict(version='1.0.0', title='debug', description='debug', prompt=prompt.replace('{{', '{ {').replace('{%', '{ %'), extensions=ext))); cmd = ['goose', 'run', '--recipe', str(d / 'recipe.json'), '--no-session', '--provider', 'openai', '--model', 'glm-5.3', '--output-format', 'stream-json']
     with open(d / 'agent.jsonl', 'w') as o, open(d / 'agent.err', 'w') as e: p = subprocess.run(cmd, input=prompt if who == 'sol' else None, stdin=None if who == 'sol' else subprocess.DEVNULL, stdout=o, stderr=e, text=True, env=env, cwd=box, timeout=7200)
     return round(time.monotonic() - t0, 1), p.returncode
-LAST = 110 * 60   # no case is begun later than this
+LAST = int(os.environ.get('LAST', 110 * 60))   # no case is begun later than this
 KEEP = ['NL', 'TB2', 'ROOT', 'TMPDIR', 'LOCA', 'LIVE', 'GPU_LOCK', 'MACHINE', 'SOCRATES_BONSAI', 'SOCRATES_LFM3', 'SOCRATES', 'SOCRATES_PUT', 'SOCRATES_DIR', 'LD_LIBRARY_PATH', 'PATH', 'HOME']
 def notes(out, who):
     """What it wrote down in its earlier cases."""
-    R = [json.loads(p.read_text()) for p in sorted((out / who).glob('case-*/record.json'))]; return '' if not R else '\nYOUR OWN STRATEGIES FROM EARLIER CASES, for you to use, change or leave:\n' + '\n'.join(f"- {r['strategy']['id']}: when {r['strategy']['trigger']} Do: {r['strategy']['procedure']} (there: {r['worked'][:200]})" for r in R) + '\n'
+    L = []
+    for p in sorted((out / who).glob('case-*/record.json')):   # a record may lack a field: its writer is free, the schema is not enforced
+        r = json.loads(p.read_text()); t = r.get('strategy'); t = t if isinstance(t, dict) else dict(id='no name', procedure=str(t or '(not written down)')); L.append(f"- {t.get('id', 'no name')}: when {t.get('trigger', '(not said)')} Do: {t.get('procedure', '(not said)')} (there: {str(r.get('worked', 'not said'))[:200]})")
+    return '' if not L else '\nYOUR OWN STRATEGIES FROM EARLIER CASES, for you to use, change or leave:\n' + '\n'.join(L) + '\n'
 def main(out, who, cases):
     t0 = time.monotonic()
     for n in cases:

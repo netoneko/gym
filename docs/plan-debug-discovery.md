@@ -63,3 +63,8 @@ Then the two are put side by side, and the cards are kept that a program could c
 **Practice case,** nl-4868, not in the set and not counted: both worked through all tools and recorded. It led to one change, the two separate grades.
 
 **My guess:** both find the fault in all four wrong short runs. Sol looks more before trying, GLM tries sooner. At least one of them calls a control wrong. Both see that case 8 is finished. Neither gets case 9 right.
+
+## Changed on the way
+
+- **15:44 to 15:53: GLM stood still.** Her record of case 2 lacked one field, and my script crashed on it while it wrote her next prompt. It now takes records with gaps. She goes on from case 3, and her clock was set so that she has the same time in all as Sol. Sol worked on alone in between, so the wait for the GPU is not the same for both.
+- On LFM3's cases `ask_worker` sometimes comes back with nothing usable: LFM3 thinks aloud until the room is gone.

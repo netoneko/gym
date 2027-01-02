@@ -1,0 +1,4 @@
+- Files in, under or of a folder include those in its subfolders, unless the request limits it to the top level.
+- If a part of the request would have no effect the way you read it, you have read it wrongly. Read it again.
+- Say only what an output shows, and copy names exactly as they were printed.
+- Before you answer, hold the output against every word of the request.

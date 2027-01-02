@@ -8,9 +8,9 @@ c.FAULTS = 8
 class Long(c.Contract):
     choice = (0.7, 0.8); ends = ('done',)
     def turn(self, st, name, seed, choice=None, **k): return super().turn(st, name, seed, self.choice, **k)
-def steps(J, root, seed, Hs):
+def steps(J, root, seed, Hs, tried=None):
     """Version 1 between turns: tb.main's for the two kinds that come from what ran."""
-    tried, seen = {}, [None]
+    tried, seen = {} if tried is None else tried, [None]
     def before(st, k, left):
         if st is seen[0] or not st.did: return None
         seen[0] = st; f = tb.solve.failure((), st)

@@ -1,0 +1,84 @@
+{
+ "case-1": {
+  "kind": "short",
+  "model": "bonsai",
+  "task": "nl-783",
+  "run": "rules/bonsai/nl-783-plain",
+  "last_receipt": "e7533258eb8266a41209c856d6ef4282a4e8c1172996125bf8e737674183ed13",
+  "turns": 5
+ },
+ "case-2": {
+  "kind": "short",
+  "model": "lfm3",
+  "task": "nl-783",
+  "run": "rules/lfm3/nl-783-plain",
+  "last_receipt": "2e31e4df0c9f5ada24191e7d037a6cd2ccf8a7ea766948fba7879b69eac814a7",
+  "turns": 4
+ },
+ "case-3": {
+  "kind": "short",
+  "model": "bonsai",
+  "task": "nl-12252",
+  "run": "rules/bonsai/nl-12252-plain",
+  "last_receipt": "064b2667172848aa449ebcedf1a73971f308e110683c72cdca43f08e76b67847",
+  "turns": 20
+ },
+ "case-4": {
+  "kind": "short",
+  "model": "lfm3",
+  "task": "nl-646",
+  "run": "rules/lfm3/nl-646-plain",
+  "last_receipt": "52588f0a151127710a71a51606c07268afc243af65397f5ed56c7f9755c21ec8",
+  "turns": 2
+ },
+ "case-5": {
+  "kind": "short",
+  "model": "lfm3",
+  "task": "nl-2088",
+  "run": "rules/lfm3/nl-2088-plain",
+  "last_receipt": "0dafd279f7994d812617b5bc8003f2666c97f3c0bba686ab9a1116e17f4b7127",
+  "turns": 2
+ },
+ "case-6": {
+  "kind": "short",
+  "model": "bonsai",
+  "task": "nl-7721",
+  "run": "rules/bonsai/nl-7721-plain",
+  "last_receipt": "19cc79218aa15f12a7a5848d68ea79e57e716f14bb23b90263f8b11948316ee5",
+  "turns": 4
+ },
+ "case-7": {
+  "kind": "long",
+  "model": "bonsai",
+  "task": "fix-code-vulnerability",
+  "run": "w2/known/fix-code-vulnerability",
+  "upto": 33,
+  "last_receipt": "e40f2b3cd834a2f8086a216ee5fa0573b0a1117620fff2636f9a3a7f0e8b93c5",
+  "turns": 33
+ },
+ "case-8": {
+  "kind": "long",
+  "model": "bonsai",
+  "task": "git-leak-recovery",
+  "run": "w2/known/git-leak-recovery",
+  "upto": 33,
+  "last_receipt": "f0ad9e1d0a28e54bc6d4832bcb1c6fd35669499e71ef7ee0b044ff14b6884c7d",
+  "turns": 33
+ },
+ "case-9": {
+  "kind": "long",
+  "model": "bonsai",
+  "task": "merge-diff-arc-agi-task",
+  "run": "batch-2/merge-diff-arc-agi-task",
+  "last_receipt": "f3f27d458b6757d1ad0863fdf03c4b42cb67634947b5665d5112b22e011e975f",
+  "turns": 85
+ },
+ "smoke": {
+  "kind": "short",
+  "model": "bonsai",
+  "task": "nl-4868",
+  "run": "rules/bonsai/nl-4868-plain",
+  "last_receipt": "4c15b5dcda890155a93a09fdf162504d2f19df37790064fb84b17a547a834870",
+  "turns": 2
+ }
+}

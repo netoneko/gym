@@ -59,3 +59,7 @@ Missing: nothing of the plan. All five known, both fresh tasks and both controls
 2. **The gain that is there is in ending**, not in starting over: work that is right and goes on until the time is up.
 3. `error` stays out of short tasks.
 4. No larger run of W2: to tell 3 of 8 from 2 of 8 would take far more tasks than we have hours.
+
+## Correction, 2 January 2027, 17:00
+
+**git-leak-recovery passes its tests at turn 33, but the job is not done.** The secret can still be read from a blob that the reflog holds, and the request wants it gone from everywhere in the repository. The task's own test does not see it. "Right" in the tables above means "passes the official tests"; for this task that is less than what was asked. Found by Sol in the [debug discovery](plan-debug-discovery.md). The other ways on for this task were not checked again.

@@ -10,6 +10,8 @@ H = Path(__file__).resolve().parent; sys.path[:0] = [str(H), str(H.parent / 'tb2
 import tb, jobs
 from tb import joined, seat
 LIMIT, WINDOW_TURNS, WINDOW_S, WINDOW_TOKENS = 300, 3, 45, 1024; JUDGE_TURNS, JUDGE_S, JUDGE_TOKENS = 2, 30, 768; OLD = Path(os.environ['TB2']) / 'runs/nl3'; PLACES = ('/testbed', '/tmp', '/root')
+# For the rounds after the frozen one: ARMS, which arms; AGAIN, runs to replay instead of generating; VERDICTS, a run whose judges' words are used again; and other limits.
+ARMS = os.environ.get('ARMS', 'A B C CR').split(); AGAIN = os.environ.get('AGAIN'); VERDICTS = os.environ.get('VERDICTS'); OLD = Path(AGAIN or OLD); WINDOW_TURNS, WINDOW_S, WINDOW_TOKENS = map(int, os.environ.get('WINDOW', '3 45 1024').split()); JUDGE_TURNS, JUDGE_S, JUDGE_TOKENS = map(int, os.environ.get('JUDGE', '2 30 768').split())
 CHECK = 'Before submitting, check the original request against what you actually observed or changed. Identify the required outputs, scope and preservation constraints. Verify the result with at least one relevant observation if possible. If the task is complete, submit. If not, correct it, then submit. Do not repeat checks without a reason.'
 # Reading a file must not count as an access: two jobs are about times.
 def data(p):
@@ -51,7 +53,7 @@ def times(root): return {os.path.relpath(p, root): (os.lstat(p).st_atime_ns, os.
 def setup(m, script):
     c, said = m.sh(f'cd /testbed; echo {base64.b64encode(script.encode()).decode()} | base64 -d > /tmp/.s; bash -e /tmp/.s; c=$?; rm /tmp/.s; exit $c'); assert c == 0, said
 def job(name):
-    if name in jobs.J: j = jobs.J[name]; return dict(j, known=False)
+    if name in jobs.J: j = jobs.J[name]; return dict(j, known=bool(AGAIN))
     d = Path(os.environ['NL']) / name; kind, right = jobs.KNOWN[name]; return dict(kind=kind, ask=(d / 'instruction.md').read_text().strip(), setup=(d / 'environment/setup.sh').read_text(), right=right, known=True)
 def clean(d): subprocess.run(['chmod', '-R', 'u+rwX', str(d)]); [shutil.rmtree(Path(d) / n, ignore_errors=True) for n in ('layer', 'work', 'tmp', 'agent')]
 def arm(model, out, store): J = tb.Joined(model, out / 'work', tb.Journal(out / 'receipts'), 'nl'); load(J.m, store); return J
@@ -94,6 +96,7 @@ def verdict(text, r, c):
     E = d.get('evidence') if isinstance(d.get('evidence'), list) else []; ok = [e for e in map(str, E) if e in {f'r{i}' for i in r} | {f'c{i}' for i in range(1, c + 1)}]; un = d.get('unmet') if isinstance(d.get('unmet'), str) and d['unmet'].strip().lower() not in ('', 'null', 'none') else None
     if v == 'reject' and not (un and ok): return dict(d, verdict='uncertain', why='no without evidence')
     return dict(d, verdict=v, unmet=un, evidence=ok)
+def again(name): x = json.loads((Path(VERDICTS) / name / 'row.json').read_text())['arms']['C']; return dict({k: x[k] for k in ('verdict', 'unmet', 'evidence', 'check', 'rewind_before') if k in x}, cost=x['judge'])
 LOOK = ('bash', 'python', 'read_file')
 def bonsai(model, out, store, words, R, until):
     J = arm(model, out, store)
@@ -158,11 +161,12 @@ def one(out, name, model):
             return dict(right=not w, wrong=w, right_with_first_answer=not either, answer=new, stopped=why, changed=k(a) != k(after), cost=cost, at=to and to.name)
         finally: done(K, o)
     def tried(label, f):
+        if label not in ARMS: return {}
         try: row['arms'][label] = f()
         except Exception as e: traceback.print_exc(); row['arms'][label] = dict(missing=f'broken: {e!r}'[:300])
         x = row['arms'][label]; print(time.strftime('%T'), name, label, x.get('verdict', ''), x.get('unmet', ''), {True: 'right', False: x.get('wrong')}.get(x.get('right')), x.get('missing', ''), file=sys.stderr, flush=True); keep(); return x
     tried('A', lambda: window('A', CHECK, 0))
-    for label, judge in (('B', lambda u: bonsai(model, out / 'B-judge', store, words, R, u)), ('C', lambda u: glm(out / 'C-judge', store, words, R, u))):
+    for label, judge in (('B', lambda u: bonsai(model, out / 'B-judge', store, words, R, u)), ('C', lambda u: again(name) if VERDICTS else glm(out / 'C-judge', store, words, R, u))):
         def whole():
             left = LIMIT - row['seconds']
             if left < 5: return dict(missing='no time left of the 300 s')

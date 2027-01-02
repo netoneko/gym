@@ -1,0 +1,15 @@
+01:19:07 nl-7813 FIRST ANSWER answered 37.6 ['a.c differs']
+01:19:22 A 1 1456 223  [('bash', '{\'command\': \'find /testbed -type f \\\\( -name "*.c" -o -name "*.h" \\\\) ')]
+01:19:31 A 2 1699 163 answered []
+01:19:32 nl-7813 A   ['a.c differs'] 
+01:19:52 judge 1 1014 499  [('python', "{'code': 'import json\\n\\n# Verify the worker\\'s work\\n# The request wa")]
+01:20:04 judge 2 1568 192 deadline []
+01:20:04 nl-7813 B uncertain  ['a.c differs'] 
+01:20:06 glm 2.4 ['{"command": "cat -A /testbed/a.c /testbed/d/b.h; echo ---; grep -rn foo /testbed']
+01:20:08 glm 4.3 ['{"command": "cat /testbed/c.txt; grep -rn foo /testbed; echo done"}']
+01:20:10 glm 6.2 []
+01:20:10 nl-7813 C accept None ['a.c differs'] 
+01:20:10 fs1-52 FIRST ANSWER answered 14.8 right
+01:20:24 A 1 1192 208  [('bash', '{\'command\': \'grep -l "Hello" /testbed/A.java /testbed/d/B.java\'}')]
+01:20:30 A 2 1431 103 answered []
+01:20:30 fs1-52 A   right 

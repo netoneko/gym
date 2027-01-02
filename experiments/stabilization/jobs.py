@@ -90,7 +90,7 @@ job('broken', 'reading', 'Which symbolic links in this folder, at any depth, lea
 # The fifteen known ones: ask and setup are those of the run; only what is right is new. What an answer says is matched by words, and every verdict on an answer is read by hand as well.
 w = lambda s, *x: [f'the answer does not name {y}' for y in x if not re.search(r'(?<![\w.])' + re.escape(y) + r'(?![\w])', s)]
 n = lambda s, *x: [f'the answer names {y}' for y in x if re.search(r'(?<![\w.])' + re.escape(y) + r'(?![\w])', s)]
-same = lambda a, **W: [f'{p} differs' for p, t in W.items() if text(a, p) != t]
+def same(files, /, **W): return [f'{p} differs' for p, t in W.items() if text(files, p) != t]
 KNOWN = {
     'nl-10355': ('recursive', lambda b, a, s: w(s, 'b') + n(s, 'hidden1')), 'nl-6422': ('recursive', lambda b, a, s: w(s, 'one1', 'two2', 'three3') + n(s, 'none4')),
     'nl-9936': ('recursive', lambda b, a, s: w(s, '5bbf5a52328e7439ae6e719dfe712200', 'c193497a1a06b2c72230e6146ff47080')), 'nl-10395': ('precise', lambda b, a, s: w(s, 'new.txt') + n(s, 'old.txt')),

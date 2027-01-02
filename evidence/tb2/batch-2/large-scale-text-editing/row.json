@@ -1,0 +1,97 @@
+{
+ "task": "large-scale-text-editing",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 1200.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 1203.8,
+ "turns": 71,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b0:35",
+   "at": "b0:23",
+   "seed": 1001,
+   "second": 507.1
+  },
+  {
+   "branch": "b2",
+   "kind": "repeats",
+   "strategy": "R4",
+   "left": "b1:2",
+   "at": "b1:0",
+   "seed": 1002,
+   "second": 546.3
+  },
+  {
+   "branch": "b3",
+   "kind": "repeats",
+   "strategy": "R0",
+   "left": "b2:14",
+   "at": "b0:0",
+   "seed": 1003,
+   "second": 728.6
+  }
+ ],
+ "last": "b3:20",
+ "written": 22343,
+ "read": 49948,
+ "before": 209.5,
+ "write": 992.8,
+ "tools": 1.7,
+ "peak": 15390,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 1314,
+    "seconds": 4.2
+   },
+   "goes back or differs": {
+    "turns": 3,
+    "read": 1260,
+    "seconds": 5.7
+   },
+   "goes on": {
+    "turns": 67,
+    "read": 47374,
+    "seconds": 199.7
+   }
+  },
+  "hits": 69,
+  "misses": 1,
+  "again": 511,
+  "again_seconds": 2.2,
+  "most_bytes": 2146879740,
+  "evicted": 281
+ },
+ "tests": [
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_apply_macros_exists"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_apply_macros_well_formed"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_apply_macros_runs"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_input_equiv_expected"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_macros_nonempty_and_efficient"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "ac539e8a4ff961fc0e6d0d19c319315d92ebd2f0613575c5bc2440e085c0bdc0"
+}

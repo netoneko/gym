@@ -1,0 +1,90 @@
+{
+ "task": "polyglot-c-py",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 900.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 903.8,
+ "turns": 35,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "too long",
+   "strategy": "RF",
+   "left": "b0:17",
+   "at": "b0:16",
+   "seed": 1001,
+   "second": 317.9
+  },
+  {
+   "branch": "b2",
+   "kind": "too long",
+   "strategy": "R3",
+   "left": "b1:2",
+   "at": "b1:1",
+   "seed": 1002,
+   "second": 498.8
+  },
+  {
+   "branch": "b3",
+   "kind": "too long",
+   "strategy": "R0",
+   "left": "b2:2",
+   "at": "b0:0",
+   "seed": 1003,
+   "second": 678.6
+  },
+  {
+   "branch": "b4",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b3:12",
+   "at": "b3:4",
+   "seed": 1004,
+   "second": 890.2
+  }
+ ],
+ "last": "b4:2",
+ "written": 19599,
+ "read": 18428,
+ "before": 68.0,
+ "write": 825.7,
+ "tools": 10.2,
+ "peak": 9377,
+ "packed": [],
+ "states": {
+  "by_reason": {
+   "first": {
+    "turns": 1,
+    "read": 1130,
+    "seconds": 3.2
+   },
+   "goes back or differs": {
+    "turns": 4,
+    "read": 669,
+    "seconds": 3.6
+   },
+   "goes on": {
+    "turns": 30,
+    "read": 16629,
+    "seconds": 61.1
+   }
+  },
+  "hits": 34,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 2143352550,
+  "evicted": 38
+ },
+ "tests": [
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_fibonacci_polyglot"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "a7c52ff201860a19c0f344c733a686bb504bdcebccf3b3a676fe6cd8fc3f4cee"
+}

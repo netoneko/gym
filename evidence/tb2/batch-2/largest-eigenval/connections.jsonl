@@ -1,0 +1,5 @@
+{"at": 1798849481.82, "turn": "b0:13", "host": "files.pythonhosted.org", "port": 443, "ip": "151.101.0.223", "sent": 1918, "received": 35432267, "cut": false, "seconds": 7.06, "failed": ""}
+{"at": 1798849488.2, "turn": "b0:13", "host": "pypi.org", "port": 443, "ip": "151.101.0.223", "sent": 1261, "received": 47282, "cut": false, "seconds": 0.68, "failed": ""}
+{"at": 1798849481.08, "turn": "b0:13", "host": "pypi.org", "port": 443, "ip": "151.101.0.223", "sent": 1222, "received": 299210, "cut": false, "seconds": 7.8, "failed": ""}
+{"at": 1798849580.36, "turn": "b0:21", "host": "files.pythonhosted.org", "port": 443, "ip": "151.101.0.223", "sent": 8123, "received": 1851672, "cut": false, "seconds": 4.9, "failed": ""}
+{"at": 1798849579.93, "turn": "b0:21", "host": "pypi.org", "port": 443, "ip": "151.101.0.223", "sent": 4451, "received": 119356, "cut": false, "seconds": 5.34, "failed": ""}

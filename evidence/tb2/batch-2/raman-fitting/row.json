@@ -1,0 +1,72 @@
+{
+ "task": "raman-fitting",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 900.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 903.8,
+ "turns": 32,
+ "rewinds": [],
+ "last": "b0:32",
+ "written": 15267,
+ "read": 51812,
+ "before": 188.4,
+ "write": 701.8,
+ "tools": 13.6,
+ "peak": 18248,
+ "packed": [
+  {
+   "before": 18454,
+   "after": 11359,
+   "seconds": 0.0331
+  },
+  {
+   "before": 25594,
+   "after": 11584,
+   "seconds": 0.0414
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 2,
+    "read": 20893,
+    "seconds": 66.9
+   },
+   "first": {
+    "turns": 1,
+    "read": 1167,
+    "seconds": 3.8
+   },
+   "goes on": {
+    "turns": 29,
+    "read": 29752,
+    "seconds": 117.7
+   }
+  },
+  "hits": 30,
+  "misses": 1,
+  "again": 511,
+  "again_seconds": 1.6,
+  "most_bytes": 2147439274,
+  "evicted": 650
+ },
+ "tests": [
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_result_file_exists"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_G_Peak"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_2D_Peak"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "92ef8b066f8a9e52c432c88862110a44a1314f0224dc6ac11f6286e2ad53413e"
+}

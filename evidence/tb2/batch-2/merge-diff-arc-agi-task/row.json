@@ -1,0 +1,80 @@
+{
+ "task": "merge-diff-arc-agi-task",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 900.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 901.5,
+ "turns": 85,
+ "rewinds": [],
+ "last": "b0:85",
+ "written": 12736,
+ "read": 70074,
+ "before": 292.3,
+ "write": 598.6,
+ "tools": 10.6,
+ "peak": 18421,
+ "packed": [
+  {
+   "before": 18452,
+   "after": 12234,
+   "seconds": 0.1093
+  },
+  {
+   "before": 25464,
+   "after": 12223,
+   "seconds": 0.089
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 2,
+    "read": 22407,
+    "seconds": 72.7
+   },
+   "first": {
+    "turns": 1,
+    "read": 1344,
+    "seconds": 4.1
+   },
+   "goes on": {
+    "turns": 82,
+    "read": 46323,
+    "seconds": 215.4
+   }
+  },
+  "hits": 84,
+  "misses": 0,
+  "again": 0,
+  "again_seconds": 0.0,
+  "most_bytes": 2147425260,
+  "evicted": 141
+ },
+ "tests": [
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_git_repo_init"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_both_bundles_fetched"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_algo_py_exists"
+  ],
+  [
+   "PASSED",
+   "../tests/test_outputs.py::test_algo_py_has_map_function"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_algo_map_function_with_test_input"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "f3f27d458b6757d1ad0863fdf03c4b42cb67634947b5665d5112b22e011e975f"
+}

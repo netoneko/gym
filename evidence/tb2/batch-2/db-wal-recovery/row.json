@@ -1,0 +1,107 @@
+{
+ "task": "db-wal-recovery",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 900.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 926.7,
+ "turns": 39,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b0:31",
+   "at": "b0:27",
+   "seed": 1001,
+   "second": 585.9
+  },
+  {
+   "branch": "b2",
+   "kind": "repeats",
+   "strategy": "R4",
+   "left": "b1:2",
+   "at": "b1:0",
+   "seed": 1002,
+   "second": 674.7
+  }
+ ],
+ "last": "b2:6",
+ "written": 16656,
+ "read": 44801,
+ "before": 170.3,
+ "write": 755.4,
+ "tools": 1.1,
+ "peak": 18750,
+ "packed": [
+  {
+   "before": 18845,
+   "after": 11977,
+   "seconds": 0.0906
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 1,
+    "read": 10952,
+    "seconds": 35.7
+   },
+   "first": {
+    "turns": 1,
+    "read": 1182,
+    "seconds": 3.8
+   },
+   "goes back or differs": {
+    "turns": 2,
+    "read": 4070,
+    "seconds": 14.9
+   },
+   "goes on": {
+    "turns": 35,
+    "read": 28597,
+    "seconds": 115.9
+   }
+  },
+  "hits": 37,
+  "misses": 1,
+  "again": 3071,
+  "again_seconds": 11.0,
+  "most_bytes": 2146660942,
+  "evicted": 154
+ },
+ "tests": [
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_recovered_json_exists"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_recovered_json_is_valid"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_recovered_data_structure"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_recovered_data_sorted"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_recovered_data_completeness"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_no_duplicate_ids"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_wal_was_decrypted"
+  ]
+ ],
+ "answer": "total 16\ndrwxr-xr-x 1 root root 4096 Jan  1 23:37 .\ndrwxrwxr-x 1 root root 4096 Jan  1 23:23 ..\n-rw-r--r-- 1 root root 8192 Oct 24  2025 main.db\nExit status: 0",
+ "machine": "ryzen",
+ "receipt": "e3a220f731522e228226f0b954d6180c91fec10f7e8dfc3e59984dfe098b8150"
+}

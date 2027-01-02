@@ -1,0 +1,96 @@
+{
+ "task": "vulnerable-secret",
+ "seed": 1,
+ "difficulty": "medium",
+ "limit": 900.0,
+ "end": "deadline",
+ "reward": 0,
+ "seconds": 901.7,
+ "turns": 63,
+ "rewinds": [
+  {
+   "branch": "b1",
+   "kind": "repeats",
+   "strategy": "R2",
+   "left": "b0:45",
+   "at": "b0:41",
+   "seed": 1001,
+   "second": 574.1
+  },
+  {
+   "branch": "b2",
+   "kind": "repeats",
+   "strategy": "R4",
+   "left": "b1:2",
+   "at": "b0:39",
+   "seed": 1002,
+   "second": 611.0
+  }
+ ],
+ "last": "b2:16",
+ "written": 12868,
+ "read": 71149,
+ "before": 286.2,
+ "write": 614.7,
+ "tools": 0.9,
+ "peak": 18681,
+ "packed": [
+  {
+   "before": 18948,
+   "after": 10995,
+   "seconds": 0.0376
+  },
+  {
+   "before": 26526,
+   "after": 11680,
+   "seconds": 0.0708
+  }
+ ],
+ "states": {
+  "by_reason": {
+   "compaction": {
+    "turns": 2,
+    "read": 22673,
+    "seconds": 73.4
+   },
+   "first": {
+    "turns": 1,
+    "read": 1087,
+    "seconds": 3.5
+   },
+   "goes back or differs": {
+    "turns": 2,
+    "read": 1516,
+    "seconds": 6.8
+   },
+   "goes on": {
+    "turns": 58,
+    "read": 45873,
+    "seconds": 202.4
+   }
+  },
+  "hits": 59,
+  "misses": 3,
+  "again": 3581,
+  "again_seconds": 12.7,
+  "most_bytes": 2146541770,
+  "evicted": 95
+ },
+ "tests": [
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_results_file_exists"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_results_file_contains_secret_flag"
+  ],
+  [
+   "FAILED",
+   "../tests/test_outputs.py::test_results_file_format"
+  ]
+ ],
+ "answer": "",
+ "machine": "ryzen",
+ "receipt": "4c79f0373d8db79b3e457998b5c40cb7d9d26a2a279b15b5520faa36851ea13f"
+}

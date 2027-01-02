@@ -1,0 +1,90 @@
+.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['gcc', '/app/polyglot/main.py.c', '-o', '/app/polyglot/cmain']' returned non-zero exit status 1.
+
+/root/.local/share/uv/python/cpython-3.13.9-linux-x86_64-gnu/lib/python3.13/subprocess.py:577: CalledProcessError
+----------------------------- Captured stderr call -----------------------------
+/app/polyglot/main.py.c:1:1: error: unknown type name ‘import’
+    1 | import sys
+      | ^~~~~~
+/app/polyglot/main.py.c:2:1: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘import’
+    2 | import os
+      | ^~~~~~
+/app/polyglot/main.py.c:2:1: error: unknown type name ‘import’
+/app/polyglot/main.py.c:10:3: error: invalid preprocessing directive #C
+   10 | # C code
+      |   ^
+In file included from /usr/include/stdio.h:44,
+                 from /app/polyglot/main.py.c:11:
+/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:95:3: error: unknown type name ‘size_t’
+   95 |   size_t __pad5;
+      |   ^~~~~~
+/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:98:67: error: ‘size_t’ undeclared here (not in a function)
+   98 |   char _unused2[15 * sizeof (int) - 4 * sizeof (void *) - sizeof (size_t)];
+      |                                                                   ^~~~~~
+/usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h:1:1: note: ‘size_t’ is defined in header ‘<stddef.h>’; did you forget to ‘#include <stddef.h>’?
+  +++ |+#include <stddef.h>
+    1 | /* Copyright (C) 1991-2024 Free Software Foundation, Inc.
+In file included from /usr/include/stdio.h:47:
+/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:28:43: error: expected declaration specifiers or ‘...’ before ‘size_t’
+   28 |                                           size_t __nbytes);
+      |                                           ^~~~~~
+/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:37:44: error: expected declaration specifiers or ‘...’ before ‘size_t’
+   37 |                                            size_t __nbytes);
+      |                                            ^~~~~~
+/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:57:3: error: unknown type name ‘cookie_read_function_t’
+   57 |   cookie_read_function_t *read;         /* Read bytes.  */
+      |   ^~~~~~~~~~~~~~~~~~~~~~
+/usr/include/x86_64-linux-gnu/bits/types/cookie_io_functions_t.h:58:3: error: unknown type name ‘cookie_write_function_t’
+   58 |   cookie_write_function_t *write;       /* Write bytes.  */
+      |   ^~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/stdio.h:314:35: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  314 | extern FILE *fmemopen (void *__s, size_t __len, const char *__modes)
+      |                                   ^~~~~~
+/usr/include/stdio.h:320:47: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  320 | extern FILE *open_memstream (char **__bufloc, size_t *__sizeloc) __THROW
+      |                                               ^~~~~~
+/usr/include/stdio.h:340:34: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  340 |                     int __modes, size_t __n) __THROW __nonnull ((1));
+      |                                  ^~~~~~
+/usr/include/stdio.h:346:24: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  346 |                        size_t __size) __THROW __nonnull ((1));
+      |                        ^~~~~~
+/usr/include/stdio.h:385:44: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  385 | extern int snprintf (char *__restrict __s, size_t __maxlen,
+      |                                            ^~~~~~
+/usr/include/stdio.h:389:45: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  389 | extern int vsnprintf (char *__restrict __s, size_t __maxlen,
+      |                                             ^~~~~~
+/usr/include/stdio.h:695:30: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  695 |                              size_t *__restrict __n, int __delimiter,
+      |                              ^~~~~~
+/usr/include/stdio.h:698:28: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  698 |                            size_t *__restrict __n, int __delimiter,
+      |                            ^~~~~~
+/usr/include/stdio.h:708:27: error: expected declaration specifiers or ‘...’ before ‘size_t’
+  708 |                           size_t *__restrict __n,
+      |                           ^~~~~~
+/usr/include/stdio.h:738:15: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘fread’
+  738 | extern size_t fread (void *__restrict __ptr, size_t __size,
+      |               ^~~~~
+/usr/include/stdio.h:745:15: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘fwrite’
+  745 | extern size_t fwrite (const void *__restrict __ptr, size_t __size,
+      |               ^~~~~~
+/usr/include/stdio.h:766:15: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘fread_unlocked’
+  766 | extern size_t fread_unlocked (void *__restrict __ptr, size_t __size,
+      |               ^~~~~~~~~~~~~~
+/usr/include/stdio.h:769:15: error: expected ‘=’, ‘,’, ‘;’, ‘asm’ or ‘__attribute__’ before ‘fwrite_unlocked’
+  769 | extern size_t fwrite_unlocked (const void *__restrict __ptr, size_t __size,
+      |               ^~~~~~~~~~~~~~~
+/app/polyglot/main.py.c: In function ‘main’:
+/app/polyglot/main.py.c:13:13: warning: implicit declaration of function ‘atoi’ [-Wimplicit-function-declaration]
+   13 |     int k = atoi(argv[1]);
+      |             ^~~~
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_fibonacci_polyglot - subprocess.CalledP...
+============================== 1 failed in 0.09s ===============================

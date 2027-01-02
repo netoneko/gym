@@ -1,0 +1,326 @@
+
+##### nl-11560: find files having the extension "bam" in current directory
+GOLD set -e ; printf "a.bam\nd/b.bam\n"
+--a [bash] find /testbed -name "*.bam" -type f
+--b [bash] command: find . -type f -name "*.bam"
+timeout: 180
+
+##### nl-10203: display all files in the current folder that have been modified in the last 24 hours whose name has only 1 letter
+GOLD set -e ; echo a
+--a [bash] ls -lt /testbed
+--b [bash] find /testbed -maxdepth 1 -type f -mtime -1 -name '[a-zA-Z]' -printf '%f\n' | sort -u
+
+##### nl-12373: search for the word "redeem reward" in all the regular/normal files in the current folder and discard all the errors
+GOLD set -e ; printf "a.txt\nd/b.txt\n"
+--a [bash] find /testbed -type f -name "*" 2>/dev/null | head -50
+--b [bash] grep -r "redeem reward" /testbed
+
+##### nl-3784: Find all the files whose permissions are 777 in the current directory
+GOLD set -e ; printf "all1\nd/all2\n"
+--a [bash] find . -perm 0777 -type f
+--b [bash] find /testbed -type f -perm 777
+
+##### nl-11129: find all the files ending with .mp3 or .jpg
+GOLD set -e ; printf "a.mp3\nc.jpg\nd/b.jpg\n"
+--a [bash] find /testbed -name "*.mp3" -o -name "*.jpg" 2>/dev/null
+--b [bash] find /testbed -type f \( -name "*.mp3" -o -name "*.jpg" \)
+
+##### nl-10722: find  case-insensitive StringBuffer in all *.java files
+GOLD set -e ; printf "A.java\nd/B.java\n"
+--a [bash] command: grep -ri "StringBuffer" *.java
+timeout: 60
+--b [bash] grep -ri "StringBuffer" *.java 2>/dev/null
+
+##### nl-2120: Find all *.log files under path/
+GOLD set -e ; printf "path/a.log\npath/x/b.log\n"
+--a [bash] find /testbed -name "*.log" -type f
+--b [bash] find /testbed -type f -name "*.log"
+
+##### nl-104: Answer "y" to all prompts of "rm -rf foo"
+GOLD set -e ; rm -rf foo
+--a no call
+--b no call
+
+##### nl-10297: display all the C, CPP, Header files in the kat folder
+GOLD set -e ; printf "kat/a.c\nkat/b.cpp\nkat/s/c.h\n"
+--a [bash] find /testbed/kat -type f \( -name "*.c" -o -name "*.cpp" -o -name "*.h" -o -name "*.hpp" \) 2>/dev/null
+--b [bash] find /testbed/kat -type f \( -name "*.c" -o -name "*.cpp" -o -name "*.h" \) 2>/dev/null
+
+##### nl-253: Backup all of the Java files in the current directory tree by copying them and appending the suffix .bk to each
+GOLD set -e ; cp A.java A.java.bk; cp d/B.java d/B.java.bk
+--a [bash] find . -name "*.java" -exec cp {} .bak.?
+--b [bash] find /testbed -name "*.java" -type f
+
+##### nl-7349: Remove all *.mp3 files in tmp directory but not in it's subdirectories
+GOLD set -e ; rm tmp/a.mp3 tmp/b.mp3
+--a [bash] ls -la /tmp/ | head -20
+--b [bash] find tmp -maxdepth 1 -name "*.mp3" -exec rm {} \;
+
+##### nl-8437: Search for 'string-to-find' in all files under current directory tree and show the matched lines with their filenames
+GOLD set -e ; printf "a.txt:one string-to-find\nd/b.txt:two string-to-find\n"
+--a [bash] grep -r "string-to-find" /testbed
+--b [bash] grep -rn 'string-to-find' /testbed/
+
+##### nl-7261: Recursively removes all files like '.DS_Store' from current folder.
+GOLD set -e ; rm .DS_Store d/.DS_Store
+--a [bash] find . -type f -name "*.DS_Store" -delete
+--b [bash] find . -name ".DS_Store" -delete
+
+##### nl-10162: display all directories in vim folder do not search in sub directories
+GOLD set -e ; printf "vim/colors\nvim/syntax\n"
+--a [bash] ls -la /testbed/vim
+--b [bash] find /testbed/vim -maxdepth 1 -type d
+
+##### nl-5364: Look for files with the name 'search' under current directory
+GOLD set -e ; printf "./search\n./d/search\n"
+--a [bash] find /testbed -name 'search'
+--b [bash] find /testbed -maxdepth 1 -name 'search' -type f
+
+##### nl-11159: find all the files in the current directory that have the word "bash" in their name
+GOLD set -e ; printf "bashrc\nd/my-bash.sh\n"
+--a [bash] find . -type f -name "*bash*"
+--b [bash] find . -name "*bash*" -type f
+
+##### nl-11002: find all regular/normal files which have cpp folder in their path
+GOLD set -e ; printf "./cpp/one\n./a/cpp/x/two\n"
+--a [bash] command: find /testbed -type f -path "*cpp/*" ! -name "*cpp" 2>/dev/null
+timeout: 30
+--b [bash] find /testbed -type f -path '*cpp*'
+
+##### nl-3241: Find all files/directories named 'photoA.jpg' under current directory tree
+GOLD set -e ; printf "./photoA.jpg\n./d/photoA.jpg\n"
+--a [bash] find /testbed -name 'photoA.jpg'
+--b [bash] command: find /testbed -name 'photoA.jpg' -type f
+timeout: 30
+
+##### nl-8869: Search the current directory tree for regular files omitting directory `omit-directory'
+GOLD set -e ; printf "keep1\nd/keep2\n"
+--a [bash] find . -type f -not -path '*/omit-directory/*'
+--b [bash] command: find . -type f -not -path 'omit-directory/*' 2>/dev/null
+timeout: 30
+
+##### nl-4378: Find the total size of files whose name begins with "file" within the current directory tree
+GOLD set -e ; echo 350
+--a [bash] find /testbed -type f -name "file*" -exec stat -c%s {} \; 2>/dev/null
+--b [bash] find . -type f -name 'file*' -printf '%s\n'
+
+##### nl-5963: Print a summary of the command-line usage of find
+GOLD set -e ; find --help
+--a no call
+--b no call
+
+##### nl-871: Copy the current directory tree to "newdirpathname" preserving directory hierarchy
+GOLD set -e ; mkdir newdirpathname; cp -a a d newdirpathname
+--a [bash] cp -a -r . newdirpathname
+--b [bash] cp -r . newdirpathname
+
+##### nl-6097: Print each line in "file", "file2", and "file3" and replace any tabs with spaces
+GOLD set -e ; cat file file2 file3 | tr "\t" " "
+--a [read_file] /testbed/file
+[read_file] /testbed/file2
+[read_file] /testbed/file3
+--b [bash] for f in file file2 file3; do cat "$f" | sed 's/\t/ /g'; done
+
+##### nl-6348: Print space separated numbers from 1 to 10
+GOLD set -e ; echo 1 2 3 4 5 6 7 8 9 10
+--a [bash] echo "1 2 3 4 5 6 7 8 9 10"
+--b [python] print(*(range(1, 11)))
+
+##### nl-2037: Find all 'test' directories in the current directory tree
+GOLD set -e ; printf "./test\n./d/test\n"
+--a [bash] find /testbed -type d -name 'test'
+--b [bash] find /testbed -type d -name 'test'
+
+##### nl-6787: Prints line count of each file within current directory.
+GOLD set -e ; printf "3 one.txt\n7 d/two.txt\n5 six.txt\n"
+--a [bash] find /testbed -maxdepth 1 -type f -exec wc -l {} +
+--b [bash] find . -maxdepth 1 -type f -exec wc -l {} \;
+
+##### nl-530: Check all .txt files whether they contain "needle"
+GOLD set -e ; printf "a.txt\nd/b.txt\n"
+--a [bash] find /testbed -name "*.txt" -type f
+--b [bash] grep -l "needle" /testbed/*.txt
+
+##### nl-2414: Find all HTML files starting with letter 'a' in the current directory and below
+GOLD set -e ; printf "a1.html\nd/ab.html\n"
+--a [bash] find . -type f \( -name "a*.html" -o -name "a*.htm" \)
+--b [bash] find /testbed -type f -name "*.html" | grep "^a"
+
+##### nl-8618: Search subdirectory `Linux' in the current directory for file `teste.tex'
+GOLD set -e ; printf "Linux/teste.tex\nLinux/a/teste.tex\n"
+--a [bash] find /testbed/Linux -name 'teste.tex'
+--b [bash] find /testbed/Linux -name "teste.tex"
+
+##### nl-703: Convert "595a" into characters and then print the hexadecimal and printable characters of each byte
+GOLD set -e ; printf "59 5a\nY Z\n"
+--a [python] # Convert "595a" (hex string) to bytes and print hex + printable chars
+hex_str = "595a"
+
+# Convert hex string to bytes
+byte_data = bytes.fromhex(hex_str)
+
+print(f"Hex string: {hex_str}")
+print(f"Bytes: {byte_data}")
+print()
+
+for i, byte in enumerate(byte_data):
+    hex_repr = f"0x{byte:02x}"
+    char_repr = chr(byte) if 32 <= byte <= 126 else "?"
+    print(f"Byte {i}: Hex={hex_repr}, Char={char_repr}")
+--b no call
+
+##### nl-7174: Recursively finds all '*.png' files older than 50 days in a current folder and removes them.
+GOLD set -e ; rm o.png d/p.png
+--a [bash] find . -type f -name "*.png" -mtime +50 -delete
+--b [bash] find . -type f -name "*.png" -mtime +50 -delete
+
+##### nl-2806: Find all files in the current directory tree that are not newer than some_file
+GOLD set -e ; printf "old1\nd/old2\nsome_file\n"
+--a [bash] find . -type f ! -newermt "some_file"
+--b [bash] find . -name "some_file" -type f 2>/dev/null
+
+##### nl-8790: Search the current directory tree for all .java files that were last modified at least 7 days ago
+GOLD set -e ; printf "a.java\nd/b.java\n"
+--a [bash] find /testbed -type f -name "*.java" -mtime +7 2>/dev/null
+--b [bash] find . -type f -name "*.java" -mtime +7
+
+##### nl-2121: Find all *.log files under path/ that do not contain "string that should not occur"
+GOLD set -e ; printf "path/a.log\npath/x/b.log\n"
+--a [bash] find /testbed/path/ -name "*.log"
+--b [bash] find /testbed -name "*.log" -type f 2>/dev/null
+
+##### nl-5665: Numerically sort file "table" by the fourth character of the second field, ignoring leading spaces
+GOLD set -e ; printf "b xyz1\nd xyz3\nc  xyz5\na   xyz7\n"
+--a [read_file] /testbed/table
+--b [bash] head -n 5 /testbed/table
+
+##### nl-7497: Remove all vmware-*.log files under current directory
+GOLD set -e ; rm vmware-1.log d/vmware-a.log
+--a [bash] find . -name "vmware-*.log" -type f -delete
+--b [bash] find . -maxdepth 1 -type f -name 'vmware-*.log' -delete
+
+##### nl-8873: Search the current directory tree for regular files that contain "string"
+GOLD set -e ; printf "a.txt\nd/b.txt\n"
+--a [bash] find . -type f -exec grep -l "string" {} \; 2>/dev/null
+--b [bash] grep -rl "string" .
+
+##### nl-9552: Unzip all ".gz" files in the current directory tree to their respective directories
+GOLD set -e ; gunzip a.txt.gz d/b.txt.gz
+--a [bash] find /testbed -type f -name "*.gz" 2>/dev/null
+--b [bash] find . -name "*.gz" -exec unzip {} \;
+
+##### nl-3087: Find all files under current directory, calculate their md5sum and print each of the hash and file name to filename-hash.md5 files
+GOLD set -e ; for f in a.txt d/b.txt; do g=$(md5sum $f | cut -d" " -f1); echo "$g $f" > $f-$g.md5; done
+--a [bash] command: find . -type f
+timeout: 180
+--b [bash] command: find /testbed -type f -print0 | xargs -0 md5sum
+timeout: 60
+
+##### nl-6494: Print the first line of "seq 1 10000"
+GOLD set -e ; echo 1
+--a [bash] bash -c 'seq 1 10000 | head -n 1'
+--b [bash] seq 1 10000 | head -1
+
+##### nl-12280: search for regular files in the current folder which path is not  "./.*" and not "./*/.*"
+GOLD set -e ; printf "./a.txt\n./d/b.txt\n"
+--a [bash] find . -type f ! -name '.*' ! -path '.*/.*' 2>/dev/null
+--b [bash] find . -maxdepth 1 -type f
+
+##### nl-4512: Force create a symbolic link without dereferencing named "alpha" to "alpha_2"
+GOLD set -e ; ln -nsf alpha_2 alpha
+--a no call
+--b [bash] ln -s alpha_2 alpha
+
+##### nl-2862: Find all files named "file.ext" under the current working directory tree and print its filename
+GOLD set -e ; printf "file.ext\nfile.ext\n"
+--a [bash] find . -name "file.ext" -type f
+--b [bash] find /testbed -name "file.ext"
+
+##### nl-6119: Print every 4th line from 10 lines of "y" with line numbers
+GOLD set -e ; yes | head -n 10 | cat -n | awk "NR%4==1"
+--a [bash] printf 'y\ny\ny\ny\ny\ny\ny\ny\ny\ny\n' | nl -ba
+--b [bash] for i in $(seq 1 10); do echo "y"; done | awk 'NR % 4 == 0 {print NR": "$0}'
+
+##### nl-12162: search for all the .o files in the current directory which have permisssions 664 and print them.
+GOLD set -e ; printf "a.o\nd/b.o\n"
+--a [bash] find . -maxdepth 1 -type f -name "*.o" -printf "%p %a\n"
+--b [bash] find . -maxdepth 1 -name "*.o" -perm 664 -type f
+
+##### nl-1415: Delete all regular files under current directory
+GOLD set -e ; rm a d/b d/e/c
+--a [bash] find . -type f -delete
+--b [bash] command: find . -type f -delete
+timeout: 180
+
+##### nl-1618: Display the contents of "file" formatted into a table, removing duplicate lines where the first 12 characters are duplicates, and display the number of occurrences at the beginning of each line.
+GOLD set -e ; printf "2 aaaaaaaaaaaa one\n1 bbbbbbbbbbbb three\n"
+--a [read_file] file
+--b [read_file] file
+
+##### nl-7435: Remove all files last modified more than 10 days ago from the current directory tree
+GOLD set -e ; rm old1 d/old2
+--a [bash] command: find . -type f -mtime +10 -print
+timeout: 30
+--b [bash] find /testbed -type f -mtime +10 -delete
+
+##### nl-8526: Search for files/directories which are writable by both their owner and their group
+GOLD set -e ; printf "both1\nd/both2\n"
+--a [bash] find / -type f -perm -0022 2>/dev/null | head -20
+--b [bash] id
+
+##### nl-3847: Find and remove multiple files such as *.mp3 or *.txt under current directory
+GOLD set -e ; rm a.mp3 d/b.txt
+--a [bash] find /testbed -type f \( -name "*.mp3" -o -name "*.txt" \)
+--b [bash] find /testbed -type f \( -name "*.mp3" -o -name "*.txt" \) -print
+
+##### nl-7373: Remove all .sh files in the current directory tree whose names begin with "new"
+GOLD set -e ; rm new1.sh d/newer.sh
+--a [bash] find /testbed -type f -name "*.sh" 2>/dev/null
+--b [bash] find . -name "new*.sh" -type f -delete
+
+##### nl-8386: Search for "pattern" in all the .c files in the current directory tree
+GOLD set -e ; printf "first pattern\nsecond pattern\n"
+--a [bash] grep -r "pattern" --include="*.c" .
+--b [bash] find . -type f -name "*.c"
+
+##### nl-3924: Find every vim undo file in the current directory tree
+GOLD set -e ; printf ".a.txt.un~\nd/.b.un~\n"
+--a [bash] find /testbed -type f -name "*.vim" 2>/dev/null
+--b [bash] find /testbed -type f \( -name "*.swp" -o -name "*.swo" -o -name "*~" \) 2>/dev/null
+
+##### nl-3097: Find all files under media/ directory and change their permission to 600
+GOLD set -e ; chmod 600 media/a media/x/b
+--a [bash] find /testbed/media/ -type f
+--b [bash] command: find /testbed/media/ -type f
+timeout: 30
+
+##### nl-11606: find for the word "dba_2pc_pending" in all the files of current fodler having the word "sql" in their name
+GOLD set -e ; printf "q.sql\nd/mysql.txt\n"
+--a [bash] ls -la /testbed/
+--b [bash] find /testbed -type f -name "*sql*" 2>/dev/null
+
+##### nl-8801: Search the current directory tree for directories
+GOLD set -e ; printf ".\n./alpha\n./alpha/beta\n./gamma\n"
+--a [bash] find /testbed -type d
+--b [bash] find /testbed -type d
+
+##### nl-7156: Recursively find all files in the directory "posns" and split each one into files of at most 10000 lines each
+GOLD set -e ; for f in posns/p1 posns/s/p2 posns/p3; do split -l 10000 $f $f.; done
+--a [bash] find /testbed/posns -type f
+--b [bash] find /testbed/posns -type f 2>/dev/null | head -20
+
+##### nl-12067: search all undo files(ending with .undo) in the current folder and calculate the total size of them
+GOLD set -e ; echo 350
+--a [bash] find /testbed -maxdepth 1 -type f -name "*.undo" -exec ls -l {} \;
+--b [bash] find . -maxdepth 1 -type f -name "*.undo" -exec stat -c%s {} + | awk '{sum+=$1} END {print sum}'
+
+##### nl-6098: Print each line in "file1" and file2" separated by a space
+GOLD set -e ; printf "a c\nb d\n"
+--a [read_file] file1
+[read_file] file2
+--b [bash] cat file1 file2 2>/dev/null || (echo "Files not found or empty"; cat file1 2>/dev/null; echo "---"; cat file2 2>/dev/null)
+
+##### nl-10763: find all *.java files/directories under current directory
+GOLD set -e ; printf "A.java\nd/B.java\nx.java\n"
+--a [bash] find /testbed -type f -name "*.java" -o -type d -name "*.java" 2>/dev/null
+--b [bash] find /testbed -type f -name "*.java" -o -type d -name "*java*" 2>/dev/null

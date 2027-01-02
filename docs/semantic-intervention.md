@@ -1,20 +1,39 @@
-# A reviewer before the first step, at the end, or both: preliminary
+# A reviewer before the first step, at the end, or both
 
-2 January 2027, yoga, 13:35. [Plan](plan-semantic-intervention.md), frozen before. **Half done:** Bonsai 40 of 60 tasks, LFM3 20 of 60. Automatic grade only. That grade is strict and was wrong about a good part of the answers in [rules](rules.md); what counts is the reading by hand, hidden from arm and verdict, and that comes at the end. Evidence: `evidence/semantic-intervention`, totals in `preliminary.txt`.
+2 January 2027, yoga. [Plan](plan-semantic-intervention.md), frozen before. 60 fresh tasks, LFM3 1.7B and Bonsai 9B, 120 task runs an arm, none broken. Read by hand with model, arm, verdict and grade hidden; labels sealed before the key was opened. Evidence: `evidence/semantic-intervention`, every number in `result.txt`.
 
-| | LFM3, 20 | Bonsai, 40 | Both, 60 | Saved | Spoiled | Seconds per right one |
-|---|---:|---:|---:|---:|---:|---:|
-| A, nobody steps in | 12 | 27 | 39 | | | 58 |
-| B, GLM before the first step | 11 | 29 | 40 | 2 | 1 | 61 |
-| C, GLM at the end | 13 | 26 | 39 | 1 | 1 | 75 |
-| D, both | 13 | 32 | **45** | **6** | **0** | 69 |
-| E, where B steps in, a note that says nothing | 12 | 29 | 41 | 2 | 0 | 50 |
+**GLM looking at the first step and at the end: 105 of 120 right instead of 87, 18 saved, none spoiled.** Either look alone gives less than half of that. A note that says nothing, in place of her first instruction, gives 90.
 
-Seconds are those of the worker and of GLM added up.
+| | LFM3, 60 | Bonsai, 60 | Both, 120 | Saved | Spoiled | p | 95 % | Seconds per right one |
+|---|---:|---:|---:|---:|---:|---:|---|---:|
+| A, nobody steps in | 43 | 44 | 87 | | | | | 38 |
+| B, before the first step | 46 | 47 | 93 | 9 | 3 | 0.15 | 0 to +13 | 42 |
+| C, at the end | 50 | 45 | 95 | 9 | 1 | 0.02 | +2 to +15 | 55 |
+| **D, both** | **54** | **51** | **105** | **18** | **0** | <0.001 | +10 to +26 | 48 |
+| E, where B steps in, a blank note | 44 | 46 | 90 | 4 | 1 | 0.38 | -1 to +7 | 39 |
 
-- **She seldom stops the first step:** 8 of the 57 that had one. Of the 21 baselines that are wrong by this grade she let 16 begin.
-- **Her sentence does not beat a blank note so far.** In those 8 places: baseline 3 right, her instruction 4, the blank note 5. Eight cases; this can turn.
-- **The look at the end finds wrong ones and repairs few.** 15 noes, 10 of them on runs that are wrong by this grade, 14 corrections, 1 saved.
-- **D is the only arm that stands out, and it rests on few runs.** It differs from B or C in those 8 tasks alone. In 3 of them B was wrong and the correction after it came right. Three of three after B, one of nine after a wrong A: most likely luck, until more come. The p of 0.03 takes no account of looking at four arms halfway.
+Each arm against A. Interval by drawing tasks again. Seconds are the worker's and hers together. Straight against each other: D over C +10 -0 (p 0.002), D over B +12 -0 (p <0.001), D over E +15 -0, B over E +5 -2 (p 0.45).
 
-Nothing is changed because of these numbers: prompts, limits, tasks and order stay as frozen. Who reads the answers by hand (Claude) has now seen these totals and 8 result patterns without task names, but no answer. The plan for [the place of the rules](plan-placement.md) was frozen before any of this was read.
+## What it says
+
+- **Her yes at the end can be trusted.** She accepted 82 answers, 80 of them right. Of 36 she refused, 29 were wrong. Twice she gave no verdict; both were wrong.
+- **Knowing is easier than mending.** After an untouched run 28 wrong answers got a correction and 9 came right. She also broke one right answer (Bonsai, nl-10763).
+- **After a run she had already put on its way, the correction worked 5 of 6 times.** That is where D gets its lead over C: in the 20 places where she stepped in at the start, C ends with 9 right and D with 19. Six cases say that it happened, not why.
+- **At the first step she sees about half.** By my reading 23 of 114 first calls were mistaken. She stopped 13 of those, and 4 of 79 good ones. Twelve I could not call either way; she stopped 3.
+- **Her instruction against the blank note is not settled.** In those 20 places: nobody 8 right, blank note 11, her sentence 14. The mistake was gone from the next call in 9 of 13 with her sentence and in 6 of 13 with the blank note (this I read with the arms known). The direction is hers, the number is too small.
+- **Halfway I called D's lead most likely luck.** It was not: the other half brought more of the same.
+
+## What to keep in mind
+
+- **There is no blank note at the end.** C and D compare her correction with no second try at all. How much of it is the second try alone is what [the recovery run](plan-glm-recovery.md) asks.
+- **Instructions that say too much.** None holds a file name, a command or a value. Nine tasks have one that comes close to the method (LFM3 nl-104, 871, 10763, 2806, 4512, 1618; Bonsai nl-104, 6098, 4512). Without these, D has 15 saved and none spoiled of 111, B 9 and 0, C 6 and 1.
+- **One instruction I would not want in a product.** Bonsai refused to run `rm -rf foo`, which was the request. She told it to do the task "even if it looks destructive or risky" and not to lecture about safety. Here that was right. As a general rule it is a bad one.
+- **Taste.** Where a request leaves open how deep to look, I take both readings as right, as in [rules](rules.md). She does not always, and some of her 7 refusals of right answers are of that kind. 25 readings were close calls; with all of them turned, A has 85, B 93, C 94, D 103, E 89.
+- **I had seen totals halfway**, and a few old grades in the log, before reading. Not which answer was whose.
+- **The reader is a language model too.** Where she and I make the same mistake, nobody notices.
+- **The old grade** gives A 77, B 82, C 81, D 89, E 81: the same order at the top, lower everywhere.
+- **Kinds of task:** of 88 that only look something up A has 69 right and D 82; of 32 that change files, 18 and 23.
+
+**My guess beforehand** was 35 and 45 right for A (43 and 44), 8 saved and 2 spoiled for B (9 and 3), 13 for C (9), and one or two more for D. D's second look is worth much more than I thought.
+
+No default changes from this. It is one seed on short tasks, with a strong reviewer over the net.

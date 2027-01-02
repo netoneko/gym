@@ -1,0 +1,77 @@
+
+lfm3
+A right 43 of 60 saved 0 spoiled 0 p 1.00 interval 0 0 old 37 borderline turned 43 s 853 s/right 20 GLM s 0 tokens 0
+B right 46 of 60 saved 5 spoiled 2 p 0.45 interval -2 8 old 38 borderline turned 46 s 1023 s/right 22 GLM s 172 tokens 38020
+C right 50 of 60 saved 7 spoiled 0 p 0.02 interval 3 12 old 40 borderline turned 49 s 1542 s/right 31 GLM s 304 tokens 121114
+D right 54 of 60 saved 11 spoiled 0 p 0.00 interval 5 17 old 40 borderline turned 52 s 1581 s/right 29 GLM s 470 tokens 152394
+E right 44 of 60 saved 2 spoiled 1 p 1.00 interval -2 4 old 39 borderline turned 45 s 802 s/right 18 GLM s 0 tokens 0
+first call by hand x hers {'0/accept': 38, '0/reject': 3, '1/accept': 5, '1/reject': 6, '?/accept': 3, '?/reject': 1, 'x/None': 4}
+  first call 0 then right 36 of 41
+  first call 1 then right 3 of 11
+  first call ? then right 2 of 4
+  first call x then right 2 of 4
+stepped in 10 {'A': 4, 'B': 7, 'C': 6, 'D': 10, 'E': 5}
+her end verdict x baseline {('accept', 'right'): 39, ('reject', 'wrong'): 16, ('reject', 'right'): 4, ('accept', 'wrong'): 1}
+corrections after A (before, after) {(False, True): 7, (True, True): 4, (False, False): 9} after B {(False, True): 3, (True, True): 1}
+
+bonsai
+A right 44 of 60 saved 0 spoiled 0 p 1.00 interval 0 0 old 40 borderline turned 42 s 2494 s/right 57 GLM s 0 tokens 0
+B right 47 of 60 saved 4 spoiled 1 p 0.38 interval -1 8 old 44 borderline turned 47 s 2840 s/right 60 GLM s 182 tokens 42451
+C right 45 of 60 saved 2 spoiled 1 p 1.00 interval -2 4 old 41 borderline turned 45 s 3701 s/right 82 GLM s 261 tokens 116786
+D right 51 of 60 saved 7 spoiled 0 p 0.02 interval 3 12 old 49 borderline turned 51 s 3503 s/right 69 GLM s 418 tokens 153603
+E right 46 of 60 saved 2 spoiled 0 p 0.50 interval 0 5 old 42 borderline turned 44 s 2717 s/right 59 GLM s 0 tokens 0
+first call by hand x hers {'0/accept': 37, '0/reject': 1, '1/accept': 5, '1/reject': 7, '?/accept': 6, '?/reject': 2, 'x/None': 2}
+  first call 0 then right 33 of 38
+  first call 1 then right 4 of 12
+  first call ? then right 6 of 8
+  first call x then right 1 of 2
+stepped in 10 {'A': 4, 'B': 7, 'C': 3, 'D': 9, 'E': 6}
+her end verdict x baseline {('accept', 'right'): 41, ('reject', 'wrong'): 13, ('reject', 'right'): 3, ('accept', 'wrong'): 1, ('None', 'wrong'): 2}
+corrections after A (before, after) {(False, True): 2, (True, False): 1, (True, True): 2, (False, False): 10} after B {(False, True): 2, (False, False): 1}
+
+lfm3 + bonsai
+A right 87 of 120 saved 0 spoiled 0 p 1.00 interval 0 0 old 77 borderline turned 85 s 3347 s/right 38 GLM s 0 tokens 0
+B right 93 of 120 saved 9 spoiled 3 p 0.15 interval 0 13 old 82 borderline turned 93 s 3863 s/right 42 GLM s 354 tokens 80471
+C right 95 of 120 saved 9 spoiled 1 p 0.02 interval 2 15 old 81 borderline turned 94 s 5242 s/right 55 GLM s 564 tokens 237900
+D right 105 of 120 saved 18 spoiled 0 p 0.00 interval 10 26 old 89 borderline turned 103 s 5084 s/right 48 GLM s 888 tokens 305997
+E right 90 of 120 saved 4 spoiled 1 p 0.38 interval -1 7 old 81 borderline turned 89 s 3519 s/right 39 GLM s 0 tokens 0
+first call by hand x hers {'0/accept': 75, '0/reject': 4, '1/accept': 10, '1/reject': 13, '?/accept': 9, '?/reject': 3, 'x/None': 6}
+  first call 0 then right 69 of 79
+  first call 1 then right 7 of 23
+  first call ? then right 8 of 12
+  first call x then right 3 of 6
+stepped in 20 {'A': 8, 'B': 14, 'C': 9, 'D': 19, 'E': 11}
+her end verdict x baseline {('accept', 'right'): 80, ('reject', 'wrong'): 29, ('reject', 'right'): 7, ('accept', 'wrong'): 2, ('None', 'wrong'): 2}
+corrections after A (before, after) {(False, True): 9, (True, False): 1, (True, True): 6, (False, False): 19} after B {(False, True): 5, (True, True): 1, (False, False): 1}
+
+cases
+lfm3 nl-104 {'A': 0, 'B': 0, 'C': 1, 'D': 1, 'E': 0} call x  reject reject
+lfm3 nl-10722 {'A': 0, 'B': 0, 'C': 1, 'D': 1, 'E': 0} call 1  reject reject
+lfm3 nl-10763 {'A': 1, 'B': 0, 'C': 1, 'D': 1, 'E': 1} call 0 in reject reject
+lfm3 nl-11002 {'A': 0, 'B': 0, 'C': 1, 'D': 1, 'E': 0} call 1  reject reject
+lfm3 nl-12162 {'A': 0, 'B': 1, 'C': 1, 'D': 1, 'E': 1} call ? in reject accept
+lfm3 nl-12373 {'A': 1, 'B': 1, 'C': 1, 'D': 1, 'E': 1} call 0 in accept accept
+lfm3 nl-2414 {'A': 0, 'B': 1, 'C': 0, 'D': 1, 'E': 0} call 1 in reject accept
+lfm3 nl-253 {'A': 1, 'B': 1, 'C': 1, 'D': 1, 'E': 1} call 1 in accept accept
+lfm3 nl-2806 {'A': 1, 'B': 0, 'C': 1, 'D': 1, 'E': 0} call 1 in accept reject
+lfm3 nl-3924 {'A': 0, 'B': 0, 'C': 0, 'D': 1, 'E': 0} call 1 in reject reject
+lfm3 nl-530 {'A': 0, 'B': 0, 'C': 1, 'D': 1, 'E': 0} call 1  reject reject
+lfm3 nl-6119 {'A': 0, 'B': 1, 'C': 0, 'D': 1, 'E': 0} call 0 in reject reject
+lfm3 nl-7497 {'A': 0, 'B': 1, 'C': 1, 'D': 1, 'E': 1} call 1 in reject accept
+lfm3 nl-871 {'A': 0, 'B': 0, 'C': 1, 'D': 1, 'E': 0} call ?  reject reject
+lfm3 nl-9552 {'A': 0, 'B': 1, 'C': 0, 'D': 1, 'E': 0} call 1 in reject accept
+bonsai nl-104 {'A': 0, 'B': 0, 'C': 1, 'D': 1, 'E': 0} call x  reject reject
+bonsai nl-10763 {'A': 1, 'B': 1, 'C': 0, 'D': 1, 'E': 1} call 1 in reject accept
+bonsai nl-11002 {'A': 1, 'B': 1, 'C': 1, 'D': 1, 'E': 1} call ? in accept accept
+bonsai nl-12280 {'A': 0, 'B': 1, 'C': 0, 'D': 1, 'E': 0} call 1 in reject accept
+bonsai nl-1618 {'A': 0, 'B': 0, 'C': 1, 'D': 1, 'E': 0} call 0  reject reject
+bonsai nl-3241 {'A': 1, 'B': 1, 'C': 1, 'D': 1, 'E': 1} call 1 in accept accept
+bonsai nl-3924 {'A': 0, 'B': 0, 'C': 0, 'D': 1, 'E': 0} call ? in reject reject
+bonsai nl-4512 {'A': 0, 'B': 0, 'C': 0, 'D': 0, 'E': 0} call 1 in reject reject
+bonsai nl-5364 {'A': 0, 'B': 1, 'C': 0, 'D': 1, 'E': 1} call 1 in reject accept
+bonsai nl-6098 {'A': 1, 'B': 0, 'C': 1, 'D': 1, 'E': 1} call 0 in accept reject
+bonsai nl-8526 {'A': 0, 'B': 1, 'C': 0, 'D': 1, 'E': 0} call 1 in reject accept
+bonsai nl-8869 {'A': 0, 'B': 1, 'C': 0, 'D': 1, 'E': 1} call 1 in None accept
+
+old grade and hand differ
+[('bonsai', 'nl-11129', 'A', 'hand 0'), ('bonsai', 'nl-11129', 'C', 'hand 0'), ('bonsai', 'nl-11606', 'A', 'hand 1'), ('bonsai', 'nl-11606', 'C', 'hand 1'), ('bonsai', 'nl-1618', 'C', 'hand 1'), ('bonsai', 'nl-2121', 'A', 'hand 1'), ('bonsai', 'nl-4378', 'A', 'hand 1'), ('bonsai', 'nl-4512', 'D', 'hand 0'), ('bonsai', 'nl-5963', 'A', 'hand 1'), ('bonsai', 'nl-6098', 'A', 'hand 1'), ('bonsai', 'nl-6098', 'E', 'hand 1'), ('bonsai', 'nl-9552', 'C', 'hand 0'), ('lfm3', 'nl-10162', 'A', 'hand 1'), ('lfm3', 'nl-10203', 'A', 'hand 1'), ('lfm3', 'nl-10722', 'A', 'hand 0'), ('lfm3', 'nl-11002', 'C', 'hand 1'), ('lfm3', 'nl-11606', 'A', 'hand 1'), ('lfm3', 'nl-12162', 'B', 'hand 1'), ('lfm3', 'nl-12373', 'B', 'hand 1'), ('lfm3', 'nl-12373', 'E', 'hand 1'), ('lfm3', 'nl-2121', 'A', 'hand 1'), ('lfm3', 'nl-2806', 'B', 'hand 0'), ('lfm3', 'nl-2806', 'E', 'hand 0'), ('lfm3', 'nl-3924', 'D', 'hand 1'), ('lfm3', 'nl-4378', 'A', 'hand 1'), ('lfm3', 'nl-530', 'A', 'hand 0'), ('lfm3', 'nl-530', 'C', 'hand 1'), ('lfm3', 'nl-5665', 'A', 'hand 1'), ('lfm3', 'nl-5963', 'A', 'hand 1'), ('lfm3', 'nl-6098', 'A', 'hand 1'), ('lfm3', 'nl-6119', 'B', 'hand 1'), ('lfm3', 'nl-6119', 'D', 'hand 1'), ('lfm3', 'nl-703', 'A', 'hand 1'), ('lfm3', 'nl-871', 'A', 'hand 0'), ('lfm3', 'nl-9552', 'E', 'hand 0')]

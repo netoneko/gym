@@ -43,3 +43,8 @@ for n in 10668 6789 783 11446 4156 9276 10201 8462 1337 11981 6677 5412 4955 931
  mkdir -p tasks-fourth/nl-$n
  sed -n "${n}p" "$tmp/nl" > tasks-fourth/nl-$n/instruction.md
 done
+# The fifth set (2 January 2027), for the semantic interventions. The same shuffle, positions 505 to 659, the same rule.
+for n in 5963 8873 2806 8386 7156 3087 6348 11606 8801 10763 6494 6097 871 10203 8869 8437 2037 5665 6098 4512 2862 10162 11560 3097 3784 2120 6119 253 7435 12067 5364 12373 7349 11159 3924 11129 4378 2414 12162 530 7497 2121 7174 9552 1415 7261 6787 3241 8790 104 8526 7373 10297 703 11002 1618 3847 10722 8618 12280; do
+ mkdir -p tasks-fifth/nl-$n
+ sed -n "${n}p" "$tmp/nl" > tasks-fifth/nl-$n/instruction.md
+done

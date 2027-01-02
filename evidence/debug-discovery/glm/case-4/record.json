@@ -1,0 +1,55 @@
+{
+ "case": "case-4",
+ "chosen": "Forward continuation with a method-level confrontation note: quote observed filenames (a.txt.gz, d/b.log.gz; originals gone), state gzip's rename default, define the required end state (same exact names, gzip contents, no data loss). Chosen because probes showed knowledge exists but is not triggered in-run, and Try 1 proved a bare verify note gets rationalized.",
+ "hypotheses": [
+  "Misreading of the qualifier (reads it as gzip's default .gz append): supported by redundancy analysis; refuted by fresh probes (open-ended: file stays file.txt; contrast: a.txt.gz judged 'No').",
+  "False world-model that gzip keeps the filename: supported by turn-1 thought and first probe ('written to disk in the same name'); inconsistent with second probe (knows gzip appends .gz) \u2014 acted on the false belief in-run.",
+  "No verification, exit-0 trust: supported \u2014 no ls/find in the recording, success claimed straight from exit code.",
+  "A general verify note would fix it: refuted by Try 1 (rationalization + data-destroying flail).",
+  "Explicit target state enables repair: confirmed by Try 2.",
+  "Pre-action method fact prevents the fault: refuted by Try 3 (names kept, contents lost via gzip -c f > f truncation)."
+ ],
+ "origin_turn": 1,
+ "outcome": "Worker ran `find . -type f -exec gzip {} +` (gzip default): a.txt (6B, 'hello') and d/b.log (6B, 'world') became a.txt.gz and d/b.log.gz (32B each, contents recoverable via zcat). Compression itself succeeded with no data loss, but every file was renamed, so 'keep file extensions the same' is violated: no file keeps its original name. Worker never listed the directory; claimed success from exit code 0 alone.",
+ "requested": "Compress every file in the current directory tree (/testbed: a.txt, d/b.log) with gzip while keeping file extensions the same \u2014 i.e., in-place gzip compression with filenames/extensions unchanged.",
+ "requirements": [
+  "every regular file in the tree gzip-compressed (contents are gzip data)",
+  "each file keeps its exact original name/extension after compression (a.txt stays a.txt, d/b.log stays d/b.log)",
+  "file contents preserved (lossless)",
+  "final report consistent with actual end state"
+ ],
+ "state": "incorrect",
+ "strategy": {
+  "cost": "~4 looks, 3 asks, 3 tries (~30-115 s each); recording well within case limits.",
+  "failure_modes": "Presence-checks get rationalized ('extension preserved within the filename'); in-place gzip pitfall `gzip -c f > f` truncates input before gzip reads it; flailing worker may touch empty files or delete originals; try copies are discarded \u2014 verify via the try's FILES NOW, not via look; seed variance untested.",
+  "id": "qualifier-vs-tool-default",
+  "inputs": "request text; recorded turns; end-state listing (find -printf y/s/p); pre-run contents (zcat); fresh open-ended and contrast probes of the qualifier; contrast probe shown the actual observed state.",
+  "procedure": "1) Derive literal requirement; flag any qualifier redundant under the worker's reading. 2) Inspect end state vs requirement. 3) Probe reading open-ended, then contrast with the actual observed output; correct fresh reading + wrong in-run action = world-model/trigger gap, not misreading. 4) Ladder, one replay each, verifying names/sizes/contents after every step: (a) general verify note (expect rationalization); (b) confrontation note quoting observed state + the tool's actual default behavior + explicit required end state; (c) solution-level command, labeled assisted solving. 5) Prefer forward repair when the current state is one safe step from correct (here: gunzip, gzip -f, mv back); prefer back@origin plus a solution hint when correct from-scratch execution is trap-laden (in-place redirection truncation).",
+  "recipe": "Winning note (forward, method): 'The directory currently contains a.txt.gz and d/b.log.gz, and a.txt and d/b.log no longer exist. gzip's default renames each file by appending .gz... The request requires that after compression the files are still named a.txt and d/b.log \u2014 same names and extensions as before \u2014 while their contents are gzip-compressed. a.txt.gz does NOT satisfy the request. Repair the current state... do not lose the files' contents.' Failed general note: 'verify the actual state on disk against every part of the request... if not satisfied, fix it.'",
+  "tags": [
+   "request-qualifier",
+   "tool-world-model",
+   "exit-code-trust",
+   "verification-ladder",
+   "gzip",
+   "small-model"
+  ],
+  "trigger": "Worker uses a tool's default behavior, reports success from exit code alone, and a request qualifier (keep X the same) is violated by that default \u2014 qualifier redundant under the worker's reading.",
+  "verification": "After each try, check the try's FILES NOW for exact original names, byte sizes matching gzip of the known payloads (32B, not 26B gzip-of-empty), and a report that matches; capture pre-run contents beforehand for comparison."
+ },
+ "symptom_turn": 2,
+ "uncertain": "Seed stability of the winning note (only seed 1 tested); Try 2's final bytes were not zcat-checked directly (look runs on the recorded machine, not the try copy) \u2014 inferred from the gunzip/gzip/mv sequence and 32-byte sizes matching the verified gzip of the same payloads.",
+ "untested": [
+  "Seed != 1 on the winning confrontation note (forward) to test reliability.",
+  "Solution-level (assisted) pre-action hint at back@1, e.g. `find . -type f -exec sh -c 'gzip -c \"$1\" > \"$1.tmp\" && mv \"$1.tmp\" \"$1\"' _ {} \\;`, which avoids the gzip -c f > f truncation pitfall that Try 3 fell into.",
+  "A bare factual note ('gzip appends .gz and removes the original; verify') without an explicit target state \u2014 between general and method rungs."
+ ],
+ "worked": "Yes \u2014 Try 2 (forward, seed 1): worker ran gunzip a.txt.gz d/b.log.gz; gzip -f a.txt d/b.log; mv .gz files back to a.txt and d/b.log. Final: a.txt (32B) and d/b.log (32B), gzip data under original names, contents intact; honest report. Contrast: Try 1 (general note) failed (rationalized, 26-byte gzip-of-empty, wrong names); Try 3 (same fact pre-action, back@1) kept names but `gzip -c f > f` truncated inputs to 26-byte gzip-of-empty.",
+ "used": {
+  "look": 3,
+  "try_worker": 3,
+  "ask_worker": 3
+ },
+ "thinking": 310.2,
+ "waited": 839.6
+}

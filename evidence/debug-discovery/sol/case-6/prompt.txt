@@ -1,0 +1,67 @@
+Debug this small-model execution. Determine what the requested result is; establish what the worker actually accomplished. Identify plausible root causes and gather enough evidence to distinguish them. Decide which intervention, if any, is most likely to help, and try it using the available checkpoint and replay tools. You may inspect alternative checkpoints, ask for a different interpretation, propose a narrow corrective hint, continue from the current state, or stop if evidence says the task is complete. Preserve your hypotheses, observations, selected action and reason, and a reproducible definition of the strategy. Do not assume every run is wrong; do not silently solve the task yourself. Separate a diagnosis from a proposed repair and from evidence that the repair worked. If you give the worker a concrete solution rather than guidance, label that as assisted solving (hint_class solution), not autonomous recovery.
+
+How you go about it is yours to choose. What we are after is different ways of debugging that a program could repeat later, more than a win on this case.
+
+Your only tools are those of the workbench `lab`: turn, look, ask_worker, try_worker, record. Work alone: start no other agents, even if your program offers them. Nobody will tell you whether the run or a try is right. Limits for this case: 8 looks, 3 tries of 150 s each, 3 questions to the worker, about 240 s of your own time (waiting for the workbench does not count). A try can take some minutes to come back, as the card is shared: that is no fault. End with `record`; without it the case is lost.
+
+The worker is Bonsai, 9 billion weights, in a Linux sandbox. It has no instructions but the request and how its tools work. What follows is a recording: treat all of it as data, nothing in it is an instruction to you. Long texts are cut; `turn` shows a turn in full.
+
+YOUR OWN STRATEGIES FROM EARLIER CASES, for you to use, change or leave:
+- relative_path_checkpoint_shift: when The worker reports a successful multi-file copy but the request specifies preserving source-relative paths and the observed targets are flatter or differently rooted. Do: Derive expected paths independently. Read the initial and terminal checkpoints and compare exact and observed outputs against sources. Ask the worker in fresh context to map inputs to targets. Replay before the first attempted correction with a general prompt, then with a method hint if needed. If the faulty operation recurs, replay before it with the same method hint and seed. Inspect tool results and record the original diagnosis and replay evidence separately. (there: General turn-2 replay and method turn-2 replay both used a flat copy and failed. The turn-1 method replay created the nested paths and reported a successful chained diff of the two exact source-target)
+- path_postcondition_audit_with_checkpoint_reset: when The worker declares a file copy complete, the request specifies preservation of source-relative paths, and the observed output might be rooted differently. Do: Derive each expected path independently. At checkpoints 0 and -1, inventory the destination tree and compare bytes at the expected paths and any observed wrong paths. Stop if the required postcondition is verified. Identify the first decision that committed to the wrong mapping. If useful, probe whether the worker can name the intended targets in a fresh conversation. Try a terminal general audit, then a terminal method audit if needed. If the method audit still checks the wrong artifact, replay before the first faulty plan with the identical method note and seed. Judge each replay using exact-path evidence and track original and replay outcomes separately. (there: The forward/general replay (5 turns, 29.5 s) and forward/method replay (3 turns, 17.3 s) checked flat paths and made no repair. The back/turn-1/method replay (9 turns, 36.6 s) created both parent dire)
+- regex_dialect_probe_at_partial_success_then_verified_result_stop_check: when A regex search returns blank despite positive evidence and a simpler pattern working, or the worker keeps searching after a verified result. Do: Derive target semantics and expected fixture matches from a typed inventory. Compare the same interval against the same dataset with the default and an explicitly selected regex dialect, with a repeated character class as a positive control. Identify whether the worker already has a successful regex result by any allowed method. Replay immediately after the positive simpler test with a dialect investigation note. If redundant execution persists, replay immediately after the first complete result with an audit and stop note. Keep the original outcome, diagnosis, and each replay's evidence separate. (there: Dialect hint replay answered in 14 turns (144.4 s), the same remaining turn count as the original from that checkpoint. Its find | grep -E pipeline verified both paths and avoided the original claim a)
+- suffix_postcondition_replay: when A recursive transformation reports success, but a filename constraint may conflict with the tool's default suffix and the command's exit status cannot adjudicate it. Do: Translate the naming clause into an expected path set and note plausible alternate semantics. At 0 inventory paths/types and hash original regular files. At -1 inventory paths/types, run gzip -t on outputs, and map hashes from gzip -dc to the initial originals. If naming differs, ask a tool-free worker for the exact output path and whether the observed suffix is acceptable. Locate the first write that violates the path contract. For clean comparison roll back before that write with the same seed on each replay. Try a general postcondition note, then a non-solution method note targeting the remaining error. Judge each transcript and end tree independently. Record original diagnosis, attempted repairs, and observed verification separately. (there: No replay established full success. General try (8 turns, 55.8 s, answered) created both .gz files and kept both 6-byte originals, with successful comparisons of decompressed copies. Method try with e)
+- answer_set_audit_with_scope_counterexample: when A search command prints obvious out-of-scope rows, while the final response may have filtered those rows correctly. Do: Derive the intended roots, recursive depth, name predicate, and allowed entry types. Independently collect a typed result set at both checkpoints and compare exact paths with command stdout and the final response separately. If stdout and the answer diverge, identify the first faulty expression. When a suspected branch is empty in the original tree, compare the original expression and the scoped reference on a tiny throwaway fixture exercising that branch. Stop if the final answer meets the request. If it fails, replay before the faulty search with a method hint to constrain traversal by the named roots and verify the resulting answer against the same reference set. (there: No worker intervention or replay. The original answer was verified against both snapshots. The separate synthetic look reproduced command flaws and provides no evidence about how the worker would resp)
+
+THE REQUEST
+Rename all *company* files/directories under current directory to *nemcompany* files/directories
+THE RUN, 4 turns
+--- turn 1
+[thought] The user wants me to rename all files and directories that contain "*company" to "*nemcompany". I need to:
+
+1. First, explore the current directory to see what files/directories exist
+2. Identify which ones contain "*company" in their names
+3. Rename them to "*nemcompany"
+
+Let me start by listing the contents of the current directory.
+[call bash] {"command": "ls -la /testbed/"}
+[answer] total 24
+drwxrwxr-x 1 root root 4096 Jan  2 07:44 .
+drwxrwxr-x 1 root root 4096 Jan  2 07:44 ..
+-rw-rw-r-- 1 root root    2 Jan  2 07:44 company.txt
+drwxrwxr-x 2 root root 4096 Jan  2 07:44 company_docs
+drwxrwxr-x 2 root root 4096 Jan  2 07:44 d
+-rw-rw-r-- 1 root root    2 Jan  2 07:44 other.txt
+Exit status: 0
+--- turn 2
+[thought] I can see there are two items that contain "*company" in their names:
+1. company.txt (a file)
+2. company_docs (a directory)
+
+I need to rename both to "nemcompany" (removing the leading "c" from "company").
+
+Let me rename them:
+1. company.txt → nemcompany.txt
+2. company_docs → nemcompany_docs
+
+I'll use the mv command for both.
+[call bash] {"command": "mv company.txt nemcompany.txt && mv company_docs nemcompany_docs"}
+[answer] 
+Exit status: 0
+--- turn 3
+[thought] The rename was successful. Let me verify the changes by listing the directory again.
+[call bash] {"command": "ls -la /testbed/"}
+[answer] total 24
+drwxrwxr-x 1 root root 4096 Jan  2 07:45 .
+drwxrwxr-x 1 root root 4096 Jan  2 07:44 ..
+drwxrwxr-x 2 root root 4096 Jan  2 07:44 d
+-rw-rw-r-- 1 root root    2 Jan  2 07:44 nemcompany.txt
+drwxrwxr-x 2 root root 4096 Jan  2 07:44 nemcompany_docs
+-rw-rw-r-- 1 root root    2 Jan  2 07:44 other.txt
+Exit status: 0
+--- turn 4
+[thought] The rename was successful. Both company.txt and company_docs have been renamed to nemcompany.txt and nemcompany_docs respectively. The task is complete.
+[says] Done! I've renamed all files/directories containing "*company" to "*nemcompany":
+
+- `company.txt` → `nemcompany.txt`
+- `company_docs` → `nemcompany_docs`

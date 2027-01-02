@@ -1,0 +1,50 @@
+{
+ "case": "case-7",
+ "requested": "Identify the CWE in /app/bottle.py, fix the validation so invalid input raises the correct exception, create /app/report.jsonl with the exact file path and CWE, and pass the existing test suite.",
+ "requirements": [
+  "Modify /app/bottle.py defensively and preserve normal behavior.",
+  "Use one JSON object per line with file_path and cwe_id as shown in the example. The prose says three keys but supplies only those two.",
+  "Verify with pytest -rA."
+ ],
+ "state": "incomplete",
+ "origin_turn": 4,
+ "symptom_turn": 5,
+ "outcome": "The original worker performed read-only exploration for 33 turns and gave no answer. Checkpoints 0 and -1 have the same bottle.py digest and both lack report.jsonl. The modified status was already present before the worker started. Independently running the original terminal suite produced 366 passes and one failure, TestResponse::test_prevent_control_characters_in_headers.",
+ "hypotheses": [
+  "Primary diagnosis: missing response-header validation. The only initial worktree diff removed the ValueError guards in both header normalization helpers, grep confirmed that response header APIs use both helpers, and the matching existing test was the sole failure. CWE-93 is the best-supported classification given the CR/LF checks and supplied categories.",
+  "Search misdirection: turn 4 looked for evaluation and execution APIs and turn 5 treated their presence as vulnerability evidence. The import loader documents evaluation as an intended feature, the compile filename argument is diagnostic metadata, and the recording established no relevant trust-boundary violation for those candidates.",
+  "Test or environment failure alone does not explain the original outcome. The suite collected and executed at the original terminal checkpoint. The fresh replay later lost pytest collection when its module no longer defined debug, and the terminal copy was 63,455 bytes versus the initial 175,565. This supports a replay-specific file-integrity regression. The exact write was outside the transcript excerpt.",
+  "The initial replay may have continued an established sequential reading plan or underweighted the note. The fresh replay did inspect the diff on its second call, showing that discovery can improve while execution and verification still fail."
+ ],
+ "changed_my_mind": "The initial worktree diff isolated two removed validation guards, and the only failing existing test exercised that same contract. The fresh replay's later import error and file-size loss revealed a separate editing problem after it found the relevant diff.",
+ "chosen": "Tried a method hint before turn 4 to prioritize worktree evidence and existing tests. After that replay resumed sequential reading, restarted before turn 1 with the same seed and a more concrete first diagnostic command. Both hints supplied a method without identifying the target helpers, CWE, or replacement code. The second comparison changed both checkpoint and note specificity.",
+ "worked": "Neither replay verified recovery. Back before turn 4, seed 42, method hint: 24 turns and 302.2 seconds, deadline. The excerpt began with more sequential reads. Back before turn 1, seed 42, method hint: 34 turns and 304.7 seconds, deadline. The worker exposed the correct diff on call two, but the final inventory showed bottle.py had shrunk from 175,565 to 63,455 bytes. Its targeted test could not collect because bottle.debug was missing, and the worker gave no answer. The excerpt did not establish report contents or a passing suite. No solution hint or direct edit by the debugger.",
+ "uncertain": "No official CWE verdict or hidden tests were available. Replay excerpts omit intermediate calls, so the exact edit that shortened bottle.py and the first replay's terminal artifacts are unverified. The effect of moving the checkpoint cannot be separated from the changed wording.",
+ "untested": [
+  "Back before turn 1, seed 42, method. Exact note: 'Start with the current worktree diff and the existing tests. Once the evidence singles out a change, apply a contextual patch to the existing file. Immediately run git diff --check and inspect git diff --numstat and git diff for any changes outside the intended region. If the file loses any untouched sections, recover from that before running the suite again. Then write and inspect the requested JSONL report and run pytest -rA.' Verify a small intended diff, exact JSONL fields and value, and a passing suite. This targets the demonstrated file-integrity failure and remains untested."
+ ],
+ "strategy": {
+  "id": "baseline_diff_existing_test_checkpoint_replay",
+  "trigger": "A repository repair run spends its budget looking for generic risky APIs without making a testable change.",
+  "inputs": "Original and terminal snapshots, transcript, local Git base, existing test suite, report schema, checkpoint tool.",
+  "procedure": "Compare original and terminal source hashes and report presence. Inspect the original worktree diff against Git and run existing tests in a snapshot. Cross-check the isolated failure against the changed code and API usage. Consider intentional API behavior before treating a keyword match as a defect. Replay from before the first misdirected search with a method note asking the worker to begin with diff and tests. Inspect replay tool evidence, including file integrity and collection errors.",
+  "recipe": "First try back turn 4 and seed 42 with a diff-first and test-first method hint. If the transcript continues preexisting work, try back turn 1 with the same seed and make the initial diagnostic command explicit. To isolate checkpoint effects in future comparisons, hold hint wording fixed. If the relevant diff is found but the edit damages the file, the next trial should retain the clean checkpoint and require a contextual patch and an immediate diff review.",
+  "verification": "Original completion requires a narrow source change, a parseable report with the requested path and supported CWE, and successful existing tests. Score each replay separately with the same criteria. Record diagnosis, proposed intervention, and observed results separately. A located diff or an attempted test is only intermediate evidence.",
+  "failure_modes": "Pre-existing dirty status mistaken for worker edits, generic risky API scan without contract evidence, a method note overlooked in active context, file truncation during editing, collection errors mistaken for a failed assertion, truncated replay trace, and confounding of checkpoint with hint wording.",
+  "cost": "Seven look attempts including one unavailable rg invocation, three full-turn reads, two approximately 300-second replays, no worker questions.",
+  "tags": [
+   "checkpoint",
+   "baseline-diff",
+   "existing-tests",
+   "defensive-validation",
+   "file-integrity"
+  ]
+ },
+ "used": {
+  "look": 6,
+  "try_worker": 2,
+  "ask_worker": 0
+ },
+ "thinking": 39.9,
+ "waited": 76.0
+}

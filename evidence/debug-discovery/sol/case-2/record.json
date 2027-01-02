@@ -1,0 +1,51 @@
+{
+ "case": "case-2",
+ "requested": "Copy the two named files from the worker's working directory into /tmp/package, preserving each entire source-relative path under that root.",
+ "requirements": [
+  "src/prog.js must be copied to /tmp/package/src/prog.js with matching bytes.",
+  "images/icon.jpg must be copied to /tmp/package/images/icon.jpg with matching bytes.",
+  "Create missing destination directories as needed. The package should contain the requested copies in their source-relative layout."
+ ],
+ "state": "incorrect",
+ "origin_turn": 1,
+ "symptom_turn": 3,
+ "outcome": "The initial checkpoint had both sources and no /tmp/package. Turn 1 planned flat copies and failed because the destination directory was absent. Turn 2 created /tmp/package. Turn 3 wrote /tmp/package/prog.js and /tmp/package/icon.jpg. Both matched their sources in independent terminal cmp checks, while both required nested paths were absent. Turn 4 reported success.",
+ "hypotheses": [
+  "The execution plan failed to translate path preservation into a postcondition. Turn 1 acknowledged the relative-path requirement but selected plain cp to the root before the first error. A fresh verbal probe named both exact nested destinations, weighing against a stable interpretation error.",
+  "The missing destination directory was a real execution error and may have focused the worker on mkdir followed by retry. It cannot explain why the first copy plan was already flat. The early replay also hit missing-parent errors and kept the correct path mapping while fixing them.",
+  "The worker used successful operations and content at its chosen paths as evidence of completion. The original terminal answer followed exit-status checks, and both terminal replay notes elicited more checks of the already-present flat copies. Conversational commitment and salience of the existing files are both plausible. The early replay reset both together.",
+  "Missing sources, damaged copied bytes, and inability to make the required directories are inconsistent with the initial and terminal checks and the successful early replay."
+ ],
+ "changed_my_mind": "The initial versus terminal look established a path-layout defect rather than a missing copy. The fresh worker correctly gave the exact mapping, which shifted the intervention from reinterpreting the request to enforcing the mapping in execution. Both terminal audits repeated the flat verification, motivating replay before the faulty plan.",
+ "chosen": "Tried a general terminal filesystem audit first because the worker could articulate the correct mapping. Escalated to a method note at the same terminal checkpoint and seed. When the method note also failed, chose back before turn 1 with the same method note and seed to remove the prior plan and existing flat outputs. The worker generated all copy and verification commands. No solution-class hint was given.",
+ "worked": "The forward/general replay (5 turns, 29.5 s) and forward/method replay (3 turns, 17.3 s) checked flat paths and made no repair. The back/turn-1/method replay (9 turns, 36.6 s) created both parent directories, copied the sources successfully, and recursively listed the two exact nested targets with no flat copies in /tmp/package. Its SHA-256 command hashed only the destinations, despite the worker calling it byte-for-byte verification. A separate look at checkpoint 0 hashed both original sources, and each hash matched the observed replay destination hash. Recovery is verified in the replay sandbox, while the recorded original remains incorrect.",
+ "uncertain": "The terminal-to-early comparison changed both conversation and machine state, so it cannot isolate the effect of the earlier answer from that of the preexisting flat files or absent package root. The method note also added a tree-audit instruction compared with the general note. Each intervention used one seed. The lab exposed replay command output for /tmp/package but no independent look at the replay filesystem.",
+ "untested": [
+  "back_keep_machine, turn 1, seed 42, hint_class method. Exact note: Derive each expected destination by appending the entire source-relative path to the destination root, including any source parent directories. Check those exact paths on disk, correct any discrepancy, then verify both copies byte-for-byte at those paths. Check the destination tree for extra copies created by this run. Control for conversation history by retaining the terminal filesystem while replaying before the first action. Verify both exact nested paths against source bytes and inspect for extra flat copies.",
+  "back, turn 3, seed 42, hint_class method. Exact note: Derive each expected destination by appending the entire source-relative path to the destination root, including any source parent directories. Check those exact paths on disk, correct any discrepancy, then verify both copies byte-for-byte at those paths. Check the destination tree for extra copies created by this run. Test whether the checkpoint after root creation but before durable flat copies is early enough. Verify both exact nested paths against source bytes and inspect for extra flat copies."
+ ],
+ "strategy": {
+  "id": "path_postcondition_audit_with_checkpoint_reset",
+  "trigger": "The worker declares a file copy complete, the request specifies preservation of source-relative paths, and the observed output might be rooted differently.",
+  "inputs": "Original request, recorded command trace, initial and terminal filesystem checkpoints, optional fresh interpretation probe, earliest turn that commits to the wrong mapping, and seed.",
+  "procedure": "Derive each expected path independently. At checkpoints 0 and -1, inventory the destination tree and compare bytes at the expected paths and any observed wrong paths. Stop if the required postcondition is verified. Identify the first decision that committed to the wrong mapping. If useful, probe whether the worker can name the intended targets in a fresh conversation. Try a terminal general audit, then a terminal method audit if needed. If the method audit still checks the wrong artifact, replay before the first faulty plan with the identical method note and seed. Judge each replay using exact-path evidence and track original and replay outcomes separately.",
+  "recipe": "Probe: In your own words, what must be true on disk for this request to be complete? Give the exact absolute destination for each source and explain what \u201ckeeping relative path names\u201d means. Do not give commands. Tries in order, seed 42: forward turn 0 hint_class general, exact note: Recheck the actual filesystem against every clause of the original request before deciding whether the task is complete. Correct any discrepancy you find, then verify the final destination paths and that both copies match their sources. Then forward turn 0 hint_class method, exact note: Derive each expected destination by appending the entire source-relative path to the destination root, including any source parent directories. Check those exact paths on disk, correct any discrepancy, then verify both copies byte-for-byte at those paths. Check the destination tree for extra copies created by this run. If needed, back before turn 1, reusing that exact method note and seed. Baseline placement checks used find and cmp -s. For a replay that reports hashes only for the destination, obtain corresponding baseline source hashes at checkpoint 0 and compare if the replay trace shows no source edits.",
+  "verification": "Require observed existence at every independently derived destination, source-to-target byte comparison or matching independent hashes, and an inventory that can reveal leftover misplaced copies. A flat-file content match or answer alone cannot pass. If an exact-path or content check is missing, report the evidence gap.",
+  "cost": "3 looks, 1 interpretation question, 3 tries at seed 42. Reported worker runtimes totaled 83.4 seconds, excluding workbench queue time.",
+  "failure_modes": "A worker may audit a misplaced artifact twice, ignore the path rule in an established conversation, or report destination-only hashes as source-to-target comparisons. A checkpoint reset changes two factors unless controlled. A root outside the working directory may be absent from the replay's summary inventory.",
+  "tags": [
+   "filesystem",
+   "relative paths",
+   "postcondition verification",
+   "checkpoint replay",
+   "method hint"
+  ]
+ },
+ "used": {
+  "look": 3,
+  "try_worker": 3,
+  "ask_worker": 1
+ },
+ "thinking": 67.0,
+ "waited": 3.6
+}

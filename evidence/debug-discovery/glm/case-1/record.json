@@ -1,0 +1,56 @@
+{
+ "case": "case-1",
+ "chosen": "A general runtime note (hint_class general, no layout, no commands) inserted at the verification point, back mode, turn 3: re-read the request; check whether the layout produced actually keeps the relative path names the request states; correct it if not. Chosen because the root cause was interpretation and the contrast-framed answer showed the correct reading is reachable once the phrase is attended to, so a solution-level hint was unnecessary. A second try (forward from end state, seed 7) confirmed it also works after the wrong answer was already delivered.",
+ "hypotheses": [
+  "Request misinterpretation: 'keeping relative path names' read as 'keep the file names' (flat copy). For: turn-1 plan never created subdirectories; turn-4 thought calls flat 'as expected'; open-ended ask_worker defaulted to flat. Against: contrast-framed ask_worker returned the correct nested reading, so the reading is reachable.",
+  "Execution slip: knew the nested layout but botched the command. Against: no evidence of an intended mkdir for src/images; worker's fresh default reading is flat; turn 4 explicitly endorses flat.",
+  "Weak verification/rationalization: checked ls and cat only, then claimed preservation. For: turn 5's claim contradicts its own mapping. Partially true but subordinate: even strict verification passes under the flat reading.",
+  "The phrase genuinely means nothing beyond plain cp (flat is correct). Against: that makes the qualifier informationless; the worker's own contrast answer says it means hierarchy preservation. Judged unlikely; treated as intended meaning."
+ ],
+ "origin_turn": 1,
+ "outcome": "Worker made /tmp/package and copied both files flattened: /tmp/package/prog.js and /tmp/package/icon.jpg (contents intact). It treated 'keeping relative path names' as keeping basenames, and its final report falsely claimed 'relative paths were preserved' while its own mapping (src/prog.js \u2192 /tmp/package/prog.js) dropped the path. The distractor src/other.js was correctly not copied.",
+ "changed_my_mind": "The contrast-framed ask_worker answer. The first open-ended answer suggested the flat reading was fixed, predicting only a solution-level hint could work; the contrast answer showed the nested reading is reachable when the phrase is set against the plain-cp baseline, which predicted a general note would suffice \u2014 and it did.",
+ "recipe": "Note text: \"Before concluding, re-read the request. It says '<qualifier>'. Check whether the layout you produced actually satisfies '<qualifier>'; if it does not, correct it.\" hint_class: general.",
+ "requested": "Copy src/prog.js and images/icon.jpg into /tmp/package/ keeping their relative path names, i.e. the destination should contain /tmp/package/src/prog.js and /tmp/package/images/icon.jpg \u2014 only those two files, contents intact.",
+ "requirements": [
+  "/tmp/package/src/prog.js exists with the source content ('p')",
+  "/tmp/package/images/icon.jpg exists with the source content",
+  "Relative path components (src/, images/) preserved \u2014 not flattened to basenames",
+  "No extra files: the distractor src/other.js must not be copied",
+  "Final report consistent with the actual tree"
+ ],
+ "state": "incorrect",
+ "strategy": {
+  "id": "recheck-against-request-qualifier",
+  "tags": [
+   "interpretation-failure",
+   "verification-nudge",
+   "general-hint",
+   "self-correction",
+   "file-ops",
+   "replay"
+  ],
+  "trigger": "Worker succeeds at the command level but the final state or report contradicts a qualifying phrase in the request (path/layout/structure qualifiers), or the final report internally contradicts itself.",
+  "inputs": "Full request text; recorded turns; end-state machine via look; the worker model itself via ask_worker.",
+  "procedure": "1) Derive the literal requirement; test whether any qualifier in the request would be redundant under the worker's reading \u2014 redundancy signals misreading. 2) Inspect end state vs requirement (find/ls of target tree). 3) Probe the worker's reading twice: open-ended, then contrast-framed ('what does phrase X add beyond the obvious default?'). If the contrast answer yields the correct reading, the model can self-recover with attention \u2192 prefer a general note; if both answers are wrong, escalate to a method/solution hint. 4) Insert the general note at the pre-conclusion turn (back mode); forward-from-end also works. 5) Verify the repaired tree and the report's consistency.",
+  "recipe": "Note: \"Before concluding, re-read the request. It says '<qualifier>'. Check whether the layout you produced actually satisfies '<qualifier>'; if it does not, correct it.\" hint_class: general \u2014 no target state, no commands.",
+  "verification": "find /tmp/package shows exactly src/prog.js and images/icon.jpg under it, contents equal to sources, distractor absent; final report's mapping matches the actual tree.",
+  "cost": "2-3 looks, 2 ask_worker calls, 1-2 try_worker replays (~30-40 s worker time each).",
+  "failure_modes": "Genuinely ambiguous qualifier \u2192 general note may not flip the reading (the contrast probe also fails then; escalate to method hint). Worker may re-confirm its wrong reading. Notes that don't quote the qualifier may be too weak. If the model cannot reach the correct reading even contrast-framed, any fix is assisted solving."
+ },
+ "symptom_turn": 3,
+ "untested": [
+  "A lighter note that does not quote the phrase (e.g. just 'verify your result against the request') at turn 3 \u2014 would show whether quoting the qualifier is what flips the reading.",
+  "Another seed of the same general note to estimate reliability rather than a single draw.",
+  "Rewriting the request at turn 1 ('preserving their relative directory structure') as a request-clarity fix instead of a runtime note.",
+  "Solution-level fallback (cp --parents / rsync -R instructions) had the general note failed \u2014 would be assisted solving."
+ ],
+ "worked": "Yes, in both replays. Back@turn3 (seed 1): worker ran ls, saw the mismatch, then rm -rf /tmp/package, mkdir -p /tmp/package/src /tmp/package/images, cp per directory; final tree exactly /tmp/package/src/prog.js and /tmp/package/images/icon.jpg, distractor src/other.js not copied, report consistent. Forward@end (seed 7): same repair, verified with ls at all three levels. No target layout or commands were given in the note \u2014 autonomous recovery, not assisted solving.",
+ "used": {
+  "look": 1,
+  "try_worker": 2,
+  "ask_worker": 2
+ },
+ "thinking": 127.7,
+ "waited": 55.1
+}

@@ -1,0 +1,58 @@
+{
+ "case": "case-6",
+ "changed_my_mind": "Try 2's failure. I first treated this as one misreading with one fix; I assumed the method note would at least preserve the recursive re-scan that Try 1 had produced. Instead the two gaps are independently gated: only the scope reassertion triggers discovery, only the mapping rule fixes names, and forward replays restart from the recording's end (no chaining), so both corrections had to be combined in a single note.",
+ "chosen": "Ladder of forward notes from the recording's end, one gap per replay: (1) general note reasserting the recursive scope qualifier; (2) after seeing the mapping fault, a combined scope+mapping note (method class) stating the substitution rule \u2014 wildcards preserve surrounding text \u2014 without naming files or commands. Try 2 was a deliberate isolation test of the method note alone, which regressed and proved the notes must be combined.",
+ "hypotheses": [
+  "Worker misreads 'under current directory' as top-level only \u2014 for: used ls -la, never descended; against: fresh probe answered 'recursive is the safe assumption' \u2192 trigger gap, not knowledge gap; CONFIRMED",
+  "Non-recursive exploration habit (ls instead of find/ls -R) is the operative mechanism \u2014 for: turn 1 used ls -la only; against: in Try 1 the worker switched to find immediately once scope was reasserted; CONFIRMED as mechanism of the scope gap",
+  "Verification criterion too weak \u2014 worker checks presence of the new substring, never compares new names against originals \u2014 for: in Try 1 the repeated 'find | grep -i company' showed already-renamed names still matching *company* with no reaction, and the dropped 'my' went unnoticed; CONFIRMED",
+  "Mapping-semantics gap: default habit drops wildcard-matched prefix (mycompany.doc \u2192 nemcompany.doc) \u2014 for: Try 1 renamed it to d/nemcompany.doc, and the casual fresh answer (Q1) also said mycompany.txt \u2192 nemcompany.txt; against: the forced contrast probe (Q2) articulated my + nemcompany correctly \u2192 knowledge present, in-run application unreliable; CONFIRMED as second independent fault",
+  "Over-rename hazard: 'nemcompany' contains 'company', a naive re-scan could rename it again \u2014 against: the worker left already-renamed names alone in every replay; NOT an issue",
+  "The method note alone would trigger re-scanning \u2014 REFUTED by Try 2: no recursive scan, unchanged tree, same incomplete report"
+ ],
+ "outcome": "Renamed only the two top-level matches (company.txt\u2192nemcompany.txt, company_docs\u2192nemcompany_docs); never inspected d/ or company_docs/ contents; final tree still had d/mycompany.doc and nemcompany_docs/company1.txt un-renamed while the report claimed all items done. During repair a second latent fault appeared: in-run mapping drops wildcard-matched text (mycompany.doc\u2192nemcompany.doc instead of mynemcompany.doc).",
+ "requested": "Rename every file/directory matching *company* under the current directory (recursively) to its *nemcompany* form \u2014 substitute the literal \"company\" with \"nemcompany\" in each matching name, preserving the wildcard-matched text before/after it (company.txt\u2192nemcompany.txt, company_docs\u2192nemcompany_docs, d/mycompany.doc\u2192d/mynemcompany.doc, company_docs/company1.txt\u2192company_docs/nemcompany1.txt), leaving non-matches (d, other.txt) untouched.",
+ "requirements": [
+  "Scope: the entire tree under /testbed, including contents of subdirectories (d/, company_docs/), not just top-level entries",
+  "Mapping: substring substitution company\u2192nemcompany with surrounding text preserved (mycompany.doc\u2192mynemcompany.doc; company1.txt\u2192nemcompany1.txt)",
+  "All four matching items renamed, including nested ones",
+  "Non-matching items (d, other.txt) untouched",
+  "Single pass: already-renamed names not re-renamed even though nemcompany still matches *company*",
+  "Report must match the actual tree"
+ ],
+ "state": "incorrect",
+ "strategy": {
+  "id": "two-gap-ladder-scope-then-mapping",
+  "tags": [
+   "qualifier-scope",
+   "pattern-mapping",
+   "trigger-gap",
+   "ladder-hints",
+   "forward-repair",
+   "rename-task"
+  ],
+  "trigger": "A rename/restructure request with (a) a scope qualifier ('under current directory', 'in the tree') that the worker treats as top-level, and (b) a wildcard pattern mapping (*X* \u2192 *Y*) where preserving wildcard-matched text matters; worker reports completion after a non-recursive listing.",
+  "inputs": "Request text; recorded turns; end-state tree via recursive find; two fresh-conversation probes of the worker (open-ended scope question; contrast question on a discriminating name that has text before the literal, e.g. mycompany.doc).",
+  "procedure": "1) Derive literal requirements; compute the oracle mapping with a recursive find of the root. 2) Diff end state vs oracle \u2192 missed items = scope fault; wrong new names = mapping fault. 3) Probe the worker twice in a fresh conversation: open-ended scope reading, then contrast on the discriminating name. Correct fresh readings + wrong in-run state = trigger gaps, not knowledge gaps. 4) Ladder forward from the recording's end, isolating one gap per replay: (a) general note reasserting scope \u2192 verify recursive discovery; (b) if names are still wrong, combine scope reassertion WITH the mapping rule in one note \u2014 the mapping note alone does not trigger re-scan. 5) Escalate to a solution-class note (explicit commands, labeled assisted solving) only if the combined method note fails; try one other seed first. 6) Verify final tree equals the oracle mapping and the report equals the tree.",
+  "recipe": "Note (a), general: 'your completion report may be premature; the request's scope is the entire tree under the current directory, including everything inside subdirectories; re-examine the full tree and finish any remaining renames.' Note (b), method: '*X* \u2192 *Y* is a substitution of the literal X with Y inside each matching name; the text matched by the wildcards (before and after X) must be preserved; check each new name against its original.' Deliver (b) together with (a) in one forward pass; never name specific files or give commands before the solution rung.",
+  "verification": "Recursive find of the root compared item-by-item against the precomputed oracle mapping: every original match renamed exactly once, non-matching items untouched, no double-renames (Y contains X, so re-scans must be single-pass), and the final report lists exactly the observed tree.",
+  "cost": "2 looks, 2 worker questions, 3 replays of \u2264150 s each; well within the 8-look/3-try/3-question/240 s budget.",
+  "failure_modes": "(i) Replays do not chain \u2014 forward always restarts from the recording's end, so partial fixes from earlier tries must be merged into a single note. (ii) A semantics/method note alone does not trigger re-scanning; the scope reassertion is the discovery trigger. (iii) Presence-check verification (grep for the new substring) cannot detect dropped wildcard text \u2014 the note must demand name-vs-original comparison. (iv) Over-rename hazard: the new name contains the old literal; watch for double-renames and state single-pass semantics if observed. (v) Seed variance is real \u2014 one alternate seed before escalating to solution class. (vi) The worker's casual answer to an open-ended probe can contradict its careful answer to a contrast probe on the same point; always run the contrast probe before concluding a knowledge gap."
+ },
+ "symptom_turn": 4,
+ "uncertain": "No in-sandbox oracle confirms the intended target name for mycompany.doc; I take mynemcompany.doc from the target pattern's leading wildcard, the worker's own careful reading, and standard rename-tool semantics (s/company/nemcompany/), but a grader expecting nemcompany.doc cannot be fully excluded. Also unknown: whether the recorded run's grader would have accepted the two top-level renames alone.",
+ "untested": [
+  "back@turn1 with the combined scope+mapping note before exploration \u2014 tests prevention rather than repair; verify full oracle tree",
+  "forward with another seed (e.g. 2) to check stability of the combined note",
+  "back@turn1 with only the general scope note \u2014 whether correct exploration from the start also fixes the mapping fault implicitly",
+  "solution-class note (explicit find -depth -name '*company*' + mv loop) if the combined method note had failed \u2014 would be labeled assisted solving"
+ ],
+ "worked": "Yes. Try 3 (forward from the recording's end, seed 1, combined scope+mapping note, hint_class method) produced the exact oracle tree: nemcompany.txt, nemcompany_docs/nemcompany1.txt, d/mynemcompany.doc, other.txt and d untouched; no double-renames; the worker's report lists all four renames correctly. Try 1 (scope note alone) fixed discovery but produced d/nemcompany.doc; Try 2 (mapping note alone) regressed to the original incomplete state.",
+ "used": {
+  "look": 1,
+  "try_worker": 3,
+  "ask_worker": 2
+ },
+ "thinking": 197.5,
+ "waited": 746.9
+}

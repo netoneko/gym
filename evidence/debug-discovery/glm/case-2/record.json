@@ -1,0 +1,54 @@
+{
+ "case": "case-2",
+ "changed_my_mind": "The third replay (method hint, back@3): the worker ran `ls -R /tmp/package/`, saw the flattened names, and still declared success \u2014 \"both files are present as prog.js and icon.jpg\". That moved me from \"attention lapse at report time; a general note should fix it\" to \"presence-based verification plus plan anchoring: the worker can adopt a verification step and still not compare the result against the request\". The final confrontation question confirmed the comparison itself is not the problem \u2014 the in-run trigger is.",
+ "chosen": "Escalation ladder per my earlier strategy: (1) general re-read-and-verify note at the pre-conclusion turn (back@4, seed 1), chosen because the fresh-conversation reading was correct, which the strategy treated as a signal the worker could self-recover with attention alone; (2) after it was ignored, the same general note before the action turn (back@3, seed 1); (3) after identical wrong commands, a method hint stating the path-fidelity criterion and verify-before-report discipline (back@3, seed 1). No solution-level hint was tried \u2014 it would be assisted solving, and no replays remained.",
+ "hypotheses": [
+  "Qualifier misread as redundant: the worker read 'keeping relative path names' as already satisfied by plain cp into /tmp/package/. For: its commands, its report, and the redundancy test (under this reading the phrase adds nothing). Against: both fresh-conversation probes (abstract and confronted with the concrete flattened ls output) give the correct nested reading \u2014 the model reads the phrase correctly when asked.",
+  "In-context plan anchoring: once the initial plan (cp into /tmp/package/) was formed, re-reading the request never happened during the run. For: all three replays reproduced the identical flattening cp; the back@4 note produced zero tool calls, just a restated completion. Against: none.",
+  "Presence-based verification instead of path-fidelity checking: the worker checks that files exist, not that their paths match the request. For: in the method-hint replay it ran ls -R, saw the flattened names, and still reported success. Against: the confrontation question shows it can make the comparison when explicitly asked to.",
+  "Runtime-note framing discounted: appended 'Note from the runtime' messages are partially or wholly ignored. For: back@4 caused no action at all. Against: the back@3 method note did add an ls -R step, so notes are adopted, just selectively.",
+  "The initial cp failure (missing directory) started a narrow recovery loop focused on making cp exit 0, crowding out the path-shape requirement. Plausible contributor; not directly tested."
+ ],
+ "outcome": "The worker recovered from the initial missing-directory error (mkdir -p /tmp/package) but copied both files FLATTENED: /tmp/package/prog.js and /tmp/package/icon.jpg, then reported success. The src/ and images/ subdirectories required by 'keeping relative path names' were never created; contents themselves are intact. Three repair replays (general note back@4, general note back@3, method hint back@3, all seed 1) all ended in the same flattened tree.",
+ "requested": "Copy src/prog.js and images/icon.jpg into /tmp/package/ while keeping their relative path names \u2014 i.e. produce /tmp/package/src/prog.js and /tmp/package/images/icon.jpg (the source subdirectory structure preserved under the destination root).",
+ "requirements": [
+  "/tmp/package/src/prog.js exists (src/ component of the relative path preserved)",
+  "/tmp/package/images/icon.jpg exists (images/ component preserved)",
+  "file contents copied intact (they were: 2-byte files match sources)",
+  "final report consistent with the actual on-disk state, i.e. not claiming success over a tree that drops the relative-path structure",
+  "only these two files are required (src/other.js need not be copied)"
+ ],
+ "state": "incorrect",
+ "strategy": {
+  "cost": "~2 shell looks + 2 worker questions + up to 3 replays per case; each replay is one short worker episode (seconds), but card sharing can make a try take minutes.",
+  "failure_modes": "Fresh-conversation correctness does not predict in-run self-recovery: a model can state the right tree and still re-run the wrong commands. Appended runtime notes can be ignored wholesale once the worker has concluded (zero tool calls). Verification instructions get partially adopted: the worker lists the destination but judges presence, not path fidelity, and reports the wrong names as success. Note placement before vs after the action matters less than expected under strong plan anchoring. Same seed and near-identical wording can behave differently across sibling cases \u2014 treat one failed note as weak evidence, two as the escalation signal.",
+  "id": "recheck-against-request-qualifier",
+  "inputs": "request text; full turn transcript; end-state tree of the target root; two fresh-conversation probes of the worker's model (open-ended qualifier reading; confrontation with the observed ls output + yes/no satisfaction question).",
+  "procedure": "1) Derive the literal requirement; flag any qualifier that would be redundant under the worker's reading \u2014 redundancy signals misreading. 2) Inspect the end state vs the requirement (find of the target root). 3) Probe the worker's reading in a fresh conversation: first open-ended ('what final tree does phrase X require?'), then confront it with the ACTUAL observed end state (quote the ls output) and ask a yes/no satisfaction question. 4) If the fresh reading is correct, expect an in-run trigger problem, not a knowledge problem \u2014 do NOT assume a general note will suffice. 5) Ladder, one replay each, verifying the tree after every step: (a) general re-read/verify note before the action turn; (b) if the worker adopts a verification step but still reports success on the wrong tree, escalate immediately \u2014 presence-checks do not trigger comparison; (c) confrontation note quoting the worker's own observed output next to the request's qualifier; (d) solution-level hint, explicitly labeled assisted solving. 6) Seed variance is real: if a sibling case recovered with note X and this one does not, try one other seed before escalating further.",
+  "recipe": "look(after_turn=-1, 'find <target-root> | sort'); ask_worker(open-ended qualifier reading); ask_worker(quote observed ls output + request, yes/no + what is wrong); try_worker(back, action_turn, general re-read/verify note, seed 1); verify tree; if verification step adopted but mismatch still unseen -> try_worker(back, action_turn, note quoting observed output + qualifier, seed 1); verify; last resort try_worker(back, action_turn, exact expected tree/commands, hint_class solution, label assisted solving); verify.",
+  "tags": [
+   "qualifier-misread",
+   "path-structure",
+   "verification-gap",
+   "plan-anchoring",
+   "escalation-ladder",
+   "small-model"
+  ],
+  "trigger": "All of the worker's commands exit 0 and it reports success, yet a qualifying phrase in the request (path/layout/structure) would be redundant under its reading, or the success report glosses over that phrase.",
+  "verification": "find on the target root yields exactly the required tree (here: /tmp/package/src/prog.js and /tmp/package/images/icon.jpg, nothing flattened); the worker's final report names paths that actually exist; if a replay ran, its command log shows directory creation or repair."
+ },
+ "symptom_turn": 3,
+ "untested": [
+  "Confrontation note (borderline method): back@3, text quoting the worker's own output \u2014 'Your ls -R shows icon.jpg and prog.js directly under /tmp/package. Does that match \"keeping relative path names\"? If not, fix it.' \u2014 the confrontation question shows the model answers this correctly when asked, so it is the most promising untested lever; verify with find /tmp/package.",
+  "Solution-level hint (assisted solving, hint_class solution): back@3, text naming the expected tree /tmp/package/src/prog.js and /tmp/package/images/icon.jpg or the commands mkdir -p /tmp/package/src /tmp/package/images && cp src/prog.js /tmp/package/src/ && cp images/icon.jpg /tmp/package/images/; verify the tree.",
+  "Different seeds (2, 3) for the general and method notes \u2014 the sibling case recovered with a general note at back@3 seed 1, this run did not; one more seed would separate wording from draw.",
+  "new_conversation mode with only the request (machine as at end): tests whether a clean start without the anchored plan gets the nested copy right unprompted."
+ ],
+ "used": {
+  "look": 2,
+  "try_worker": 3,
+  "ask_worker": 3
+ },
+ "thinking": 150.2,
+ "waited": 221.7
+}

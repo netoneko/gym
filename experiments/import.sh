@@ -38,3 +38,8 @@ for n in 12405 12491 7139 11650 11343 10484 5002 10395 6391 2685 12075 3564 1174
 done
 for i in 0 8 13 15 25 26 29 31 32 35 39 42 44 47 48 49 52 53 55 58 59; do mkdir -p tasks-third/fs1-$i; jq -r ".[$i].query" "$tmp/fs1" > tasks-third/fs1-$i/instruction.md; done
 for i in 3 8 13 14 15 20 24 26; do mkdir -p tasks-third/fs4-$i; jq -r ".[$i].query" "$tmp/fs4" > tasks-third/fs4-$i/instruction.md; done
+# The fourth set (2 January 2027), for the four rules. The same shuffle, positions 285 to 504, in order, by the same rule.
+for n in 10668 6789 783 11446 4156 9276 10201 8462 1337 11981 6677 5412 4955 9315 646 6683 8529 7938 7565 11540 702 8564 9977 9699 8997 9160 976 6249 10208 11788 7953 7697 10126 3471 800 10224 3511 2088 5690 2161 6575 5836 11712 12252 8372 5844 8162 4228 1163 1695 5614 9317 4868 1909 4649 11504 8537 10067 7721 9338; do
+ mkdir -p tasks-fourth/nl-$n
+ sed -n "${n}p" "$tmp/nl" > tasks-fourth/nl-$n/instruction.md
+done

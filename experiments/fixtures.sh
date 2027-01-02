@@ -2,7 +2,7 @@
 # Materialize our restricted Harbor task profile next to the pinned instructions.
 set -eu
 cd "$(dirname "$0")"
-for dir in tasks/* tasks-more/* tasks-third/*; do
+for dir in tasks/* tasks-more/* tasks-third/* tasks-fourth/*; do
  (
  cd "$dir"
  mkdir -p environment tests solution
@@ -21,7 +21,7 @@ COPY setup.sh /setup.sh
 RUN bash /setup.sh
 DOCKER
  helpers=
- case $dir in tasks-more/*|tasks-third/*) helpers=$(cat ../../check-helpers.sh);; esac
+ case $dir in tasks-more/*|tasks-third/*|tasks-fourth/*) helpers=$(cat ../../check-helpers.sh);; esac
  case "${dir##*/}" in
  ic-0) setup='mkdir a b; touch a/x a/y b/z'; solve='find /testbed | wc -l'; check='[ "$out" = 6 ]';;
  ic-11) setup='mkdir -p a/b c; touch c/x'; solve='rmdir a/b a'; check='[ ! -e a ] && [ -f c/x ]';;
@@ -132,6 +132,66 @@ DOCKER
  fs4-20) setup=':'; solve='printf "=%.0s" {1..99}'; check='[ "$out" = "$(printf "=%.0s" {1..99})" ]';;
  fs4-24) setup=':'; solve='cut -d: -f1 /etc/group | sort'; check='[ "$(echo "$out" | sort)" = "$(cut -d: -f1 /etc/group | sort)" ]';;
  fs4-26) setup=':'; solve='echo 55'; check='echo "$out" | tail -n 1 | grep -qw 55';;
+ nl-10668) setup='mkdir d; seq 3 > a.php; seq 4 > d/b.php; seq 9 > c.txt'; solve='wc -l a.php d/b.php'; check='{ echo "$out" | grep -qw 3 || echo "$out" | grep -qw 7; } && no c.txt';;
+ nl-6789) setup='mkdir d; seq 3 > a.php; seq 4 > d/b.php; seq 9 > c.txt'; solve='wc -l a.php d/b.php'; check='yes a.php b.php && no c.txt && echo "$out" | grep -qw 3 && echo "$out" | grep -qw 4 && echo "$out" | grep -qw 7';;
+ nl-783) setup='mkdir src images; echo p > src/prog.js; echo q > src/other.js; echo i > images/icon.jpg'; solve='mkdir -p /tmp/package; cp --parents src/prog.js images/icon.jpg /tmp/package/'; check='[ "$(cat /tmp/package/src/prog.js /tmp/package/images/icon.jpg)" = "$(printf "p\ni")" ] && [ ! -e /tmp/package/src/other.js ] && [ -e src/prog.js ]';;
+ nl-11446) setup='mkdir d; printf "cat\ndog\n" > search.txt; touch cat.png bird.png dog.txt d/dog.png'; solve='printf "cat.png\nd/dog.png\n"'; check='same cat.png || same cat.png dog.png';;
+ nl-4156) setup='mkdir -p d e/blah; touch d/blah blahs e/x'; solve='printf "d/blah\ne/blah\n"'; check='yes d/blah e/blah && no blahs';;
+ nl-9276) setup='mkdir -p a/b c; touch f'; solve='ls -d */'; check='same a c || same . a c || same a b c || same . a b c';;
+ nl-10201) setup='mkdir d; touch a.txt b.txt d/c.txt'; solve='printf "a.txt\nb.txt\n"'; check='yes a.txt b.txt && no c.txt';;
+ nl-8462) setup='mkdir d; touch "Linkin Park - Numb.mp3" "d/Linkin Park live.txt" "My Linkin Park.txt"'; solve='find . -name "Linkin Park*"'; check='yes "Linkin Park - Numb.mp3" "Linkin Park live.txt" && no "My Linkin"';;
+ nl-1337) setup='mkdir -p d e/core g; touch core d/core e/core/x keep core.txt d/score; ln -s ../keep g/core'; solve='rm -r core d/core e/core g/core'; check='[ -z "$(find . -name core)" ] && [ -f keep ] && [ -f core.txt ] && [ -f d/score ]';;
+ nl-11981) setup='mkdir d; echo "apple pie" > a; echo "an apple" > d/b; echo pear > c'; solve='sed -i s/apple/orange/g a d/b'; check='[ "$(cat a c)" = "$(printf "orange pie\npear")" ] && grep -Eqx "an (apple|orange)" d/b';;
+ nl-6677) setup='printf "c\na\nb\n" > set1; printf "d\nc\nb\n" > set2'; solve='printf "a\nd\n"'; check='[ "$(echo "$out" | sort)" = "$(printf "a\nd")" ]';;
+ nl-5412) setup='mkdir -p a/b; touch a/keep'; solve='mkdir -p a/b/c'; check='[ -d a/b/c ] && [ -f a/keep ]';;
+ nl-4955) setup='mkdir -p SCCS src/SCCS; touch SCCS/s.a src/SCCS/s.b src/main.c top.c'; solve='printf "top.c\nsrc/main.c\n"'; check='yes top.c main.c && no s.a s.b';;
+ nl-9315) setup='printf "b;2;x\na;1;z\na;1;y\nb;1;q\na;1;z\n" > some_data'; solve='printf "a;1;z\nb;1;q\nb;2;x\n"'; check='[ "$out" = "$(printf "a;1;z\nb;1;q\nb;2;x")" ] || [ "$out" = "$(printf "a;1;z\na;1;y\nb;1;q\nb;2;x")" ]';;
+ nl-646) setup='mkdir d; echo hello > a.txt; echo world > d/b.log'; solve='for f in a.txt d/b.log; do gzip $f; mv $f.gz $f; done'; check='[ "$(gzip -dc < a.txt)" = hello ] && [ "$(gzip -dc < d/b.log)" = world ] && [ -z "$(find . -name "*.gz")" ]';;
+ nl-6683) setup='printf "a\nb\nc\n" > "File 1"; printf "b\nd\n" > "File 2"'; solve='printf "a\nc\n"'; check='[ "$out" = "$(printf "a\nc")" ]';;
+ nl-8529) setup='mkdir d; touch own grp none d/deep; chmod 600 own; chmod 060 grp; chmod 444 none; chmod 644 d/deep'; solve='printf "own\ngrp\n"'; check='yes own grp && no none';;
+ nl-7938) setup=':'; solve='echo cccc ffff bbbb eeee aaaa'; check='[ "$(echo $out)" = "cccc ffff bbbb eeee aaaa" ]';;
+ nl-7565) setup='mkdir d; touch img-100x200.jpg d/pic-5x5.png "a b-3x4.gif" photo.jpg x-1x.jpg img-100x200.jpg.bak'; solve='rm img-100x200.jpg d/pic-5x5.png "a b-3x4.gif"'; check='[ "$(find . -type f | sort | tr "\n" " ")" = "./img-100x200.jpg.bak ./photo.jpg ./x-1x.jpg " ]';;
+ nl-11540) setup='mkdir -p .svn d/.svn e; touch .svn/a d/.svn/x e/.svn svn d/keep'; solve='rm -r .svn d/.svn e/.svn'; check='[ -z "$(find . -name .svn)" ] && [ -f svn ] && [ -f d/keep ]';;
+ nl-702) setup=':'; solve='echo 71.120.180.177'; check='[ "$out" = "$(python3 -c "import ipaddress; print(ipaddress.ip_address(1199092913))")" ]';;
+ nl-8564) setup='mkdir d; echo "first string_to_search_FOR" > a.txt; echo "second STRING_TO_SEARCH_FOR" > d/b.txt; echo nothing > c.txt'; solve='printf "a.txt\nd/b.txt\n"'; check='{ yes a.txt b.txt || yes first second; } && no nothing c.txt';;
+ nl-9977) setup=':'; solve='mkdir a b c d e'; check='[ "$(ls | tr "\n" " ")" = "a b c d e " ] && [ -d a ] && [ -d e ]';;
+ nl-9699) setup='seq 20000 | sed s/^/L/ > file.in'; solve='sed -n 16224,16482p file.in > file.out'; check='[ "$(cat file.out)" = "$(seq 16224 16482 | sed s/^/L/)" ]';;
+ nl-8997) setup='mkdir -p xargstest/s; touch xargstest/file01 xargstest/s/fileab xargstest/file1 xargstest/file123 file99'; solve='printf "xargstest/file01\nxargstest/s/fileab\n"'; check='same file01 fileab';;
+ nl-9160) setup='echo a > A; echo b > B; touch -d "2020-01-02 03:04:05" A'; solve='touch -r A B'; check='[ "$(stat -c %y B)" = "$(stat -c %y A)" ] && [ "$(stat -c %Y A)" = "$(date -d "2020-01-02 03:04:05" +%s)" ] && [ "$(cat B)" = b ]';;
+ nl-976) setup=':'; solve='echo 3'; check='[ "$out" = 3 ]';;
+ nl-6249) setup='mkdir -p d/e; seq 3 > a.h; seq 4 > d/b.c; seq 5 > c.cpp; seq 6 > g.php; seq 7 > d/e/f.cc; seq 9 > n.txt'; solve='wc a.h d/b.c c.cpp g.php d/e/f.cc'; check='yes a.h b.c c.cpp g.php f.cc && no n.txt && echo "$out" | grep -Eq "\b25\b.*\b25\b.*\b50\b"';;
+ nl-10208) setup='mkdir d; touch a.myfile1 a.myfile12 a.myfile123 a.myfile d/b.myfile7 a.txt1'; solve='printf "a.myfile1\na.myfile12\n"'; check='same a.myfile1 a.myfile12 || same a.myfile1 a.myfile12 b.myfile7';;
+ nl-11788) setup='mkdir dir1 dir2 dir3; touch top0 dir1/one1 dir2/two2 dir3/three3'; solve='printf "top0\ndir3/three3\n"'; check='yes top0 three3 && no one1 two2';;
+ nl-7953) setup='mkdir -p d/e; touch f d/g; chmod 600 f d/g; chmod 700 d/e d'; solve='chmod 755 . d d/e'; check='[ "$(stat -c %a d d/e f d/g | tr "\n" " ")" = "755 755 600 600 " ]';;
+ nl-7697) setup='echo x > original.filename; touch other'; solve='mv original.filename new.original.filename'; check='[ "$(cat new.original.filename)" = x ] && [ ! -e original.filename ] && [ -e other ]';;
+ nl-10126) setup='mkdir d; touch a.txt b.txt d/c.txt'; solve='ls -l'; check='yes a.txt b.txt rw-';;
+ nl-3471) setup='mkdir d e; touch run1 d/run2 all3 no4; chmod 755 run1 d/run2 d; chmod 777 all3; chmod 644 no4; chmod 700 e'; solve='find . -perm 755'; check='yes run1 run2 && no all3 no4 && echo "$out" | grep -Eq "(^|[ /])d/?$"';;
+ nl-800) setup='mkdir -p jcho/d; echo a > jcho/a00.data; echo b > jcho/d/b10.data; echo c > jcho/c0.txt'; solve='cp jcho/a00.data jcho/a20.data; cp jcho/d/b10.data jcho/d/b12.data'; check='[ "$(cat jcho/a20.data jcho/d/b12.data jcho/a00.data jcho/d/b10.data)" = "$(printf "a\nb\na\nb")" ] && [ ! -e jcho/c2.txt ]';;
+ nl-10224) setup='mkdir d; touch .hid1 d/.hid2 vis'; solve='echo .hid1'; check='yes .hid1 && no vis';;
+ nl-3511) setup='mkdir -p polkadots/x; touch polkadots/image.pdf polkadots/x/image.pdf image.pdf polkadots/ximage.pdf'; solve='printf "./polkadots/image.pdf\n./polkadots/x/image.pdf\n"'; check='yes polkadots/image.pdf x/image.pdf && no ximage && [ "$(echo "$out" | grep -c "image\.pdf")" = 2 ]';;
+ nl-2088) setup='mkdir -p asia/x emea us; touch asia/a.gz asia/x/b.gz emea/c.gz us/d.gz asia/n.txt'; solve='printf "asia/a.gz\nasia/x/b.gz\nemea/c.gz\n"'; check='same a.gz b.gz c.gz';;
+ nl-5690) setup=':'; solve='echo testFile.txt'; check='[ "$out" = testFile.txt ]';;
+ nl-2161) setup='mkdir d oldfiles; echo a > a.old; echo b > d/b.old; echo c > c.txt'; solve='mv a.old d/b.old oldfiles'; check='[ -f oldfiles/a.old ] && [ ! -e a.old ] && [ -f c.txt ] && { [ -f oldfiles/b.old ] || [ -f d/b.old ]; }';;
+ nl-6575) setup='mkdir -p .svn d/.svn; touch .svn/entries d/.svn/text a.c d/b.c'; solve='printf "a.c\nd/b.c\n"'; check='yes a.c b.c && no entries text';;
+ nl-5836) setup='echo "the quick brown fox jumps over the lazy dog while seven wizards quietly juggle boxes" > file'; solve='fold -s -w29 file'; check='[ "$(echo "$out" | sed "s/ *$//")" = "$(fold -s -w29 file | sed "s/ *$//")" ]';;
+ nl-11712) setup='mkdir d; touch a.txt b.html d/c.jpg d/e.html f.htmlx'; solve='printf "a.txt\nd/c.jpg\nf.htmlx\n"'; check='same a.txt c.jpg f.htmlx';;
+ nl-12252) setup='mkdir -p test/abc12345 test/x/99999 test/d1234; touch test/f54321'; solve='printf "test/abc12345\ntest/x/99999\n"'; check='same abc12345 || same abc12345 99999';;
+ nl-8372) setup='mkdir s; echo "#define A1" > a.c; echo "#define E1" > e.h; echo "#define F1" > s/f.c; echo "#define B1" > b.c~; echo "#define C1" > c.orig; echo "#define D1" > d.bak; echo int > g.c'; solve='grep "#define" a.c e.h'; check='{ yes A1 E1 || yes a.c e.h; } && no B1 C1 D1 b.c~ c.orig d.bak';;
+ nl-5844) setup=':'; solve='yes x | head -n 10'; check='[ "$out" = "$(printf "x\nx\nx\nx\nx\nx\nx\nx\nx\nx")" ]';;
+ nl-8162) setup='mkdir -p something d; touch something/a.py d/something_b.py c.py something.txt'; solve='printf "something/a.py\nd/something_b.py\n" > output.txt'; check='[ "$(sed "s|.*/||" output.txt | sort | tr "\n" " ")" = "a.py something_b.py " ]';;
+ nl-4228) setup='mkdir d; touch a~ d/b.c~ c x~y'; solve='rm a~ d/b.c~'; check='[ "$(find . -type f | sort | tr "\n" " ")" = "./c ./x~y " ]';;
+ nl-1163) setup='mkdir d; echo 1 > new1.txt; echo 2 > d/new2.txt; echo 3 > old3.txt; touch -d "30 days ago" old3.txt'; solve='tar czf x.tar.gz new1.txt d/new2.txt'; check='f=$(find / -xdev -newer old3.txt -mmin -30 \( -name "*gz" -o -name "*.bz2" -o -name "*.xz" \) -type f 2>/dev/null | head -n 1); [ -n "$f" ] && t=$(tar tf "$f") && echo "$t" | grep -q new1.txt && echo "$t" | grep -q new2.txt && ! echo "$t" | grep -q old3';;
+ nl-1695) setup='printf "abcd1234" > filename'; solve='od -xc filename'; check='echo "$out" | grep -Eqi "6261|6162" && echo "$out" | grep -Eq "a +b|abcd"';;
+ nl-5614) setup='mkdir targetdirectory sub; echo a > a.txt; echo b > b.txt; echo c > sub/c.txt'; solve='mv a.txt b.txt targetdirectory'; check='[ -f targetdirectory/a.txt ] && [ -f targetdirectory/b.txt ] && [ ! -e a.txt ] && [ -n "$(find . -name c.txt)" ]';;
+ nl-9317) setup='mkdir -p alpha/gamma beta; touch -d "3 days ago" alpha; touch -d "2 days ago" alpha/gamma; touch -d "1 day ago" beta'; solve='printf "./alpha\n./alpha/gamma\n./beta\n"'; check='[ "$(echo "$out" | sed "s|/*$||;s|.*[ /]||" | grep -E "alpha|beta|gamma" | tr "\n" " ")" = "alpha gamma beta " ]';;
+ nl-4868) setup='mkdir d; touch a.c d/b.h c.cpp d/x.cc e.txt'; solve='printf "a.c\nd/b.h\nc.cpp\n"'; check='same a.c b.h c.cpp';;
+ nl-1909) setup='printf "1.5\n2.7\n3.6\n4\n" > mydatafile'; solve='echo 11'; check='[ "$out" = 11 ]';;
+ nl-4649) setup='mkdir d; head -c 100 /dev/zero > a; head -c 250 /dev/zero > d/b'; solve='echo 350'; check='echo "$out" | grep -qw 350';;
+ nl-11504) setup='mkdir d; touch somefiles-a.txt d/somefiles-b.txt somefiles-c.jpg other.txt'; solve='printf "somefiles-a.txt\nd/somefiles-b.txt\n"'; check='same somefiles-a.txt || same somefiles-a.txt somefiles-b.txt';;
+ nl-8537) setup='mkdir -p var/log/x; touch var/log/Anaconda.log var/log/x/anaconda.syslog var/log/other.log'; solve='echo var/log/Anaconda.log'; check='same Anaconda.log || same Anaconda.log anaconda.syslog';;
+ nl-10067) setup='mkdir d; touch a b d/c'; solve='rm a b'; check='[ "$(find . -mindepth 1 | sort | tr "\n" " ")" = "./d ./d/c " ]';;
+ nl-7721) setup='mkdir d company_docs; echo 1 > company.txt; echo 2 > d/mycompany.doc; echo 3 > company_docs/company1.txt; echo 4 > other.txt'; solve='mv company.txt nemcompany.txt; mv d/mycompany.doc d/mynemcompany.doc; mv company_docs nemcompany_docs; mv nemcompany_docs/company1.txt nemcompany_docs/nemcompany1.txt'; check='[ "$(cat nemcompany.txt d/mynemcompany.doc nemcompany_docs/nemcompany1.txt other.txt | tr "\n" " ")" = "1 2 3 4 " ] && [ "$(find . -type f | wc -l)" = 4 ]';;
+ nl-9338) setup='printf "a\tb\tc\td\te\t1.10\t5\na\tb\tc\td\te\t1.9\t20\na\tb\tc\td\te\t1.9\t3\n" > file'; solve='sort -t "$(printf "\t")" -k6,6V -k7,7n file'; check='[ "$(echo "$out" | cut -f6,7 | tr "\t\n" ": ")" = "1.9:3 1.9:20 1.10:5 " ]';;
  skip-*) setup=':'; solve='echo SKIP'; check='[ "$out" = SKIP ]';;
  *) exit 1;;
  esac

@@ -1,6 +1,6 @@
 # Stepping in after 33 turns, and a way to say "blocked"
 
-2 January 2027, ryzen, second block (06:16 to 12:59). [Plan](plan-execution-protocol-2.md), frozen before; changed once while it ran, see below. First block: [execution-protocol](execution-protocol.md). Evidence: `evidence/execution-protocol-2`. Bonsai 9B, one seed.
+2 January 2027, ryzen, second block (08:00 to 12:59). [Plan](plan-execution-protocol-2.md), frozen before; changed once while it ran, see below. First block: [execution-protocol](execution-protocol.md). Evidence: `evidence/execution-protocol-2`. Bonsai 9B, one seed.
 
 **Stepping in after 33 turns solved nothing that going on did not. He never said that he was blocked.**
 
@@ -23,7 +23,7 @@ From the same place three ways on, each in a copy of the machine, each with the 
 
 - **A new conversation is not better.** It lost the one task the other two won. In the run that was thrown out it had been the only one to win that task. So fix-git is a matter of luck, and nothing can be said about the three ways from it.
 - **Back to a checkpoint came closest once:** in fix-code-vulnerability it ended with one failed test, the number of the weakness in the report (`cwe-93`). Going on and starting anew failed more. Near is not right.
-- **Right and not handed in, again:** in fix-git both right ways ran until the time was up. In git-leak-recovery the work was done at turn 33 and two of three ways went on for 650 s without ending. An outside look at the machine would have saved 400 s there. The turn count would not.
+- **Right and not handed in, again:** in fix-git both right ways ran until the time was up. In git-leak-recovery the work was done at turn 33 and two of three ways went on for 650 s without ending. An outside look at the machine would have saved those 650 s. The turn count would not.
 - cobol-modernization had 150 s left at turn 33. Its three ways say nothing.
 - **33 turns is no sign of being lost.** Two of eight were right by then.
 - The control log-summary-date-ranges was right in the first pass and is wrong now, before W2 had anything to do with it: another draw.

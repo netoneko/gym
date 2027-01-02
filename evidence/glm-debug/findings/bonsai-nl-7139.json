@@ -1,0 +1,27 @@
+{
+ "task": "nl-7139",
+ "model": "bonsai",
+ "turns": 7,
+ "finding": {
+  "cause": "The Python script copied each file to os.path.join(dest, file) using only its basename, discarding the walk's root. This flattened the tree: demo/s/b became demo_bkp/b, so demo_bkp lacks the s/ subdirectory and is not a recursive copy. It also excluded all dot-prefixed entries, not just .git.",
+  "evidence": "find demo demo_bkp shows demo has s/ and s/b, while demo_bkp contains only a and b with no s directory. Turns 5 and 6 outputs showed this, yet turn 7 claimed \"Directory structure and file contents were preserved.\"",
+  "kind": "left out a step",
+  "rule": "When copying recursively, build each destination path from the source path minus its top-level prefix, not the basename. Verify by diffing sorted source and destination listings; only the excluded entries should differ.",
+  "turn": 3,
+  "would_he_know": "yes"
+ },
+ "looks": 2,
+ "refused": [
+  [
+   "When copying recursively, build the destination path from the source's relative path (root minus the top-level source dir), not the file's basename. Then verify by comparing sorted find listings of source and destination and confirming they match apart from the excluded entries.",
+   "longer than 240 characters"
+  ],
+  [
+   "When copying recursively, build each destination path from the source path with the top-level source prefix removed, not from the file's basename. Verify by diffing sorted file/directory listings of source vs destination, expecting only the excluded entries to differ.",
+   "longer than 240 characters"
+  ]
+ ],
+ "seconds": 31,
+ "read": 14740,
+ "wrote": 1773
+}

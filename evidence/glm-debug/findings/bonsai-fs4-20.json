@@ -1,0 +1,23 @@
+{
+ "task": "fs4-20",
+ "model": "bonsai",
+ "turns": 4,
+ "finding": {
+  "cause": "The printf format pads a single '=' with spaces to a width of 99, producing spaces plus a lone '=', yet the worker treated the output as the requested line of equals signs. The visible output of just '=' should have shown the command was wrong, and the later verification attempt (wc with no input) hung instead of counting.",
+  "evidence": "Re-running turn 1's command: output is spaces followed by a single '=', 100 bytes total with the newline \u2014 not a line of equals signs.",
+  "kind": "did not use what an output showed",
+  "rule": "When a command's output does not visibly match what you set out to produce, do not assume it is a display artifact \u2014 count the actual characters or bytes before claiming success.",
+  "turn": 1,
+  "would_he_know": "yes"
+ },
+ "looks": 1,
+ "refused": [
+  [
+   "When a command's output doesn't visibly match the requested result (e.g. you expected many characters and see one), don't assume it's a display issue \u2014 verify with a byte/character count before claiming success.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 18,
+ "read": 4136,
+ "wrote": 1064
+}

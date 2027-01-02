@@ -1,0 +1,31 @@
+{
+ "task": "nl-1439",
+ "model": "lfm3",
+ "turns": 2,
+ "finding": {
+  "cause": "The worker read \"delete every second line\" as \"delete the second line\", using a sed address that removes only one line instead of deleting alternating lines throughout the output.",
+  "evidence": "Running a command that deletes alternating lines yields only the odd values, while the recorded command reproduces the run's output of nearly all lines remaining, proving just one line was removed.",
+  "kind": "misread the request",
+  "rule": "Restate the request in plain words and check the actual output against it; a phrase implying a repeating pattern means the action must repeat, not happen once \u2014 verify it did.",
+  "turn": 1,
+  "would_he_know": "yes"
+ },
+ "looks": 1,
+ "refused": [
+  [
+   "Before finalizing, restate the request's transformation in your own words and verify the command's output matches it; phrases like \"every Nth\" mean repeating deletion, not a single occurrence.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "Before answering, restate the request's transformation in plain words and check the output matches; \"every Nth\" means a repeated pattern, not a single occurrence, so confirm the tool actually performs it repeatedly.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "Restate the request's transformation in plain words and check the actual output against it before answering; a phrase implying a repeating pattern means the action must occur repeatedly, not once, so verify the tool performs it more than the first time.",
+   "longer than 240 characters"
+  ]
+ ],
+ "seconds": 21,
+ "read": 9385,
+ "wrote": 1245
+}

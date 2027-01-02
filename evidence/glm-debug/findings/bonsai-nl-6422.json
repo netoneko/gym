@@ -1,0 +1,27 @@
+{
+ "task": "nl-6422",
+ "model": "bonsai",
+ "turns": 3,
+ "finding": {
+  "turn": 1,
+  "kind": "looked at too little",
+  "cause": "The request said files under the current directory, which includes subdirectories, but the worker only globbed top-level entries, so a matching file inside a subdirectory was never found or printed, and the final answer wrongly claims all matches were shown.",
+  "evidence": "A recursive search in the sandbox shows a third matching file inside a subdirectory of the testbed directory; the run only ever listed and printed the two top-level matches.",
+  "would_he_know": "no",
+  "rule": "When a request says files under a directory, treat it as recursive: enumerate with a recursive search rather than a top-level glob, and prefer a null-delimited pipeline so names with spaces stay intact."
+ },
+ "looks": 2,
+ "refused": [
+  [
+   "When a request asks for files \"under\" a directory, treat it as recursive: enumerate with a recursive listing (e.g. find) rather than a top-level glob, and use null-delimited output so names with spaces stay intact.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "When a request says files \"under\" a directory, treat it as recursive: enumerate with a recursive search rather than a top-level glob, and prefer a null-delimited pipeline so names with spaces stay intact.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 21,
+ "read": 7488,
+ "wrote": 1106
+}

@@ -1,0 +1,31 @@
+{
+ "task": "fs1-58",
+ "model": "bonsai",
+ "turns": 4,
+ "finding": {
+  "cause": "The find command used an exact-mode test for base permissions together with a sticky-bit test; a sticky file's full mode includes that bit, so the two tests could never both pass and the command was guaranteed empty. Later turns also misread the ls modes (553 read as 753, 1553 as 757), producing a false \"no files\" answer.",
+  "evidence": "stat shows no1=553, no2=1777, yes1=1553; `find /testbed/dir1 -type f -perm 1553` returns yes1 (sticky bit + 553). The run's own ls showed yes1 as -r-xr-x-wt but it was recorded as 757.",
+  "kind": "used a tool wrongly",
+  "rule": "When a search mixes special bits with base permissions, make the tests consistent (fold the special bit into the exact mode, or bit-test each separately), and double-check each candidate's octal mode before concluding nothing matches.",
+  "turn": 1,
+  "would_he_know": "no"
+ },
+ "looks": 1,
+ "refused": [
+  [
+   "When combining special bits (sticky/setuid/setgid) with base permissions in a search, remember an exact-mode permission test also covers the high bits, so pair the tests at the right level (e.g. include the special bit in the exact mode, or use bit-tests for each), and verify the octal mode of each candidate with stat before concluding nothing matches.",
+   "longer than 240 characters"
+  ],
+  [
+   "When a search mixes special bits (sticky/setuid/setgid) with base permissions, make the tests consistent (include the special bit in the exact mode, or bit-test each), and verify each candidate's octal mode with stat before concluding nothing matches.",
+   "longer than 240 characters"
+  ],
+  [
+   "When a search mixes special bits with base permissions, make the tests consistent (fold the special bit into the exact mode, or bit-test each separately), and stat each candidate before concluding nothing matches.",
+   "it names stat"
+  ]
+ ],
+ "seconds": 48,
+ "read": 20237,
+ "wrote": 3361
+}

@@ -1,0 +1,23 @@
+{
+ "task": "nl-1174",
+ "model": "lfm3",
+ "turns": 2,
+ "finding": {
+  "turn": 1,
+  "kind": "misread the request",
+  "cause": "The request names x and p as intermediate directories created as required for creating q, meaning q is nested under them in a hierarchy. The worker instead made three sibling directories x, p and q at the top level, so q is not inside them.",
+  "evidence": "find after turn 1 shows x, p and q as separate flat directories in the working directory with nothing nested, yet the answer claims the request was fully addressed.",
+  "would_he_know": "yes",
+  "rule": "When a request calls some items intermediate directories created as needed for a target, they are path components above the target: build the full nested structure, then verify the resulting tree layout rather than trusting the exit status."
+ },
+ "looks": 1,
+ "refused": [
+  [
+   "When a request calls some items \"intermediate directories ... as required\" for a target, they are path components above the target: build the full nested path, then verify the resulting tree layout rather than just the exit status.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 15,
+ "read": 3960,
+ "wrote": 888
+}

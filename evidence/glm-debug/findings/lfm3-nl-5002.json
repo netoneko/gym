@@ -1,0 +1,27 @@
+{
+ "task": "nl-5002",
+ "model": "lfm3",
+ "turns": 2,
+ "finding": {
+  "turn": 1,
+  "kind": "misread the request",
+  "cause": "The request for all files under the current directory means everything beneath it, recursively, but the worker ran a plain non-recursive listing and reported only top-level entries, missing files nested in subdirectories.",
+  "evidence": "A recursive file search under the working directory finds additional files inside subdirectories, while the answer listed only the top-level file and one directory.",
+  "would_he_know": "yes",
+  "rule": "When a request asks for all files under a location, treat it as recursive: descend into subdirectories and verify nothing is nested there before answering."
+ },
+ "looks": 1,
+ "refused": [
+  [
+   "When a request says \"all files under X\", treat it as recursive: check subdirectories too (e.g. with a recursive listing) before answering, rather than only the top level.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "When a request asks for \"all files under\" a location, treat it as recursive: descend into subdirectories and verify nothing is nested there before answering.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 13,
+ "read": 5049,
+ "wrote": 653
+}

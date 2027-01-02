@@ -1,0 +1,31 @@
+{
+ "task": "nl-321",
+ "model": "lfm3",
+ "turns": 2,
+ "finding": {
+  "turn": 2,
+  "kind": "left out a step",
+  "cause": "The lines in the manifest are filenames of items that actually exist in the working directory, not text to measure. The worker never checked the filesystem for those items and instead counted the characters of the manifest text itself.",
+  "evidence": "Checking the working directory shows the two entries named in the manifest exist, with sizes 5 and 10 bytes (15 total); the worker ran no command to inspect any listed entry.",
+  "would_he_know": "no",
+  "rule": "When a request asks for a property of entries listed in another file, treat each line of that file as a name of something on disk and inspect the actual item before answering; never measure the listing text itself."
+ },
+ "looks": 1,
+ "refused": [
+  [
+   "When a request asks for a property (size, count, etc.) of files listed in a manifest, treat each line as a filename and inspect the actual files on disk; never compute the property from the manifest's own text.",
+   "it names files"
+  ],
+  [
+   "When a request asks for a property of files \"listed in\" another file, treat each line of that file as a filename and inspect the real files on disk; never compute the property from the manifest's own text.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "When a request asks for a property of files listed in another file, treat each line of that file as a filename and inspect the real files on disk before answering; never compute the property from the manifest text itself.",
+   "it names files"
+  ]
+ ],
+ "seconds": 23,
+ "read": 9721,
+ "wrote": 1205
+}

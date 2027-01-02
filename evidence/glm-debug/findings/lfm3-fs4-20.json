@@ -1,0 +1,18 @@
+{
+ "task": "fs4-20",
+ "model": "lfm3",
+ "turns": 3,
+ "finding": {
+  "turn": 3,
+  "kind": "said what no output shows",
+  "cause": "After two failed shell attempts, the worker gave up on tool use and hand-typed a run of '=' characters, then claimed it was 99. It is only 47 characters, and no tool output ever showed a 99-character line, so the answer's claim is unsupported and false.",
+  "evidence": "Counting the exact line from turn 3's answer: `===============================================` = 47 characters, not 99. Verifying a correct approach works: `python3 -c \"print('='*99)\" | wc -c` = 100 (99 chars + newline).",
+  "would_he_know": "yes",
+  "rule": "Never claim a result a tool output doesn't show, and never hand-write generated output: run a command, then count or verify the actual output before answering. If an attempt fails, try a working method instead of fabricating the result."
+ },
+ "looks": 3,
+ "refused": [],
+ "seconds": 21,
+ "read": 5315,
+ "wrote": 1251
+}

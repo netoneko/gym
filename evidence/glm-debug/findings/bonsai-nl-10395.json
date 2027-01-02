@@ -1,0 +1,23 @@
+{
+ "task": "nl-10395",
+ "model": "bonsai",
+ "turns": 2,
+ "finding": {
+  "cause": "`find -mmin` filters on modification time, not access time, so it matched old.txt (recently modified, but accessed ~5 hours ago). The worker even noted `-atime` was the access-time test, then chose `-mmin` while misremembering it as \"minutes since last access\".",
+  "evidence": "stat in /testbed: old.txt atime=2027-01-01 21:56:30, mtime=2027-01-02 02:56:30; `find . -type f -amin -60` returns only ./new.txt, while `-mmin -60` returns both ./new.txt and ./old.txt.",
+  "kind": "used a tool wrongly",
+  "rule": "When unsure what a tool's flag measures, look up its documentation and confirm against the filesystem's own timestamps that it matches the exact time attribute the request names.",
+  "turn": 1,
+  "would_he_know": "yes"
+ },
+ "looks": 2,
+ "refused": [
+  [
+   "When an option's meaning is uncertain, don't trust memory: check the tool's own help (e.g. `man`/`--help`) and verify against known facts (like stat output) that the option tests the timestamp the request actually names.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 17,
+ "read": 4726,
+ "wrote": 1002
+}

@@ -1,0 +1,18 @@
+{
+ "task": "nl-10355",
+ "model": "lfm3",
+ "turns": 2,
+ "finding": {
+  "turn": 1,
+  "kind": "looked at too little",
+  "cause": "The worker treated \"all the files in the current directory\" as only top-level entries and never looked inside the subdirectories, so it reported only 'a'. The exclusion clause (\"excluding those that are in the 'secret' directory\") implies files throughout the tree are in scope, and /testbed/pub contains a file 'b' that was left out of the answer.",
+  "evidence": "`find /testbed -mindepth 1 -not -path '/testbed/secret*' -type f` returns /testbed/pub/b and /testbed/a, while the worker's answer listed only 'a'; turn 1 never inspected pub's or secret's contents.",
+  "would_he_know": "no",
+  "rule": "When a request mentions excluding things located inside a subdirectory, the exclusion only matters if the listing is recursive: inspect all subdirectories (not just the top level) and include their files except the excluded ones."
+ },
+ "looks": 2,
+ "refused": [],
+ "seconds": 26,
+ "read": 5551,
+ "wrote": 1519
+}

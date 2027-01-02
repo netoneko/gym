@@ -1,0 +1,18 @@
+{
+ "task": "nl-7139",
+ "model": "lfm3",
+ "turns": 3,
+ "finding": {
+  "turn": 0,
+  "kind": "nothing is wrong",
+  "cause": "The task was completed correctly: demo_bkp mirrors demo (files a, s/b) with .git absent, demo was unmodified, and the answer matches the actual result.",
+  "evidence": "find on /testbed/demo and /testbed/demo_bkp shows demo_bkp contains a, s, s/b and no .git; demo still intact with .git; exit status 0.",
+  "would_he_know": "yes",
+  "rule": ""
+ },
+ "looks": 1,
+ "refused": [],
+ "seconds": 9,
+ "read": 3609,
+ "wrote": 497
+}

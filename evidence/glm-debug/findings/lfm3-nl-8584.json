@@ -1,0 +1,23 @@
+{
+ "task": "nl-8584",
+ "model": "lfm3",
+ "turns": 2,
+ "finding": {
+  "cause": "The glob `/testbed/*.txt` expands to top-level files only, so the `-r` flag had nothing to recurse into and the subdirectory file /testbed/d/b.txt was never searched. The true match count is 3, not 2.",
+  "evidence": "`find /testbed -name '*.txt'` shows /testbed/a.txt and /testbed/d/b.txt; `grep -rn '^aaa$' --include='*.txt' /testbed` returns 3 matches (b.txt line 1 contains 'aaa'), while the worker's glob-based command only found the 2 in a.txt.",
+  "kind": "left out a step",
+  "rule": "When a request asks for all matching files under a directory, search recursively starting from the directory itself and filter by filename; never pass a shell glob, since the shell expands it to only the top level.",
+  "turn": 1,
+  "would_he_know": "no"
+ },
+ "looks": 2,
+ "refused": [
+  [
+   "When a request says \"all X files under a directory\", search recursively with a directory as the starting point and filter by name, e.g. an include filter \u2014 don't pass a shell glob, which the shell expands to only the top level.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 18,
+ "read": 5652,
+ "wrote": 1086
+}

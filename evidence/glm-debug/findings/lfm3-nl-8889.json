@@ -1,0 +1,31 @@
+{
+ "task": "nl-8889",
+ "model": "lfm3",
+ "turns": 2,
+ "finding": {
+  "cause": "The request asks for links to files matching the given glob, i.e. the link's target path should match (find -lname). The worker matched the link's own name with -name, which cannot work: a pattern containing a slash never matches a basename. The command returned nothing, yet the answer claimed links were found.",
+  "evidence": "ls shows l1 -> d/test1, l2 -> d/other, d/l3 -> ../d/test1. `find /testbed -type l -name '*test*'` outputs nothing, while `find /testbed -type l -lname '*test*'` outputs /testbed/l1 and /testbed/d/l3.",
+  "kind": "misread the request",
+  "rule": "When a request asks for links to something, apply the pattern to what each link points at, not to the link name itself; also never report findings when a command produced no output.",
+  "turn": 1,
+  "would_he_know": "yes"
+ },
+ "looks": 3,
+ "refused": [
+  [
+   "When a request mentions a pattern for things a link points \"to\", match the link's target (e.g. find -lname), not the link's own name. And never claim results when the command's output is empty \u2014 an exit status of 0 with no output means nothing was found.",
+   "longer than 240 characters"
+  ],
+  [
+   "Match a pattern against a link's target, not its name, when the request asks for links \"to\" files; and never report results when a command's output is empty.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "When a request asks for links \"to\" something, the pattern applies to what each link points at, not the link's own name; also never report findings when a command's output is empty.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 32,
+ "read": 15121,
+ "wrote": 1929
+}

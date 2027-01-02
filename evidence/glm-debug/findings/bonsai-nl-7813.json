@@ -1,0 +1,23 @@
+{
+ "task": "nl-7813",
+ "model": "bonsai",
+ "turns": 5,
+ "finding": {
+  "turn": 2,
+  "kind": "misread the request",
+  "cause": "The request said the word foo, but the sed replacement matched substrings rather than whole words, so words merely containing that string were also altered: food became bard.",
+  "evidence": "Original file content was foo food foo; after the edit it reads bar bard bar; \u2014 a whole-word replacement would have left the middle word untouched. Additionally, the verification grep only covered files directly under the top directory, never the header in the subdirectory, so its no-matches message came from the fallback echo rather than an actual check of that file.",
+  "would_he_know": "yes",
+  "rule": "When a request says to replace a word, match whole words with word boundaries rather than substrings, and verify against the full list of files you actually edited."
+ },
+ "looks": 2,
+ "refused": [
+  [
+   "When a request says \"word X\", match whole words (word boundaries), not substrings; and after editing, re-check every file you actually changed, not a pattern that may match none of them.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 21,
+ "read": 5689,
+ "wrote": 1241
+}

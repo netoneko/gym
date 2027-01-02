@@ -1,0 +1,31 @@
+{
+ "task": "nl-9936",
+ "model": "bonsai",
+ "turns": 3,
+ "finding": {
+  "cause": "The request was for all instances of the named file, but the worker only checked the single top-level file and never searched for other copies, so the checksum of the copy in the subdirectory was never computed.",
+  "evidence": "At turn 0 the tree contains two copies of the file with different contents: one in the current directory and one in a subdirectory. A recursive search would have found both, but the worker's single-file listing returned only one.",
+  "kind": "looked at too little",
+  "rule": "When a task refers to every instance or occurrence of something, first enumerate the full set with a recursive search of the working directory, and verify the set is complete before acting on any single item.",
+  "turn": 1,
+  "would_he_know": "no"
+ },
+ "looks": 2,
+ "refused": [
+  [
+   "When a request mentions \"all instances\" of a file, enumerate them first (e.g. with find/glob from the current directory, including subdirectories) before computing anything, and verify the count of results matches what the request implies.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "When a request says \"all instances\" of a file, enumerate them first with a recursive search from the current directory before computing anything, and check the count of matches matches what the request implies.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "When a request says \"all instances\" of a file, enumerate them first with a recursive search from the current directory, and confirm the set of matches is complete before computing anything.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 28,
+ "read": 10617,
+ "wrote": 1221
+}

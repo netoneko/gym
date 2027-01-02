@@ -1,0 +1,27 @@
+{
+ "task": "fs1-58",
+ "model": "lfm3",
+ "turns": 6,
+ "finding": {
+  "turn": 6,
+  "kind": "did not use what an output showed",
+  "cause": "The prior output listed each file's full octal mode, where a leading sticky digit appears with the permission digits, so exactly one file matched sticky + 553. The answer picked the file whose mode lacked the sticky digit, justified by misreading ls letters.",
+  "evidence": "find -printf '%p %m': no1 553, no2 1777, yes1 1553; stat: yes1 -r-xr-x-wt (sticky 't'), no1 -r-xr-x-wx (no sticky).",
+  "would_he_know": "yes",
+  "rule": "Special permission bits show as an extra leading digit in the octal mode and as a letter after the others in ls. Match every requested condition against the actual output before naming matches."
+ },
+ "looks": 1,
+ "refused": [
+  [
+   "Decode special bits from the numeric mode: the sticky bit is the leading 1 (1000) in a 4-digit octal mode, or 't' in ls -a not 'w'. Verify each requested condition against the actual output before naming matches.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "Decode special permission bits from the numeric mode: a leading set of special bits appears with the permission digits in stat output, and ls marks sticky with a letter at the end. Check every requested condition against the actual output before naming matches.",
+   "longer than 240 characters"
+  ]
+ ],
+ "seconds": 26,
+ "read": 20505,
+ "wrote": 1543
+}

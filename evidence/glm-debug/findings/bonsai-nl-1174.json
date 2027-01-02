@@ -1,0 +1,31 @@
+{
+ "task": "nl-1174",
+ "model": "bonsai",
+ "turns": 2,
+ "finding": {
+  "cause": "The worker treated the items the request calls intermediate as siblings of the final item, creating all of them at the top level, when the wording means they are parents nested above the final item.",
+  "evidence": "The post-run listing shows the created entries as flat, unrelated directories rather than nested within each other.",
+  "kind": "misread the request",
+  "rule": "When a request calls certain items intermediate or as-required, treat them as parents nested above the final item, not siblings; sketch the intended tree shape from the wording before choosing the command.",
+  "turn": 1,
+  "would_he_know": "yes"
+ },
+ "looks": 2,
+ "refused": [
+  [
+   "When a request calls some items \"intermediate\" or \"as required,\" read them as nesting parents of the final item, not as separate peers; check the resulting tree shape matches the intended path before answering.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "When a request calls some items \"intermediate\" or \"as required,\" treat them as nesting parents of the final named item, not siblings; sketch the intended tree shape from the wording before choosing the command.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "When a request calls certain items \"intermediate\" or \"as required,\" treat them as parents along a nested path to the final item, not siblings; sketch the intended tree shape before choosing the command.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 23,
+ "read": 8575,
+ "wrote": 1132
+}

@@ -1,0 +1,35 @@
+{
+ "task": "fs1-15",
+ "model": "lfm3",
+ "turns": 2,
+ "finding": {
+  "cause": "The command matched only file names, while the request asks about the whole path, so a file inside a directory whose name contains the string was missed.",
+  "evidence": "After the run, the destination holds only one copied file; the source tree also had a file inside a directory whose name contains the string.",
+  "kind": "misread the request",
+  "rule": "Read pattern requests literally: a string can appear in any path component. Match the full path and list the destination afterwards to confirm nothing qualifying was missed.",
+  "turn": 1,
+  "would_he_know": "yes"
+ },
+ "looks": 2,
+ "refused": [
+  [
+   "Match on the whole path, not just the filename: \"FooBar in the path\" includes directory names, so check every path component (e.g. match the full path), and verify afterward that every file you expected was actually copied.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "When a request says a string appears in the path, match the full path (directories included), not just the file name; then list the destination to verify every expected file arrived.",
+   "it names not"
+  ],
+  [
+   "When a request says a string appears in the path, match the whole path, including directory names, not just the file name; then list the destination to confirm every expected file arrived.",
+   "it names not"
+  ],
+  [
+   "A match on the path covers directory names too, not just the file name. Verify the result by listing the destination and comparing against the set of files that qualify.",
+   "it names not"
+  ]
+ ],
+ "seconds": 29,
+ "read": 12608,
+ "wrote": 1113
+}

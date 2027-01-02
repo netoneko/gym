@@ -1,0 +1,23 @@
+{
+ "task": "fs1-29",
+ "model": "lfm3",
+ "turns": 5,
+ "finding": {
+  "cause": "The worker treated the quoted pattern as a literal string to grep inside file contents instead of recognizing it as a filename wildcard, so the grep found nothing and it concluded 0. Interpreted as a glob matching file names, the matching files total 7 lines.",
+  "evidence": "`find /testbed -type f -name 'foo??' | xargs wc -l` yields 4 for /testbed/d/fooab and 3 for /testbed/foo12, total 7, while `grep -rn 'foo??' /testbed` returns nothing (exit 1).",
+  "kind": "misread the request",
+  "rule": "A quoted pattern with question marks is a filename wildcard, not file content; match it against the file listing already in front of you, then count lines in the matched files.",
+  "turn": 2,
+  "would_he_know": "yes"
+ },
+ "looks": 2,
+ "refused": [
+  [
+   "When a request says files \"match pattern 'x??'\", treat it as a filename wildcard/glob, not content to grep; the file listing already in front of you (names like foo12, fooab) shows what the pattern is selecting.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 23,
+ "read": 17141,
+ "wrote": 1240
+}

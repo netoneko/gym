@@ -1,0 +1,27 @@
+{
+ "task": "nl-8889",
+ "model": "bonsai",
+ "turns": 4,
+ "finding": {
+  "cause": "The request asks for links whose TARGET file matches the pattern, but the search matched the link's own name instead, so all real matches (links pointing to d/test1) were missed.",
+  "evidence": "ls -l shows l1 -> d/test1 and /testbed/d/l3 -> ../d/test1, both targets matching */test*, while no link is named test*.",
+  "kind": "misread the request",
+  "rule": "When asked for links pointing at files that match a pattern, match on each link target rather than the link name, and read the targets before concluding none exist.",
+  "turn": 1,
+  "would_he_know": "yes"
+ },
+ "looks": 1,
+ "refused": [
+  [
+   "When a request asks for links \"to files matching X\", match on the link's target, not the link's own name \u2014 inspect targets (e.g. with ls -l or readlink) before concluding none exist.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ],
+  [
+   "When a request asks for links \"to files matching\" a pattern, match on what each link points at, not the link's own name; read the targets before concluding there are no matches.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 17,
+ "read": 7549,
+ "wrote": 887
+}

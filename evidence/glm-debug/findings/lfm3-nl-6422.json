@@ -1,0 +1,23 @@
+{
+ "task": "nl-6422",
+ "model": "lfm3",
+ "turns": 3,
+ "finding": {
+  "turn": 1,
+  "kind": "misread the request",
+  "cause": "The request asks for all file* files under the current directory, which includes subdirectories, but the worker restricted find to the top level, so it only found the two top-level files and never saw the matching file inside the subdirectory d (content three3). The final answer therefore reports only two files and their contents.",
+  "evidence": "Running find in the sandbox shows three matches: the file in the subdirectory d plus the two top-level files; the worker's turn-1 search with a depth restriction returned only the two top-level files.",
+  "would_he_know": "yes",
+  "rule": "When a request asks for files under a directory, search it recursively including subdirectories; only restrict the search depth when the request explicitly limits it to the top level."
+ },
+ "looks": 2,
+ "refused": [
+  [
+   "When a request says files \"under\" a directory, treat it as recursive and search subdirectories too; only limit depth when the request itself says \"in this directory\" or \"top-level only\".",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 21,
+ "read": 7758,
+ "wrote": 1213
+}

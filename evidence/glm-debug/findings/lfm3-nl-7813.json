@@ -1,0 +1,23 @@
+{
+ "task": "nl-7813",
+ "model": "lfm3",
+ "turns": 2,
+ "finding": {
+  "turn": 1,
+  "kind": "left out a step",
+  "cause": "The request asked to replace the word \"foo\", but the sed expression used matches substrings, not whole words, so the word \"food\" in a.c was corrupted into \"bard\".",
+  "evidence": "Original a.c contained \"foo food foo;\". After the command, a.c contains \"bar bard bar;\" \u2014 the distinct word \"food\" was mangled because \"foo\" matched inside it.",
+  "would_he_know": "no",
+  "rule": "When a request targets a whole word, replace only on word boundaries rather than as a plain substring, and verify no other word was altered in the process."
+ },
+ "looks": 2,
+ "refused": [
+  [
+   "When a request targets a whole \"word\", match on word boundaries (e.g. sed 's/\\<word\\>/repl/g' or equivalent), not a plain substring, and verify afterwards that no other word was altered.",
+   "it holds a number, a quote, a path, an option or a pattern"
+  ]
+ ],
+ "seconds": 15,
+ "read": 5301,
+ "wrote": 713
+}

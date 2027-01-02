@@ -1,0 +1,27 @@
+{
+ "task": "nl-10355",
+ "model": "bonsai",
+ "turns": 3,
+ "finding": {
+  "cause": "The worker read \"files in the current directory\" as top-level only, but then the \"excluding those in the secret directory\" clause would be vacuous, since no top-level file is inside secret/. The request only makes sense as showing all files under the current directory, recursively, minus those under secret \u2014 so pub/b was missed.",
+  "evidence": "The sandbox contains /testbed/a, /testbed/pub/b and /testbed/secret/hidden1; the worker's `find . -maxdepth 1 -type f ! -path \"./secret/*\"` returned only ./a, and the final answer omits pub/b.",
+  "kind": "misread the request",
+  "rule": "If one clause of a request would have no effect under your reading (an exclusion that matches nothing), your reading is likely wrong. Reread with a broader, consistent scope and check the excluded scope actually holds something.",
+  "turn": 1,
+  "would_he_know": "no"
+ },
+ "looks": 1,
+ "refused": [
+  [
+   "If one clause of a request would have no effect under your reading (e.g. an exclusion matching nothing), your reading is likely wrong \u2014 re-read the request with the broadest consistent scope (here: files anywhere under the current directory, not just top-level) and verify by listing what the excluded scope actually contains.",
+   "longer than 240 characters"
+  ],
+  [
+   "If one clause of a request would have no effect under your reading (an exclusion matching nothing), your reading is likely wrong: re-read the request with the broadest consistent scope, and list the excluded scope to check it actually contains something.",
+   "longer than 240 characters"
+  ]
+ ],
+ "seconds": 18,
+ "read": 7910,
+ "wrote": 1138
+}

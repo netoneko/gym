@@ -29,3 +29,13 @@ The 22 short tasks of the first block, with `done` and `error`. The first `error
 **What it cannot show:** five or six places, one seed. A way that passes one task more is a hint, no more.
 
 **My guess (Claude):** most of it changes nothing: 0 to 2 passes among all ways. If one helps it is `again`. He calls `error` in at most 2 of 22.
+
+## Changed while it ran (2 January, 09:55)
+
+**A bug of mine in `watch.py`, found after three tasks.** In `on` and `back` the turns were counted from 1 again on top of the 33 already there, so two calls could carry one id. The memory looks calls up by id, which goes wrong the first time it folds old calls away. `again` starts empty and cannot have it, so the bug favours `again`.
+
+- git-leak-recovery and cobol-modernization stand: nothing was folded in their ways on.
+- fix-git is thrown out: `on` died of it, `back` folded at turn 23 of 33. merge-diff-arc-agi-task too: `back` folded in its turn 40; stopped there.
+- Both are run again whole, from the beginning. The results thrown out were known when I decided that: fix-git had passed in `again` only. They are kept in the evidence under `spoiled`.
+- Turns now carry their way in the name, and a name that is there twice stops the run. The test fails on the old code. Sums: `protocol/frozen-3.sha256`. Nothing else changed.
+- The last task may begin until 13:00 instead of 12:00, to make up for the hour lost.

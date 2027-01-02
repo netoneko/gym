@@ -13,9 +13,10 @@ bad = tb.solve.bad
 class Pause(Exception): pass
 class Watched(L.Long):
     """Stops where turn AT + 1 would begin; by then version 1 has had its say about turn AT."""
-    count, limit = 0, None
+    count, limit, way = 0, None, ''
     def turn(self, st, name, seed, choice=None, **k):
         if self.limit and self.count >= self.limit: raise Pause(st, seed)
+        name = self.way + name; assert name not in {x.name for x in st.line()}, f'two turns called {name}'   # a call's id comes from its turn's name, and the memory looks calls up by id
         self.count += 1; return super().turn(st, name, seed, **k)
 def error(x):
     l = [y.strip() for y in x['result'].splitlines() if y.strip()][:-1]; return re.sub(r'\d+', '#', l[-1])[:160] if l else ''
@@ -65,7 +66,7 @@ def run(out, task, seed, model, order):
     d = out / 'at33'; copied(J, snap, task, d); R['at33'] = graded(J, task, out, 'at33'); close(J); drop(d)
     to, why = checkpoint(st); R['checkpoint'] = dict(turn=len(to.line()) - 1, of=len(st.line()) - 1, why=why)
     for arm in order:
-        d = out / arm; copied(J, snap, task, d); J.choice = choice; h, tr = list(Hs), copy.deepcopy(T1); turns.clear(); s, sd2, base = st, sd, root; J.j.add('way', st.head, arm=arm, left=round(left))
+        d = out / arm; copied(J, snap, task, d); J.choice, J.way = choice, arm + '-'; h, tr = list(Hs), copy.deepcopy(T1); turns.clear(); s, sd2, base = st, sd, root; J.j.add('way', st.head, arm=arm, left=round(left))
         if arm == 'back': s, sd2 = noted(J, to, tb.left(tb.manifest(J.m.cwd, J.m.real), to.memory, J.m.cwd)), seed * 1000 + 900
         if arm == 'again':
             note = f'Note from the runtime: this work has been going on for {AT} turns without an end, so the conversation starts again here. Nothing done on this machine was undone. ' + tb.left(tb.manifest(J.m.cwd, J.m.real), root.memory, J.m.cwd).split('undone. ', 1)[1] + '\nWhat was tried, oldest first:\n' + tried(first); s = base = J.start(text, request + '\n\n' + note); sd2 = seed * 1000 + 900

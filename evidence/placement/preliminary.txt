@@ -1,7 +1,7 @@
-lfm3 A right 17 of 36 saved 0 spoiled 0 seconds 766
-lfm3 B right 16 of 36 saved 2 spoiled 3 seconds 655
-lfm3 C right 14 of 36 saved 4 spoiled 7 seconds 988
-lfm3 D right 19 of 36 saved 7 spoiled 5 seconds 835
+lfm3 A right 18 of 40 saved 0 spoiled 0 seconds 1120
+lfm3 B right 17 of 40 saved 2 spoiled 3 seconds 841
+lfm3 C right 17 of 40 saved 6 spoiled 7 seconds 1142
+lfm3 D right 21 of 40 saved 8 spoiled 5 seconds 1046
 bonsai A right 27 of 40 saved 0 spoiled 0 seconds 1793
 bonsai B right 28 of 40 saved 4 spoiled 3 seconds 2261
 bonsai C right 28 of 40 saved 7 spoiled 6 seconds 2065
